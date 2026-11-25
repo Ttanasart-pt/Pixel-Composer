@@ -1,5 +1,4 @@
 #pragma use(uv)
-
 #region -- uv -- [1779523757.7465837]
     uniform sampler2D uvMap;
     uniform int   useUvMap;
@@ -38,6 +37,7 @@ varying vec2 v_vTexcoord;
 varying vec4 v_vColour;
 
 uniform float seed;
+uniform int   pattern;
 
 uniform vec2      alignment;
 uniform int       alignmentUseSurf;
@@ -95,11 +95,21 @@ vec3 gabor_wave(in vec2 p) {
         float d  = dot(r, r);
         float l  = dot(r, k) + rt;
         float w  = exp(-fa * d);
-        float rr = fr * l + rt;
-        vec2  cs = vec2( cos(rr), sin(rr) );
         
-        av += w * vec3(cs.x, -2.0 * fa * r * cs.x - cs.y * fr * k );
-        at += w * vec3(1.0,  -2.0 * fa * r);
+		if(pattern == 0) {
+	        float rr = fr * l + rt;
+	        vec2  cs = vec2( cos(rr), sin(rr) );
+	        
+	        av += w * vec3(cs.x, -2.0 * fa * r * cs.x - cs.y * fr * k );
+	        at += w * vec3(1.0,  -2.0 * fa * r);
+	        
+		} else if(pattern == 1) {
+			float ds = length(r);
+			float sn = sin(ds * fr + rt);
+			
+			av += w * vec3(sn);
+			at += w;
+		}
 	}
   
     return vec3( av.x, av.yz - av.x * at.yz / at.x  ) / at.x;
@@ -140,7 +150,8 @@ void main() {
 	      pos.x *= (dimension.x / dimension.y);
           pos    = (pos - position / dimension) * mat2(cos(r), -sin(r), sin(r), cos(r)) * scale;
     
-	float f  = gabor_wave(pos).x;
+    vec3 gab = gabor_wave(pos);
+	float f  = gab.x;
 	      f  = applyLevel(f);
 	vec3 col = vec3(0.5 + 0.5 * f);
 	

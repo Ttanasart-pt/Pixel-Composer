@@ -6,6 +6,11 @@
         "date": "2026-11-25T05:49:47.112Z",
         "node": "Gabor Noise",
         "commit": "**Gabor Noise**: Add randomness controls."
+      },
+      {
+        "date": "2026-11-25T06:04:53.044Z",
+        "node": "Gabor Noise",
+        "commit": "**Gabor Noise**: Add circular pattern."
       }
     ]
   },
