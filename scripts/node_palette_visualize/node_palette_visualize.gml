@@ -3,20 +3,21 @@ function Node_Palette_Visualize(_x, _y, _group = noone) : Node_Processor(_x, _y,
 	
 	////- Palette
 	newInput( 0, nodeValue_Palette( "Palette" )).setVisible(true, true).setRequired();
-	newInput( 2, nodeValue_EScroll( "Grouping", 0, [ "Grid", "Value Ramp" ] ));
-	newInput( 3, nodeValue_Int(     "Column",   4 ));
+	newInput( 2, nodeValue_EScroll( "Grouping",  1, [ "Grid", "Value Ramp", "Hue Group" ] ));
+	newInput( 3, nodeValue_Int(     "Column",    4 ));
+	newInput( 7, nodeValue_Int(     "Max Group", 4 ));
 	
 	////- Rendering
 	newInput( 4, nodeValue_Surface( "Texture"            ));
 	newInput( 1, nodeValue_Int(     "Size",     1        ));
 	newInput( 5, nodeValue_Padding( "Padding", [0,0,0,0] ));
 	newInput( 6, nodeValue_Vec2(    "Spacing", [0,0]     ));
-	// 7
+	// 8
 	
 	newOutput(0, nodeValue_Output("Surface Out", VALUE_TYPE.surface, noone));
 	
 	input_display_list = [ 
-		[ "Palette",   false ],  0,  2,  3, 
+		[ "Palette",   false ],  0,  2,  3,  7, 
 		[ "Rendering", false ],  4,  1,  5,  6, 
 	];
 	
@@ -27,6 +28,7 @@ function Node_Palette_Visualize(_x, _y, _group = noone) : Node_Processor(_x, _y,
 			var _palt  = _data[ 0];
 			var _grop  = _data[ 2];
 			var _colm  = _data[ 3];
+			var _maxg  = _data[ 7];
 			
 			var _text  = _data[ 4], useText = is_surface(_text);
 			var _scal  = _data[ 1];
@@ -34,6 +36,7 @@ function Node_Palette_Visualize(_x, _y, _group = noone) : Node_Processor(_x, _y,
 			var _spac  = _data[ 6];
 			
 			inputs[ 3].setVisible(_grop == 0);
+			inputs[ 7].setVisible(_grop == 2);
 		#endregion
 		
 		var pamo = array_length(_palt);
@@ -89,6 +92,85 @@ function Node_Palette_Visualize(_x, _y, _group = noone) : Node_Processor(_x, _y,
 				
 				if(!array_empty(_currGrp))
 					array_push(_allGrp, _currGrp);
+				
+				ph = array_length(_allGrp);
+				pw = 0;
+				
+				for( var i = 0, n = array_length(_allGrp); i < n; i++ ) {
+					var _grp = _allGrp[i];
+					pw = max(pw, array_length(_grp));
+					
+					for( var j = 0, m = array_length(_grp); j < m; j++ )
+						array_push(colr, { x: j, y: i, color:_grp[j] });
+					
+				}
+				break;
+				
+			case 2 :
+				_maxg = max(2, _maxg);
+				
+				var _hues   = [];
+				var _hgrps  = array_create(_maxg);
+				
+				for( var i = 0; i < _maxg; i++ ) _hgrps[i] = i / (_maxg-1);
+				
+				for( var i = 0; i < pamo; i++ )
+					_hues[i] = {color: _palt[i], hue: _color_get_h(_palt[i]), group: 0};
+				
+				var _itr = 8;
+				var _upd = 0;
+				
+				repeat(_itr) {
+					var grpUpdate = false;
+					
+					for( var i = 0; i < pamo; i++ ) {
+						var h = _hues[i];
+						
+						var _mindist = infinity;
+						var _mingrp  = 0;
+						
+						for( var j = 0; j < _maxg; j++ ) {
+							var gh = _hgrps[j];
+							var dt = abs(gh - h.hue);
+							if(dt < _mindist) {
+								_mindist = dt;
+								_mingrp  = j;
+							}
+						}
+						
+						if(_mingrp == h.group) continue;
+						
+						h.group   = _mingrp;
+						grpUpdate = true;
+					}
+					
+					for( var j = 0; j < _maxg; j++ ) {
+						var sumH = 0;
+						var conH = 0;
+						
+						for( var i = 0; i < pamo; i++ ) {
+							var h = _hues[i];
+							if(h.group != j) continue;
+							
+							sumH += h.hue;
+							conH++;
+						}
+						
+						_hgrps[j] = conH? sumH / conH : 0;
+					}
+					
+					if(grpUpdate) _upd = 0;
+					else _upd++;
+					if(_upd >= 2) break;
+				}
+				
+				var _allGrp = array_create_ext(_maxg, function(_) /*=>*/ {return []});
+				for( var i = 0; i < pamo; i++ ) {
+					var h = _hues[i];
+					array_push(_allGrp[h.group], h.color);
+				}
+				
+				_allGrp = array_filter(_allGrp, function(a,_) /*=>*/ {return !array_empty(a)});
 				
 				ph = array_length(_allGrp);
 				pw = 0;

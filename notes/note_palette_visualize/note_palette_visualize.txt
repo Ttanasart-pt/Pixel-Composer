@@ -1,0 +1,1 @@
+Render palette into grid.

@@ -1498,6 +1498,7 @@
             "Node_Palette_Extract",
             { "label": "/Modifier" },
             "Node_Palette_Sort",
+            "Node_Palette_Filter",
             "Node_Palette_Shrink",
             "Node_Palette_Replace",
             "Node_Palette_Multiply_Alpha",
