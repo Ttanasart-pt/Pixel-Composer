@@ -1,0 +1,12 @@
+{
+  "$GMShader":"",
+  "%Name":"sh_palette_draw",
+  "name":"sh_palette_draw",
+  "parent":{
+    "name":"palete_draw",
+    "path":"folders/nodes/data/value/palette/palete_draw.yy",
+  },
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}

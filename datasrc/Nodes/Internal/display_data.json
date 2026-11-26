@@ -1501,6 +1501,8 @@
             "Node_Palette_Shrink",
             "Node_Palette_Replace",
             "Node_Palette_Multiply_Alpha",
+            { "label": "/Render" },
+            "Node_Palette_Draw",
             
             { "label": "Gradient" },
             { "label": "/Create" },
