@@ -43,7 +43,8 @@ function Node_Color_Select(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 	hue_renderer = new Inspector_Custom_Renderer(function(_x, _y, _w, _m, _hover, _focus) {
 		_y += ui(2);
 		
-		var ww = _w + ui(12);
+		var xx = _x;
+		var ww = _w;
 		var hh = ui(12);
 		
 		var _Shf  = getInputSingle(20);
@@ -64,16 +65,16 @@ function Node_Color_Select(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 			shader_set_f("hueMaxS", _Max - _MaxR);
 			shader_set_f("hueMaxE", _Max + _MaxR);
 			
-			draw_surface(bar_surface, 0, _y);
+			draw_surface(bar_surface, xx, _y);
 		shader_reset();
-		draw_sprite_stretched_add(THEME.box_r2, 1, 0, _y, ww, hh, c_white, 0.3);
+		draw_sprite_stretched_add(THEME.box_r2, 1, xx, _y, ww, hh, c_white, 0.3);
 		
-		var _mval = clamp(_m[0] / ww, 0, 1);
+		var _mval = clamp((_m[0] - xx) / ww, 0, 1);
 		
-		var _MinX = ww * _Min;
+		var _MinX = xx + ww * _Min;
 		var _hov  = _hover && point_in_rectangle(_m[0], _m[1], _MinX - ui(8), _y - ui(2), _MinX + ui(8), _y + hh + ui(2));
 		var _col  = make_color_hsv(frac(_Min + _Shf) * 255, 255, 255);
-		var _spn  = ui(3 + _hov * 5);
+		var _spn  = ui(4 + _hov * 4);
 		draw_sprite_stretched_ext(THEME.box_r2, 0, _MinX - _spn, _y - ui(2), _spn*2, hh + ui(4), _col);
 		draw_sprite_stretched_add(THEME.box_r2, 1, _MinX - _spn+1, _y - ui(2)+1, _spn*2-2, hh + ui(4)-2, c_white, .4);
 		draw_sprite_stretched_ext(THEME.box_r2, 1, _MinX - _spn, _y - ui(2), _spn*2, hh + ui(4), _hov? COLORS._main_accent : CDEF.main_mdblack);
@@ -81,10 +82,10 @@ function Node_Color_Select(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 		if(_hov && mouse_lpress(_focus)) dragging_index = 7;
 		if(dragging_index == 7) { inputs[7].setValue(_mval); if(mouse_lrelease()) dragging_index = noone; }
 		
-		var _MaxX = ww * _Max;
+		var _MaxX = xx + ww * _Max;
 		var _hov  = _hover && point_in_rectangle(_m[0], _m[1], _MaxX - ui(8), _y - ui(2), _MaxX + ui(8), _y + hh + ui(2));
 		var _col  = make_color_hsv(frac(_Max + _Shf) * 255, 255, 255);
-		var _spn  = ui(3 + _hov * 5);
+		var _spn  = ui(4 + _hov * 4);
 		draw_sprite_stretched_ext(THEME.box_r2, 0, _MaxX - _spn, _y - ui(2), _spn*2, hh + ui(4), _col);
 		draw_sprite_stretched_add(THEME.box_r2, 1, _MaxX - _spn+1, _y - ui(2)+1, _spn*2-2, hh + ui(4)-2, c_white, .4);
 		draw_sprite_stretched_ext(THEME.box_r2, 1, _MaxX - _spn, _y - ui(2), _spn*2, hh + ui(4), _hov? COLORS._main_accent : CDEF.main_mdblack);
@@ -98,7 +99,8 @@ function Node_Color_Select(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 	sat_renderer = new Inspector_Custom_Renderer(function(_x, _y, _w, _m, _hover, _focus) {
 		_y += ui(2);
 		
-		var ww = _w + ui(12);
+		var xx = _x;
+		var ww = _w;
 		var hh = ui(12);
 		
 		var _Min  = getInputSingle(12);
@@ -117,16 +119,16 @@ function Node_Color_Select(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 			shader_set_f("satMaxS", _Max - _MaxR);
 			shader_set_f("satMaxE", _Max + _MaxR);
 			
-			draw_surface(bar_surface, 0, _y);
+			draw_surface(bar_surface, xx, _y);
 		shader_reset();
-		draw_sprite_stretched_add(THEME.box_r2, 1, 0, _y, ww, hh, c_white, 0.3);
+		draw_sprite_stretched_add(THEME.box_r2, 1, xx, _y, ww, hh, c_white, 0.3);
 		
-		var _mval = clamp(_m[0] / ww, 0, 1);
+		var _mval = clamp((_m[0] - xx) / ww, 0, 1);
 		
-		var _MinX = ww * _Min;
+		var _MinX = xx + ww * _Min;
 		var _hov  = _hover && point_in_rectangle(_m[0], _m[1], _MinX - ui(8), _y - ui(2), _MinX + ui(8), _y + hh + ui(2));
 		var _col  = make_color_hsv(255, _Min * 255, 255);
-		var _spn  = ui(3 + _hov * 5);
+		var _spn  = ui(4 + _hov * 4);
 		draw_sprite_stretched_ext(THEME.box_r2, 0, _MinX - _spn, _y - ui(2), _spn*2, hh + ui(4), _col);
 		draw_sprite_stretched_add(THEME.box_r2, 1, _MinX - _spn+1, _y - ui(2)+1, _spn*2-2, hh + ui(4)-2, c_white, .4);
 		draw_sprite_stretched_ext(THEME.box_r2, 1, _MinX - _spn, _y - ui(2), _spn*2, hh + ui(4), _hov? COLORS._main_accent : CDEF.main_mdblack);
@@ -134,10 +136,10 @@ function Node_Color_Select(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 		if(_hov && mouse_lpress(_focus)) dragging_index = 12;
 		if(dragging_index == 12) { inputs[12].setValue(_mval); if(mouse_lrelease()) dragging_index = noone; }
 		
-		var _MaxX = ww * _Max;
+		var _MaxX = xx + ww * _Max;
 		var _hov  = _hover && point_in_rectangle(_m[0], _m[1], _MaxX - ui(8), _y - ui(2), _MaxX + ui(8), _y + hh + ui(2));
 		var _col  = make_color_hsv(255, _Max * 255, 255);
-		var _spn  = ui(3 + _hov * 5);
+		var _spn  = ui(4 + _hov * 4);
 		draw_sprite_stretched_ext(THEME.box_r2, 0, _MaxX - _spn, _y - ui(2), _spn*2, hh + ui(4), _col);
 		draw_sprite_stretched_add(THEME.box_r2, 1, _MaxX - _spn+1, _y - ui(2)+1, _spn*2-2, hh + ui(4)-2, c_white, .4);
 		draw_sprite_stretched_ext(THEME.box_r2, 1, _MaxX - _spn, _y - ui(2), _spn*2, hh + ui(4), _hov? COLORS._main_accent : CDEF.main_mdblack);
@@ -151,7 +153,8 @@ function Node_Color_Select(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 	val_renderer = new Inspector_Custom_Renderer(function(_x, _y, _w, _m, _hover, _focus) {
 		_y += ui(2);
 		
-		var ww = _w + ui(12);
+		var xx = _x;
+		var ww = _w;
 		var hh = ui(12);
 		
 		var _Min  = getInputSingle(16);
@@ -170,16 +173,16 @@ function Node_Color_Select(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 			shader_set_f("valMaxS", _Max - _MaxR);
 			shader_set_f("valMaxE", _Max + _MaxR);
 			
-			draw_surface(bar_surface, 0, _y);
+			draw_surface(bar_surface, xx, _y);
 		shader_reset();
-		draw_sprite_stretched_add(THEME.box_r2, 1, 0, _y, ww, hh, c_white, 0.3);
+		draw_sprite_stretched_add(THEME.box_r2, 1, xx, _y, ww, hh, c_white, 0.3);
 		
-		var _mval = clamp(_m[0] / ww, 0, 1);
+		var _mval = clamp((_m[0] - xx) / ww, 0, 1);
 		
-		var _MinX = ww * _Min;
+		var _MinX = xx + ww * _Min;
 		var _hov  = _hover && point_in_rectangle(_m[0], _m[1], _MinX - ui(8), _y - ui(2), _MinX + ui(8), _y + hh + ui(2));
 		var _col  = make_color_hsv(255, 0, _Min * 255);
-		var _spn  = ui(3 + _hov * 5);
+		var _spn  = ui(4 + _hov * 4);
 		draw_sprite_stretched_ext(THEME.box_r2, 0, _MinX - _spn, _y - ui(2), _spn*2, hh + ui(4), _col);
 		draw_sprite_stretched_add(THEME.box_r2, 1, _MinX - _spn+1, _y - ui(2)+1, _spn*2-2, hh + ui(4)-2, c_white, .4);
 		draw_sprite_stretched_ext(THEME.box_r2, 1, _MinX - _spn, _y - ui(2), _spn*2, hh + ui(4), _hov? COLORS._main_accent : CDEF.main_mdblack);
@@ -187,10 +190,10 @@ function Node_Color_Select(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 		if(_hov && mouse_lpress(_focus)) dragging_index = 16;
 		if(dragging_index == 16) { inputs[16].setValue(_mval); if(mouse_lrelease()) dragging_index = noone; }
 		
-		var _MaxX = ww * _Max;
+		var _MaxX = xx + ww * _Max;
 		var _hov  = _hover && point_in_rectangle(_m[0], _m[1], _MaxX - ui(8), _y - ui(2), _MaxX + ui(8), _y + hh + ui(2));
 		var _col  = make_color_hsv(255, 0, _Max * 255);
-		var _spn  = ui(3 + _hov * 5);
+		var _spn  = ui(4 + _hov * 4);
 		draw_sprite_stretched_ext(THEME.box_r2, 0, _MaxX - _spn, _y - ui(2), _spn*2, hh + ui(4), _col);
 		draw_sprite_stretched_add(THEME.box_r2, 1, _MaxX - _spn+1, _y - ui(2)+1, _spn*2-2, hh + ui(4)-2, c_white, .4);
 		draw_sprite_stretched_ext(THEME.box_r2, 1, _MaxX - _spn, _y - ui(2), _spn*2, hh + ui(4), _hov? COLORS._main_accent : CDEF.main_mdblack);

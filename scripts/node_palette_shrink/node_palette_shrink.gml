@@ -1,5 +1,5 @@
 function Node_Palette_Shrink(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) constructor {
-	name = "Shrink Palette";	
+	name = "Palette Shrink";	
 	setDimension(96);
 	
 	////- =Palette

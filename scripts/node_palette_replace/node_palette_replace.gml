@@ -2,17 +2,23 @@ function Node_Palette_Replace(_x, _y, _group = noone) : Node_Processor(_x, _y, _
 	name = "Palette Replace";
 	setDimension(96);
 	
+	////- =Palette
 	newInput(0, nodeValue_Palette( "Palette In" )).setVisible(true, true);
 	newInput(1, nodeValue_Palette( "Palette from" ));
 	newInput(2, nodeValue_Palette( "Palette to" ));
+	
+	////- =Comparison
 	newInput(3, nodeValue_Slider(  "Threshold",     .1));
+	// 4
+	
+	newOutput(0, nodeValue_Output("Surface Out", VALUE_TYPE.color, [ ] )).setDisplay(VALUE_DISPLAY.palette);
 	
 	input_display_list = [ 0, 
-		["Palette", false], 1, 2, 3, 
+		[ "Palette",    false ],  1,  2, 
+		[ "Comparison", false ],  3, 
 	];
 	
-	newOutput(0, nodeValue_Output("Surface Out", VALUE_TYPE.color, [ ] ))
-		.setDisplay(VALUE_DISPLAY.palette);
+	////- Nodes
 	
 	static processData_prebatch = function() {
 		setDimension(96, process_length[0] * 32);

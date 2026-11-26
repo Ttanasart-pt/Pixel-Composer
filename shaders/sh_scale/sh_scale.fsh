@@ -1,5 +1,4 @@
 #pragma use(sampler_ext)
-
 #region -- sampler_ext -- [1788846724.3057852]
 	uniform int  interpolation;
 	uniform vec2 sampleDimension;
@@ -350,6 +349,20 @@ varying vec4 v_vColour;
 uniform vec2 baseDimension;
 uniform vec2 surfDimension;
 
+// Texture - Better Filtering
+// Copyright © 2013 Inigo Quilez
+vec4 textureNice( sampler2D sam, vec2 uv ) {
+    float textureResolution = baseDimension.x;
+    uv = uv * textureResolution + 0.5;
+    vec2 iuv = floor( uv );
+    vec2 fuv = fract( uv );
+    
+    uv = iuv + fuv * fuv * (3.0 - 2.0 * fuv);
+    uv = (uv - 0.5) / textureResolution;
+    return texture2D( sam, uv );
+}
+
 void main() {
 	gl_FragColor = sampleTexture(gm_BaseTexture, v_vTexcoord) * v_vColour;
+	// gl_FragColor = textureNice(gm_BaseTexture, v_vTexcoord) * v_vColour;
 }

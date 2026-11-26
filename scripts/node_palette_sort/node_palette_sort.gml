@@ -1,5 +1,5 @@
 function Node_Palette_Sort(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) constructor {
-	name = "Sort Palette";	
+	name = "Palette Sort";	
 	setDimension(96);
 	
 	////- =Palette
@@ -16,8 +16,7 @@ function Node_Palette_Sort(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
     - Use small letter for ascending, capital letter for descending order."));
 	// 4
 	
-	newOutput(0, nodeValue_Output("Sorted palette", VALUE_TYPE.color, []))
-		.setDisplay(VALUE_DISPLAY.palette);
+	newOutput(0, nodeValue_Output("Sorted palette", VALUE_TYPE.color, [])).setDisplay(VALUE_DISPLAY.palette);
 	
 	input_display_list = [
 		[ "Palette", false ],  0, 

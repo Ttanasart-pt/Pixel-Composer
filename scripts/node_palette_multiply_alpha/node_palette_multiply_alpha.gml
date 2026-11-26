@@ -1,5 +1,5 @@
 function Node_Palette_Multiply_Alpha(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) constructor {
-	name = "Multiply Alpha Palette";
+	name = "Palette Multiply Alpha";
 	setDimension(96);
 	
 	////- =Palette

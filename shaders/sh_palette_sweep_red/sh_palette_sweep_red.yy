@@ -1,0 +1,12 @@
+{
+  "$GMShader":"",
+  "%Name":"sh_palette_sweep_red",
+  "name":"sh_palette_sweep_red",
+  "parent":{
+    "name":"channel_sweep",
+    "path":"folders/nodes/data/value/palette/channel_sweep.yy",
+  },
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}

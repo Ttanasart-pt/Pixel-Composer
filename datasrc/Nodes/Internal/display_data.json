@@ -1494,6 +1494,7 @@
             { "label": "Palette" },
             { "label": "/Create" },
             "Node_Palette",
+            "Node_Palette_Channel_Sweep",
             "Node_Palette_Extract",
             { "label": "/Modifier" },
             "Node_Palette_Sort",

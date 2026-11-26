@@ -90,7 +90,8 @@ vec3 gabor_wave(in vec2 p) {
         vec2  h = hash(ip + o) * randomCell;
         vec2  r = fp - (o + h);
 
-        vec2  k = normalize(-1.0 + 2.0 * hash(ip + o + augment) * randomAng);
+		vec2 hs = hash(ip + o + augment) * randomAng;
+        vec2  k = normalize(-1.0 + 2.0 * hs);
 		
         float d  = dot(r, r);
         float l  = dot(r, k) + rt;
@@ -105,7 +106,7 @@ vec3 gabor_wave(in vec2 p) {
 	        
 		} else if(pattern == 1) {
 			float ds = length(r);
-			float sn = sin(ds * fr + rt);
+			float sn = sin(ds * fr + rt + k.x * 6.283185);
 			
 			av += w * vec3(sn);
 			at += w;

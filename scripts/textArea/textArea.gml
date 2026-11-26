@@ -855,6 +855,7 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 			return h;
 		}
 		
+		var _update = _current_text != _text;
 		if(!interactable && string_length(_text) > 1000)
 			_text = string_copy(_text, 1, 1000) + "...";
 		
@@ -874,7 +875,7 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 		var _drawF = is(front_button, buttonClass) && _w - bs > ui(100);
 		_w -= bs * (_drawB + _drawF);
 		
-		var _update = bool(refresh_text);
+		_update |= bool(refresh_text);
 		if(refresh_text > 0) refresh_text--;
 		
 		if(pw != w) { _update = true; pw = w; }

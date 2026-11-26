@@ -1,0 +1,1 @@
+Multiply opacity value to the color rgb values. This process can be useful for filtering tranparent pixel into clear (#00000000) color.
