@@ -529,7 +529,7 @@ float sdHalf(vec2 p, vec2 point, float angle) {
     return -p.y;
 }
 
-float sdGear(vec2 p, float s, int teeth, vec2 teethSize, float teethAngle, float teethTaper, float corner) {
+float sdGear(vec2 p, float s, int teeth, vec2 teethSize, float teethAngle, float teethTaper, float corn) {
 	float teeth_w = teethSize.y;
 	float teeth_h = teethSize.x;
 	float s1;
@@ -542,18 +542,18 @@ float sdGear(vec2 p, float s, int teeth, vec2 teethSize, float teethAngle, float
 	float d = outer_ring;
 	
 	float _angSt = TAU / float(teeth);
-	float irad   = corner / max(dimension.x, dimension.y) * 16.;
+	float irad   = corn / max(dimension.x, dimension.y) * 16.;
 	float tang   = radians(teethAngle);
 	
 	for(int i = 0; i < teeth; i++) {
 		_p  = p * rot(tang + float(i) * _angSt);
 		_p -= vec2(1. - teeth_w, .0);
 		
-		// s1 = sdRoundBox(_p, vec2(teeth_w, teeth_h), vec4(corner / 2., corner / 2., 0., 0.));
+		// s1 = sdRoundBox(_p, vec2(teeth_w, teeth_h), vec4(corn / 2., corn / 2., 0., 0.));
 		
 		_p /= vec2(teeth_w, teeth_h);
 		_p  = _p.yx;
-		s1  = sdTrapezoid(_p, 1. - corner, 1. - teethTaper - corner, 1. - corner) - corner;
+		s1  = sdTrapezoid(_p, 1. - corn, 1. - teethTaper - corn, 1. - corn) - corn;
 		
 		d  = smin(d, s1, irad);
 	}
@@ -625,37 +625,39 @@ void main() {
 	coord.x += coord.y * shear.x;
 	coord.y += coord.x * shear.y;
 	
+	float corn  = corner  / dimension.x;
+	vec4  corn4 = corner4 / dimension.x;
 	vec2 outCoord = coord * .5 + .5;
 	
-		 if(shape ==  0) { d = sdBox(           coord, scale * ratio, corner4); outCoord = coord / scale * .5 + .5;                      }  
+		 if(shape ==  0) { d = sdBox(           coord, scale * ratio, corn4); outCoord = coord / scale * .5 + .5;                        }  
 	else if(shape ==  1) { d = sdCircle(        coord);                                                                                  } 
-	else if(shape ==  2) { d = sdRegularPolygon(coord, 0.9 - corner, sides, angle ) - corner;                                            } 
-	else if(shape ==  3) { d = sdStar(          coord, 0.9 - corner, sides, 2. + inner * (float(sides) - 2.), angle ) - corner;          } 
+	else if(shape ==  2) { d = sdRegularPolygon(coord, 0.9 - corn, sides, angle ) - corn;                                                } 
+	else if(shape ==  3) { d = sdStar(          coord, 0.9 - corn, sides, 2. + inner * (float(sides) - 2.), angle ) - corn;              } 
 	else if(shape ==  4) { d = sdArc(           coord, vec2(sin(angle), cos(angle)), angle_range, 1. - inner, inner );	                 }
 	else if(shape ==  5) { d = sdTearDrop(      coord + vec2(0., 0.5), stRad, edRad, 1. );                      		                 }
-	else if(shape ==  6) { d = sdCross(         coord, vec2(1. + corner, outer), corner );                          	                 }
+	else if(shape ==  6) { d = sdCross(         coord, vec2(1. + corn, outer), corn );                          	                     }
 	else if(shape ==  7) { d = sdVesica(        coord, inner, outer );                                              	                 }
 	else if(shape ==  8) { d = sdCrescent(      coord, inner, outer, angle );                                   		                 }
 	else if(shape ==  9) { d = sdDonut(         coord, inner );                                                     	                 }
-	else if(shape == 10) { d = sdRhombus(       coord, vec2(1. - corner) ) - corner;                                	                 }
-	else if(shape == 11) { d = sdTrapezoid(     coord, trep.x - corner, trep.y - corner, 1. - corner ) - corner;		                 }
-	else if(shape == 12) { d = sdParallelogram(	coord, 1. - corner - parall, 1. - corner, parall) - corner;   			                 }
+	else if(shape == 10) { d = sdRhombus(       coord, vec2(1. - corn) ) - corn;                                	                     }
+	else if(shape == 11) { d = sdTrapezoid(     coord, trep.x - corn, trep.y - corn, 1. - corn ) - corn;		                         }
+	else if(shape == 12) { d = sdParallelogram(	coord, 1. - corn - parall, 1. - corn, parall) - corn;   			                     }
 	else if(shape == 13) { d = sdHeart(         coord );                                                            	                 }
 	else if(shape == 14) { d = sdCutDisk( 		coord, 1., inner );                                             		                 }
 	else if(shape == 15) { d = sdPie( 			coord, vec2(sin(angle), cos(angle)), angle_range, 1. );                          	     }
-	else if(shape == 16) { d = sdRoundedCross( 	coord, 1. - corner ) - corner;                              			                 }
+	else if(shape == 16) { d = sdRoundedCross( 	coord, 1. - corn ) - corn;                              			                     }
 	else if(shape == 17) { d = sdArrow(  vtx, p1, p2, thickness, arrow, arrow_head);                               	                     }
-	else if(shape == 18) { d = sdGear(          coord, inner, teeth, teethSize, teethAngle, teethTaper, corner);                         }
+	else if(shape == 18) { d = sdGear(          coord, inner, teeth, teethSize, teethAngle, teethTaper, corn);                           }
 	else if(shape == 19) { d = pow(pow(abs(coord.x), squircle_factor) + pow(abs(coord.y), squircle_factor), 1. / squircle_factor) - 1.;  }
 	else if(shape == 20) { d = sdSegment(center + coordUni, p1, p2) - thickness;                                                         }
 	else if(shape == 21) { d = sdHalf(vtx, p1, -rotation);                                                                               }
-	else if(shape == 22) { d = sdSuperEllipse(coord, super_factor, super_sides) - corner;                                                }
+	else if(shape == 22) { d = sdSuperEllipse(coord, super_factor, super_sides) - corn;                                                  }
 	else if(shape == 23) { 
 		vec2 pt0 = (triangle_p0 / dimension - center) * 2.;
 		vec2 pt1 = (triangle_p1 / dimension - center) * 2.;
 		vec2 pt2 = (triangle_p2 / dimension - center) * 2.;
 		
-		d = sdTriangle(coord, pt0, pt1, pt2) - corner;
+		d = sdTriangle(coord, pt0, pt1, pt2) - corn;
 	}
 	else if(shape == 24) { 
 		vec2 pt0 = (triangle_p0 / dimension - center) * 2.;
@@ -663,7 +665,7 @@ void main() {
 		vec2 pt2 = (triangle_p2 / dimension - center) * 2.;
 		vec2 pt3 = (triangle_p3 / dimension - center) * 2.;
 		
-		d = sdQuadrilateral(coord, pt0, pt1, pt2, pt3) - corner;
+		d = sdQuadrilateral(coord, pt0, pt1, pt2, pt3) - corn;
 	}
 	
 	// gl_FragData[0] = vec4(d,d,d,1.); return;

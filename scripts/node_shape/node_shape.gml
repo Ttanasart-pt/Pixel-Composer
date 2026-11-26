@@ -147,7 +147,7 @@ function Node_Shape(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 	newInput(40, nodeValue_Vec2(     "Half Point",    [.5,.5]                  )).setUnitSimple().hideLabel();
 	newInput(34, nodeValue_Slider(   "Thickness",      .1                      )).hideLabel();
 	
-	newInput( 9, nodeValue_Slider(   "Corner Radius",   0, [0,.5,.001]         )).hideLabel().setValidator(VV_clamp(0, .5));
+	newInput( 9, nodeValue_Slider(   "Corner Radius",   0, [0,.5,.001]         )).setUnitSimple().hideLabel();
 	newInput( 4, nodeValue_Int(      "Sides",           3                      )).hideLabel().setVisible(false);
 	newInput(13, nodeValue_Slider(   "Start Radius",   .1                      )).hideLabel().setVisible(false);
 	newInput( 5, nodeValue_Slider(   "Inner Radius",   .5                      )).hideLabel().setVisible(false);
@@ -168,7 +168,7 @@ function Node_Shape(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 	newInput(31, nodeValue_Float(    "Factor",           2.5                   )).hideLabel();
 	newInput(36, nodeValue_EButton(  "Corner Shape",     0, [ "Round", "Cut" ] ));
 	newInput(49, nodeValue_Bool(     "Uniform Corner",  true                   ));
-	newInput(48, nodeValue_Vec4(     "Custom Corner",   [0,0,0,0]              ));
+	newInput(48, nodeValue_Vec4(     "Custom Corner",   [0,0,0,0]              )).setUnitSimple();
 	
 	////- =Deform
 	newInput(41, nodeValue_Slider(   "Twist",            0, [-1,1,.01 ]        ));
@@ -688,7 +688,7 @@ function Node_Shape(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 				var axs = abs(dx) > abs(dy);
 				var dv = axs? dx : dy;
 				
-				var cr = clamp(corner_drag_sv + dv / _s / side, 0., 1.);
+				var cr = corner_drag_sv + dv / _s;
 				if(inputs[9].setValue(cr)) UNDO_HOLDING = true;
 				
 				if(mouse_lrelease()) {
@@ -726,7 +726,7 @@ function Node_Shape(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 			var _mulpA  = _data[51];
 			
 			var _shape	= _data[ 2];
-			var _corner = _data[ 9]; _corner = clamp(_corner, 0, .9);
+			var _corner = _data[ 9];
 			var _color  = _data[10];
 			var _hegiht = _data[12];
 			

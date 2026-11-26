@@ -1227,6 +1227,7 @@
     {"id":{"name":"note_pack_sprites","path":"notes/note_pack_sprites/note_pack_sprites.yy",},},
     {"id":{"name":"note_padding_data","path":"notes/note_padding_data/note_padding_data.yy",},},
     {"id":{"name":"note_padding","path":"notes/note_padding/note_padding.yy",},},
+    {"id":{"name":"note_palette_channel_sweep","path":"notes/note_palette_channel_sweep/note_palette_channel_sweep.yy",},},
     {"id":{"name":"note_palette_extract","path":"notes/note_palette_extract/note_palette_extract.yy",},},
     {"id":{"name":"note_palette_multiply_alpha","path":"notes/note_palette_multiply_alpha/note_palette_multiply_alpha.yy",},},
     {"id":{"name":"note_palette_replace","path":"notes/note_palette_replace/note_palette_replace.yy",},},

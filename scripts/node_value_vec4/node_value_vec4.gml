@@ -13,6 +13,28 @@ function __NodeValue_Vec4(_name, _node, _value, _data = {}) : __NodeValue_Array(
 		[ "Current to One ", [noone, [1,[1,1,1,1]]] ], 
 	];
 	
+	////- GET
+	
+	static valueProcess = function(value, nodeFrom = undefined, applyUnit = true, arrIndex = 0) {
+		return applyUnit? unit.apply(value, arrIndex) : value;
+	}
+	
+	static getValue = function(_time = NODE_CURRENT_FRAME, applyUnit = true, arrIndex = 0, useCache = false, log = false) {
+		if(__tempValue != undefined) return __tempValue;
+		
+		getValueRecursive(self.__curr_get_val, _time);
+		var val = __curr_get_val[0];
+		var _d  = array_get_depth(val);
+		
+		switch(_d) {
+			case 0: return valueProcess(array_create(def_length, val));
+			case 1: return valueProcess(_array_verify(val, def_length));
+			case 2: return array_map(val, function(v, i) /*=>*/ {return valueProcess(_array_verify(v, def_length))});
+		}
+		
+		return val;
+	}
+	
 	////- ANIMATOR
 	
 	static lerpAnimSmooth = function(keys, rat) { 

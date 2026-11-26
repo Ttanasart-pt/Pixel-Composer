@@ -1,0 +1,12 @@
+[
+  {
+    "version": "1.22.4",
+    "changes": [
+      {
+        "date": "2026-11-26T02:50:16.300Z",
+        "node": "Draw Shape",
+        "commit": "**Draw Shape**: Add Pixel Unit to corner (note that the node still use sdf for shape drawing so the corner will not be pixel perfect)."
+      }
+    ]
+  }
+]

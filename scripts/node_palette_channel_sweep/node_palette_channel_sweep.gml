@@ -6,14 +6,18 @@ function Node_Palette_Channel_Sweep(_x, _y, _group = noone) : Node_Processor(_x,
 	newInput( 0, nodeValue_Int( "Amount", 4 ));
 	
 	////- =Sweeping
-	newInput( 1, nodeValue_EButton( "Channel", 0, ["RGB", "HSV", "OKLCH"] ));
-	newInput( 2, nodeValue_Range(   "A",      [0,1] )).setCurvable(3, CURVE_DEF_01);
-	newInput( 4, nodeValue_Range(   "B",      [0,1] )).setCurvable(5, CURVE_DEF_01);
-	newInput( 6, nodeValue_Range(   "C",      [0,1] )).setCurvable(7, CURVE_DEF_01);
-	// 8
+	newInput( 1, nodeValue_EButton( "Space", 0, ["RGB", "HSV", "OKLCH"] ));
+	newInput( 2, nodeValue_Range(   "A",    [0,1] )).setCurvable(3, CURVE_DEF_01);
+	newInput( 8, nodeValue_Slider(  "As",    0, [-1,1,.01] ));
+	
+	newInput( 4, nodeValue_Range(   "B",    [0,1] )).setCurvable(5, CURVE_DEF_01);
+	newInput( 9, nodeValue_Slider(  "As",    0, [-1,1,.01] ));
+	
+	newInput( 6, nodeValue_Range(   "C",    [0,1] )).setCurvable(7, CURVE_DEF_01);
+	newInput(10, nodeValue_Slider(  "As",    0, [-1,1,.01] ));
+	// 11
 	
 	newOutput( 0, nodeValue_Output( "Palette", VALUE_TYPE.color, [] )).setDisplay(VALUE_DISPLAY.palette);
-	
 	
 	function Inspector_Color_Bar(_node, _index) : Inspector_Custom_Renderer(noone, noone) constructor {
 		node  = _node;
@@ -33,6 +37,7 @@ function Node_Palette_Channel_Sweep(_x, _y, _group = noone) : Node_Processor(_x,
 			
 			var _cha  = node.getInputSingle(1);
 			var _rng  = node.getInputSingle(ind);
+			var _shf  = node.getInputSingle(8+index);
 			var _min  = _rng[0];
 			var _max  = _rng[1];
 			
@@ -42,9 +47,11 @@ function Node_Palette_Channel_Sweep(_x, _y, _group = noone) : Node_Processor(_x,
 			surface_reset_shader();
 			
 			shader_set(sh_palette_sweep_red);
-				shader_set_i( "channel", _cha  );
 				shader_set_i( "index",   index );
+				shader_set_i( "channel", _cha  );
+				
 				shader_set_2( "range",   _rng  );
+				shader_set_f( "shift",   _shf  );
 				
 				draw_surface(bar_surface, xx, _y);
 			shader_reset();
@@ -54,7 +61,7 @@ function Node_Palette_Channel_Sweep(_x, _y, _group = noone) : Node_Processor(_x,
 			
 			var _MinX = xx + ww * _min;
 			var _hov  = _hover && point_in_rectangle(_m[0], _m[1], _MinX - ui(8), _y - ui(2), _MinX + ui(8), _y + hh + ui(2));
-			var _col  = COLORS._main_icon;
+			var _col  = COLORS._main_icon_dark;
 			var _spn  = ui(4 + _hov * 4);
 			draw_sprite_stretched_ext(THEME.box_r2, 0, _MinX - _spn,   _y - ui(2),   _spn*2,   hh + ui(4),   _col);
 			draw_sprite_stretched_add(THEME.box_r2, 1, _MinX - _spn+1, _y - ui(2)+1, _spn*2-2, hh + ui(4)-2, c_white, .4);
@@ -84,7 +91,10 @@ function Node_Palette_Channel_Sweep(_x, _y, _group = noone) : Node_Processor(_x,
 	
 	input_display_list = [ 
 		[ "Palette",  false ],  0, 
-		[ "Sweeping", false ],  1, bar0,  2,  3, bar1,  4,  5, bar2,  6,  7, 
+		[ "Sweeping", false ],  1, -2, 
+			bar0,  2,  3,  8, -2, 
+			bar1,  4,  5,  9, -2, 
+			bar2,  6,  7, 10, 
 	];
 	
 	////- Nodes
@@ -104,6 +114,10 @@ function Node_Palette_Channel_Sweep(_x, _y, _group = noone) : Node_Processor(_x,
 			var _rngb = _data[ 4], _rngbC = inputs[ 4].attributes.curved? new curveMap(_data[ 5]) : undefined;
 			var _rngc = _data[ 6], _rngcC = inputs[ 6].attributes.curved? new curveMap(_data[ 7]) : undefined;
 			
+			var _shfa = _data[ 8];
+			var _shfb = _data[ 9];
+			var _shfc = _data[10];
+
 			if(curr_chan != _chan) {
 				curr_chan = _chan;
 				switch(_chan) {
@@ -141,9 +155,9 @@ function Node_Palette_Channel_Sweep(_x, _y, _group = noone) : Node_Processor(_x,
 			var _tb = _rngbC? _rngbC.get(_t) : _t;
 			var _tc = _rngcC? _rngcC.get(_t) : _t;
 			
-			var _va = lerp(_rnga[0], _rnga[1], _ta);
-			var _vb = lerp(_rngb[0], _rngb[1], _tb);
-			var _vc = lerp(_rngc[0], _rngc[1], _tc);
+			var _va = pfract(_shfa + lerp(_rnga[0], _rnga[1], _ta));
+			var _vb = pfract(_shfb + lerp(_rngb[0], _rngb[1], _tb));
+			var _vc = pfract(_shfc + lerp(_rngc[0], _rngc[1], _tc));
 			
 			switch(_chan) {
 				case 0 : _c = _make_color_rgba(_va, _vb, _vc, 1); break;

@@ -1,9 +1,11 @@
 varying vec2 v_vTexcoord;
 varying vec4 v_vColour;
 
-uniform int  channel;
-uniform int  index;
-uniform vec2 range;
+uniform int   index;
+uniform int   channel;
+
+uniform vec2  range;
+uniform float shift;
 
 vec3 hsv2rgb(vec3 c) {
     vec4 K = vec4(1.0, 2.0 / 3.0, 1.0 / 3.0, 3.0);
@@ -26,7 +28,8 @@ vec3 oklab2rgb(vec3 c) {
 void main() {
 	float minv = min(range.x, range.y);
 	float maxv = max(range.x, range.y);
-	float val  = v_vTexcoord.x;
+	float rval = v_vTexcoord.x;
+	float val  = fract(fract(rval + shift) + 1.);
 	
 	vec4  base = v_vColour * texture2D(gm_BaseTexture, v_vTexcoord);
 	
@@ -50,6 +53,6 @@ void main() {
 		clr = oklab2rgb(clr);
     } 
 	
-	if(val < minv || val > maxv) clr *= .75;
+	if(rval < minv || rval > maxv) clr *= .75;
 	gl_FragColor = vec4(clr, base.a);
 }
