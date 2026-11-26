@@ -1,4 +1,4 @@
-Gradient node draw gradient on to the surface. Visit <node gradient_out/> for a node that output a gradient data.
+Draw gradient on to a surface. Visit <node gradient_out/> for a node that output a gradient data.
 
 <img gradient_types/>
 

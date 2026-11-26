@@ -1,0 +1,6 @@
+{
+    "name":          "Visualize Palette",
+    "spr":           "s_node_palette_visualize",
+    "baseNode":      "Node_Palette_Visualize",
+    "pxc_version":    122040,
+}
