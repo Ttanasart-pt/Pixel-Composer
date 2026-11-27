@@ -6,10 +6,13 @@ function convertBase(str, fromBase, toBase) {
     for (var i = 1; i <= len; i++) {
         var digit = string_char_at(str, len - i + 1);
         var value = 0;
+        
         if (digit >= "0" && digit <= "9")
             value = ord(digit) - ord("0");
+        
         else if (digit >= "A" && digit <= "Z")
             value = ord(digit) - ord("A") + 10;
+        
         else if (digit >= "a" && digit <= "z")
             value = ord(digit) - ord("a") + 10;
         
@@ -40,7 +43,7 @@ function smoothstep_bounce(t) {
 	return 1 + c3 * power(t - 1, 3) + c1 * power(t - 1, 2);
 }
 
-function pfract(_t)  { return frac(frac(_t*.9999) + 1); } // nooooooooo
+function pfract(_t)  { return frac(frac(_t) + 1);    }
 function pmod(_t,_n) { return ((_t % _n) + _n) % _n; }
 
 function min_index() {

@@ -12,8 +12,8 @@ function Node_Palette(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 	newOutput(0, nodeValue_Output("Palette", VALUE_TYPE.color, [])).setDisplay(VALUE_DISPLAY.palette);
 	
 	input_display_list = [ 
-		[ "Palette", true ],  0, 
-		[ "Triming", true ],  1, 
+		[ "Palette", false ],  0, 
+		[ "Triming", false ],  1, 
 	];
 	
 	////- Nodes

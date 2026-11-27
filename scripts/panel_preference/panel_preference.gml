@@ -52,7 +52,7 @@ function Panel_Preference() : PanelContent() constructor {
 	    	
     	}, function(p) /*=>*/ {return setPreset(array_safe_get_fast(presetList, p, ""))}, false)
     		.setAddable(__txt("Add Preset..."), function(t) /*=>*/ {return newPreset(t)})
-    		.setTooltip(__txt("Tooltip")).setScrollAnchor(ANCHOR.bottom);
+    		.setTooltip(__txt("Preset")).setScrollAnchor(ANCHOR.bottom);
     	
     	function setPreset(pres) {
     		var _dir = $"{DIRECTORY}Preferences/{pres}/";

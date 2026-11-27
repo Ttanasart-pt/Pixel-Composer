@@ -100,14 +100,15 @@
 	} 
 	
 	function addPalette_LoSpec(txt, _path = "") {
-		if(txt == "") return;
+		if(txt == "") return undefined;
 		txt = string_lower(txt);
 		txt = string_replace_all(txt, " ", "-");
 		
-		var _url = $"https://Lospec.com/palette-list/{txt}.json";
-		var path = _path == ""? DIRECTORY + "Palettes/" : _path;
+		var _url  = $"https://Lospec.com/palette-list/{txt}.json";
+		var path  = _path == ""? DIRECTORY + "Palettes/" : _path;
+		var _http = http_get(_url);
 		
-		asyncCall(http_get(_url), function(_param, _data) /*=>*/ {
+		asyncCall(_http, function(_param, _data) /*=>*/ {
 		    var res     = _data[? "result"];
 		    var resJson = json_try_parse(res, -1);
 		    
@@ -132,6 +133,8 @@
 		    
 		    noti_status($"Loaded palette: {_name} by {_auth} completed.", noone, COLORS._main_value_positive);	
 		}, { path });
+		
+		return _http;
 	}
 #endregion
 

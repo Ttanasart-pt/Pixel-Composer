@@ -45,8 +45,10 @@ function Node_Array_Shift(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 		switch(_ovf) {
 			case 0 :
 				for( var i = 0, n = len; i < n; i++ ) {
-					var ind = pfract(i - _shf, len);
-					arr[i] = array_safe_get_fast(_arr, ind);
+					var ind = pmod(i - _shf, len);
+					var val = array_safe_get_fast(_arr, ind);
+					
+					arr[i] = val;
 					sig[i] = array_safe_get_fast(isig, ind, VALUE_TYPE.float, isig);
 				}
 				break;
@@ -54,8 +56,9 @@ function Node_Array_Shift(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 			case 1 :
 				for( var i = 0, n = len; i < n; i++ ) {
 					var ind = i - _shf;
+					var val = array_safe_get_fast(_arr, ind, 0);
 					
-					arr[i] = array_safe_get_fast(_arr, ind, 0);
+					arr[i] = val;
 					sig[i] = array_safe_get_fast(isig, ind, VALUE_TYPE.float, isig);
 				}
 				break;
@@ -65,13 +68,16 @@ function Node_Array_Shift(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 					var ind = i - _shf;
 					if(ind < 0 || ind >= len) continue;
 					
-					array_push(arr, array_safe_get_fast(_arr, ind));
+					var val = array_safe_get_fast(_arr, ind);
+					
+					array_push(arr, val);
 					array_push(sig, array_safe_get_fast(isig, ind, VALUE_TYPE.float, isig));
 				}
 				break;
 		}
 		
 		outputs[0].setTypeSignature(sig);
+		
 		return arr;
 	}
 	

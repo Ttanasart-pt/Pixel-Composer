@@ -64,6 +64,9 @@ DIALOG_WINDOW_START
 	if(!interactable)
 		draw_sprite_ui(THEME.lock, 0, content_x + ui(24 + 12), _dialog_y + ui(16 + 12),,,, COLORS._main_icon);
 	draw_text(palette_x + ui(24), _dialog_y + ui(16), __txt("Palettes"));
+	
+	if(!point_in_rectangle(mouse_mx, mouse_my, content_x, _dialog_y, content_x + content_w, _dialog_y + _dialog_h))
+		draggable = false;
 #endregion
 
 #region presets

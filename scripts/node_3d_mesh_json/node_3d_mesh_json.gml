@@ -1047,6 +1047,9 @@ function Node_3D_Mesh_Json(_x, _y, _group = noone) : Node_3D_Mesh(_x, _y, _group
 									_val = {x:xx, y:yy, z:zz};
 									
 								} else {
+									var v0 = _keyframes[max(k-1,0  )];
+									var v1 = _keyframes[max(k      )];
+									
 									var p0 = v0.data_points[0];
 									var p1 = v1.data_points[0];
 									

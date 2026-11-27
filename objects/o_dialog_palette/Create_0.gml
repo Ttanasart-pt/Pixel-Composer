@@ -39,19 +39,20 @@ function __PaletteColor(_color = c_black) constructor {
 	index_drag_w = 0; index_drag_w_to = 0;
 	index_drag_h = 0; index_drag_h_to = 0;
 	
-	applyPalette = function(p) /*=>*/ {
-		if(!onModify) return;
-		
-		var outp = p;
-		
-		if(outputPreset) {
-			outp = {
-				palette: p,
-				preset: preset_name, 
-			}
+	applyPalette = function(p,_close = false) /*=>*/ {
+		if(!onModify) {
+			if(_close) instance_destroy();
+			return undefined;
 		}
 		
+		var outp = outputPreset? {
+			palette: p,
+			preset: preset_name, 
+		} : p;
+			
 		onModify(outp);
+		if(_close) instance_destroy();
+		return undefined;
 	}
 	
 	onModify = noone;
@@ -76,9 +77,9 @@ function __PaletteColor(_color = c_black) constructor {
 	previous_palette  = c_black;
 	selection_surface = noone;
 	
-	b_cancel = button(function() /*=>*/ { applyPalette(previous_palette); instance_destroy(); }).setIcon(THEME.undo, 0, COLORS._main_icon)
-	                                                                           .setTooltip(__txt("dialog_revert_and_exit", "Revert and exit"));
-	b_apply  = button(function() /*=>*/ { applyPalette(palette);          instance_destroy(); }).setIcon(THEME.accept, 0, COLORS._main_icon_dark);
+	b_apply  = button(function() /*=>*/ {return applyPalette(palette,          true)}).setIcon(THEME.accept, 0, COLORS._main_icon_dark);
+	b_cancel = button(function() /*=>*/ {return applyPalette(previous_palette, true)}).setIcon(THEME.undo,   0, COLORS._main_icon)
+		.setTooltip(__txt("dialog_revert_and_exit", "Revert and exit"));
 	
 	menu_add_target = "";
 	menu_add = [
@@ -93,8 +94,8 @@ function __PaletteColor(_color = c_black) constructor {
 			})
 		}),
 		
-		menuItem(__txt("Lospec"), function() /*=>*/ {
-			textboxCall("", function(txt) /*=>*/ { addPalette_LoSpec(txt, menu_add_target); }).setLabel("Palette")
+		menuItem(__txt("Lospec") + "...", function() /*=>*/ {
+			textboxCall("", function(txt) /*=>*/ {return addPalette_LoSpec(txt, menu_add_target)} ).setLabel("Palette")
 		}),
 	];
 #endregion
@@ -207,10 +208,15 @@ function __PaletteColor(_color = c_black) constructor {
 			select = false;
 		}
 		
-		if(select && mouse_lpress(_foc)) {
-			preset_expands[$ _path] = !_exp;
+		if(select) {
+			if(DOUBLE_CLICK) {
+				setPalette(array_clone(_palt)); 
+				applyPalette(palette);
+				
+		    } else if(mouse_lpress(_foc)) 
+		    	preset_expands[$ _path] = !_exp;
+		    	
 			click_block = true;
-			applyPalette(palette);
 		}
 		
 		if(isHover && mouse_rpress(_foc)) {

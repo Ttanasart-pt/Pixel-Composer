@@ -711,6 +711,7 @@ function Panel_Animation() : PanelContent() constructor {
         #endregion
 	        
     	#region Line
+            BLEND_ADD
     		draw_set_color_alpha(COLORS.panel_animation_frame_divider, .5);
             
             var _stW = 1 * timeline_scale;
@@ -740,10 +741,11 @@ function Panel_Animation() : PanelContent() constructor {
                 draw_line(bar_line_x, ui(12), bar_line_x, bar_h - PANEL_PAD);
                     
                 draw_set_text(f_p2, fa_center, fa_bottom, COLORS._main_text_sub);
-                draw_text_add(bar_line_x, ui(16), string(bar_frame));
+                draw_text(bar_line_x, ui(16), string(bar_frame));
             }
             
             draw_set_alpha(1);
+            BLEND_NORMAL
         
             var bar_line_x = GLOBAL_TOTAL_FRAMES * timeline_scale + timeline_shift;
             
@@ -846,9 +848,9 @@ function Panel_Animation() : PanelContent() constructor {
         draw_surface_safe(timeline_surface, bar_x, bar_y);
         draw_sprite_stretched_ext( THEME.ui_panel, 1, bar_x, bar_y, bar_w, bar_h, CDEF.black );
         
+        draw_sprite_stretched_ext(THEME.ui_panel, 1, bar_x, bar_y, bar_w, bar_h, COLORS.panel_frame_inner);
         if(IS_RENDERING)
 	        draw_sprite_stretched_add( THEME.ui_panel, 1, bar_x, bar_y, bar_w, bar_h, COLORS._main_value_positive, .75);
-        draw_sprite_stretched_ext(THEME.ui_panel, 1, bar_x, bar_y, bar_w, bar_h, COLORS.panel_frame_inner);
     }
     
     function drawFrames() {
@@ -864,6 +866,11 @@ function Panel_Animation() : PanelContent() constructor {
         
         draw_sprite_stretched(THEME.ui_panel_bg, 1, 0, 0, bar_w, bar_h);
         draw_sprite_stretched_ext(THEME.ui_panel_bg, 2, 0, 0, bar_w, bar_h, COLORS.panel_animation_timeline_blend, 1);
+        
+        if(IS_RENDERING) {
+        	var _prg = CURRENT_FRAME / TOTAL_FRAMES;
+        	draw_sprite_stretched_add(THEME.ui_panel_bg, 4, 0, 0, bar_w * _prg, bar_h, COLORS._main_value_positive, .35);
+        }
         
     	var size = timeline_scale;
     	var amou = ceil(timeline_w / size) + 1;
@@ -922,6 +929,8 @@ function Panel_Animation() : PanelContent() constructor {
         
         draw_surface_safe(timeline_surface, bar_x, bar_y);
         draw_sprite_stretched_ext(THEME.ui_panel, 1, bar_x, bar_y, timeline_w, timeline_h, COLORS.panel_frame_inner);
+        if(IS_RENDERING)
+	        draw_sprite_stretched_add( THEME.ui_panel, 1, bar_x, bar_y, bar_w, bar_h, COLORS._main_value_positive, .75);
     }
     
     function drawAnimationSettings() {
