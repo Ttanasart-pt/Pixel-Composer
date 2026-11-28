@@ -197,8 +197,12 @@ function Panel_Curve_Presets(_curve, _onModify = undefined) : PanelContent() con
 			var bx = pad + folderW - bs - ui(12);
 			var by = pad + ui(18) - bs / 2;
 			
-			var cc = COLORS._main_value_positive;
-			if(buttonInstant_Pad(bb, bx, by, bs, bs, m, pHOVER, pFOCUS, "Add to Preset", THEME.add, 0, cc, 1, ui(8)) == 2) {
+			var addable = true;
+			if(context.path == "Favorites") addable = false;
+			
+			var cc = addable? COLORS._main_value_positive : COLORS._main_icon_dark;
+			var hv = addable && pHOVER;
+			if(buttonInstant_Pad(bb, bx, by, bs, bs, m, hv, pFOCUS, "Add to Preset", THEME.add, 0, cc, 1, ui(8)) == 2) {
 				fileNameCall(context.path, "curve", function(f) /*=>*/ {
 					if(f == "") return;
 					
