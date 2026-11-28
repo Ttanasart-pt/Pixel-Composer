@@ -2855,7 +2855,6 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 	
 	static drawJunctionType = function(_type, _ox, _oy, _s, _mx, _my, _aa = 1) { 
 		var _hov = hover_in_graph || (draw_group_object != undefined && draw_group_object[3]);
-		var _ss  = _s / 2 * THEME_SCALE;
 		
 		var _cbg = draw_bg;
 		var _cfg = custom_color ?? draw_fg;
@@ -2880,9 +2879,9 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 		if(graph_selecting) 
 			__draw_sprite_ext(THEME.node_junction_selecting, 0, x + _ox, y + _oy, _s*2, _s*2, 0, _cfg, _aa * .8);
 		
-		__draw_sprite_ext(_bgS, _type, x + _ox, y + _oy, _ss, _ss, 0, _cbg, _aa);
+		__draw_sprite_ext(_bgS, _type, x + _ox, y + _oy, _s, _s, 0, _cbg, _aa);
 		gpu_set_blendmode_ext_sepalpha(bm_src_alpha, bm_inv_src_alpha, bm_one, bm_one);
-		__draw_sprite_ext(_fgS, _type, x + _ox, y + _oy, _ss, _ss, 0, _cfg, _aa);
+		__draw_sprite_ext(_fgS, _type, x + _ox, y + _oy, _s, _s, 0, _cfg, _aa);
 		gpu_set_blendmode(bm_normal);
 		
 		return 20 * _s;

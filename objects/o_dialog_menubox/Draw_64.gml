@@ -117,7 +117,7 @@ DIALOG_WINDOW_START
 		}
 		
 		if(selecting == i) {
-			if(_menuItem.active) 
+			if(_menuItem.active)
 				draw_sprite_stretched_ext(THEME.menubox, 0, floor(xx), floor(yy), floor(ww), floor(_h), COLORS.dialog_menubox_highlight, .3);
 			
 			if(_hovering_ch) {

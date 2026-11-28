@@ -475,7 +475,7 @@ function Panel_Nodes() : PanelContent() constructor {
 				var _cc   = i == 0? COLORS._main_value_positive : COLORS._main_icon;
 				var _sca  = _mus / sprite_get_height(_spr);
 				
-				if(buttonInstant(THEME.button_hide, _mux, _muy, _mus, _mus, [mx, my], pHOVER, pFOCUS, _name, _spr, 0, _cc, 1, _sca) == 2)
+				if(buttonInstant_Pad(THEME.button_hide, _mux, _muy, _mus, _mus, [mx, my], pHOVER, pFOCUS, _name, _spr, 0, _cc, 1, ui(6)) == 2)
 					_menu.toggleFunction();
 				
 				_muy += _mus + ui(2);

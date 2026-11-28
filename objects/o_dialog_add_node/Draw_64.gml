@@ -86,7 +86,7 @@ DIALOG_DRAW_BG
 			}
 			
 			if(PREFERENCES.dialog_add_node_grouping == 2 && !array_empty(subgroups)) {
-				var _subw = ui(128);
+				var _subw = subcatagory_w;
 				
 				subcatagory_x = -1;
 				subcatagory_y = content_y - _content_y;

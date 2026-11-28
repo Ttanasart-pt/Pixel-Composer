@@ -620,8 +620,9 @@ event_inherited();
 	
 	subcatagory_x = 0;
 	subcatagory_y = 0;
+	subcatagory_w = ui(128);
 	
-	subcatagory_pane = new scrollPane(ui(96), dialog_h - ui(66), function(_y, _m) {
+	subcatagory_pane = new scrollPane(subcatagory_w, dialog_h - ui(66), function(_y, _m) {
 		draw_clear_alpha(COLORS.panel_bg_clear_inner, 0);
 		draw_sprite_stretched(THEME.ui_panel_bg, 1, subcatagory_x, subcatagory_y, content_w, content_h);
 		
@@ -635,6 +636,8 @@ event_inherited();
 		var _hover  = subcatagory_pane.hover;
 		var _active = subcatagory_pane.active;
 		
+		var txtW    = 0;
+		
 		for( var i = 0, n = array_length(subgroups); i < n; i++ ) {
 			var _hv = _hover && point_in_rectangle(_m[0], _m[1], 0, yy, ww, yy + hg - ui(1)); 
 			var _sz = array_safe_get(subgroups_size, i, 1);
@@ -645,19 +648,25 @@ event_inherited();
 				if(mouse_lclick(_active) || init_rclick) setSubgroup(i);
 			}
 			
-			var _f  = i == subgroup_index? fontS : font;
-			var _bc = COLORS._main_text_sub;
-			var _c  = i == subgroup_index? COLORS._main_text_accent : _bc;
+			var _txt = __txt(subgroups[i]);
+			var _f   = i == subgroup_index? fontS : font;
+			var _c   = i == subgroup_index? COLORS._main_text_accent : COLORS._main_text_sub;
 			
 			draw_set_text(_f, fa_left, fa_top, _c);
-			draw_text_add(ui(12), yy + ui(2), __txt(subgroups[i]));
+			draw_text_add(ui(12), yy + ui(2), _txt);
+			txtW = max(txtW, string_width(_txt));
 			
 			yy += hg;
 			hh += hg;
 		}
 		
+		subcatagory_w = max(ui(128), txtW + ui(24));
+		
 		return hh;
 	});
+	
+	subcatagory_pane.show_scroll   = false;
+	subcatagory_pane.scroll_resize = false;
 	
 	content_pane = new scrollPane(dialog_w - category_width - ui(40), dialog_h - ui(66), function(_y, _m) {
 		draw_clear_alpha(c_white, 0);

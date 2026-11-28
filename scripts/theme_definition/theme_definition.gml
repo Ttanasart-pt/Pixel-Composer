@@ -70,7 +70,7 @@ function ThemeColor() constructor {
     dialog_notification_bg_hover        = CDEF.main_ltgrey;
     dialog_notification_bg              = CDEF.main_grey;
     dialog_notification_icon_bg         = CDEF.main_white;
-    dialog_menubox_highlight            = CDEF.main_white;
+    dialog_menubox_highlight            = CDEF.main_dark;
     dialog_lua_ref_bg_args              = CDEF.main_ltgrey;
     dialog_lua_ref_bg_hover             = merge_color(CDEF.main_white, CDEF.main_ltgrey, 0.5);
     dialog_lua_ref_bg                   = CDEF.main_white;

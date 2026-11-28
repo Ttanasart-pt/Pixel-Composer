@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.1",
+    "changes": [
+      {
+        "date": "2026-11-28T03:40:21.371Z",
+        "node": "Graph Panel",
+        "commit": "**Graph Panel**: Fix incorrect junction scale in 1x theme."
+      }
+    ]
+  },
+  {
     "version": "1.22.3.106",
     "changes": [
       {

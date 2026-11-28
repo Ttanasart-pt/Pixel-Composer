@@ -1333,7 +1333,7 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
                 graph_x += dx / graph_s;
                 graph_y += dy / graph_s;
             }
-                
+            
             graph_drag_mx = mx;
             graph_drag_my = my;
             setMouseWrap();
