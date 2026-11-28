@@ -76,33 +76,6 @@
 	
 	#macro MOUSE_MOVED (window_mouse_get_delta_x() != 0 || window_mouse_get_delta_y() != 0)
 	
-	function setMouseWrap() { 
-		MOUSE_WRAP        = true;
-		MOUSE_WRAP_MON[0] = 0;
-		MOUSE_WRAP_MON[1] = 0;
-		MOUSE_WRAP_MON[2] = display_get_width();
-		MOUSE_WRAP_MON[3] = display_get_height();
-		
-		if(OS == os_windows) {
-			var _monitors = display_measure_all();
-			var _x = mouse_rx;
-			var _y = mouse_ry;
-			
-			if(is_array(_monitors))
-			for( var i = 0, n = array_length(_monitors); i < n; i++ ) {
-				var _monitor = _monitors[i];
-				if(!is_array(_monitor) || array_length(_monitor) < 10) continue;
-				
-				if(point_in_rectangle(_x, _y, _monitor[0], _monitor[1], _monitor[0] + _monitor[2], _monitor[1] + _monitor[3])) {
-					MOUSE_WRAP_MON[0] = _monitor[0];
-					MOUSE_WRAP_MON[1] = _monitor[1];
-					MOUSE_WRAP_MON[2] = _monitor[0] + _monitor[2];
-					MOUSE_WRAP_MON[3] = _monitor[1] + _monitor[3];
-				}
-			}
-		}
-	}
-	
 	#macro mouse_rx mouse_real_x()
 	function mouse_real_x() {
 		if(MAC) return mac_screen_mouse_x() * (1+YYC);
@@ -117,6 +90,40 @@
 #endregion
 
 	////- Global
+
+function setMouseWrap() { 
+	MOUSE_WRAP        = true;
+	MOUSE_WRAP_MON[0] = 0;
+	MOUSE_WRAP_MON[1] = 0;
+	MOUSE_WRAP_MON[2] = display_get_width();
+	MOUSE_WRAP_MON[3] = display_get_height();
+	
+	if(OS == os_windows) {
+		var _monitors = display_measure_all();
+		var _x = mouse_rx;
+		var _y = mouse_ry;
+		
+		if(is_array(_monitors))
+		for( var i = 0, n = array_length(_monitors); i < n; i++ ) {
+			var _monitor = _monitors[i];
+			if(!is_array(_monitor) || array_length(_monitor) < 10) continue;
+			
+			if(point_in_rectangle(_x, _y, _monitor[0], _monitor[1], _monitor[0] + _monitor[2], _monitor[1] + _monitor[3])) {
+				MOUSE_WRAP_MON[0] = _monitor[0];
+				MOUSE_WRAP_MON[1] = _monitor[1];
+				MOUSE_WRAP_MON[2] = _monitor[0] + _monitor[2];
+				MOUSE_WRAP_MON[3] = _monitor[1] + _monitor[3];
+			}
+		}
+		
+	} else {
+		MOUSE_WRAP_MON[0] = 0;
+		MOUSE_WRAP_MON[1] = 0;
+		MOUSE_WRAP_MON[2] = WIN_W;
+		MOUSE_WRAP_MON[3] = WIN_H;
+			
+	}
+}
 
 function mouse_step() {
 	if(MOUSE_GLOBAL) global_mouse_step();
@@ -220,6 +227,61 @@ function mouse_step() {
 			
 		// print($"[{_gest}] drag_x: {drag_x}", $"drag_y: {drag_y}", $"drag_p: {drag_p}");
 	}
+		
+	#region Mouse wrap
+		MOUSE_WRAPPING = max(0, MOUSE_WRAPPING - 1);
+		
+		if(MOUSE_WRAP) {
+			var _pad = 2;
+			var _mx0 = MOUSE_WRAP_MON[0];
+			var _my0 = MOUSE_WRAP_MON[1];
+			var _mx1 = MOUSE_WRAP_MON[2];
+			var _my1 = MOUSE_WRAP_MON[3];
+			
+			if(OS == os_windows) {
+				if(mouse_rx < _mx0 + _pad) {
+					window_mouse_set(_mx1 - _pad - WIN_X, mouse_ry - WIN_Y);
+					MOUSE_WRAPPING = 2;
+					
+				} else if(mouse_rx > _mx1 - _pad) {
+					window_mouse_set(_mx0 + _pad - WIN_X, mouse_ry - WIN_Y);
+					MOUSE_WRAPPING = 2;
+				}
+					
+				if(mouse_ry < _my0 + _pad) {
+					window_mouse_set(mouse_rx - WIN_X, _my1 - _pad - WIN_Y);
+					MOUSE_WRAPPING = 2;
+					
+				} else if(mouse_ry > _my1 - _pad) {
+					window_mouse_set(mouse_rx - WIN_X, _my0 + _pad - WIN_Y);
+					MOUSE_WRAPPING = 2;
+				}
+				
+			} else {
+				if(mouse_mx < _mx0 + _pad) {
+					window_mouse_set(_mx1 - _pad, mouse_my);
+					MOUSE_WRAPPING = 2;
+					
+				} else if(mouse_mx > _mx1 - _pad) {
+					window_mouse_set(_mx0 + _pad, mouse_my);
+					MOUSE_WRAPPING = 2;
+				}
+				
+				if(mouse_my < _my0 + _pad) {
+					window_mouse_set(mouse_mx, _my1 - _pad);
+					MOUSE_WRAPPING = 2;
+					
+				} else if(mouse_my > _my1 - _pad) {
+					window_mouse_set(mouse_mx, _my0 + _pad);
+					MOUSE_WRAPPING = 2;
+				}
+				
+			}
+		}
+		
+		MOUSE_WRAP = false;
+	#endregion
+
 }
 	
 function mouse_lock(mx = CURSOR_LOCK_X, my = CURSOR_LOCK_Y) {

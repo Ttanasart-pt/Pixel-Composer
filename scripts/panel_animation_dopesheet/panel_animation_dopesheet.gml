@@ -3568,7 +3568,6 @@ function Panel_Animation_Dopesheet() {
             
             draw_set_color_alpha(COLORS.panel_animation_frame_divider, .5);
             BLEND_ADD
-            	
             var _stW = 1 * timeline_scale;
             if(_stW > 4) {
 	            var _st = ceil(-timeline_shift / _stW);
@@ -3579,7 +3578,6 @@ function Panel_Animation_Dopesheet() {
 	            	draw_line(fx, ui(16), fx, dopesheet_h);
 	            }
             }
-        	BLEND_NORMAL
             draw_set_alpha(1);
             
             var _stW = timeline_separate * timeline_scale;
@@ -3593,6 +3591,7 @@ function Panel_Animation_Dopesheet() {
 	            }
 	            
             }
+        	BLEND_NORMAL
             
             var _total = GLOBAL_TOTAL_FRAMES;
             draw_set_color_alpha(COLORS.panel_animation_end_line, .5);

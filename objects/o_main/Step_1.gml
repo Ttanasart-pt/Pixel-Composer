@@ -301,38 +301,6 @@ if(os_is_paused()) OS_PAUSED = true;
 	action_last_frame = [];
 #endregion
 
-#region Mouse wrap
-	MOUSE_WRAPPING = max(0, MOUSE_WRAPPING - 1);
-	
-	if(MOUSE_WRAP) {
-		var _pad = 2;
-		var _mx0 = MOUSE_WRAP_MON[0];
-		var _my0 = MOUSE_WRAP_MON[1];
-		var _mx1 = MOUSE_WRAP_MON[2];
-		var _my1 = MOUSE_WRAP_MON[3];
-		
-		if(mouse_rx < _mx0 + _pad) {
-			window_mouse_set(_mx1 - _pad - WIN_X, mouse_ry - WIN_Y);
-			MOUSE_WRAPPING = 2;
-			
-		} else if(mouse_rx > _mx1 - _pad) {
-			window_mouse_set(_mx0 + _pad - WIN_X, mouse_ry - WIN_Y);
-			MOUSE_WRAPPING = 2;
-		}
-			
-		if(mouse_ry < _my0 + _pad) {
-			window_mouse_set(mouse_rx - WIN_X, _my1 - _pad - WIN_Y);
-			MOUSE_WRAPPING = 2;
-			
-		} else if(mouse_ry > _my1 - _pad) {
-			window_mouse_set(mouse_rx - WIN_X, _my0 + _pad - WIN_Y);
-			MOUSE_WRAPPING = 2;
-		}
-	}
-	
-	MOUSE_WRAP = false;
-#endregion
-
 #region Depth
 	if(_use_depth != USE_DEPTH) {
 		_use_depth = USE_DEPTH;
