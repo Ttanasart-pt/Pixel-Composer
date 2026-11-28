@@ -194,14 +194,26 @@ event_inherited();
 		if(ADD_NODE_PAGE == -2) { // All
 			for( var i = 0, n = array_length(category); i < n; i++ ) {
 				var cat = category[i];			
+				var catName = cat.name;
+				var curSec  = undefined;
 				
 				if(cat[$ "filter"] != undefined && !array_exists(cat.filter, instanceof(context)))
 					continue;
 				
 				for( var j = 0, m = array_length(cat.list); j < m; j++ ) {
 					var _node = cat.list[j];
-					if(is(_node, NodeObject) && !_node.isVisible()) continue;
-					array_push(node_list, _node);
+					if(is(_node, NodeObject)) {
+						if(!_node.isVisible()) continue;
+						array_push(node_list, _node);
+					}
+					
+					if(is_string(_node)) {
+						var _isSub = string_starts_with(_node, "/");
+						if(_isSub) continue;
+						array_push(node_list, $"{catName}/{_node}");
+						
+						// var _secName = _isSub? $"{catName}/{curSec}{_node}" : $"{catName}/{_node}";
+					}
 				}
 			}
 		
@@ -683,7 +695,7 @@ event_inherited();
 		var group_labels  = [];
 		var _hoverContent = _hover;
 		var _lbh    = PREFERENCES.dialog_add_node_grouping == 1? ui(24) : ui(16);
-		var _repeat = PREFERENCES.dialog_add_node_grouping == 2;
+		var _repeat = PREFERENCES.dialog_add_node_grouping == 2 || ADD_NODE_PAGE < 0; // show duplicated nodes in all/new pages.
 		var _shown  = {};
 		
 		if(!content_hoverable) _hoverContent = false;

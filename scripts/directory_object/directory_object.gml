@@ -180,6 +180,7 @@ function DirectoryObject(_path) constructor {
 	icon = undefined;
 	icon_custom = false;
 	icon_blend  = undefined;
+	icon_scale  = 1;
 	
 	subDir    = [];
 	content   = [];
@@ -314,16 +315,17 @@ function DirectoryObject(_path) constructor {
 		if(triggered && mouse_release(mb_any)) triggered = false;
 		
 		gpu_set_texfilter(true);
-		var _spr_ind = empt? ctx == self : open;
+		var _curr    = ctx == self;
+		var _spr_ind = empt? _curr : open;
 		var _spr_bld = COLORS.collection_folder_nonempty;
 		var _spr_aa  = 1;
 		
-		if(icon_blend != undefined) _spr_bld = icon_blend;
-		if(ctx == self)  {
+		if(_curr)  {
 			_spr_bld = COLORS._main_accent;
 			_spr_aa  = 1;
 		}
 		
+		if(icon_blend != undefined) _spr_bld = icon_blend;
 		var icn = icon;
 		
 		if(icon_custom == false && path != "") {
@@ -337,7 +339,7 @@ function DirectoryObject(_path) constructor {
 		if(!sprite_exists(icn))
 			icn = empt? THEME.folder : THEME.folder_content;
 		
-		var _spr_sca = (hg - ui(5)) / sprite_get_height(icn);
+		var _spr_sca = (hg - ui(5)) / sprite_get_height(icn) * icon_scale;
 		
 		draw_sprite_ext(icn, _spr_ind, _x + ui(16), _y + hg / 2 - 1, _spr_sca, _spr_sca, 0, _spr_bld, _spr_aa);
 		gpu_set_texfilter(false);

@@ -32,6 +32,8 @@ function draw_curve(x0, y0, _w, _h, _bz, minx = 0, maxx = 1, miny = 0, maxy = 1,
 	var rngx = maxx - minx;
 	var rngy = maxy - miny;
 	
+	draw_primitive_begin(pr_linestrip);
+	
 	for( var i = 0; i < segments; i++ ) {
 		var ind = CURVE_PADD + i * 6;
 		
@@ -48,7 +50,8 @@ function draw_curve(x0, y0, _w, _h, _bz, minx = 0, maxx = 1, miny = 0, maxy = 1,
 			_nx = x0 + _w * _rx;
 			_ny = y0 + _h * (1 - _ry);
 			
-			draw_line(x0, _ny, _nx, _ny);
+			draw_vertex( x0, _ny);
+			draw_vertex(_nx, _ny);
 		}
 		
 		switch(_type) {
@@ -56,31 +59,16 @@ function draw_curve(x0, y0, _w, _h, _bz, minx = 0, maxx = 1, miny = 0, maxy = 1,
 				var _x1 = _bz[ind + 6 + 2];
 				var _y1 = _bz[ind + 6 + 3];
 				
-				if(i == segments - 1) {
-					_rx = _x1 * _scale + _shift;
-					_ry = _y1;
-					
-					_rx = ( _rx - minx ) / rngx;
-					_ry = ( _ry - miny ) / rngy;
-					
-					_nx = x0 + _w * _rx;
-					_ny = y0 + _h * (1 - _ry);
-					
-					draw_line(x0 + _w, _ny, _nx, _ny);
-				}
-				
 				if(_bz[ind + 4] == 0 && _bz[ind + 5] == 0 && _bz[ind + 6 + 0] == 0 && _bz[ind + 6 + 1] == 0) {
 					var _rx0 = ( _x0 - minx ) / rngx;
 					var _ry0 = ( _y0 - miny ) / rngy;
 					var _rx1 = ( _x1 - minx ) / rngx;
 					var _ry1 = ( _y1 - miny ) / rngy;
 					
-					var px0 = x0 + _rx0 * _w;
-					var py0 = y0 + (1 - _ry0) * _h;
 					var px1 = x0 + _rx1 * _w;
 					var py1 = y0 + (1 - _ry1) * _h;
 					
-					draw_line(px0, py0, px1, py1);
+					draw_vertex(px1, py1);
 					continue;
 				}
 				
@@ -137,7 +125,7 @@ function draw_curve(x0, y0, _w, _h, _bz, minx = 0, maxx = 1, miny = 0, maxy = 1,
 					_nx = x0 + _w * _rx;
 					_ny = y0 + _h * (1 - _ry);
 					
-					if(j) draw_line(_ox, _oy, _nx, _ny);
+					draw_vertex(_nx, _ny);
 					
 					_ox = _nx;
 					_oy = _ny;
@@ -147,19 +135,6 @@ function draw_curve(x0, y0, _w, _h, _bz, minx = 0, maxx = 1, miny = 0, maxy = 1,
 				break;
 				
 			case 1 : 
-				if(i == segments - 1) {
-					_rx = _x0 * _scale + _shift;
-					_ry = _y0;
-					
-					_rx = ( _rx - minx ) / rngx;
-					_ry = ( _ry - miny ) / rngy;
-					
-					_nx = x0 + _w * _rx;
-					_ny = y0 + _h * (1 - _ry);
-					
-					draw_line(x0 + _w, _ny, _nx, _ny);
-				}
-				
 				_rx = _x0 * _scale + _shift;
 				_ry = _y0;
 				
@@ -169,16 +144,16 @@ function draw_curve(x0, y0, _w, _h, _bz, minx = 0, maxx = 1, miny = 0, maxy = 1,
 				_nx = x0 + _w * _rx;
 				_ny = y0 + _h * (1 - _ry);
 				
-				if(i) {
-					draw_line(_ox, _oy, _nx, _oy);
-					draw_line(_nx, _oy, _nx, _ny);
-				}
+				if(i) draw_vertex(_nx, _oy);
+				draw_vertex(_nx, _ny);
 				
 				_ox = _nx;
 				_oy = _ny;
 				break;
 		}
 	}
+	
+	draw_primitive_end();
 }
 
 	////- EVAL

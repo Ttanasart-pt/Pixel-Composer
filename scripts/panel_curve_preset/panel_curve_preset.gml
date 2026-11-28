@@ -147,8 +147,9 @@ function Panel_Curve_Presets(_curve, _onModify = undefined) : PanelContent() con
 				
 			} bx -= bs + 1;
 			
+			var pd = ui(2);
 			draw_set_color(COLORS._main_icon);
-			draw_curve(cx, cy, cw, ch, _curv);
+			draw_curve(cx, cy + pd, cw, ch - pd*2, _curv);
 			
 			if(hv) { 
 				if(mouse_lpress(foc)) {
@@ -197,41 +198,38 @@ function Panel_Curve_Presets(_curve, _onModify = undefined) : PanelContent() con
 			var bx = pad + folderW - bs - ui(12);
 			var by = pad + ui(18) - bs / 2;
 			
-			var addable = true;
-			if(context.path == "Favorites") addable = false;
-			
-			var cc = addable? COLORS._main_value_positive : COLORS._main_icon_dark;
-			var hv = addable && pHOVER;
-			if(buttonInstant_Pad(bb, bx, by, bs, bs, m, hv, pFOCUS, "Add to Preset", THEME.add, 0, cc, 1, ui(8)) == 2) {
-				fileNameCall(context.path, "curve", function(f) /*=>*/ {
-					if(f == "") return;
+			if(context.path != "Favorites") {
+				var cc = COLORS._main_value_positive;
+				if(buttonInstant_Pad(bb, bx, by, bs, bs, m, pHOVER, pFOCUS, "Add to Preset", THEME.add, 0, cc, 1, ui(8)) == 2) {
+					fileNameCall(context.path, "curve", function(f) /*=>*/ {
+						if(f == "") return;
+						
+						f = filename_ext_verify(f, ".json");
+						json_save_struct(f, curve);
+						context.scan([".json"]);
+					});
 					
-					f = filename_ext_verify(f, ".json");
-					json_save_struct(f, curve);
-					context.scan([".json"]);
-				});
+				} bx -= bs + ui(1);
 				
-			} bx -= bs + ui(1);
-			
-			var cc = COLORS._main_icon;
-			if(buttonInstant_Pad(bb, bx, by, bs, bs, m, pHOVER, pFOCUS, "New Folder", THEME.dFolder_add, 0, cc, 1, ui(6)) == 2) {
-				fileNameCall(context.path, "folder", function(f) /*=>*/ {
-					if(f == "") return;
+				var cc = COLORS._main_icon;
+				if(buttonInstant_Pad(bb, bx, by, bs, bs, m, pHOVER, pFOCUS, "New Folder", THEME.dFolder_add, 0, cc, 1, ui(6)) == 2) {
+					fileNameCall(context.path, "folder", function(f) /*=>*/ {
+						if(f == "") return;
+						
+						directory_create(f);
+						context.scan([".json"]);
+					});
 					
-					directory_create(f);
-					context.scan([".json"]);
-				});
+				} bx -= bs + ui(1);
 				
-			} bx -= bs + ui(1);
-			
-			var cc = COLORS._main_icon;
-			if(buttonInstant_Pad(bb, bx, by, bs, bs, m, pHOVER, pFOCUS, "Open Explorer", THEME.dPath_open, 0, cc, 1, ui(6)) == 2) {
-				shellOpenExplorer(context.path);
-			} bx -= bs + ui(1);
-			
+				var cc = COLORS._main_icon;
+				if(buttonInstant_Pad(bb, bx, by, bs, bs, m, pHOVER, pFOCUS, "Open Explorer", THEME.dPath_open, 0, cc, 1, ui(6)) == 2) {
+					shellOpenExplorer(context.path);
+				} bx -= bs + ui(1);
+			}
 		#endregion
 		
-		content_w = w - pad * 2 - ui(2) - folderW;
+		content_w = w - pad * 2 - folderW;
 		content_h = h - pad * 2;
 		
 		folderPane.setFocusHover(pFOCUS, pHOVER);

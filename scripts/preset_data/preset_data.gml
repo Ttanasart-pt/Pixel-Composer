@@ -220,7 +220,12 @@
 		var fpath = root + "fav.json";
 		var _fav  = json_load_struct(fpath, []);
 		
-		CURVES_FAV_DIR = new DirectoryObject("Favorites");
+		CURVES_FAV_DIR             = new DirectoryObject("Favorites");
+		CURVES_FAV_DIR.icon        = THEME.favorite;
+		CURVES_FAV_DIR.icon_custom = true;
+		CURVES_FAV_DIR.icon_blend  = CDEF.yellow;
+		CURVES_FAV_DIR.icon_scale  = .75;
+		
 		CURVES_FAV     = [];
 		
 		for( var i = 0, n = array_length(_fav); i < n; i++ ) {
