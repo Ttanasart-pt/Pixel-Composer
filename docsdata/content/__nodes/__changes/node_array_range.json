@@ -6,6 +6,11 @@
         "date": "2026-11-28T00:04:00.520Z",
         "node": "Array Range",
         "commit": "**Array Range**: Fix inclusive mode make array overflow from end point."
+      },
+      {
+        "date": "2026-11-28T00:15:53.786Z",
+        "node": "Array Range",
+        "commit": "**Array Range**: Fix non-inclusive mode not add end value when the end value is set to decimal."
       }
     ]
   },

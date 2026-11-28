@@ -38,15 +38,11 @@ function Node_Array_Range(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 			curr_typ = typ;
 			
 			switch(typ) {
-				case 0 :
-					inputs[0].setName("Start");
-					inputs[2].setName("Step");
-					break;
+				case 0 : inputs[0].setName("Start");
+					     inputs[2].setName("Step");  break;
 						
-				case 1 : 
-					inputs[0].setName("Value");
-					inputs[2].setName("Size");
-					break;
+				case 1 : inputs[0].setName("Value");
+					     inputs[2].setName("Size");  break;
 			}
 		}
 		
@@ -57,7 +53,8 @@ function Node_Array_Range(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 				
 				stp = abs(stp) * sign(ed - st);
 				
-				var amo  = floor(abs((ed - st) / stp)) + inE;
+				var famo = abs((ed - st) / stp);
+				var amo  = floor(famo) + (ceil(frac(famo)) || inE);
 				_outData = array_verify(_outData, amo);
 				
 				for( var i = 0; i < amo; i++ )
