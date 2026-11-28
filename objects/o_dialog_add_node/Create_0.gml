@@ -668,6 +668,7 @@ event_inherited();
 		var _focus = sFOCUS && content_pane.active;
 		var _list  = [];
 		var ww     = content_pane.surface_w;
+		var conh   = content_pane.surface_h;
 		var hh     = 0;
 		
 		var _subg_cur = -1;
@@ -701,15 +702,21 @@ event_inherited();
 		if(!content_hoverable) _hoverContent = false;
 		content_hoverable = true;
 			
+		var drwCnt = 0;
+			
 		if(PREFERENCES.dialog_add_node_view == 0) { // grid
 			var grid_size  = display_grid_size;
 			var grid_width = grid_size * 1.25;
 			var grid_space = ui(12);
-			var col        = floor(ww / (grid_width + grid_space));
-			var row        = ceil(node_count / col);
-			var yy         = _y + grid_space;
 			var curr_height = 0;
+			
+			var col   = floor(ww / (grid_width + grid_space));
+			var row   = ceil(node_count / col);
+			var yy    = _y + grid_space;
+			var lh    = line_get_height(f_p3);
 			var cProg = 0;
+			var grdH  = grid_size + grid_space + lh*3;
+			
 			hh += grid_space;
 			
 			grid_width   = round(ww - grid_space) / col - grid_space;
@@ -755,105 +762,111 @@ event_inherited();
 					continue;
 				}
 				
-				var _nx   = grid_space + (grid_width + grid_space) * cProg;
-				var _boxx = _nx + (grid_width - grid_size) / 2;
-				var cc    = c_white;
-				var spr   = _node.getSpr();
+				var _name = _node.getName();
+				var _draw = yy > -grdH && yy < conh;
 				
-				     if(is(_node, NodeObject))  cc = c_white;
-				else if(is(_node, NodeAction))  cc = COLORS.add_node_blend_action;
-				else if(is(_node, AddNodeItem)) cc = COLORS.add_node_blend_generic;
-				else                            cc = COLORS.dialog_add_node_collection;
-				
-				if(!struct_try_get(_node, "hide_bg", false)) {
-					BLEND_OVERRIDE
-					var nc = colorMultiply(cc, CDEF.main_black);
-					draw_sprite_stretched_ext(THEME.node_bg, 0, _nx, yy, grid_width, grid_size, nc, 1);
-					BLEND_NORMAL
-				}
-				
-				if(_hoverContent && point_in_rectangle(_m[0], _m[1], _nx, yy, _nx + grid_width, yy + grid_size)) {
-					content_pane.hover_content = true;
-					draw_sprite_stretched_ext(THEME.node_bg, 2, _nx, yy, grid_width, grid_size, COLORS._main_accent, 1);
+				if(_draw) {
+					drwCnt++;
+					var _nx   = grid_space + (grid_width + grid_space) * cProg;
+					var _boxx = _nx + (grid_width - grid_size) / 2;
+					var cc    = c_white;
+					var spr   = _node.getSpr();
 					
-					if(sFOCUS) {
-						if(mouse_lrelease(left_free) || (init_rclick && mouse_rrelease())) 
-							buildNode(_node);
-							
-						if(mouse_rrelease(right_free)) 
-							rightClick(_node);
+					     if(is(_node, NodeObject))  cc = c_white;
+					else if(is(_node, NodeAction))  cc = COLORS.add_node_blend_action;
+					else if(is(_node, AddNodeItem)) cc = COLORS.add_node_blend_generic;
+					else                            cc = COLORS.dialog_add_node_collection;
+					
+					if(!struct_try_get(_node, "hide_bg", false)) {
+						BLEND_OVERRIDE
+						var nc = colorMultiply(cc, CDEF.main_black);
+						draw_sprite_stretched_ext(THEME.node_bg, 0, _nx, yy, grid_width, grid_size, nc, 1);
+						BLEND_NORMAL
 					}
-				}
-				
-				if(_node == node_goto) {
-					content_pane.setScroll(-hh + content_pane.surface_h / 2);
-					node_goto      = undefined;
-					node_goto_draw = _node;
-					node_goto_fade = 1;
-				}
-				
-				if(_node == node_goto_draw && node_goto_fade > 0) {
-					var aa = node_goto_fade * 1;
-					draw_sprite_stretched_ext(THEME.node_bg, 2, _nx, yy, grid_width, grid_size, COLORS._main_accent, aa);
-					node_goto_fade = lerp_float(node_goto_fade, 0, 50);
-				}
-				
-				if(is(_node, NodeObject)) {
-					_node.drawGrid(_nx, yy, _m[0], _m[1], grid_width, grid_size);
+					
+					if(_hoverContent && point_in_rectangle(_m[0], _m[1], _nx, yy, _nx + grid_width, yy + grid_size)) {
+						content_pane.hover_content = true;
+						draw_sprite_stretched_ext(THEME.node_bg, 2, _nx, yy, grid_width, grid_size, COLORS._main_accent, 1);
+						
+						if(sFOCUS) {
+							if(mouse_lrelease(left_free) || (init_rclick && mouse_rrelease())) 
+								buildNode(_node);
+								
+							if(mouse_rrelease(right_free)) 
+								rightClick(_node);
+						}
+					}
+					
+					if(_node == node_goto) {
+						content_pane.setScroll(-hh + content_pane.surface_h / 2);
+						node_goto      = undefined;
+						node_goto_draw = _node;
+						node_goto_fade = 1;
+					}
+					
+					if(_node == node_goto_draw && node_goto_fade > 0) {
+						var aa = node_goto_fade * 1;
+						draw_sprite_stretched_ext(THEME.node_bg, 2, _nx, yy, grid_width, grid_size, COLORS._main_accent, aa);
+						node_goto_fade = lerp_float(node_goto_fade, 0, 50);
+					}
+					
+					if(is(_node, NodeObject)) {
+						_node.drawGrid(_nx, yy, _m[0], _m[1], grid_width, grid_size);
+						
+					} else {
+						var spr_x = _boxx + grid_size / 2;
+						var spr_y = yy + grid_size / 2;
+						
+						if(variable_struct_exists(_node, "getSpr")) _node.getSpr();
+						
+						if(sprite_exists(spr)) {
+							if(is(_node, NodeAction))
+								 draw_sprite_fit(spr, 0, spr_x, spr_y, grid_size - ui(16), grid_size - ui(16));
+							else draw_sprite_ui_uniform(spr, 0, spr_x, spr_y, 0.5);
+						}
+						
+						if(is(_node, NodeAction) && !struct_try_get(_node, "hide_bg", false))
+							draw_sprite_ui_uniform(THEME.play_action, 0, _boxx + grid_size - 16, yy + grid_size - 16, 1, COLORS.add_node_blend_action);
+					}
+					
+					if(_node.getTooltip() != "" || _node.getTooltipSpr() != noone) {
+						gpu_set_tex_filter(true);
+						BLEND_ADD
+						if(_hoverContent && point_in_rectangle(_m[0], _m[1], _nx, yy, _nx + ui(16), yy + ui(16))) {
+							content_pane.hover_content = true;
+							
+							draw_sprite_ui_uniform(THEME.info, 0, _nx + ui(8), yy + ui(8), 0.7, COLORS._main_icon, 1.0);
+							node_tooltip   = _node;
+							node_tooltip_x = content_pane.x + _nx;
+							node_tooltip_y = content_pane.y + yy;
+						} else 
+							draw_sprite_ui_uniform(THEME.info, 0, _nx + ui(8), yy + ui(8), 0.7, COLORS._main_icon, 0.5);
+						BLEND_NORMAL
+						gpu_set_tex_filter(false);
+					}
+					
+					var  cc   = COLORS._main_text;
+					if(is(_node, NodeAction_manager)) cc = COLORS._main_text_sub;
+					if(is(_node, NodeAction_create))  cc = array_empty(PANEL_GRAPH.nodes_selecting)? COLORS._main_text_sub : COLORS._main_value_positive;
+					
+					draw_set_text(f_p3, fa_center, fa_top, cc);
+					draw_text_ext_add(_boxx + grid_size / 2, yy + grid_size + 4, _name, -1, grid_width);
+					
+					var name_height = string_height_ext(_name, -1, grid_width) + 8;
+					curr_height = max(curr_height, grid_size + grid_space + name_height);
 					
 				} else {
-					var spr_x = _boxx + grid_size / 2;
-					var spr_y = yy + grid_size / 2;
+					draw_set_font(f_p3);
+					var name_height = string_height_ext(_name, -1, grid_width) + 8;
+					curr_height = max(curr_height, grid_size + grid_space + name_height);
 					
-					if(variable_struct_exists(_node, "getSpr")) _node.getSpr();
-					
-					if(sprite_exists(spr)) {
-						if(is(_node, NodeAction))
-							 draw_sprite_fit(spr, 0, spr_x, spr_y, grid_size - ui(16), grid_size - ui(16));
-						else draw_sprite_ui_uniform(spr, 0, spr_x, spr_y, 0.5);
-					}
-					
-					if(is(_node, NodeAction) && !struct_try_get(_node, "hide_bg", false))
-						draw_sprite_ui_uniform(THEME.play_action, 0, _boxx + grid_size - 16, yy + grid_size - 16, 1, COLORS.add_node_blend_action);
 				}
-				
-				if(_node.getTooltip() != "" || _node.getTooltipSpr() != noone) {
-					gpu_set_tex_filter(true);
-					BLEND_ADD
-					if(_hoverContent && point_in_rectangle(_m[0], _m[1], _nx, yy, _nx + ui(16), yy + ui(16))) {
-						content_pane.hover_content = true;
-						
-						draw_sprite_ui_uniform(THEME.info, 0, _nx + ui(8), yy + ui(8), 0.7, COLORS._main_icon, 1.0);
-						node_tooltip   = _node;
-						node_tooltip_x = content_pane.x + _nx;
-						node_tooltip_y = content_pane.y + yy;
-					} else 
-						draw_sprite_ui_uniform(THEME.info, 0, _nx + ui(8), yy + ui(8), 0.7, COLORS._main_icon, 0.5);
-					BLEND_NORMAL
-					gpu_set_tex_filter(false);
-				}
-				
-				var _name = _node.getName();
-				var  cc   = COLORS._main_text;
-				
-				if(is(_node, NodeAction_manager)) 
-					cc = COLORS._main_text_sub;
-					
-				if(is(_node, NodeAction_create)) {
-					cc = array_empty(PANEL_GRAPH.nodes_selecting)? COLORS._main_text_sub : COLORS._main_value_positive;
-				}
-				
-				draw_set_text(f_p3, fa_center, fa_top, cc);
-				draw_text_ext_add(_boxx + grid_size / 2, yy + grid_size + 4, _name, -1, grid_width);
-				
-				var name_height = string_height_ext(_name, -1, grid_width) + 8;
-				curr_height = max(curr_height, grid_size + grid_space + name_height);
 				
 				if(++cProg >= col) {
 					hh += curr_height;
 					yy += curr_height;
 					
-					cProg = 0;
+					cProg       = 0;
 					curr_height = 0;
 				}
 			}
@@ -929,7 +942,8 @@ event_inherited();
 			var yy     = _y + ui(12);
 			var pd     = ui(8);
 			var sec_pd = ui(4);
-			hh += list_height;
+			
+			hh = list_height;
 			
 			for(var i = 0; i < node_count; i++) {
 				var _node = _list[i];
@@ -971,6 +985,18 @@ event_inherited();
 					_shown[$ _node] = 1;
 				}
 				
+				if(yy < -list_height) {
+					yy += list_height;
+					hh += list_height;
+					continue;
+				}
+				
+				if(yy > conh) {
+					hh += list_height * (node_count - 1 - i);
+					break;
+				}
+				
+				drwCnt++;
 				var spr = _node.getSpr();
 				
 				if(++bg_ind % 2) draw_sprite_stretched_add(THEME.node_bg, 0, pd, yy, list_width - pd * 2, list_height, COLORS.node_base_bg, 0.1);
