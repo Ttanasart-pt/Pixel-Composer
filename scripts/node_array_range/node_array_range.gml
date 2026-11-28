@@ -20,6 +20,8 @@ function Node_Array_Range(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	
 	////- Node
 	
+	curr_typ = undefined;
+	
 	static processData = function(_outData, _data, _array_index) {
 		#region data
 			var typ = _data[ 4];
@@ -32,35 +34,45 @@ function Node_Array_Range(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 			inputs[1].setVisible(typ == 0);
 		#endregion
 		
+		if(typ != curr_typ) {
+			curr_typ = typ;
+			
+			switch(typ) {
+				case 0 :
+					inputs[0].setName("Start");
+					inputs[2].setName("Step");
+					break;
+						
+				case 1 : 
+					inputs[0].setName("Value");
+					inputs[2].setName("Size");
+					break;
+			}
+		}
+		
 		switch(typ) {
 			case 0 :
-				inputs[0].setName("Start");
-				inputs[2].setName("Step");
-				
 				if(stp == 0) return [];
 				if(st == ed) return array_create(abs(stp), st);
 				
 				stp = abs(stp) * sign(ed - st);
 				
-				var amo  = floor(abs((ed - st + inE) / stp));
+				var amo  = floor(abs((ed - st) / stp)) + inE;
 				_outData = array_verify(_outData, amo);
 				
 				for( var i = 0; i < amo; i++ )
 					_outData[i] = st + i * stp;
 				break;
 				
-			case 1 : 
-				inputs[0].setName("Value");
-				inputs[2].setName("Size");
-				
-				_outData = array_create(abs(stp), st);
-				break;
+			case 1 : _outData = array_create(abs(stp), st); break;
 		}
 		
 		__process_signature = array_create(array_length(_outData), VALUE_TYPE.float);
 		
 		return _outData;
 	}
+	
+	////- Draw
 	
 	static onDrawNode = function(xx, yy, _mx, _my, _s, _hover, _focus) {
 		draw_set_text(f_sdf, fa_center, fa_center, COLORS._main_text);

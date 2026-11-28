@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.1",
+    "changes": [
+      {
+        "date": "2026-11-28T00:04:00.520Z",
+        "node": "Array Range",
+        "commit": "**Array Range**: Fix inclusive mode make array overflow from end point."
+      }
+    ]
+  },
+  {
     "version": "1.22.2.007",
     "changes": [
       {
