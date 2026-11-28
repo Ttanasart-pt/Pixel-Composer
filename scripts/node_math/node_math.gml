@@ -236,7 +236,7 @@ function Node_Math(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 			case MATH_OPERATOR.round :
 			case MATH_OPERATOR.floor :
 			case MATH_OPERATOR.ceiling :
-				inputs[4].setVisible(true);
+				inputs[4].setVisible(false);
 				
 				var int = inputs[4].getValue();
 				if(int) outputs[0].setType(VALUE_TYPE.integer);

@@ -194,7 +194,7 @@ function Node_Palette_Visualize(_x, _y, _group = noone) : Node_Processor(_x, _y,
 		
 		_outSurf = surface_verify(_outSurf, sw, sh);
 		
-		surface_set_shader(_outSurf);
+		surface_set_shader(_outSurf, sh_sample, true, BLEND.normal);
 			for( var i = 0, n = array_length(colr); i < n; i++ ) {
 				var _dat = colr[i];
 				

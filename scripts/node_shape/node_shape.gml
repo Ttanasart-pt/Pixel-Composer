@@ -103,8 +103,6 @@ function Node_Shape(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 	newInput(50, nodeValue_Surface( "Mask"       ));
 	newInput(44, nodeValue_Surface( "UV Map"     ));
 	newInput(45, nodeValue_Slider(  "UV Mix", 1  ));
-	newInput( 6, nodeValue_Bool(    "Anti-Aliasing",  false ));
-	newInput(51, nodeValue_Bool(    "Multiply Alpha", false ));
 	
 	////- =Background
 	newInput( 1, nodeValue_EButton( "Background",    2, [ "None", "Solid", "Surface" ] ));
@@ -177,6 +175,8 @@ function Node_Shape(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 	////- =Render
 	newInput(10, nodeValue_Color(    "Shape Color",      ca_white              )).setHotkeyAuto("C").setPieMenu();
 	newInput(18, nodeValue_Bool(     "Tile",             false                 ));
+	newInput( 6, nodeValue_Bool(     "Anti-Aliasing",    false                 ));
+	newInput(51, nodeValue_Bool(     "Multiply Alpha",   false                 ));
 	
 	////- =Height
 	newInput(12, nodeValue_Bool(     "Height",           false                 ));
@@ -264,7 +264,7 @@ function Node_Shape(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 	}).setText(__txt("Set Dimension to Shape"));
 	
 	input_display_list = [ 
-		[ "Output",     false     ],  0, 50, 44, 45,  6, 51, 
+		[ "Output",     false     ],  0, 50, 44, 45,
 		[ "Background", false     ],  1, 11, 46, 47, 
 		[ "Transform",  false     ], 15,  3, 16, 17, 19, 28, b_dimShape, 
 		
@@ -272,7 +272,7 @@ function Node_Shape(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 		                             38, 39, 22, 23, 24, 25, 26, 27, 43, 30, 31, 36, 
 		                             
 		[ "Deform",	     true     ], 41, 42, 
-		[ "Render",	    false     ], 10, 18,
+		[ "Render",	    false     ], 10, 18,  6, 51, 
 		[ "Height",	     true, 12 ], 29, 20, 37,  
 	];
 	
