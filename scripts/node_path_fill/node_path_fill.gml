@@ -5,7 +5,7 @@ function Node_Path_Fill(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 	newInput( 0, nodeValue_Dimension());
 	
 	////- =Path
-	newInput( 1, nodeValue_Path(     "Path"              ));
+	newInput( 1, nodeValue_Path(     "Path"              )).setRequired();
 	newInput(12, nodeValue_Range(    "Path Range", [0,1] ));
 	newInput(13, nodeValue_Slider(   "Path Shift",  0    ));
 	newInput( 2, nodeValue_Int(      "Resolution",  32   )).setValidator(VV_min(2));
@@ -66,6 +66,8 @@ function Node_Path_Fill(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 	    	inputs[8].setVisible(_bg == 2, _bg == 2);
 	    	
 		    _outSurf = surface_verify(_outSurf, _dim[0], _dim[1]);
+		    surface_clear(_outSurf);
+		    
 		    if(!is_path(_path)) return _outSurf; 
 	    #endregion
 	    
@@ -80,9 +82,9 @@ function Node_Path_Fill(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 	    surface_set_target(_outSurf);
 	        if(_invt) { draw_clear(_colr); BLEND_SUBTRACT }
 	        else switch(_bg) {
-        		case 0 : DRAW_CLEAR;                    break;
-        		case 1 : draw_clear(_bgC);              break;
-        		case 2 : draw_surface_safe(_bgS, 0, 0); break;
+        		case 0 : DRAW_CLEAR;                                break;
+        		case 1 : draw_clear(_bgC);                          break;
+        		case 2 : DRAW_CLEAR; draw_surface_safe(_bgS, 0, 0); break;
         	}
 	        
 	        draw_set_color(_invt? c_white : _colr);

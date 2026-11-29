@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.1",
+    "changes": [
+      {
+        "date": "2026-11-29T02:57:35.817Z",
+        "node": "Fill Path",
+        "commit": "**Fill Path**: Fix surface background not clear when disconnected."
+      }
+    ]
+  },
+  {
     "version": "1.22.1.203",
     "changes": [
       {
