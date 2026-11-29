@@ -9,9 +9,8 @@ function Node_Iterate_Inline(_x, _y, _group = noone) : Node_Collection_Inline(_x
 	loop_active = true;
 	loop_valid  = true;
 	
-	newInput(0, nodeValue_Int(  "Repeat", 1    )).uncache();
-	newInput(1, nodeValue_Bool( "Active", true ));
-	input_display_list = [ 1,0 ];
+	newInput( 0, nodeValue_Int(  "Repeat", 1    )).setVisible(false, false).uncache();
+	newInput( 1, nodeValue_Bool( "Active", true )).setVisible(false, false);
 	
 	attributes.junc_in  = [0,0];
 	attributes.junc_out = [0,0];
@@ -76,7 +75,7 @@ function Node_Iterate_Inline(_x, _y, _group = noone) : Node_Collection_Inline(_x
 		return self;
 	}
 	
-	static getIterationCount = function() /*=>*/ {return getInputData(0)};
+	static getIterationCount = function() /*=>*/ {return input_node.inputs[1].getValue()};
 	static bypassNextNode    = function() /*=>*/ {return iterated < getIterationCount()};
 	
 	static getNextNodes = function() {
@@ -130,8 +129,8 @@ function Node_Iterate_Inline(_x, _y, _group = noone) : Node_Collection_Inline(_x
 		}
 		
 		loop_valid  = true;
-		loop_active = inputs[1].getValue();
-		var _itc    = inputs[0].getValue();
+		loop_active = input_node.inputs[2].getValue();
+		var _itc    = input_node.inputs[1].getValue();
 		if(!loop_active) _itc = 0;
 		
 		if(_itc != iteration_count) RenderAllReorder();

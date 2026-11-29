@@ -3563,8 +3563,16 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 	static clone = function(_node) {
 		var _n = new NodeValue(name, _node, connect, type, def_val, tooltip);
 		    _n.setDisplay(display_type, display_data);
-		
 		return _n;
+	}
+	
+	static setData = function(_value) {
+		if(_value.type != type) return;
+		
+		setAnim(_value.is_anim);
+		animator.setData(_value.animator);
+		
+		return self;
 	}
 	
 }

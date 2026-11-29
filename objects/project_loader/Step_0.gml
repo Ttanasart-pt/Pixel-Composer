@@ -136,13 +136,8 @@ switch(load_process) {
     // break;
     
     // case 6 : 
-        try      { array_foreach(create_list, function(n,i) /*=>*/ {return n.postLoad()});  } 
-        catch(e) { log_warning("LOAD, connect", exception_print(e)); }
-        
-        printIf(log, $" > Post load : {(get_timer() - t1) / 1000} ms"); t1 = get_timer();
-    
         try      { array_foreach(create_list, function(n,i) /*=>*/ {return n.clearInputCache()}); } 
-        catch(e) { log_warning("LOAD, connect", exception_print(e));       }
+        catch(e) { log_warning("LOAD, clear cache", exception_print(e));       }
         
         load_noti.progress = 0.95;
         printIf(log, $" > Clear cache : {(get_timer() - t1) / 1000} ms"); t1 = get_timer();
@@ -173,6 +168,11 @@ switch(load_process) {
         
         printIf(log, $" > Timeline : {(get_timer() - t1) / 1000} ms"); t1 = get_timer();
         
+        try      { array_foreach(create_list, function(n,i) /*=>*/ {return n.postLoad()});  } 
+        catch(e) { log_warning("LOAD, post load", exception_print(e)); }
+        
+        printIf(log, $" > Post load : {(get_timer() - t1) / 1000} ms"); t1 = get_timer();
+    	
         if(!IS_CMD) {
             PANEL_GRAPH.toCenterNode();
             GraphRefresh();

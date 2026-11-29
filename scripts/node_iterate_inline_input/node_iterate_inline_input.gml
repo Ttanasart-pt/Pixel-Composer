@@ -11,9 +11,20 @@ function Node_Iterate_Inline_Input(_x, _y, _group = noone) : Node(_x, _y, _group
 	inline_input         = false;
 	manual_ungroupable	 = false;
 	
-	newInput(0, nodeValue("Init Input", self, CONNECT_TYPE.input, VALUE_TYPE.any, 0 )).setVisible(true, true);
+	////- =Loop Setting
+	newInput( 1, nodeValue_Int(  "Repeat", 1    ));
+	newInput( 2, nodeValue_Bool( "Active", true ));
+	
+	////- =Data
+	newInput( 0, nodeValue("Init Input", self, CONNECT_TYPE.input, VALUE_TYPE.any, 0 )).setVisible(true, true);
+	// 3
 	
 	newOutput(0, nodeValue_Output("Init value", VALUE_TYPE.any, 0 ));
+	
+	input_display_list = [ 
+		[ "Loop Setting", false ], 2, 1, 
+		[ "Data",         false ], 0, 
+	];
 	
 	////- Rendering
 	
@@ -39,4 +50,19 @@ function Node_Iterate_Inline_Input(_x, _y, _group = noone) : Node(_x, _y, _group
 	////- Action
 	
 	static onDestroy = function() { if(loop) loop.destroy(); }
+	
+	////- Serialize
+	
+	static postLoad = function() {
+		
+		if(LOADING_VERSION < 1_22_04_0) { // move loop controls from inline parent to node.
+			if(loop == noone) return;
+			inputs[ 1].setData(loop.inputs[ 0]);
+			inputs[ 2].setData(loop.inputs[ 1]);
+			
+			loop.inputs[ 0].setAnim(false);
+			loop.inputs[ 1].setAnim(false);
+		}
+	}
+	
 }

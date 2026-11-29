@@ -810,4 +810,13 @@ function valueAnimator(_val, _prop, _sep_axis = false) constructor {
 	////- Actions
 	
 	static cleanUp = function() {}
+	
+	static setData = function(_anim) {
+		values = [];
+		var aval = _anim.values;
+		for( var i = 0, n = array_length(aval); i < n; i++ )
+			array_push(values, aval[i].clone(self));
+		updateKeyMap();
+		return self;
+	}
 }
