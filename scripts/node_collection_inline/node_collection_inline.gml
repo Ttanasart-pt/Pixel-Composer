@@ -220,8 +220,8 @@ function Node_Collection_Inline(_x, _y, _group = noone) : Node(_x, _y, _group) c
 				}
 			}
 			
-			_vtrx = array_map( _vtrx, function(a, i)   { return [ a[0], a[1], i == __temp_minI? -999 : point_direction(__temp_minP[0], __temp_minP[1], a[0], a[1]) + 360 ] });
-			        array_sort(_vtrx, function(a0, a1) { return a0[2] == a1[2]? sign(a0[0] - a1[0]) : sign(a0[2] - a1[2]); });
+			_vtrx = array_map( _vtrx, function(a,  i)  /*=>*/ {return [ a[0], a[1], i == __temp_minI? -999 : point_direction(__temp_minP[0], __temp_minP[1], a[0], a[1]) + 360 ]} );
+			        array_sort(_vtrx, function(a0, a1) /*=>*/ {return a0[2] == a1[2]? sign(a0[0] - a1[0]) : sign(a0[2] - a1[2])} );
 		
 			var _linS = 0;
 			for( var i = 1, n = array_length(_vtrx); i < n; i++ ) {
@@ -269,11 +269,17 @@ function Node_Collection_Inline(_x, _y, _group = noone) : Node(_x, _y, _group) c
 			
 			junction_x = group_vertex[0][0]; 
 			junction_y = group_vertex[0][1];
-			for( var i = 1, n = array_length(group_vertex); i < n; i++ ) {
+			for( var i = 0, n = array_length(group_vertex); i < n; i++ ) {
 				var v1 = group_vertex[i];
-				if(v1[0] <= junction_x && v1[1] <= junction_y) {
-					junction_x = v1[0];
-					junction_y = v1[1] + 8;
+				var vx = v1[0];
+				var vy = v1[1];
+				
+				if(vx == junction_x) {
+					junction_y = min(junction_y, vy + 8);
+					
+				} else if(vx < junction_x) {
+					junction_x = vx;
+					junction_y = vy + 8;
 				}
 			}
 			
@@ -494,13 +500,16 @@ function Node_Collection_Inline(_x, _y, _group = noone) : Node(_x, _y, _group) c
 	static drawJunctions = function(_x, _y, _mx, _my, _s) {
 		var jx = junction_x;
 		var jy = junction_y;
+		var s1 = _s * 1.5, s4 = _s * 4.0;
 		
 		gpu_set_tex_filter(true);
 		for( var i = 0, n = array_length(inputs); i < n; i++ ) {
 			var jun = inputs[i];
 			if(!jun.isVisible()) continue;
 			
-			jun.drawJunction(_s, _mx, _my);
+			draw_set_color(jun.custom_color ?? jun.draw_fg);
+			draw_rectangle(jun.x - s1, jun.y - s4, jun.x + s1, jun.y + s4, false);
+			
 			jy += junction_draw_hei_y;
 		}
 		gpu_set_tex_filter(false);

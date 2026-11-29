@@ -11,6 +11,11 @@
         "date": "2026-11-29T08:16:19.506Z",
         "node": "Inline Group",
         "commit": "**Inline Group**: Fix initial connection draw connection line to the middle of the group."
+      },
+      {
+        "date": "2026-11-29T08:40:27.659Z",
+        "node": "Inline Group",
+        "commit": "**Inline Group**: Input junction now always draw on the leftmost of the group."
       }
     ]
   },
