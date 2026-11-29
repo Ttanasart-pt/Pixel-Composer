@@ -6,6 +6,11 @@
         "date": "2026-11-29T07:40:22.996Z",
         "node": "Inline Group",
         "commit": "**Inline Group**: Fix input junction can't be selected."
+      },
+      {
+        "date": "2026-11-29T08:16:19.506Z",
+        "node": "Inline Group",
+        "commit": "**Inline Group**: Fix initial connection draw connection line to the middle of the group."
       }
     ]
   },

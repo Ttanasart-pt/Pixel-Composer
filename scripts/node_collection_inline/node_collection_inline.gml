@@ -363,6 +363,27 @@ function Node_Collection_Inline(_x, _y, _group = noone) : Node(_x, _y, _group) c
 		}
 	}
 	
+	static onPreDraw = function(_x, _y, _s, _iny, _outy) {
+		var jx = junction_x;
+		var jy = junction_y;
+		
+    	var xx = _x + x * _s;
+        var yy = _y + y * _s;
+        
+		for( var i = 0, n = array_length(inputs); i < n; i++ ) {
+			var jun = inputs[i];
+			
+		    jun.rx = jx;
+		    jun.ry = jy;
+		    jun.x  = xx + jx * _s;
+		    jun.y  = yy + jy * _s;
+			if(!jun.isVisible()) continue;
+			
+			jy += junction_draw_hei_y;
+		}
+		
+	}
+	
 	static pointIn = function(_x, _y, _mx, _my, _s) { return false; }
 	
 	static cullCheck = function(_x, _y, _s, minx, miny, maxx, maxy) { return true; }
@@ -459,22 +480,12 @@ function Node_Collection_Inline(_x, _y, _group = noone) : Node(_x, _y, _group) c
 		var _dy = junction_draw_hei_y * _s / 2;
 		var _dx = _fast? 6  * _s : _dy;
 		
-		var jx = junction_x;
-		var jy = junction_y;
-		
 		for( var i = 0, n = array_length(inputs); i < n; i++ ) {
 			var jun = inputs[i];
-			
-		    jun.rx = jx;
-		    jun.ry = jy;
-		    jun.x  = _x + jx * _s;
-		    jun.y  = _y + jy * _s;
-			
 			if(!jun.isVisible()) continue;
 			
 			var hov = jun.isHovering(_s, _dx, _dy, _mx, _my);
 			if(hov) hover = jun;
-			jy += junction_draw_hei_y;
 		}
 		
 		return hover;
@@ -487,13 +498,8 @@ function Node_Collection_Inline(_x, _y, _group = noone) : Node(_x, _y, _group) c
 		gpu_set_tex_filter(true);
 		for( var i = 0, n = array_length(inputs); i < n; i++ ) {
 			var jun = inputs[i];
-			
-		    jun.rx = jx;
-		    jun.ry = jy;
-		    jun.x  = _x + jx * _s;
-		    jun.y  = _y + jy * _s;
-			
 			if(!jun.isVisible()) continue;
+			
 			jun.drawJunction(_s, _mx, _my);
 			jy += junction_draw_hei_y;
 		}
