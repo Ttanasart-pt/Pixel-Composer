@@ -264,6 +264,7 @@
 			PREFERENCES.webp_path			= "%APP%/webp/";
 			PREFERENCES.gifski_path			= "%APP%/gifski/";
 			PREFERENCES.ffmpeg_path			= "%APP%/ffmpeg/";
+			// D:/Project/MakhamDev/LTS-PixelComposer/PixelComposer/datafiles/ffmpeg/win/ffmpeg.exe
 			
 			PREFERENCES.file_explorer             = "";
 			PREFERENCES.dialog_path               = "";
@@ -768,17 +769,21 @@
 	function libCheck(_lib = "FFmpeg") {
 		var _ldir  = "";
 		var _lpath = "";
+		var _fnam;
 		
 		if(_lib == "FFmpeg") {
 			switch(OS) {
 				case os_windows : 
-					_ldir  = filepath_resolve(PREFERENCES.ffmpeg_path);
-					_lpath = file_exists(_ldir) && filename_name(_ldir) == "ffmpeg.exe"? _ldir : directory_search_file(_ldir, "ffmpeg.exe", -1); 
-					break;
-					
 				case os_linux   : 
-					_ldir  = string_lower(filepath_resolve(PREFERENCES.ffmpeg_path));
-					_lpath = file_exists(_ldir) && filename_name(_ldir) == "ffmpeg"? _ldir : directory_search_file(_ldir, "ffmpeg",     -1); 
+					_ldir = filepath_resolve(PREFERENCES.ffmpeg_path);
+					_fnam = "ffmpeg.exe";
+					
+					if(OS == os_linux) {
+						_ldir = string_lower(_ldir);
+						_fnam = "ffmpeg";
+					}
+					
+					_lpath = file_exists(_ldir) && filename_name(_ldir) == _fnam? _ldir : directory_search_file(_ldir, _fnam, 1); 
 					break;
 					
 				case os_macosx  : _lpath = "/opt/homebrew/bin/ffmpeg"; break;
@@ -814,5 +819,4 @@
 		if(dia) dia.setData(self, _lib, _link, _ldir, _ext, _tfile);
 		return -1;
 	}
-
 #endregion

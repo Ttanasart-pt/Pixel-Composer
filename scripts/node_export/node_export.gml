@@ -211,16 +211,6 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 		return hh;
 	});
 	
-	input_display_list = [
-		[ "Export",       false     ],  0,  1, 20,  2, export_template, 16, 22, 
-		[ "Format",       false     ],  3,  9, 17, 18,  6,  7, 10, 13, 23, 
-		[ "Post-Process", false     ], 19, export_scale_label, 
-		[ "Animation",    false     ], 26,  8, 27, export_speed_label,  5, 11, 14, 21, 
-		[ "Audio",        false     ], 28, 
-		[ "Custom Range",  true, 15 ], 12, 
-		[ "Regions",       true, 24 ], 25, 
-	];
-	
 	framerateUnitToggle  = button(function() /*=>*/ { 
 		var _gfr = project.animator.framerate;
 		var _cfr = inputs[8].getValue();
@@ -275,7 +265,17 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 		}
 		
 		return hh;
-	});
+	}).setVisible(false);
+	
+	input_display_list = [ mp4libLabel, 
+		[ "Export",       false     ],  0,  1, 20,  2, export_template, 16, 22, 
+		[ "Format",       false     ],  3,  9, 17, 18,  6,  7, 10, 13, 23, 
+		[ "Post-Process", false     ], 19, export_scale_label, 
+		[ "Animation",    false     ], 26,  8, 27, export_speed_label,  5, 11, 14, 21, 
+		[ "Audio",        false     ], 28, 
+		[ "Custom Range",  true, 15 ], 12, 
+		[ "Regions",       true, 24 ], 25, 
+	];
 	
 	////- Attributes
 	
@@ -313,10 +313,10 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 	// initial lib check
 	switch(OS) {
 		case os_windows : 
-			converter = directory_search_file(filepath_resolve(PREFERENCES.ImageMagick_path), "convert.exe", -1);
-			magick    = directory_search_file(filepath_resolve(PREFERENCES.ImageMagick_path), "magick.exe",  -1);
-			webp      = directory_search_file(filepath_resolve(PREFERENCES.webp_path),        "webpmux.exe", -1);
-			gifski    = directory_search_file(filepath_resolve(PREFERENCES.gifski_path),      "gifski.exe",  -1);
+			converter = directory_search_file(filepath_resolve(PREFERENCES.ImageMagick_path), "convert.exe", 1);
+			magick    = directory_search_file(filepath_resolve(PREFERENCES.ImageMagick_path), "magick.exe",  1);
+			webp      = directory_search_file(filepath_resolve(PREFERENCES.webp_path),        "webpmux.exe", 1);
+			gifski    = directory_search_file(filepath_resolve(PREFERENCES.gifski_path),      "gifski.exe",  1);
 			
 			var _w = function(s,p) /*=>*/ {return $"No {s} detected at {p}, please make sure the installation is complete and {s} path is set correctly in the preference."};
 			
@@ -326,10 +326,10 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 			break;
 		
 		case os_linux : 
-			converter = directory_search_file(string_lower(filepath_resolve(PREFERENCES.ImageMagick_path)), "imagemagick.appimage", -1);
-			magick    = directory_search_file(string_lower(filepath_resolve(PREFERENCES.ImageMagick_path)), "imagemagick.appimage", -1);
-			webp      = directory_search_file(string_lower(filepath_resolve(PREFERENCES.webp_path)),        "webpmux",              -1);
-			gifski    = directory_search_file(string_lower(filepath_resolve(PREFERENCES.gifski_path)),      "gifski",               -1);
+			converter = directory_search_file(string_lower(filepath_resolve(PREFERENCES.ImageMagick_path)), "imagemagick.appimage", 1);
+			magick    = directory_search_file(string_lower(filepath_resolve(PREFERENCES.ImageMagick_path)), "imagemagick.appimage", 1);
+			webp      = directory_search_file(string_lower(filepath_resolve(PREFERENCES.webp_path)),        "webpmux",              1);
+			gifski    = directory_search_file(string_lower(filepath_resolve(PREFERENCES.gifski_path)),      "gifski",               1);
 			
 			var _w = function(s,p) /*=>*/ {return $"No {s} detected at {p}, please make sure the installation is complete and {s} path is set correctly in the preference."};
 			
@@ -930,24 +930,24 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 	////- Libraries
 	
 	static checkLibFFmpeg = function() {
-		ffmpeg = libCheck("FFmpeg");
+		mp4libLabel.setVisible(false);
+		ffmpeg = -1;
 		
-		if(ffmpeg == -1) {
+		var _ffmpeg = libCheck("FFmpeg");
+		if(_ffmpeg == -1) {
 			mp4libSub = "";
-			if(!MAC) array_insert_unique(input_display_list, 0, mp4libLabel);
+			if(!MAC) mp4libLabel.setVisible(true);
 			return;
 			
 		} else {
-			var ldir = ffmpeg[0];
-			ffmpeg   = ffmpeg[1];
+			var ldir = _ffmpeg[0];
+			ffmpeg   = _ffmpeg[1];
 			
 			if(!MAC) {
 				if(ffmpeg != ldir && filename_dir(ffmpeg) != ldir) {
 					mp4libSub = ffmpeg;
-					array_insert_unique(input_display_list, 0, mp4libLabel);
-					
-				} else 
-					array_remove(input_display_list, mp4libLabel);
+					mp4libLabel.setVisible(true);
+				} 
 			}
 		}
 	}

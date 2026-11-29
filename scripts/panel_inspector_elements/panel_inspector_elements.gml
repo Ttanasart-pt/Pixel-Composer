@@ -23,9 +23,10 @@ function Inspector_Custom_Renderer(drawFn, registerFn = noone) : widget() constr
     
     ////- =Setters
     
-    static setName    = function(n) /*=>*/ { name = n;       return self; }
+    static setName    = function(n) /*=>*/ { name    = n;    return self; }
+    static setVisible = function(n) /*=>*/ { visible = n;    return self; }
     static setPadName = function( ) /*=>*/ { padName = true; return self; }
-    static setNode    = function(n) /*=>*/ { node = n;       return self; }
+    static setNode    = function(n) /*=>*/ { node    = n;    return self; }
     static toString   = function( ) /*=>*/ { return $"Custon renderer: {name}"; }
     
     static togglePopup = function(_title) { 
