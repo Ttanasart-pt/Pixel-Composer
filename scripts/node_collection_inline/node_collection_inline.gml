@@ -471,7 +471,9 @@ function Node_Collection_Inline(_x, _y, _group = noone) : Node(_x, _y, _group) c
 		    jun.y  = _y + jy * _s;
 			
 			if(!jun.isVisible()) continue;
-			if(jun.isHovering(_s, _dx, _dy, _mx, _my)) hover = jun;
+			
+			var hov = jun.isHovering(_s, _dx, _dy, _mx, _my);
+			if(hov) hover = jun;
 			jy += junction_draw_hei_y;
 		}
 		

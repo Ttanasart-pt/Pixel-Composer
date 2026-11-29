@@ -2336,6 +2336,11 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
 	        if(pHOVER && node_hovering == noone) array_foreach(_node_draw, function(_n,i) /*=>*/ { 
 	        	_n.branch_drawing = false;
 	        	
+	        	if(is(_n, Node_Collection_Inline)) {
+	        		_n.region_hovering = true;
+	        		return true;
+	        	}
+	        	
             	var _xx = __gr_x + _n.x * __gr_s;
                 var _yy = __gr_y + _n.y * __gr_s;
                 

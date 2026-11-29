@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.101",
+    "changes": [
+      {
+        "date": "2026-11-29T07:40:22.998Z",
+        "node": "",
+        "commit": "**Inline Group**: Fix input junction can't be selected."
+      }
+    ]
+  },
+  {
     "version": "1.21.2.001",
     "changes": [
       {

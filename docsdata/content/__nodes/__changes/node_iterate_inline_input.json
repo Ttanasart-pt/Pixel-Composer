@@ -6,6 +6,11 @@
         "date": "2026-11-29T07:15:53.376Z",
         "node": "",
         "commit": "**Loop**: Move 'Active' and 'Iteration count' properties to the Input node."
+      },
+      {
+        "date": "2026-11-29T07:40:22.999Z",
+        "node": "",
+        "commit": "**Inline Group**: Fix input junction can't be selected."
       }
     ]
   }

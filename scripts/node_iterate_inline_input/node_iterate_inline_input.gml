@@ -57,11 +57,8 @@ function Node_Iterate_Inline_Input(_x, _y, _group = noone) : Node(_x, _y, _group
 		
 		if(LOADING_VERSION < 1_22_04_0) { // move loop controls from inline parent to node.
 			if(loop == noone) return;
-			inputs[ 1].setData(loop.inputs[ 0]);
-			inputs[ 2].setData(loop.inputs[ 1]);
-			
-			loop.inputs[ 0].setAnim(false);
-			loop.inputs[ 1].setAnim(false);
+			inputs[ 1].setData(loop.inputs[ 0]); loop.inputs[ 0].setAnim(false);
+			inputs[ 2].setData(loop.inputs[ 1]); loop.inputs[ 1].setAnim(false);
 		}
 	}
 	

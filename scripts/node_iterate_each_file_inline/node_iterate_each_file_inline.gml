@@ -7,16 +7,12 @@ function Node_Iterate_Each_File_Inline(_x, _y, _group = noone) : Node_Collection
 	input_node  = noone;
 	output_node = noone;
 	
-	newActiveInput(3);
+	newActiveInput(3).setVisible(false, false);
 	
 	////- =Loop
-	newInput(0, nodeValue_FPath(   "Path" )).setDisplay(VALUE_DISPLAY.path_load, { filter: "dir" }).setVisible(true, false);
-	newInput(1, nodeValue_Text(    "Extensions", ".png" ));
-	newInput(2, nodeValue_EScroll( "Type", 0, [ "Surface", "Text" ] ));
-	
-	input_display_list = [ 3, 
-		[ "Loop", false ], 0, 1, 2, 
-	];
+	newInput( 0, nodeValue_FPath(   "Path"  )).setDisplay(VALUE_DISPLAY.path_load, { filter: "dir" }).setVisible(false, false);
+	newInput( 1, nodeValue_Text(    "Extensions", ".png" )).setVisible(false, false);
+	newInput( 2, nodeValue_EScroll( "Type", 0, [ "Surface", "Text" ] )).setVisible(false, false);
 	
 	////- Node
 	
@@ -109,10 +105,10 @@ function Node_Iterate_Each_File_Inline(_x, _y, _group = noone) : Node_Collection
 		}
 		iterated = 0;
 		
-		var _path = inputs[0].getValue();
-		var _ext  = inputs[1].getValue();
-		var _type = inputs[2].getValue();
-		activated = inputs[3].getValue();
+		var _path = input_node.inputs[0].getValue();
+		var _ext  = input_node.inputs[1].getValue();
+		var _type = input_node.inputs[2].getValue();
+		activated = input_node.inputs[3].getValue();
 		
 		paths = [];
 		if(!file_exists_empty(_path)) return;
