@@ -6,6 +6,11 @@
         "date": "2026-11-30T07:42:08.921Z",
         "node": "",
         "commit": "**Particle**: Fix loading project pre 20 reset dimension value."
+      },
+      {
+        "date": "2026-11-30T08:10:59.804Z",
+        "node": "Migration Assistance",
+        "commit": "**Migration Assistance**: Add quick edit for unit conversion."
       }
     ]
   },

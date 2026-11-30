@@ -763,10 +763,8 @@ function Project() constructor {
 
 	static addError = function(_txt, _ref, _spr = noone) { 
 		var _err = new ProjectError(_txt, _ref); 
-		_err.spr = _spr;
-		
 		array_push(migrationError, _err); 
-		return self; 
+		return _err; 
 	}
 	
 	////- Serialize
@@ -1005,9 +1003,9 @@ function Project() constructor {
 	}
 }
 
-function ProjectError(_txt, _ref) constructor {
+function ProjectError(_txt, _ref, _fix = undefined) constructor {
 	txt = _txt;
-	reference = _ref;
-	
-	spr = noone;         function setSpr(s) { spr = s; return self; }
+	ref = _ref;
+	fix = _fix;   function setFix(s) { fix = s; return self; }
+	spr = noone;  function setSpr(s) { spr = s; return self; }
 }

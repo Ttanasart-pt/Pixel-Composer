@@ -3210,9 +3210,7 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 		if(has(_map, "m"))           is_modified = bool(_map.m);
 		if(has(_map, "is_modified")) is_modified = bool(_map.is_modified);
 		if(!is_modified && def_preset) 
-			node.project.addError($"{toStringS()}: modified default.", self, THEME.icon_default);
-		
-		// if(is(node, Node_Particle)) print(index, name, _map);
+			node.project.addError($"{toStringS()}: modified default.", self).setSpr(THEME.icon_default);
 		
 		if(has(_map, "raw_value"))   animator.deserialize(_map[$ "raw_value"], scale);
 		if(has(_map, "r"))           animator.deserialize(_map[$ "r"],         scale);
@@ -3220,8 +3218,13 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 		
 		if(con_node != -1) unit.mode = def_unit;
 		if(unitUse && !has(_map, "unit") && is_modified) {
-			node.project.addError($"{toStringS()}: unit unset.", self, THEME.unit_ref);
 			_map[$ "unit"] = 0;
+			
+			node.project.addError($"{toStringS()}: unit unset.", self).setSpr(THEME.unit_ref).setFix(
+				button(function() /*=>*/ { unit.mode = !unit.mode; node.triggerRender(); })
+					.setIcon(THEME.gear).iconPad().setBaseSprite(THEME.button_hide_fill)
+					.setTooltip(__txt("Switch Unit"))
+			);
 		}
 		unit.mode = _map[$ "unit"] ?? unit.mode;
 		
@@ -3248,7 +3251,7 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 			var _nod = ALL_NODES[$ instanceof(node)];
 			var _spr = _nod? _nod.spr : noone;
 			var _txt = migrationNote == undefined? __txt("code changed") : migrationNote;
-			node.project.addError($"{toStringS()}: {_txt}", self, _spr);
+			node.project.addError($"{toStringS()}: {_txt}", self).setSpr(_spr);
 		}
 		
 		postApplyDeserialize();

@@ -25,8 +25,9 @@ function Panel_Migration_Error(_project) : PanelContent() constructor {
 		for( var i = 0, n = array_length(_data); i < n; i++ ) {
 			var _mig = _data[i];
 			var _txt = _mig.txt;
-			var _ref = _mig.reference;
+			var _ref = _mig.ref;
 			var _spr = _mig.spr;
+			var _fix = _mig.fix;
 			
 			if(is(_ref, NodeValue) && !_ref.node.active) continue;
 			
@@ -44,7 +45,7 @@ function Panel_Migration_Error(_project) : PanelContent() constructor {
 				draw_sprite_stretched_add(THEME.box_r5_clr, 1, 0, yy, ww, hg, c_white, .5);
 				if(mouse_lpress(focus)) {
 					selecting = _mig;
-					if(is(_ref, NodeValue))
+					if(is(_ref, NodeValue)) 
 						inspectorFocusProp(_ref);
 				}
 			}
@@ -56,6 +57,12 @@ function Panel_Migration_Error(_project) : PanelContent() constructor {
 			var cc = COLORS._main_value_positive;
 			if(buttonInstant(THEME.button_hide_fill, bx, by, bw, bh, _m, hover, focus, btD, THEME.accept_16, 0, cc) == 2)
 				del = i;
+			bx -= bw + ui(2);
+			
+			if(_fix) {
+				_fix.setFocusHover(focus, hover);
+				_fix.drawParam(new widgetParam(bx, by, bw, bh, undefined, undefined, _m));
+			}
 			
 			draw_set_text(f_p3, fa_left, fa_center, COLORS._main_text);
 			draw_text_add(ui(32 + 8), yy + hg / 2, _txt);

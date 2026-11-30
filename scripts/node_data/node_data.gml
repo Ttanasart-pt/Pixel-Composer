@@ -3730,8 +3730,9 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 	
 	static attributeDeserializeBase   = function(attr) {
 		struct_override(attributes, attr, true); 
+		if(CLONING) return;
 		
-		if(!CLONING && LOADING_VERSION < 1_18_02_0) {
+		if(LOADING_VERSION < 1_18_02_0) {
 			if(has(attributes, "color_depth")) attributes.color_depth += (!array_empty(inputs) && inputs[0].type == VALUE_TYPE.surface)? 1 : 2;
 			if(has(attributes, "interpolate")) attributes.interpolate++;
 			if(has(attributes, "oversample"))  attributes.oversample++;
