@@ -264,7 +264,7 @@
 			PREFERENCES.webp_path			= "%APP%/webp/";
 			PREFERENCES.gifski_path			= "%APP%/gifski/";
 			PREFERENCES.ffmpeg_path			= "%APP%/ffmpeg/";
-			// D:/Project/MakhamDev/LTS-PixelComposer/PixelComposer/datafiles/ffmpeg/win/ffmpeg.exe
+				// D:/Project/MakhamDev/LTS-PixelComposer/PixelComposer/datafiles/ffmpeg/win/ffmpeg.exe
 			
 			PREFERENCES.file_explorer             = "";
 			PREFERENCES.dialog_path               = "";
@@ -783,7 +783,13 @@
 						_fnam = "ffmpeg";
 					}
 					
-					_lpath = file_exists(_ldir) && filename_name(_ldir) == _fnam? _ldir : directory_search_file(_ldir, _fnam, 1); 
+					
+					if(file_exists(_ldir) && filename_name(_ldir) == _fnam)
+						_lpath = _ldir; 
+						
+					else if(directory_exists(_ldir))
+						_lpath = directory_search_file(_ldir, _fnam, 2); 
+						
 					break;
 					
 				case os_macosx  : _lpath = "/opt/homebrew/bin/ffmpeg"; break;

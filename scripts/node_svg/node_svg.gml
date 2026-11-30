@@ -21,19 +21,15 @@ function Node_SVG(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 	// 4
 	
 	newOutput( 0, nodeValue_Output( "Surface Out", VALUE_TYPE.surface,     noone ));
-	newOutput( 1, nodeValue_Output( "SVG Object",  VALUE_TYPE.dynaSurface, {}    ));
-	newOutput( 2, nodeValue_Output( "Dimension",   VALUE_TYPE.integer,     [1,1] )).setDisplay(VALUE_DISPLAY.vector);
 	
 	input_display_list = [ 0, 
 		[ "Dimension", false ],  2,  1,  3, 
 	];
 	
-	attribute_surface_depth();
+	// attribute_surface_depth();
 	
 	////- Nodes
 	
-	rawContent = noone;
-	content    = {};
 	edit_time  = 0;
 	curr_path  = "";
 	
@@ -42,100 +38,72 @@ function Node_SVG(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 	
 	on_drop_file = function(path) {
 		inputs[0].setValue(path);
-		if(readFile(path)) { doUpdate(); return true; }
 		return false;
 	}
 	
-	insp1button = button(function() /*=>*/ { readFile(path_get(getInputData(0))); triggerRender(); }).setTooltip(__txt("Refresh"))
-		.setIcon(THEME.refresh_icon, 1, COLORS._main_value_positive).iconPad(ui(6)).setBaseSprite(THEME.button_hide_fill);
+	////- =Node
 	
-	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
-		if(!is(content, SVG)) return;
-		
-		var _stype = getInputData(2);
-		if(_stype == 0) {
-			var _scale = getInputData(1);
-			content.drawOverlay(hover, active, _x, _y, _s * _scale, _mx, _my);
-		}
-	}
-	
-	function readFile(path) {
-		curr_path = path;
-		if(!file_exists_empty(path)) 
-			return noone;
-		
-		edit_time = file_get_modify_s(path);
-		var ext   = string_lower(filename_ext(path));
-		var _name = filename_name_only(path);
-		
-		if(ext != ".svg") return;
-		
-		var _rawContent = file_read_all(path);
-		var _st         = string_pos("<svg", _rawContent);
-		var _end        = string_length(_rawContent);
-		_rawContent     = string_copy(_rawContent, _st, _end - _st + 1);
-		
-		rawContent = SnapFromXML(_rawContent);
-		if(is_array(rawContent) && array_length(rawContent)) 
-			rawContent = rawContent[0];
-		content    = svg_parse(rawContent);
-		
-		logNode($"Loaded file: {path}", false);
-		return;
-	}
+	buffer = undefined;
 	
 	static step = function() {
 		if(!attributes.file_checker)      return;
 		if(!file_exists_empty(curr_path)) return;
 		
-		if(file_get_modify_s(curr_path) > edit_time) {
-			run_in_s(PREFERENCES.file_watcher_delay, function() /*=>*/ { readFile(curr_path); triggerRender(); });
-		}
+		if(file_get_modify_s(curr_path) > edit_time)
+			triggerRender();
 	}
 	
 	static update = function(frame = CURRENT_FRAME) {
 		var path = path_get(getInputData(0));
-		if(path != curr_path) readFile(path);
+		if(!file_exists_empty(path)) return;
 		
-		if(!is(content, SVG)) return;
-		outputs[1].setValue(path);
-		
-		var _outsurf = outputs[0].getValue();
-		
-		var _stype = getInputData(2);
-		var _sx = 1, _sy = 1;
-		
-		switch(_stype) {
-			case 0 : 
-				inputs[1].setVisible(true);
-				inputs[3].setVisible(false);
-				
-				var _scale = getInputData(1);
-				_sx = _scale;
-				_sy = _scale;
-				break;
-			
-			case 1 : 
-				inputs[1].setVisible(false);
-				inputs[3].setVisible(true);
-				
-				var _tdim = getInputData(3);
-				_sx = _tdim[0] / content.width;
-				_sy = _tdim[1] / content.height;
-				break;
+		var _res = svg_setup(path);
+		if(_res < 0) {
+			noti_warning("Read SVG error");
+			return;
 		}
 		
-		var ww = content.width  * _sx;
-		var hh = content.height * _sy;
-	    _outsurf = surface_verify(_outsurf, ww, hh, attrDepth());
+		#region dimension
+			var _stype = getInputData(2);
+			
+			var bw = svg_get_base_width();
+			var bh = svg_get_base_height();
+			
+			var ww = bw;
+			var hh = bh;
+			
+			switch(_stype) {
+				case 0 : 
+					inputs[1].setVisible(true);
+					inputs[3].setVisible(false);
+					
+					var _scale = getInputData(1);
+					ww = bw * _scale;
+					hh = bh * _scale;
+					break;
+				
+				case 1 : 
+					inputs[1].setVisible(false);
+					inputs[3].setVisible(true);
+					
+					var _tdim = getInputData(3);
+					ww = _tdim[0];
+					hh = _tdim[1];
+					break;
+			}
+			
+	    #endregion
 		
-		surface_set_shader(_outsurf, noone);
-			content.draw(0, 0, _sx, _sy);
-		surface_reset_shader();
+		var bsize = ww * hh * 4;
+		buffer = buffer_verify(buffer, bsize);
+		var _res = svg_read_pixel(buffer_get_address(buffer));
+		svg_free();
 		
-		outputs[0].setValue(_outsurf);
-		outputs[1].setValue(content);
-		outputs[2].setValue([ww,hh]);
+		var outSurf = outputs[0].getValue();
+		outSurf = surface_verify(outSurf, ww, hh);
+		
+		buffer_set_surface(buffer, outSurf, 0);
+		outputs[0].setValue(outSurf);
 	}
 	
 	static dropPath = function(path) {

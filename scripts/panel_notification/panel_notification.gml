@@ -80,14 +80,16 @@ function Panel_Notification() : PanelContent() constructor {
 				hh += _h + ui(2);
 				continue;
 			}
-		
+			
+			var _hov = pHOVER && point_in_rectangle(_m[0], _m[1], 0, yy, _w, yy + _h);
+			
 			if(i) {
 				draw_set_color_alpha(COLORS._main_icon, .15);
 				draw_line(ui(16), yy - ui(1), _w - ui(16), yy - ui(1));
 				draw_set_alpha(1);
 			}
 			
-			if(pHOVER && pHOVER && point_in_rectangle(_m[0], _m[1], 0, yy, _w, yy + _h)) {
+			if(_hov) {
 				sp_noti.hover_content = true;
 				draw_sprite_stretched_ext(THEME.box_r2, 0, 0, yy, _w, _h, CDEF.main_dkblack, 1);
 				
@@ -108,8 +110,12 @@ function Panel_Notification() : PanelContent() constructor {
 				draw_sprite_stretched_ext(THEME.box_r2, 0, ui(40), yy, _nw, _h, CDEF.main_mdblack, 1);
 			}
 		
-			if(noti.icon_end != noone)
-				draw_sprite_ui(noti.icon_end, 1, _w - ui(24), yy + _h / 2, 1, 1, 0, COLORS._main_icon);
+			if(noti.icon_end != noone) {
+				var ss = min(1, (lh - ui(6)) / sprite_get_height(noti.icon_end));
+				var cc = _hov? COLORS._main_accent : COLORS._main_icon;
+				
+				draw_sprite_ext(noti.icon_end, 1, _w - ui(24), yy + _h / 2, ss, ss, 0, cc);
+			}
 		
 			var ic = noti.icon;
 			if(is_method(noti.icon)) {
@@ -126,7 +132,7 @@ function Panel_Notification() : PanelContent() constructor {
 			}
 			
 			if(sprite_exists(ic)) {
-				var ss = (lh - ui(6)) / sprite_get_height(ic);
+				var ss = min(1, (lh - ui(6)) / sprite_get_height(ic));
 				draw_sprite_ext(ic, 1, ui(16), yy + _h / 2, ss, ss);
 			}
 			

@@ -313,10 +313,10 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 	// initial lib check
 	switch(OS) {
 		case os_windows : 
-			converter = directory_search_file(filepath_resolve(PREFERENCES.ImageMagick_path), "convert.exe", 1);
-			magick    = directory_search_file(filepath_resolve(PREFERENCES.ImageMagick_path), "magick.exe",  1);
-			webp      = directory_search_file(filepath_resolve(PREFERENCES.webp_path),        "webpmux.exe", 1);
-			gifski    = directory_search_file(filepath_resolve(PREFERENCES.gifski_path),      "gifski.exe",  1);
+			converter = directory_search_file(filepath_resolve(PREFERENCES.ImageMagick_path), "convert.exe", 2);
+			magick    = directory_search_file(filepath_resolve(PREFERENCES.ImageMagick_path), "magick.exe",  2);
+			webp      = directory_search_file(filepath_resolve(PREFERENCES.webp_path),        "webpmux.exe", 2);
+			gifski    = directory_search_file(filepath_resolve(PREFERENCES.gifski_path),      "gifski.exe",  2);
 			
 			var _w = function(s,p) /*=>*/ {return $"No {s} detected at {p}, please make sure the installation is complete and {s} path is set correctly in the preference."};
 			
@@ -326,10 +326,10 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 			break;
 		
 		case os_linux : 
-			converter = directory_search_file(string_lower(filepath_resolve(PREFERENCES.ImageMagick_path)), "imagemagick.appimage", 1);
-			magick    = directory_search_file(string_lower(filepath_resolve(PREFERENCES.ImageMagick_path)), "imagemagick.appimage", 1);
-			webp      = directory_search_file(string_lower(filepath_resolve(PREFERENCES.webp_path)),        "webpmux",              1);
-			gifski    = directory_search_file(string_lower(filepath_resolve(PREFERENCES.gifski_path)),      "gifski",               1);
+			converter = directory_search_file(string_lower(filepath_resolve(PREFERENCES.ImageMagick_path)), "imagemagick.appimage", 2);
+			magick    = directory_search_file(string_lower(filepath_resolve(PREFERENCES.ImageMagick_path)), "imagemagick.appimage", 2);
+			webp      = directory_search_file(string_lower(filepath_resolve(PREFERENCES.webp_path)),        "webpmux",              2);
+			gifski    = directory_search_file(string_lower(filepath_resolve(PREFERENCES.gifski_path)),      "gifski",               2);
 			
 			var _w = function(s,p) /*=>*/ {return $"No {s} detected at {p}, please make sure the installation is complete and {s} path is set correctly in the preference."};
 			

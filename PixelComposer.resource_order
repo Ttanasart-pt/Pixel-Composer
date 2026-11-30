@@ -479,6 +479,7 @@
     {"name":"patreon_key","order":2,"path":"extensions/patreon_key/patreon_key.yy",},
     {"name":"PRIVATE_KEYS","order":2,"path":"extensions/PRIVATE_KEYS/PRIVATE_KEYS.yy",},
     {"name":"Steamworks","order":4,"path":"extensions/Steamworks/Steamworks.yy",},
+    {"name":"SVGRead","order":5,"path":"extensions/SVGRead/SVGRead.yy",},
     {"name":"TabletStuff","order":2,"path":"extensions/TabletStuff/TabletStuff.yy",},
     {"name":"winMan","order":3,"path":"extensions/winMan/winMan.yy",},
     {"name":"winwin","order":4,"path":"extensions/winwin/winwin.yy",},

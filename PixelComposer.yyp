@@ -790,6 +790,7 @@
     {"id":{"name":"PRIVATE_KEYS","path":"extensions/PRIVATE_KEYS/PRIVATE_KEYS.yy",},},
     {"id":{"name":"Spout","path":"extensions/Spout/Spout.yy",},},
     {"id":{"name":"Steamworks","path":"extensions/Steamworks/Steamworks.yy",},},
+    {"id":{"name":"SVGRead","path":"extensions/SVGRead/SVGRead.yy",},},
     {"id":{"name":"TabletStuff","path":"extensions/TabletStuff/TabletStuff.yy",},},
     {"id":{"name":"winMan","path":"extensions/winMan/winMan.yy",},},
     {"id":{"name":"winwin","path":"extensions/winwin/winwin.yy",},},

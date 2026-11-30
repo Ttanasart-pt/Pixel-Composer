@@ -6,6 +6,11 @@
         "date": "2026-11-29T09:16:03.480Z",
         "node": "",
         "commit": "Limit library search depth to 1 subfolder level."
+      },
+      {
+        "date": "2026-11-30T01:14:27.247Z",
+        "node": "svg",
+        "commit": "**svg**: add lunasvg for svg loading"
       }
     ]
   },
