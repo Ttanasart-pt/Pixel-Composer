@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.101",
+    "changes": [
+      {
+        "date": "2026-11-30T06:00:36.023Z",
+        "node": "Inspector Panel",
+        "commit": "**Inspector Panel**: Fix dimension box show \"x\" sign on pixel unit."
+      }
+    ]
+  },
+  {
     "version": "1.22.2.002",
     "changes": [
       {

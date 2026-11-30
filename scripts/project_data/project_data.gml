@@ -899,11 +899,11 @@ function Project() constructor {
 		readonly    = _map[$ "readonly"]    ?? readonly;
 		usage_timer = _map[$ "usage_timer"] ?? usage_timer;
 		
-		if(has(_map, "attributes"))      struct_override(attributes,      _map.attributes);
-		if(has(_map, "metadata"))        meta.deserialize(_map.metadata);
-		if(has(_map, "composer"))        composer = _map.composer;
-		if(has(_map, "freeze"))          freeze   = _map.freeze;
-		if(has(_map, "data"))            data     = variable_clone(_map.data);
+		if(has(_map, "attributes")) struct_override(attributes, _map.attributes);
+		if(has(_map, "metadata"))   meta.deserialize(_map.metadata);
+		if(has(_map, "composer"))   composer = _map.composer;
+		if(has(_map, "freeze"))     freeze   = _map.freeze;
+		if(has(_map, "data"))       data     = variable_clone(_map.data);
 		
 		if(PREFERENCES.save_preview_settings) {
 			if(has(_map, "onion_skin"))      struct_override(onion_skin,      _map.onion_skin);

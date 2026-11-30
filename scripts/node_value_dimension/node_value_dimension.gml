@@ -13,73 +13,75 @@ function __NodeValue_Dimension(_node, value, _name = "Dimension") : __NodeValue_
 	unitTooltip = new tooltipSelector("Unit", ["Pixel", "Global"]).setSubtitle(__txt("Shift") + ": " + __txt("Change without conversion"));
 	attributes.use_project_dimension = PREFERENCES.node_def_dim_unit;
 	
-	editProjDim = undefined;
-	static onInitWidget = function() { 
-		editProjDim = button(function() /*=>*/ {
-			var ot = attributes.use_project_dimension;
-			var nt = (ot + 1) % (2 + use_mask);
-			attributes.use_project_dimension = nt;
+	static setUnit = function(u) {
+		attributes.use_project_dimension = u;
+		unitTooltip.index      = u;
+		editProjDim.icon_index = u;
 			
-			if(key_mod_press(SHIFT)) {
-				node.triggerRender();
-				return;
-			}
-			
-			var sw;
-			var sh;
-			
-			if(!use_mask) {
-				sw = ot? NPROJ_SURF_W : 1 / NPROJ_SURF_W;
-				sh = ot? NPROJ_SURF_H : 1 / NPROJ_SURF_H;
-				
-			} else {
-				var _msk = mask_input.getValue();
-				var mx = surface_get_width_safe(_msk);
-				var my = surface_get_height_safe(_msk);
-				
-				switch(ot) {
-					case 0 : sw = 1 / NPROJ_SURF_W;   sh = 1 / NPROJ_SURF_H;  break;
-					case 1 : sw = NPROJ_SURF_W / mx;  sh = NPROJ_SURF_H / my; break;
-					case 2 : sw = mx;                 sh = my;                break;
-				}
-			}
-			
-			for( var i = 0, n = array_length(animator.values); i < n; i++ ) {
-				var v = animator.values[i];
-				v.value[0] *= sw;
-				v.value[1] *= sh;
-			}
-			
-			if(sep_axis) {
-				var _anims = getAnimators();
-				for( var i = 0, n = array_length(_anims[0].values); i < n; i++ )
-					_anims[0].values[i].value *= sw;
-				
-				for( var i = 0, n = array_length(_anims[1].values); i < n; i++ )
-					_anims[1].values[i].value *= sh;
-			}
-			
-			is_modified = true;
-			node.triggerRender();
-			
-		}).setIcon(THEME.node_use_project, attributes.use_project_dimension, COLORS._main_icon).iconPad().setTooltip(unitTooltip);
+		if(editWidget) {
+			editWidget.setSuffix(u? "x" : "");
+			editWidget.setSlideInt(!u);
+		}
+	}
+	
+	editProjDim = button(function() /*=>*/ {
+		var ot = attributes.use_project_dimension;
+		var nt = (ot + 1) % (2 + use_mask);
+		setUnit(nt);
 		
+		if(key_mod_press(SHIFT)) { 
+			node.triggerRender();
+			return;
+		}
+		
+		var sw;
+		var sh;
+		
+		if(!use_mask) {
+			sw = ot? NPROJ_SURF_W : 1 / NPROJ_SURF_W;
+			sh = ot? NPROJ_SURF_H : 1 / NPROJ_SURF_H;
+			
+		} else {
+			var _msk = mask_input.getValue();
+			var mx = surface_get_width_safe(_msk);
+			var my = surface_get_height_safe(_msk);
+			
+			switch(ot) {
+				case 0 : sw = 1 / NPROJ_SURF_W;   sh = 1 / NPROJ_SURF_H;  break;
+				case 1 : sw = NPROJ_SURF_W / mx;  sh = NPROJ_SURF_H / my; break;
+				case 2 : sw = mx;                 sh = my;                break;
+			}
+		}
+		
+		for( var i = 0, n = array_length(animator.values); i < n; i++ ) {
+			var v = animator.values[i];
+			v.value[0] *= sw;
+			v.value[1] *= sh;
+		}
+		
+		if(sep_axis) {
+			var _anims = getAnimators();
+			for( var i = 0, n = array_length(_anims[0].values); i < n; i++ )
+				_anims[0].values[i].value *= sw;
+			
+			for( var i = 0, n = array_length(_anims[1].values); i < n; i++ )
+				_anims[1].values[i].value *= sh;
+		}
+		
+		is_modified = true;
+		node.triggerRender();
+		
+	}).setIcon(THEME.node_use_project, attributes.use_project_dimension, COLORS._main_icon).iconPad().setTooltip(unitTooltip);
+	
+	static onInitWidget = function() { 
 		editWidget.setSideButton(editProjDim); 
-		editWidget.setSuffix(attributes.use_project_dimension? "x" : "");
-		editWidget.setSlideInt(!attributes.use_project_dimension);
+		setUnit(attributes.use_project_dimension);
 	}
 	
 	////- GET
 	
 	static getValue = function(_time = NODE_CURRENT_FRAME, applyUnit = true, arrIndex = 0, useCache = false, log = false) { 
 		if(__tempValue != undefined) return __tempValue;
-		
-		unitTooltip.index = attributes.use_project_dimension;
-		if(editProjDim) editProjDim.icon_index = attributes.use_project_dimension;
-		if(editWidget) {
-			editWidget.setSuffix(attributes.use_project_dimension? "x" : "");
-			editWidget.setSlideInt(!attributes.use_project_dimension);
-		}
 		
 		getValueRecursive(self.__curr_get_val, _time);
 		
@@ -190,10 +192,7 @@ function __NodeValue_Dimension(_node, value, _name = "Dimension") : __NodeValue_
 	}
 	
 	static onSetFrom = function() {
-		attributes.use_project_dimension = 0;
-		unitTooltip.index = attributes.use_project_dimension;
-		if(editProjDim) editProjDim.icon_index = attributes.use_project_dimension;
-		if(editWidget)  editWidget.setSuffix(attributes.use_project_dimension? "x" : "");
+		setUnit(0);
 	}
 	
 	////- DESERIALIZE

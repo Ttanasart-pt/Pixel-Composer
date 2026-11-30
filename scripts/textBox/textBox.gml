@@ -167,7 +167,7 @@ function textBox(_input, _onModify) : textInput(_input, _onModify) constructor {
 	static setRange      = function(_rng_min, _rng_max) /*=>*/ { use_range   = true; range_min = _rng_min; range_max = _rng_max; return self; }
 	
 	static setPrefix     = function(_v) /*=>*/ { refresh_text = prefix != _v; prefix = _v; return self; }
-	static setSuffix     = function(_v) /*=>*/ { refresh_text = suffix != _v; suffix = _v; return self; }
+	static setSuffix     = function(_v) /*=>*/ { print("setSuffix", suffix, _v); refresh_text = suffix != _v; suffix = _v; return self; }
 	
 	static setAlign      = function(_v) /*=>*/ { align       = _v;    return self; }
 	static setVAlign     = function(_v) /*=>*/ { yalign      = _v;    return self; }

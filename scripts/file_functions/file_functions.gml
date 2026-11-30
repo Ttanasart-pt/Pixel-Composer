@@ -79,6 +79,11 @@ function file_get_create_s(path) {
 
 	////- Open Dialog
 
+// function __file_selector(_mode = "save", _dir = PREFERENCES.dialog_path, _fname = "", _ftype = "", _multi = false) {
+// 	var dia = dialogCall(o_file_selector);
+// 	return "";
+// }
+
 function __file_selector(_mode = "save", _dir = PREFERENCES.dialog_path, _fname = "", _ftype = "", _multi = false) {
 	var _resPath = filepath_resolve(PREFERENCES.temp_path) + "fs_selected.txt"
 	file_delete_safe(_resPath);
