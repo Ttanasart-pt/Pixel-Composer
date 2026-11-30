@@ -6,6 +6,11 @@
         "date": "2026-11-29T07:15:53.377Z",
         "node": "",
         "commit": "**Loop**: Move 'Active' and 'Iteration count' properties to the Input node."
+      },
+      {
+        "date": "2026-11-30T07:42:08.924Z",
+        "node": "",
+        "commit": "**Particle**: Fix loading project pre 20 reset dimension value."
       }
     ]
   },

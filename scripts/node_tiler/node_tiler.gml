@@ -522,14 +522,14 @@ function Node_Tile_Drawer(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	
 	static attributeDeserialize = function(attr) {
 		
-		if(struct_has(attr, "gm_key") && project.bind_gamemaker) {
+		if(has(attr, "gm_key") && project.bind_gamemaker) {
 			var _room = project.bind_gamemaker.getResourceFromPath(attr.gm_key);
 			var _name = attr[$ "gm_name"];
 			if(_room != noone && !is_undefined(_name))
 				bindTile(_room.getLayerFromName(_name));
 		}
 		
-		if(struct_has(attr, "canvas")) {
+		if(has(attr, "canvas")) {
 			var _canv = attr.canvas;
 		
 			surface_free_safe(canvas_surface);

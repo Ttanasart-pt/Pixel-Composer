@@ -43,6 +43,7 @@ function Node_3D_Mesh_Voxel_Canvas(_x, _y, _group = noone) : Node_3D_Mesh(_x, _y
 	}
 	
 	static attributeDeserialize = function(attr) {
+		attributeDeserializeBase(attr);
 		if(has(attr, "voxel")) {
 			var _vox = attr.voxel;
 			if(_vox != -1) voxelBuffer = buffer_decompress_all(_vox);

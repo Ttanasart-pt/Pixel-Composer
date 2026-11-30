@@ -650,7 +650,7 @@ function Node_ASE_File_Read(_x, _y, _group = noone) : Node(_x, _y, _group) const
 	////- Serialize
 	
 	static attributeDeserialize = function(attr) { 
-		struct_append(attributes, attr); 
+		attributeDeserializeBase(attr);
 		if(has(attr, "layer_visible")) attributes.layer_visible = attr.layer_visible;
 	} 
 	

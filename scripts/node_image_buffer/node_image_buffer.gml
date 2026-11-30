@@ -27,7 +27,7 @@ function Node_Image_Buffer(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 	}
 	
 	static attributeDeserialize = function(attr) {
-		struct_override(attributes, attr, true); 
+		attributeDeserializeBase(attr);
 		
 		var _buff = attr.buffer;
 		attributes.data = buffer_deserialize(_buff);

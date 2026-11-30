@@ -3724,6 +3724,11 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 	 
 	static doAttributeDeserialize = undefined
 	static attributeDeserialize   = function(attr) {
+		attributeDeserializeBase(attr);
+		if(doAttributeDeserialize) doAttributeDeserialize(attr);
+	}
+	
+	static attributeDeserializeBase   = function(attr) {
 		struct_override(attributes, attr, true); 
 		
 		if(!CLONING && LOADING_VERSION < 1_18_02_0) {
@@ -3738,7 +3743,6 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 			if(!_supp) attributes.color_depth = PREFERENCES.node_default_depth;
 		}
 		
-		if(doAttributeDeserialize) doAttributeDeserialize(attr);
 	}
 	
 	static doDeserialize   = function(m) /*=>*/ {}

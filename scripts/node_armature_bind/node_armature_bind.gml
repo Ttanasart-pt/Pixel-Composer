@@ -1456,7 +1456,7 @@ function Node_Armature_Bind(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 	}
 	
 	static attributeDeserialize = function(attr) {
-		struct_append(attributes, attr);
+		attributeDeserializeBase(attr);
 		boneIDMap = struct_try_get(attr, "boneIDMap", boneIDMap);
 	}
 	

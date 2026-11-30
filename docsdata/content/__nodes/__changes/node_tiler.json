@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.101",
+    "changes": [
+      {
+        "date": "2026-11-30T07:42:08.923Z",
+        "node": "",
+        "commit": "**Particle**: Fix loading project pre 20 reset dimension value."
+      }
+    ]
+  },
+  {
     "version": "1.22.3.106",
     "changes": [
       {

@@ -433,9 +433,9 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 	////- Serialize
 	
 	static attributeDeserialize = function(attr) {
-		struct_override(attributes, attr, true); 
-		setProcess();
+		attributeDeserializeBase(attr);
 		
+		setProcess();
 		if(doAttributeDeserialize) doAttributeDeserialize(attr);
 	}
 	

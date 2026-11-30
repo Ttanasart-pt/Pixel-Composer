@@ -3212,6 +3212,8 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 		if(!is_modified && def_preset) 
 			node.project.addError($"{toStringS()}: modified default.", self, THEME.icon_default);
 		
+		// if(is(node, Node_Particle)) print(index, name, _map);
+		
 		if(has(_map, "raw_value"))   animator.deserialize(_map[$ "raw_value"], scale);
 		if(has(_map, "r"))           animator.deserialize(_map[$ "r"],         scale);
 		if(is_anim) animator.updateKeyMap();
