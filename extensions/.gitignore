@@ -2,7 +2,6 @@
 docs
 patreon_key/patreon_key.gml
 PRIVATE_KEYS/PRIVATE_KEYS.gml
-*.cpp
 
 Apollo
 !Apollo/Apollo.yy

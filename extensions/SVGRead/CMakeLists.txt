@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 11)
 
 find_package(lunasvg REQUIRED)
 
-add_library(SVGRead SHARED src/main.cpp)
+add_library(SVGRead SHARED main.cpp)
 
 target_link_libraries(SVGRead PRIVATE lunasvg::lunasvg)
 
