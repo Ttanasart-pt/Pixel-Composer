@@ -20,7 +20,8 @@ function Node_SVG(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 	newInput( 3, nodeValue_Dimension());
 	// 4
 	
-	newOutput( 0, nodeValue_Output( "Surface Out", VALUE_TYPE.surface,     noone ));
+	newOutput( 0, nodeValue_Output( "Surface Out",    VALUE_TYPE.surface, noone ));
+	newOutput( 1, nodeValue_Output( "Base Dimension", VALUE_TYPE.integer, [1,1] )).setDisplay(VALUE_DISPLAY.vector);
 	
 	input_display_list = [ 0, 
 		[ "Dimension", false ],  2,  1,  3, 
@@ -44,6 +45,7 @@ function Node_SVG(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 	////- =Node
 	
 	buffer = undefined;
+	temp_surface = [noone];
 	
 	static step = function() {
 		if(!attributes.file_checker)      return;
@@ -58,10 +60,9 @@ function Node_SVG(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 		if(!file_exists_empty(path)) return;
 		
 		var _res = svg_setup(path);
-		if(_res < 0) {
-			noti_warning("Read SVG error");
-			return;
-		}
+		logNode($"reading: {path} [{_res}]");
+		
+		if(_res < 0) { noti_warning("Read SVG error"); return; }
 		
 		#region dimension
 			var _stype = getInputData(2);
@@ -96,14 +97,23 @@ function Node_SVG(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 		
 		var bsize = ww * hh * 4;
 		buffer = buffer_verify(buffer, bsize);
-		var _res = svg_read_pixel(buffer_get_address(buffer));
+		var _res = svg_read_pixel(buffer_get_address(buffer), ww, hh);
+		logNode($"read pixel: [{_res}]");
+		
 		svg_free();
 		
 		var outSurf = outputs[0].getValue();
 		outSurf = surface_verify(outSurf, ww, hh);
+		temp_surface[0] = surface_verify(temp_surface[0], ww, hh);
 		
-		buffer_set_surface(buffer, outSurf, 0);
+		buffer_set_surface(buffer, temp_surface[0], 0);
+		
+		surface_set_shader(outSurf, sh_svg_channel);
+			draw_surface(temp_surface[0], 0, 0);
+		surface_reset_shader();
+				
 		outputs[0].setValue(outSurf);
+		outputs[1].setValue([bw,bh]);
 	}
 	
 	static dropPath = function(path) {

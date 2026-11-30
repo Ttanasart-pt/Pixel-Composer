@@ -3,6 +3,10 @@ project(SVGRead)
 
 set(CMAKE_CXX_STANDARD 11)
 
+if(MSVC)
+    list(APPEND CMAKE_PREFIX_PATH "C:/Program Files (x86)/lunasvg/lib/cmake/plutovg")
+endif()
+
 find_package(lunasvg REQUIRED)
 
 add_library(SVGRead SHARED main.cpp)

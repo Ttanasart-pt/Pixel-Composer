@@ -4379,6 +4379,7 @@
     {"id":{"name":"sh_surface_replace_fast_replace","path":"shaders/sh_surface_replace_fast_replace/sh_surface_replace_fast_replace.yy",},},
     {"id":{"name":"sh_surface_replace_find","path":"shaders/sh_surface_replace_find/sh_surface_replace_find.yy",},},
     {"id":{"name":"sh_surface_replace_replace","path":"shaders/sh_surface_replace_replace/sh_surface_replace_replace.yy",},},
+    {"id":{"name":"sh_svg_channel","path":"shaders/sh_svg_channel/sh_svg_channel.yy",},},
     {"id":{"name":"sh_svg_curve_quad","path":"shaders/sh_svg_curve_quad/sh_svg_curve_quad.yy",},},
     {"id":{"name":"sh_svg_fill","path":"shaders/sh_svg_fill/sh_svg_fill.yy",},},
     {"id":{"name":"sh_symmetric_nn","path":"shaders/sh_symmetric_nn/sh_symmetric_nn.yy",},},

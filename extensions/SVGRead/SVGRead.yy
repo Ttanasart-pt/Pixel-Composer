@@ -20,12 +20,28 @@
         {"$GMExtensionFunction":"","%Name":"svg_setup","argCount":0,"args":[1,],"documentation":"","externalName":"svg_setup","help":"","hidden":false,"kind":1,"name":"svg_setup","resourceType":"GMExtensionFunction","resourceVersion":"2.0","returnType":2,},
         {"$GMExtensionFunction":"","%Name":"svg_get_base_width","argCount":0,"args":[],"documentation":"","externalName":"svg_get_base_width","help":"","hidden":false,"kind":1,"name":"svg_get_base_width","resourceType":"GMExtensionFunction","resourceVersion":"2.0","returnType":2,},
         {"$GMExtensionFunction":"","%Name":"svg_get_base_height","argCount":0,"args":[],"documentation":"","externalName":"svg_get_base_height","help":"","hidden":false,"kind":1,"name":"svg_get_base_height","resourceType":"GMExtensionFunction","resourceVersion":"2.0","returnType":2,},
-        {"$GMExtensionFunction":"","%Name":"svg_read_pixel","argCount":0,"args":[1,],"documentation":"","externalName":"svg_read_pixel","help":"","hidden":false,"kind":1,"name":"svg_read_pixel","resourceType":"GMExtensionFunction","resourceVersion":"2.0","returnType":2,},
+        {"$GMExtensionFunction":"","%Name":"svg_read_pixel","argCount":0,"args":[1,2,2,],"documentation":"","externalName":"svg_read_pixel","help":"","hidden":false,"kind":1,"name":"svg_read_pixel","resourceType":"GMExtensionFunction","resourceVersion":"2.0","returnType":2,},
         {"$GMExtensionFunction":"","%Name":"svg_free","argCount":0,"args":[],"documentation":"","externalName":"svg_free","help":"","hidden":false,"kind":1,"name":"svg_free","resourceType":"GMExtensionFunction","resourceVersion":"2.0","returnType":2,},
-      ],"init":"","kind":1,"name":"","origname":"","ProxyFiles":[],"resourceType":"GMExtensionFile","resourceVersion":"2.0","uncompress":false,"usesRunnerInterface":false,},
+      ],"init":"","kind":1,"name":"","origname":"","ProxyFiles":[
+        {"$GMProxyFile":"","%Name":"libSVGRead.so","ConfigValues":{
+            "Itch":{
+              "TargetMask":"7",
+            },
+          },"name":"libSVGRead.so","resourceType":"GMProxyFile","resourceVersion":"2.0","TargetMask":0,},
+        {"$GMProxyFile":"","%Name":"libSVGRead.dylib","ConfigValues":{
+            "Itch":{
+              "TargetMask":"1",
+            },
+          },"name":"libSVGRead.dylib","resourceType":"GMProxyFile","resourceVersion":"2.0","TargetMask":0,},
+        {"$GMProxyFile":"","%Name":"SVGRead.dll","ConfigValues":{
+            "Itch":{
+              "TargetMask":"6",
+            },
+          },"name":"SVGRead.dll","resourceType":"GMProxyFile","resourceVersion":"2.0","TargetMask":0,},
+      ],"resourceType":"GMExtensionFile","resourceVersion":"2.0","uncompress":false,"usesRunnerInterface":false,},
   ],
   "gradleinject":null,
-  "hasConvertedCodeInjection":false,
+  "hasConvertedCodeInjection":true,
   "helpfile":"",
   "HTML5CodeInjection":"",
   "html5Props":false,
