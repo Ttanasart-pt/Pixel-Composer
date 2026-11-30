@@ -200,18 +200,18 @@ function __NodeValue_Dimension(_node, value, _name = "Dimension") : __NodeValue_
 	static postApplyDeserialize = function() {
 		if(LOADING_VERSION < 1_21_06_0) {
 			var dval = animator.values[0].value;
-			
 			if(PREFERENCES.node_def_dim_unit == 0 && dval[0] == 1 && dval[1] == 1) {
 				attributes.use_project_dimension = 1;
 				return;
 			}
 		}
 		
+		var baseDim = NPROJ_SURF;
 		if(attributes.use_project_dimension && ((LOADING_VERSION < 1_20_01_3 && is_modified) || (LOADING_VERSION < 1_18_00))) {
 			for( var i = 0, n = array_length(animator.values); i < n; i++ ) {
 				var v = animator.values[i];
-				v.value[0] /= NPROJ_SURF_W;
-				v.value[1] /= NPROJ_SURF_H;
+				if(v.value[0] > 1) v.value[0] /= baseDim[0];
+				if(v.value[1] > 1) v.value[1] /= baseDim[1];
 			}
 			
 			if(sep_axis) {
@@ -219,12 +219,12 @@ function __NodeValue_Dimension(_node, value, _name = "Dimension") : __NodeValue_
 			
 				for( var i = 0, n = array_length(_anims[0].values); i < n; i++ ) {
 					var v = _anims[0].values[i];
-					v.value /= NPROJ_SURF_W;
+					if(v.value > 1) v.value /= baseDim[0];
 				}
 				
 				for( var i = 0, n = array_length(_anims[1].values); i < n; i++ ) {
 					var v = _anims[1].values[i];
-					v.value /= NPROJ_SURF_H;
+					if(v.value > 1) v.value /= baseDim[1];
 				}
 			}
 		}

@@ -6,6 +6,11 @@
         "date": "2026-11-30T06:00:36.023Z",
         "node": "Inspector Panel",
         "commit": "**Inspector Panel**: Fix dimension box show \"x\" sign on pixel unit."
+      },
+      {
+        "date": "2026-11-30T06:21:08.390Z",
+        "node": "1,1",
+        "commit": "**1,1**: as pixel unit."
       }
     ]
   },
