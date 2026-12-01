@@ -22,7 +22,7 @@ function shellOpenExplorer(path) {
 
 function shell_execute_output(path, command, ref = noone, _log = true) { return ExecutedProcessReadFromStandardOutput(shell_execute(path, command)); }
 
-function shell_execute(path, command, ref = noone, stdOut = true) {
+function shell_execute(path, command, ref = noone, stdOut = true, _log = true) {
 	INLINE
 	
 	path    = string_replace_all(path,    "\\", "/");
@@ -33,7 +33,7 @@ function shell_execute(path, command, ref = noone, stdOut = true) {
 	if(!stdOut) return "";
 	
 	var out = ExecutedProcessReadFromStandardOutput(res);
-	print($"Execute {path} {command} [{res}] > {out}");
+	if(_log) print($"Execute {path} {command} [{res}] > {out}");
 	return out;
 }
 

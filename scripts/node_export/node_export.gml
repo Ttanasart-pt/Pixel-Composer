@@ -274,25 +274,14 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 	
 	// initial lib check
 	switch(OS) {
-		case os_windows : 
+		case os_windows : case os_macosx  : 
 			converter = libCheck( "imagemagick", "convert" );
 			magick    = libCheck( "imagemagick", "magick"  );
-			webp      = libCheck( "webp",        "webpmux" );
-			gifski    = libCheck( "gifski",      "gifski"  );
 			break;
 		
 		case os_linux : 
-			converter = libCheck( "imagemagick", "imagemagick.appimage" );
-			magick    = libCheck( "imagemagick", "imagemagick.appimage" );
-			webp      = libCheck( "webp",        "webpmux"              );
-			gifski    = libCheck( "gifski",      "gifski"               );
-			break;
-		
-		case os_macosx : 
-			converter = libCheck( "imagemagick", "convert" );
-			magick    = libCheck( "imagemagick", "magick"  );
-			webp      = libCheck( "webp",        "webpmux" );
-			gifski    = libCheck( "gifski",      "gifski"  );
+			converter = libCheck( "imagemagick", "imagemagick" );
+			magick    = libCheck( "imagemagick", "imagemagick" );
 			break;
 	}
 		
@@ -961,7 +950,7 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 			
 			if(!succ) {
 				if(exportLog)
-					log_warning("EXPORT", $"Export failed, file is read-only.")
+					log_warning("EXPORT", $"Export failed, unwritable path.")
 						.setOnClick(function(p) /*=>*/ {return shellOpenExplorer(p)}, "Open in explorer", THEME.explorer, filename_dir(p));
 				return;
 			}
@@ -995,7 +984,7 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 			var _delt = get_seconds() - file_get_modify_s(p);
 			if(OS == os_windows && (file_attributes(p, fa_readonly) || _delt > 2)) { // check if saved file is actually modified (+- 2 seconds)
 				if(exportLog)
-					log_warning("EXPORT", $"Export failed, file is read-only.")
+					log_warning("EXPORT", $"Export failed, unwritable path.")
 						.setOnClick(function(p) /*=>*/ {return shellOpenExplorer(p)}, "Open in explorer", THEME.explorer, filename_dir(p));
 				return;
 			}
@@ -1044,6 +1033,11 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 				ffmpeg = libCheck("FFmpeg");
 				if(ffmpeg == -1) return;
 				break;
+				
+			case ".webp" : 
+				webp = libCheck( "webp", "webpmux" );
+				if(webp == -1) return;
+				
 		}
 		
 		if(_resetRegion) {

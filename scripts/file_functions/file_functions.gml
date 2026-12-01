@@ -107,7 +107,7 @@ function __file_selector(_mode = "save", _dir = PREFERENCES.dialog_path, _fname 
 	if(OS == os_linux) rep = FS_PATH;
 	
 	print("###file_start###");
-	var _out = shell_execute(rep, shellCommandBuilder(_arg));
+	var _out = shell_execute(rep, shellCommandBuilder(_arg), noone, true, false);
 	var _res = undefined;
 	
 	var _lines = string_split(_out, "\n");

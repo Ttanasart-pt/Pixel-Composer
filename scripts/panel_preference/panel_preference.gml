@@ -2384,22 +2384,24 @@ function Panel_Preference() : PanelContent() constructor {
     				widget_y = yy + wdh + ui(4);
     				widget_h = th;
     				
+    				var _ldir   = filepath_resolve(PREFERENCES[$ _pref.key]);
+    				if(!string_ends_with(_ldir, "/")) _ldir += "/";
+    				
     				var _dirVal = PREFERENCES[$ _pref.keyDir];
-    				draw_set_text(f_p4, fa_left, fa_center, COLORS._main_text_sub);
+    				
+    				draw_set_text(f_p3, fa_left, fa_center, COLORS._main_text_sub);
     				if(_dirVal == "") {
     					draw_set_color(COLORS._main_value_negative);
     					draw_text_add(widget_x + ui(8), widget_y + widget_h / 2, "File not found.");
     					
     				} else {
-    					if(!file_exists_empty(_dirVal))
-    						draw_set_color(COLORS._main_value_negative);
-    					var _dirRel = string_replace(_dirVal, PREFERENCES[$ _pref.key], ".")
+    					draw_set_color(file_exists_empty(_dirVal)? COLORS._main_value_positive : COLORS._main_value_negative);
+    					var _dirRel = string_replace(string_replace_all(_dirVal, "\\", "/"), _ldir, "./");
     					draw_text_add(widget_x + ui(8), widget_y + widget_h / 2, _dirRel);
     				}
     				
     				wdh += ui(4) + th;
     			}
-    			
     			
     			//// section
     			if(currSec) currSec.y1 = max(currSec.y1, yy + wdh + pady + ui(6));
