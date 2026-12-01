@@ -43,6 +43,7 @@ function Node_Polar(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 	////- Node
 	
 	attribute_surface_depth();
+	attribute_oversample();
 	attribute_interpolation(false, true);
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
@@ -71,16 +72,16 @@ function Node_Polar(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 		
 		surface_set_shader(_outSurf, sh_polar);
 			shader_set_interpolation( _surf );
-			shader_set_2("dimension", surface_get_dimension(_surf));
-			shader_set_2("tile",      _tile );
-			shader_set_2("center",    _cent );
+			shader_set_2( "dimension", surface_get_dimension(_surf));
+			shader_set_2( "tile",      _tile );
+			shader_set_2( "center",    _cent );
 			
-			shader_set_i("invert",    _invt );
-			shader_set_i("swap",      _swap );
-			shader_set_f_map("angle", _angl, _data[17], inputs[16]);
-			shader_set_f_map("blend", _blnd, _data[11], inputs[ 6]);
-			shader_set_i("distMode",  _radd );
-			shader_set_2("range",     _rang );
+			shader_set_i( "invert",    _invt );
+			shader_set_i( "swap",      _swap );
+			shader_set_m( "angle",     _angl, _data[17], inputs[16]);
+			shader_set_m( "blend",     _blnd, _data[11], inputs[ 6]);
+			shader_set_i( "distMode",  _radd );
+			shader_set_2( "range",     _rang );
 			
 			shader_set_f_map("twist", _twst, _data[15], inputs[14]);
 			

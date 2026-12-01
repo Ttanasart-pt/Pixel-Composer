@@ -1,5 +1,4 @@
 #pragma use(sampler_ext)
-
 #region -- sampler_ext -- [1788846724.3057852]
 	uniform int  interpolation;
 	uniform vec2 sampleDimension;
@@ -399,7 +398,7 @@ void main() {
 	gl_FragColor = vec4(0.);
 	
 	if(invert == 0) {
-		float dist = distance(v_vTexcoord, cen) / (sqrt(2.) * .5);
+		float dist = distance(v_vTexcoord, cen);
 		     if(distMode == 1) dist = sqrt(dist);
 		else if(distMode == 2) dist = log(dist);
 		
@@ -412,10 +411,10 @@ void main() {
 		angle -= ang;
 		angle += tws * dist;
 		angle /= PI * 2.;
-		coord = fract(vec2(dist, angle) * _tile);
+		coord = vec2(dist, angle) * _tile;
 		
 	} else if(invert == 1) {
-		float dist = v_vTexcoord.x * 0.5;
+		float dist = v_vTexcoord.x;
 		if(distMode == 1)      dist = sqrt(dist);
 		else if(distMode == 2) dist = log(dist);
 		
@@ -426,10 +425,10 @@ void main() {
 		
 		angle -= ang;
 		angle += tws * dist;
-		coord = fract(cen + vec2(cos(angle), sin(angle)) * dist * _tile);
+		coord = cen + vec2(cos(angle), sin(angle)) * dist * _tile;
 	}
 	
 	if(swap == 1) coord.xy = coord.yx;
 	
-	gl_FragColor = texture2Dintp( gm_BaseTexture, mix(v_vTexcoord, coord, bld) ) * v_vColour;
+	gl_FragColor = sampleTexture( gm_BaseTexture, mix(v_vTexcoord, coord, bld) ) * v_vColour;
 }
