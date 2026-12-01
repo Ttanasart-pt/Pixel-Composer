@@ -275,47 +275,24 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 	// initial lib check
 	switch(OS) {
 		case os_windows : 
-			converter = directory_search_file(filepath_resolve(PREFERENCES.imagemagick_path), "convert.exe", 2);
-			magick    = directory_search_file(filepath_resolve(PREFERENCES.imagemagick_path), "magick.exe",  2);
-			webp      = directory_search_file(filepath_resolve(PREFERENCES.webp_path),        "webpmux.exe", 2);
-			gifski    = directory_search_file(filepath_resolve(PREFERENCES.gifski_path),      "gifski.exe",  2);
-			
-			var _w = function(s,p) /*=>*/ {return $"No {s} detected at {p}, please make sure the installation is complete and {s} path is set correctly in the preference."};
-			
-			if(!file_exists_empty(converter)) noti_warning(_w("ImageMagick", magick), noone, self);
-			if(!file_exists_empty(webp))      noti_warning(_w("webp",        webp),   noone, self);
-			if(!file_exists_empty(gifski))    noti_warning(_w("gifski",      gifski), noone, self);
+			converter = libCheck( "imagemagick", "convert" );
+			magick    = libCheck( "imagemagick", "magick"  );
+			webp      = libCheck( "webp",        "webpmux" );
+			gifski    = libCheck( "gifski",      "gifski"  );
 			break;
 		
 		case os_linux : 
-			converter = directory_search_file(string_lower(filepath_resolve(PREFERENCES.imagemagick_path)), "imagemagick.appimage", 2);
-			magick    = directory_search_file(string_lower(filepath_resolve(PREFERENCES.imagemagick_path)), "imagemagick.appimage", 2);
-			webp      = directory_search_file(string_lower(filepath_resolve(PREFERENCES.webp_path)),        "webpmux",              2);
-			gifski    = directory_search_file(string_lower(filepath_resolve(PREFERENCES.gifski_path)),      "gifski",               2);
-			
-			var _w = function(s,p) /*=>*/ {return $"No {s} detected at {p}, please make sure the installation is complete and {s} path is set correctly in the preference."};
-			
-			if(!file_exists_empty(converter)) noti_warning(_w("ImageMagick", magick), noone, self);
-			if(!file_exists_empty(webp))      noti_warning(_w("webp",        webp),   noone, self);
-			if(!file_exists_empty(gifski))    noti_warning(_w("gifski",      gifski), noone, self);
-			
-			shell_execute("", $"chmod +x {converter}");
-			shell_execute("", $"chmod +x {magick}");
-			shell_execute("", $"chmod +x {webp}");
-			shell_execute("", $"chmod +x {gifski}");
+			converter = libCheck( "imagemagick", "imagemagick.appimage" );
+			magick    = libCheck( "imagemagick", "imagemagick.appimage" );
+			webp      = libCheck( "webp",        "webpmux"              );
+			gifski    = libCheck( "gifski",      "gifski"               );
 			break;
 		
 		case os_macosx : 
-			converter = "/opt/homebrew/bin/convert";
-			magick    = "/opt/homebrew/bin/magick";
-			webp      = "/opt/homebrew/bin/webpmux";
-			gifski    = "/opt/homebrew/bin/gifski";
-			
-			var _w = function(str,cmd) /*=>*/ {return $"No {str} installed, please install {str} with homebrew 'brew install {cmd}'."};
-			
-			if(!file_exists_empty(converter)) noti_warning(_w("ImageMagick", "imagemagick"), noone, self);
-			if(!file_exists_empty(webp))      noti_warning(_w("webp",        "webp"),        noone, self);
-			if(!file_exists_empty(gifski))    noti_warning(_w("gifski",      "gifski"),      noone, self);
+			converter = libCheck( "imagemagick", "convert" );
+			magick    = libCheck( "imagemagick", "magick"  );
+			webp      = libCheck( "webp",        "webpmux" );
+			gifski    = libCheck( "gifski",      "gifski"  );
 			break;
 	}
 		

@@ -11,15 +11,20 @@ globalvar PREFERENCE_FUNCTION_INIT; PREFERENCE_FUNCTION_INIT = false;
 		registerLFunction("Preference", name, "", 0, function(k) /*=>*/ {return prefOpenKey(k)}, key);
 	}
 	
-	function Setting_Item_Pref_Lib(_lib) : Setting_Item_Pref("", "", undefined, noone) constructor {
+	function Setting_Item_Pref_Lib(_lib, _libExe = undefined) : Setting_Item_Pref("", "", undefined, noone) constructor {
 		lib        = _lib;
+		libExe     = _libExe;
 		name       = __txt($"pref_directory_{lib}", $"{lib} path");
 		key        = $"{string_lower(lib)}_path";
 		keyDir     = $"{key}_direct";
 		hasDirect  = has(PREFERENCES, keyDir);
+		libLabel   = undefined;
 		
-		editWidget = textBox_Text(function(txt) /*=>*/ {return prefSet(key, txt)})
-			.setSideButton(button(function() /*=>*/ { PREFERENCES[$ key] = get_open_directory_compat(PREFERENCES[$ key]); PREF_SAVE(); }, 
+		editWidget = textBox_Text(function(txt) /*=>*/ { 
+			PREFERENCES[$ key] = txt; 
+			libCheck(key);
+			PREF_SAVE(); 
+		}).setSideButton(button(function() /*=>*/ { PREFERENCES[$ key] = get_open_directory_compat(PREFERENCES[$ key]); PREF_SAVE(); }, 
 				THEME.button_path_icon))
 			.setFont(f_p2)
 			.setEmpty();
@@ -45,7 +50,8 @@ function Panel_Preference() : PanelContent() constructor {
 	
 	hotkey_cont_h = ui(240);
 	hotkey_height = panel_height - hotkey_cont_h - ui(32);
-	libHeader();
+	
+	libLabel   = undefined;
     
     function prefSet(_key, _val, _restart = false) {
     	struct_set(PREFERENCES, _key, _val);
@@ -415,10 +421,10 @@ function Panel_Preference() : PanelContent() constructor {
     	
     	ds_list_add(pref_global, __txt("Libraries"));
     	
-    		ds_list_add(pref_global, new Setting_Item_Pref_Lib( "ImageMagick" ));
-    		ds_list_add(pref_global, new Setting_Item_Pref_Lib( "Webp"        ));
-    		ds_list_add(pref_global, new Setting_Item_Pref_Lib( "Gifski"      ));
-    		ds_list_add(pref_global, new Setting_Item_Pref_Lib( "FFmpeg"      ));
+    		ds_list_add(pref_global, new Setting_Item_Pref_Lib( "ImageMagick", "magick"  ));
+    		ds_list_add(pref_global, new Setting_Item_Pref_Lib( "Webp",        "webpmux" ));
+    		ds_list_add(pref_global, new Setting_Item_Pref_Lib( "Gifski" ));
+    		ds_list_add(pref_global, new Setting_Item_Pref_Lib( "FFmpeg" ));
     		
     	}
 	    	
@@ -2370,8 +2376,10 @@ function Panel_Preference() : PanelContent() constructor {
     				var lby = widget_y;
     				var lbt = __txt("Verify Directory")
     				
-    				if(buttonInstant_Pad(THEME.button_def, lbx, lby, lbs, lbs, _m, _hover, _focus, lbt, THEME.libraries_refresh) == 2)
-    					libCheck(_pref.lib);
+    				if(buttonInstant_Pad(THEME.button_hide_fill, lbx, lby, lbs, lbs, _m, _hover, _focus, lbt, THEME.libraries_refresh) == 2) {
+    					libCheck(_pref.lib, _pref.libExe);
+    					PREF_SAVE();
+    				}
     				
     				widget_y = yy + wdh + ui(4);
     				widget_h = th;
@@ -2385,7 +2393,8 @@ function Panel_Preference() : PanelContent() constructor {
     				} else {
     					if(!file_exists_empty(_dirVal))
     						draw_set_color(COLORS._main_value_negative);
-    					draw_text_add(widget_x + ui(8), widget_y + widget_h / 2, _dirVal);
+    					var _dirRel = string_replace(_dirVal, PREFERENCES[$ _pref.key], ".")
+    					draw_text_add(widget_x + ui(8), widget_y + widget_h / 2, _dirRel);
     				}
     				
     				wdh += ui(4) + th;

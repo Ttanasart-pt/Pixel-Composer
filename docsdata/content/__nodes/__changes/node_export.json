@@ -11,6 +11,11 @@
         "date": "2026-12-01T01:48:11.381Z",
         "node": "",
         "commit": "Library search result now stored between session."
+      },
+      {
+        "date": "2026-12-01T02:47:28.012Z",
+        "node": "",
+        "commit": "Add library checker/install instruction for ImageMagick, WebP and GfiSki."
       }
     ]
   },

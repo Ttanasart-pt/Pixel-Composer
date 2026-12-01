@@ -259,14 +259,23 @@
 		
 		#region PATHS
 		
-			PREFERENCES.temp_path			= "%DIR%/temp/";
-			PREFERENCES.imagemagick_path	= "%APP%/ImageMagick/";
-			PREFERENCES.webp_path			= "%APP%/webp/";
-			PREFERENCES.gifski_path			= "%APP%/gifski/";
+			PREFERENCES.temp_path               = "%DIR%/temp/";
 			
-			PREFERENCES.ffmpeg_path			= "%APP%/ffmpeg/";              
-			PREFERENCES.ffmpeg_path_        = "";
-			PREFERENCES.ffmpeg_path_direct  = "";
+			PREFERENCES.imagemagick_path        = "%APP%/ImageMagick/";
+			PREFERENCES.imagemagick_path_       = "";
+			PREFERENCES.imagemagick_path_direct = "";
+			
+			PREFERENCES.webp_path               = "%APP%/webp/";
+			PREFERENCES.webp_path_              = "";
+			PREFERENCES.webp_path_direct        = "";
+			
+			PREFERENCES.gifski_path             = "%APP%/gifski/";
+			PREFERENCES.gifski_path_            = "";
+			PREFERENCES.gifski_path_direct      = "";
+			
+			PREFERENCES.ffmpeg_path			    = "%APP%/ffmpeg/";              
+			PREFERENCES.ffmpeg_path_            = "";
+			PREFERENCES.ffmpeg_path_direct      = "";
 				// D:/Project/MakhamDev/LTS-PixelComposer/PixelComposer/datafiles/ffmpeg/win/ffmpeg.exe
 			
 			PREFERENCES.file_explorer             = "";
@@ -769,14 +778,65 @@
 #endregion
 
 #region library
+	
+	globalvar LIB_DATA; LIB_DATA = {
+		"FFmpeg": {
+			extension : ".mp4", 
+            "Windows" : { link   : "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-full.7z",
+				          tfile  : "./bin/ffmpeg.exe", },
+				
+            "Linux"   : { link   : "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz",
+				          tfile  : "./bin/ffmpeg", },
+			
+            "MacOS"   : { link   : "brew install ffmpeg",
+             	          tfile  : "", }
+		}, 
+		
+		"imagemagick" : {
+			extension : "", 	
+			"Windows" : { link   : "https://imagemagick.org/download/",
+				          tfile  : "", },
+				
+            "Linux"   : { link   : "https://imagemagick.org/download/",
+				          tfile  : "", },
+			
+            "MacOS"  : { link   : "brew install magick",
+             	          tfile  : "", }
+		},
+		
+		"webp" : {
+			extension : ".webp",	
+			"Windows" : { link   : "https://storage.googleapis.com/downloads.webmproject.org/releases/webp/libwebp-1.6.0-windows-x64.zip",
+				          tfile  : "webpmux.exe", },
+				
+            "Linux"   : { link   : "https://storage.googleapis.com/downloads.webmproject.org/releases/webp/libwebp-1.6.0-linux-x86-64.tar.gz",
+				          tfile  : "webpmux", },
+			
+            "MacOS"  : { link   : "brew install webpmux",
+             	          tfile  : "",  }
+		},
+		
+		"gifski" : {
+			extension : ".gif",	
+			"Windows" : { link   : "https://github.com/ImageOptim/gifski/releases/download/1.34.0/gifski-1.34.0.tar.xz",
+				          tfile  : "gifski.exe", },
+				
+            "Linux"   : { link   : "https://github.com/ImageOptim/gifski/releases/download/1.34.0/gifski-1.34.0.tar.xz",
+				          tfile  : "gifski", },
+			
+            "MacOS"  : { link   : "brew install gifski",
+             	          tfile  : "",  }
+		},
+		
+	};
+	
 	function libHeader(lib = "FFmpeg") {
-		libName = lib;
-		libPath = "";
+		libName  = lib;
 		libLabel = new Inspector_Custom_Renderer(function(_x, _y, _w, _m, _hover, _focus) {
 			var hh = ui(32);
 			
-			var cc  = libPath == ""? COLORS._main_value_negative : COLORS._main_accent;
-			var txt = libPath == ""? $"Missing {libName} library." : $"Found {libName} library in subfolder.";
+			var cc  = COLORS._main_value_negative;
+			var txt = $"Missing {libName} library.";
 			
 			draw_sprite_stretched_ext(THEME.box_r2, 0, _x, _y, _w, hh, cc, .1);
 			draw_sprite_stretched_ext(THEME.box_r2, 1, _x, _y, _w, hh, cc,  1);
@@ -789,103 +849,78 @@
 			var bx = _x + _w - ui(4) - bw;
 			var by = _y + ui(4);
 			
-			if(libPath == "") {
-				if(buttonInstant(THEME.button_def, bx, by, bw, bh, _m, _hover, _focus, "", noone, 0, 0, 1, 1, cc) == 2)
-					libCheck(libName);
-				
-				draw_set_text(f_p2, fa_center, fa_center, COLORS._main_text);
-				draw_text_add(bx + bw / 2, by + bh / 2, "More info...");
-				
-			} else {
-				var tt = $"Set FFmpeg path to {libPath}.";
-				if(buttonInstant(THEME.button_def, bx, by, bw, bh, _m, _hover, _focus, tt, noone, 0, 0, 1, 1, cc) == 2) {
-					switch(libName) {
-						case "FFmpeg" : PREFERENCES.ffmpeg_path = libPath; break;
-					}
-					
-					libCheck(libName);
-				}
-				
-				draw_set_text(f_p2, fa_center, fa_center, COLORS._main_text);
-				draw_text_add(bx + bw / 2, by + bh / 2, "Fix path");
-				
-			}
+			if(buttonInstant(THEME.button_def, bx, by, bw, bh, _m, _hover, _focus, "", noone, 0, 0, 1, 1, cc) == 2)
+				libCheck(libName);
+			
+			draw_set_text(f_p2, fa_center, fa_center, COLORS._main_text);
+			draw_text_add(bx + bw / 2, by + bh / 2, "More info...");
 			
 			return hh;
 		}).setVisible(false);
 	
 	}
 	
-	function libCheck(_lib = "FFmpeg") {
-		var _ldir  = "";
+	function libCheck(_lib = "FFmpeg", _exe = undefined) {
+		if(libLabel) {
+			libName = _lib;
+			libLabel.setVisible(false);
+		}
+		
+		var _libLow   = string_lower(_lib);
+		var _libNam   = _exe ?? _libLow;
+		var _key      = $"{_libLow}_path";
+		var _key_prev = $"{_key}_";
+		var _key_dirr = $"{_key}_direct";
+		
+		if(PREFERENCES[$ _key_prev] != PREFERENCES[$ _key])    // changed path, reset direct position
+			PREFERENCES[$ _key_dirr] = "";
+		else if(file_exists_empty(PREFERENCES[$ _key_dirr]))   // same path, direct position exists
+			return PREFERENCES[$ _key_dirr];
+		
+		var _ldir  = filepath_resolve(PREFERENCES[$ _key]);
 		var _lpath = "";
-		var _fnam;
+		var _fnam  = $"{_libNam}.exe";
 		
-		libLabel.setVisible(false);
-		
-		if(_lib == "FFmpeg") {
-			if(PREFERENCES.ffmpeg_path_ != PREFERENCES.ffmpeg_path)
-				PREFERENCES.ffmpeg_path_direct = "";
-			else if(file_exists_empty(PREFERENCES.ffmpeg_path_direct))
-				return PREFERENCES.ffmpeg_path_direct;
-			
-			switch(OS) {
-				case os_windows : 
-				case os_linux   : 
-					_ldir = filepath_resolve(PREFERENCES.ffmpeg_path);
-					_fnam = "ffmpeg.exe";
-					
-					if(OS == os_linux) {
-						_ldir = string_lower(_ldir);
-						_fnam = "ffmpeg";
-					}
-					
-					if(file_exists(_ldir) && filename_name(_ldir) == _fnam)
-						_lpath = _ldir; 
-					
-					else if(directory_exists(_ldir)) {
-						if(!string_ends_with(_ldir, "/")) _ldir += "/";
-						_lpath = directory_search_file(_ldir, _fnam, 2); 
-					}
-					break;
-					
-				case os_macosx  : _lpath = "/opt/homebrew/bin/ffmpeg"; break;
-			}
-			
-			if(PREFERENCES.ffmpeg_path_ != PREFERENCES.ffmpeg_path) {
-				if(file_exists_empty(_lpath)) {
-					PREFERENCES.ffmpeg_path_direct = _lpath;
-					PREFERENCES.ffmpeg_path_ = PREFERENCES.ffmpeg_path;
-				}
-			}
+		if(OS == os_linux) {
+			_ldir = string_lower(_ldir);
+			_fnam = _libNam;
 		}
 		
-		if(file_exists_empty(_lpath))
-			return _lpath;
-		
-		libLabel.setVisible(true);
-		
-		var _link  = "";
-		var _tfile = "";
-		var _ext   = "";
-		
-		if(_lib == "FFmpeg") {
-			_ext = ".mp4";
-			
-			switch(OS) {
-				case os_windows : 
-					_link  = "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-full.7z"; 
-					_tfile = "./bin/ffmpeg.exe";
-					break;
-					
-				case os_linux   : 
-					_link  = "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz"; 
-					_tfile = "./bin/ffmpeg";
-					break;
+		switch(OS) {
+			case os_windows : 
+			case os_linux   : 
+				if(file_exists(_ldir) && filename_name(_ldir) == _fnam)
+					_lpath = _ldir; 
 				
-				case os_macosx  : _link = "brew install ffmpeg"; break;
-			}
+				else if(directory_exists(_ldir)) {
+					if(!string_ends_with(_ldir, "/")) _ldir += "/";
+					_lpath = directory_search_file(_ldir, _fnam, 2); 
+				}
+				break;
+				
+			case os_macosx  : _lpath = $"/opt/homebrew/bin/{_exe ?? _libLow}"; break;
 		}
+		
+		if(file_exists_empty(_lpath)) {
+			var upd = PREFERENCES[$ _key_prev] != PREFERENCES[$ _key] || PREFERENCES[$ _key_dirr] != _lpath;
+			PREFERENCES[$ _key_prev] = PREFERENCES[$ _key];
+			PREFERENCES[$ _key_dirr] = _lpath;
+			if(upd) PREF_SAVE();
+			
+			if(OS == os_linux) shell_execute("", $"chmod +x {_lpath}");
+			
+			return _lpath;
+		}
+		
+		if(libLabel) libLabel.setVisible(true);
+		
+		if(!has(LIB_DATA, _lib)) return -1;
+		
+		var _libdata = LIB_DATA[$ _lib];
+		var _ext     = _libdata.extension;
+			
+		var _link  = _libdata[$ os_type_sting(OS)].link;
+		var _tfile = _libdata[$ os_type_sting(OS)].tfile;
 		
 		var dia = dialogCall(o_dialog_export_library_missing);
 		if(dia) dia.setData(self, _lib, _link, _ldir, _ext, _tfile);
