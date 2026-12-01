@@ -428,6 +428,8 @@ function Panel_Preference() : PanelContent() constructor {
     				.setSideButton(button(function() /*=>*/ { PREFERENCES.ffmpeg_path = get_open_directory_compat(PREFERENCES.ffmpeg_path); PREF_SAVE(); }, THEME.button_path_icon))
     				.setFont(f_p2).setEmpty(),
     		));
+    		
+    		// PREFERENCES.ffmpeg_path_direct
     	}
 	    	
     	ds_list_add(pref_global, __txt("Cleanups"));

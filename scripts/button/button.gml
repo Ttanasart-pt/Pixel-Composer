@@ -34,8 +34,8 @@ function buttonClass(_onClick, _icon = noone) : widget() constructor {
 	onWUp   = undefined;
 	onWDown = undefined;
 	
-	static setContext = function(_s)          /*=>*/ { onClick = method(_s, onClick); return self; }
-	static setWheel   = function(_u, _d = _u) /*=>*/ { onWUp = _u; onWDown = _d;      return self; }
+	static setContext       = function(_s)        /*=>*/ { onClick = method(_s, onClick); return self; }
+	static setWheel         = function(_u, _d=_u) /*=>*/ { onWUp = _u; onWDown = _d;      return self; }
 	
 	static setActivatePress = function(  ) /*=>*/ { activate_on_press = true; return self; }
 	static setBaseSprite    = function(_b) /*=>*/ { base_spr          = _b;   return self; }

@@ -263,8 +263,10 @@
 			PREFERENCES.ImageMagick_path	= "%APP%/ImageMagick/";
 			PREFERENCES.webp_path			= "%APP%/webp/";
 			PREFERENCES.gifski_path			= "%APP%/gifski/";
-			PREFERENCES.ffmpeg_path			= "%APP%/ffmpeg/";
+			PREFERENCES.ffmpeg_path			= "%APP%/ffmpeg/";              PREFERENCES._ffmpeg_path = "";
 				// D:/Project/MakhamDev/LTS-PixelComposer/PixelComposer/datafiles/ffmpeg/win/ffmpeg.exe
+			
+			PREFERENCES.ffmpeg_path_direct  = "";
 			
 			PREFERENCES.file_explorer             = "";
 			PREFERENCES.dialog_path               = "";
@@ -766,10 +768,59 @@
 #endregion
 
 #region library
+	function libHeader(lib = "FFmpeg") {
+		libName = lib;
+		libPath = "";
+		libLabel = new Inspector_Custom_Renderer(function(_x, _y, _w, _m, _hover, _focus) {
+			var hh = ui(32);
+			
+			var cc  = libPath == ""? COLORS._main_value_negative : COLORS._main_accent;
+			var txt = libPath == ""? $"Missing {libName} library." : $"Found {libName} library in subfolder.";
+			
+			draw_sprite_stretched_ext(THEME.box_r2, 0, _x, _y, _w, hh, cc, .1);
+			draw_sprite_stretched_ext(THEME.box_r2, 1, _x, _y, _w, hh, cc,  1);
+			
+			draw_set_text(f_p2, fa_left, fa_center, cc);
+			draw_text_add(_x + ui(8), _y + hh / 2, __txt(txt));
+			
+			var bw = max(ui(48), _w / 3);
+			var bh = hh - ui(8);
+			var bx = _x + _w - ui(4) - bw;
+			var by = _y + ui(4);
+			
+			if(libPath == "") {
+				if(buttonInstant(THEME.button_def, bx, by, bw, bh, _m, _hover, _focus, "", noone, 0, 0, 1, 1, cc) == 2)
+					libCheck(libName);
+				
+				draw_set_text(f_p2, fa_center, fa_center, COLORS._main_text);
+				draw_text_add(bx + bw / 2, by + bh / 2, "More info...");
+				
+			} else {
+				var tt = $"Set FFmpeg path to {libPath}.";
+				if(buttonInstant(THEME.button_def, bx, by, bw, bh, _m, _hover, _focus, tt, noone, 0, 0, 1, 1, cc) == 2) {
+					switch(libName) {
+						case "FFmpeg" : PREFERENCES.ffmpeg_path = libPath; break;
+					}
+					
+					libCheck(libName);
+				}
+				
+				draw_set_text(f_p2, fa_center, fa_center, COLORS._main_text);
+				draw_text_add(bx + bw / 2, by + bh / 2, "Fix path");
+				
+			}
+			
+			return hh;
+		}).setVisible(false);
+	
+	}
+	
 	function libCheck(_lib = "FFmpeg") {
 		var _ldir  = "";
 		var _lpath = "";
 		var _fnam;
+		
+		libLabel.setVisible(false);
 		
 		if(_lib == "FFmpeg") {
 			switch(OS) {
@@ -783,21 +834,23 @@
 						_fnam = "ffmpeg";
 					}
 					
-					
 					if(file_exists(_ldir) && filename_name(_ldir) == _fnam)
 						_lpath = _ldir; 
-						
-					else if(directory_exists(_ldir))
+					
+					else if(directory_exists(_ldir)) {
+						if(!string_ends_with(_ldir, "/")) _ldir += "/";
 						_lpath = directory_search_file(_ldir, _fnam, 2); 
-						
+					}
 					break;
 					
 				case os_macosx  : _lpath = "/opt/homebrew/bin/ffmpeg"; break;
 			}
 		}
 		
-		if(file_exists_empty(_lpath)) 
-			return [_ldir, _lpath];
+		if(file_exists_empty(_lpath))
+			return _lpath;
+		
+		libLabel.setVisible(true);
 		
 		var _link  = "";
 		var _tfile = "";

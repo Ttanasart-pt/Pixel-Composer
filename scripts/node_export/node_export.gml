@@ -227,47 +227,9 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 	inputs[8].attributes.unit = VALUE_UNIT.reference;
 	inputs[8].getEditWidget().setSideButton(framerateUnitToggle);
 	
-	mp4libSub   = "";
-	mp4libLabel = new Inspector_Custom_Renderer(function(_x, _y, _w, _m, _hover, _focus) {
-		var hh = ui(32);
-		
-		var cc  = mp4libSub == ""? COLORS._main_value_negative : COLORS._main_accent;
-		var txt = mp4libSub == ""? "Missing FFmpeg library." : "Found FFmpeg library in subfolder.";
-		
-		draw_sprite_stretched_ext(THEME.box_r2, 0, _x, _y, _w, hh, cc, .1);
-		draw_sprite_stretched_ext(THEME.box_r2, 1, _x, _y, _w, hh, cc,  1);
-		
-		draw_set_text(f_p2, fa_left, fa_center, cc);
-		draw_text_add(_x + ui(8), _y + hh / 2, __txt(txt));
-		
-		var bw = max(ui(48), _w / 3);
-		var bh = hh - ui(8);
-		var bx = _x + _w - ui(4) - bw;
-		var by = _y + ui(4);
-		
-		if(mp4libSub == "") {
-			if(buttonInstant(THEME.button_def, bx, by, bw, bh, _m, _hover, _focus, "", noone, 0, 0, 1, 1, cc) == 2)
-				checkLibFFmpeg();
-			
-			draw_set_text(f_p2, fa_center, fa_center, COLORS._main_text);
-			draw_text_add(bx + bw / 2, by + bh / 2, "More info...");
-			
-		} else {
-			var tt = $"Set FFmpeg path to {mp4libSub}."
-			if(buttonInstant(THEME.button_def, bx, by, bw, bh, _m, _hover, _focus, tt, noone, 0, 0, 1, 1, cc) == 2) {
-				PREFERENCES.ffmpeg_path = mp4libSub;
-				checkLibFFmpeg();
-			}
-			
-			draw_set_text(f_p2, fa_center, fa_center, COLORS._main_text);
-			draw_text_add(bx + bw / 2, by + bh / 2, "Fix path");
-			
-		}
-		
-		return hh;
-	}).setVisible(false);
+	libHeader("FFmpeg");
 	
-	input_display_list = [ mp4libLabel, 
+	input_display_list = [ libLabel, 
 		[ "Export",       false     ],  0,  1, 20,  2, export_template, 16, 22, 
 		[ "Format",       false     ],  3,  9, 17, 18,  6,  7, 10, 13, 23, 
 		[ "Post-Process", false     ], 19, export_scale_label, 
@@ -927,31 +889,6 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 		CLI_EXPORT_AMOUNT++;
 	}
 	
-	////- Libraries
-	
-	static checkLibFFmpeg = function() {
-		mp4libLabel.setVisible(false);
-		ffmpeg = -1;
-		
-		var _ffmpeg = libCheck("FFmpeg");
-		if(_ffmpeg == -1) {
-			mp4libSub = "";
-			if(!MAC) mp4libLabel.setVisible(true);
-			return;
-			
-		} else {
-			var ldir = _ffmpeg[0];
-			ffmpeg   = _ffmpeg[1];
-			
-			if(!MAC) {
-				if(ffmpeg != ldir && filename_dir(ffmpeg) != ldir) {
-					mp4libSub = ffmpeg;
-					mp4libLabel.setVisible(true);
-				} 
-			}
-		}
-	}
-	
 	////- Export
 	
 	static exportFrame = function(log = true) {
@@ -1127,7 +1064,7 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 			case ".mp4"  : 
 			case ".webm" : 
 			case ".apng" : 
-				checkLibFFmpeg();
+				ffmpeg = libCheck("FFmpeg");
 				if(ffmpeg == -1) return;
 				break;
 		}

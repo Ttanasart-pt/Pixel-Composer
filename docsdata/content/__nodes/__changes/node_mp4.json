@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.102",
+    "changes": [
+      {
+        "date": "2026-12-01T00:30:04.645Z",
+        "node": "",
+        "commit": "Fix library search for parent folder."
+      }
+    ]
+  },
+  {
     "version": "1.22.4.101",
     "changes": [
       {

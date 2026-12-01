@@ -3743,7 +3743,6 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 			var _supp  = array_safe_get_fast(global.SURFACE_FORMAT_SUPP, _depth, true);
 			if(!_supp) attributes.color_depth = PREFERENCES.node_default_depth;
 		}
-		
 	}
 	
 	static doDeserialize   = function(m) /*=>*/ {}

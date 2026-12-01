@@ -712,10 +712,10 @@ function Panel_Animation() : PanelContent() constructor {
 	        
     	#region Line
             BLEND_ADD
-    		draw_set_color_alpha(COLORS.panel_animation_frame_divider, .5);
+    		draw_set_color_alpha(COLORS.panel_animation_frame_divider, .3);
             
             var _stW = 1 * timeline_scale;
-            if(_stW > 4) {
+            if(_stW > 5) {
 	            var _st = ceil(-timeline_shift / _stW);
 	            var _fr = _st + ceil(bar_w / _stW);
 	            
@@ -734,7 +734,7 @@ function Panel_Animation() : PanelContent() constructor {
             for(var i = _st; i <= _fr; i++) {
                 var bar_frame  = i * timeline_separate;
                 var bar_line_x = bar_frame * timeline_scale + timeline_shift;
-                var ln_a = (bar_frame < 0 || bar_frame > GLOBAL_TOTAL_FRAMES)? .5 : 1;
+                var ln_a = (bar_frame < 0 || bar_frame > GLOBAL_TOTAL_FRAMES)? .3 : .6;
                 
                 draw_set_alpha(ln_a);
                 draw_set_color(COLORS.panel_animation_frame_divider);
@@ -912,15 +912,21 @@ function Panel_Animation() : PanelContent() constructor {
     		if(fram == GLOBAL_CURRENT_FRAME) 
     			    draw_sprite_stretched_ext(THEME.box_r2, ii, _x0, _y0, _ww, _hh, COLORS._main_accent, 1);
     		if(hov) draw_sprite_stretched_add(THEME.box_r2, ii, _x0, _y0, _ww, _hh, c_white, ta * .3);
-    		else    draw_sprite_stretched_add(THEME.box_r2,  1, _x0, _y0, _ww, _hh, c_white, .2);
+    		
+    		BLEND_ADD
+    		draw_set_color_alpha(COLORS.panel_animation_frame_divider, 1);
+			draw_line(_x0-pdw*2, 0, _x0-pdw*2, bar_h);
     		
     		draw_set_text(f_p4, fa_right, fa_bottom, COLORS._main_text_sub, ta);
     		draw_text(_x1 - ui(3), _y1 - ui(2), fram + 1);
     		draw_set_alpha(1);
+    		BLEND_NORMAL
     		
     		kx += size;
     		fram++;
     	}
+    	
+    	draw_set_alpha(1);
     	
         BLEND_MULTIPLY
         draw_sprite_stretched(THEME.ui_panel, 0, 0, 0, timeline_w, timeline_h);
