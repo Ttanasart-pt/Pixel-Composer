@@ -11,6 +11,11 @@
         "date": "2026-12-01T04:27:31.596Z",
         "node": "Export",
         "commit": "**Export**: Fix node still trying to export even with no surface connected."
+      },
+      {
+        "date": "2026-12-01T05:59:05.736Z",
+        "node": "Trigger",
+        "commit": "**Trigger**: Add UI mode for connecting directly to node event."
       }
     ]
   },

@@ -443,12 +443,12 @@ function Project() constructor {
 		globalNode.step();
 		
 		try {
-			array_foreach(allNodes, function(n) /*=>*/ { 
-				if(!n.active) return; 
-				
-				n.triggerCheck(); 
+			array_foreach(allNodes, function(n,_) /*=>*/ { 
+				if(!n.active) return false; 
 				if(n.step != undefined) n.step();
+				return false;
 			});
+				
 		} catch(e) {
 			noti_warning("Node Step error: " + exception_print(e));
 		}

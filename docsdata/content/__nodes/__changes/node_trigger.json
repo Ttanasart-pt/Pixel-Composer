@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.102",
+    "changes": [
+      {
+        "date": "2026-12-01T05:59:05.737Z",
+        "node": "",
+        "commit": "**Trigger**: Add UI mode for connecting directly to node event."
+      }
+    ]
+  },
+  {
     "version": "1.22.1.209",
     "changes": [
       {

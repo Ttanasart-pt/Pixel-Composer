@@ -478,7 +478,7 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 		PANEL_MENU.setNotiIcon(_spr);
 	}
 	
-	static getSurface = function() { return inputs[0].value_from == noone? PROJECT.getOutputSurface() : getInputData(0); }
+	static getSurface = function() { return getInputData(0); }
 	
 	static renderWebp = function(temp_path, target_path) {
 		var _path  = file_find_first(temp_path + "*.png", 0);

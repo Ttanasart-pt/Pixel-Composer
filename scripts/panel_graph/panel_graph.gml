@@ -2345,7 +2345,7 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
                 var _yy = __gr_y + _n.y * __gr_s;
                 
                 var _ww = _n.w * __gr_s;
-                var _hh = _n.h * __gr_s;
+                var _hh = (_n.h + _n.showMeta() * 16) * __gr_s;
                 
                 _n.region_hovering = point_in_rectangle(__mx, __my, _xx - __pad, _yy - __pad, _xx + _ww + __pad, _yy + _hh + __pad);
                 

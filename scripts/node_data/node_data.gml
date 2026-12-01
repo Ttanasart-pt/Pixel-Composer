@@ -179,7 +179,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 		
 		frameInput           = nodeValue_Float(   "Render Frame",   0 ).setIndex(-1);
 		inspectInput1        = nodeValue_Action(  "Toggle Execution"  ).setIndex(-1);
-		inspectInput2        = nodeValue_Action(  "Toggle Execution"  ).setIndex(-1);
+		inspectInput2        = nodeValue_Action(  "Toggle Execution"  ).setIndex(-2);
 		updatedInTrigger     = nodeValue_Trigger( "Update"            ).setIndex(-1).setTags(VALUE_TAG.updateInTrigger);
 		updatedOutTrigger    = nodeValue_Output(  "Updated", VALUE_TYPE.trigger, false ).setIndex(-1).setTags(VALUE_TAG.updateOutTrigger);
 		
@@ -593,18 +593,14 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 	static triggerCheck = function() {
 		if(insp1show()) {
 			inspectInput1.name = insp1button.tooltip;
-			if(inspectInput1.getStaticValue()) {
+			if(inspectInput1.getStaticValue())
 				insp1button.onClick();
-				inspectInput1.setValue(false);
-			}
 		}
 		
 		if(insp2show()) {
 			inspectInput2.name = insp2button.tooltip;
-			if(inspectInput2.getStaticValue()) {
+			if(inspectInput2.getStaticValue())
 				insp2button.onClick();
-				inspectInput2.setValue(false);
-			}
 		}
 	}
 	
@@ -872,11 +868,13 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 		return _targ;
 	}
 	
+	static onGetOutputIndex = function(_ind = 0) { return undefined; }
 	static getOutputIndex = function(_ind = 0, _tag = VALUE_TAG.none) {
 		switch(_tag) {
 			case VALUE_TAG.updateInTrigger  : return updatedInTrigger;
 			case VALUE_TAG.updateOutTrigger : return updatedOutTrigger;
 			case VALUE_TAG.matadata         : return array_safe_get_fast(junc_meta, _ind, noone);
+			case VALUE_TAG.misc             : return onGetOutputIndex(_ind);
 		}
 		
 		if(_ind >= 1000) { // connect bypass
@@ -1513,9 +1511,6 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 			array_foreach(inputs,  function(in, i) /*=>*/ { in.updateColor(getInputData(i)); });
 			array_foreach(outputs, function(in, i) /*=>*/ { in.updateColor(in.getValue());   });
 		}
-		
-		if(insp1show() && inspectInput1.getValue()) insp1button.onClick(true);
-		if(insp2show() && inspectInput2.getValue()) insp2button.onClick(true);
 		
 		updatedOutTrigger.setValue(true);
 		
@@ -2381,6 +2376,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 		h_param = h;
 	}
 	
+	static onCheckJunctions = undefined; // oncheckJunctions = function(_x, _y, _mx, _my, _s, _fast) {
 	static checkJunctions = function(_x, _y, _mx, _my, _s, _fast = false) {
 		var hover = noone;
 		
@@ -2451,6 +2447,11 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 			}
 		}
 		
+		if(onCheckJunctions) {
+			var _h = onCheckJunctions(_x, _y, _mx, _my, _s, _fast);
+			if(_h != noone) hover = _h;
+		}
+		
 		return hover;
 	}
 	
@@ -2493,6 +2494,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 		if(_crop) gpu_set_scissor(_scs);
 	}
 	
+	static onDrawJunctionsFast = undefined; // onDrawJunctionsFast = function(_x, _y, _mx, _my, _s) {
 	static drawJunctionsFast = function(_x, _y, _mx, _my, _s) {
 		draw_set_circle_precision(4);
 		
@@ -2553,8 +2555,11 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 		}
 		
 		draw_set_alpha(1);
+		
+		if(onDrawJunctionsFast) onDrawJunctionsFast(_x, _y, _mx, _my, _s);
 	}
 		
+	static onDrawJunctions = undefined; // onDrawJunctions = function(_x, _y, _mx, _my, _s) {
 	static drawJunctions = function(_x, _y, _mx, _my, _s) {
 		var aa = (FILTER_ANIMATION && !isAnimated())? .5 : 1; 
 		
@@ -2610,6 +2615,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 			jun.drawJunction(_s, _mx, _my, aa);
 		}
 		
+		if(onDrawJunctions) onDrawJunctions(_x, _y, _mx, _my, _s);
 	}
 	
 	static drawJunctionNames = function(_x, _y, _mx, _my, _s, _panel = noone) {
