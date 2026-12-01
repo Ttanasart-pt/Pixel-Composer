@@ -27,7 +27,8 @@ function Node_Vector2(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 	newOutput(1, nodeValue_Output( "x",      VALUE_TYPE.float,  0    ));
 	newOutput(2, nodeValue_Output( "y",      VALUE_TYPE.float,  0    ));
 		
-	input_display_list = [ 0, 1, 2, 
+	input_display_list = [ 
+		[ "Vector",  false ],  0,  1,  2, 
 		[ "Display", false ],  3, 
 		[ "Gizmo",   false ],  4,  5,  6,  7,  8,  9, 10, 11, 
 	];

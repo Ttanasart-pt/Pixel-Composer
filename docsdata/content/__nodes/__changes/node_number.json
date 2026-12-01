@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.102",
+    "changes": [
+      {
+        "date": "2026-12-01T08:36:51.047Z",
+        "node": "Add Node",
+        "commit": "**Add Node**: Add shading under tooltip text."
+      }
+    ]
+  },
+  {
     "version": "1.21.5.003",
     "changes": [
       {

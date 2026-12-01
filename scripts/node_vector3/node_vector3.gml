@@ -16,7 +16,9 @@ function Node_Vector3(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 	newOutput(2, nodeValue_Output("y", VALUE_TYPE.float, 0))
 	newOutput(3, nodeValue_Output("z", VALUE_TYPE.float, 0))
 		
-	input_display_list = [ 0, 1, 2, 3 ];
+	input_display_list = [ 
+		[ "Vector",  false ],  0,  1,  2,  3
+	];
 	
 	////- Node
 	

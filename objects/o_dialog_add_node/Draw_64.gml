@@ -377,11 +377,9 @@ if(DIALOG_SHOW_FOCUS) {
 			
 			if(spr) {
 				DRAW_CLEAR
-				
 				gpu_set_texfilter(true);
 				draw_sprite_uniform(spr, 0, 0, 0, UI_SCALE);
 				gpu_set_texfilter(false);
-				
 				BLEND_NORMAL
 			} 
 			
@@ -389,6 +387,28 @@ if(DIALOG_SHOW_FOCUS) {
 				draw_set_text(f_hotkey, fa_right, fa_top, COLORS._main_text_sub);
 				draw_text_add(ww - ui(8), ui(8), hk.getKeyName());
 			}
+			
+			var fh = hh / 2;
+			
+			var fx0 = 0;
+			var fy0 = hh - fh;
+			
+			var fx1 = ww;
+			var fy1 = hh;
+			
+			BLEND_SUBTRACT
+			gpu_set_colorwriteenable(0,0,0,1);
+			draw_primitive_begin(pr_trianglelist);
+			draw_vertex_color(fx0, fy0, c_white, 0);
+			draw_vertex_color(fx1, fy0, c_white, 0);
+			draw_vertex_color(fx0, fy1, c_white, 1);
+			
+			draw_vertex_color(fx1, fy0, c_white, 0);
+			draw_vertex_color(fx0, fy1, c_white, 1);
+			draw_vertex_color(fx1, fy1, c_white, 1);
+			draw_primitive_end();
+			gpu_set_colorwriteenable(1,1,1,1);
+			BLEND_NORMAL
 			
 			draw_set_text(f_p1, fa_left, fa_bottom, COLORS._main_text)
 			draw_text_ext_add(ui(8), hh - ui(8), txt, -1, tw);
