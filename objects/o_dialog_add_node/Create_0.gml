@@ -25,7 +25,16 @@ event_inherited();
 #region page
 	mode = 0;
 	
-	btg_mode = new buttonGroup(["Node","Asset"], function(i) /*=>*/ { mode = i; });
+	btg_mode = new buttonGroup(["Node","Asset"], function(i) /*=>*/ {return setMode(i)});
+	
+	function setMode(i) {
+		mode = i;
+		
+		if(search_string != "") {
+			if(mode == 0) searchNodes();
+			else          searchAssets();
+		}
+	}
 #endregion
 
 #region data
@@ -1212,8 +1221,12 @@ event_inherited();
 	march_array   = [0,0];
 	
 	KEYBOARD_RESET
-	tb_search = textBox_Text(function(str) /*=>*/ { search_string = string(str); searchNodes(); })
-		.setAlign(fa_left).setAutoupdate().setHide(2);
+	tb_search = textBox_Text(function(str) /*=>*/ { 
+		search_string = string(str); 
+		     if(mode == 0) searchNodes(); 
+		else if(mode == 1) searchAssets(); 
+		
+	}).setAlign(fa_left).setAutoupdate().setHide(2);
 	tb_search.activate();
 	
 	function searchNodes(_force = false) { 
@@ -1889,7 +1902,8 @@ event_inherited();
 #endregion
 
 #region asset
-	dirContext = global.ASSETS;
+	dirContext    = global.ASSETS;
+	assetGridSize = ui(64);
 	
 	function gotoDir(dirName) {
 		for(var i = 0; i < array_length(global.ASSETS.subDir); i++) {
@@ -1942,23 +1956,29 @@ event_inherited();
 	asset_contentPane = new scrollPane(0, 0, function(_y, _m) {
 		draw_clear_alpha(c_white, 0);
 		
-		var contents = dirContext.content;
+		var contents = search_string == ""? dirContext.content : assetSearchResult;
 		var amo   = array_length(contents);
 		var surfh = asset_contentPane.surface_h + 4;
 		var frame = current_time * PREFERENCES.collection_preview_speed / 8000;
 		
-		var grid_size = ui(64);
-		var img_size  = grid_size - ui(16);
-		var grid_space = ui(12);
+		var grid_size   = assetGridSize;
+		var img_size    = grid_size - ui(16);
+		var grid_space  = ui(12);
+		var grid_height = grid_size + line_get_height(f_p4, 4);
+		
 		var col = max(1, floor(asset_contentPane.surface_w / (grid_size + grid_space)));
 		var row = ceil(amo / col);
 		
 		var yy   = _y + grid_space;
-		var hght = grid_size + grid_space;
+		var hght = grid_height + grid_space;
 		var hh   = grid_space + hght * row;
 		
 		var _build = undefined;
 		var _ind   = 0;
+		
+		var row_h  = grid_height;
+		
+		var scis   = gpu_get_scissor();
 		
 		for( var i = 0; i < amo; i++ ) {
 			var content = contents[i];
@@ -1969,53 +1989,72 @@ event_inherited();
 			_ind++;
 			
 			var xx = grid_space + (grid_size + grid_space) * _c;
-			var yy = _y + grid_space + hght * _r;
 			
-			if(yy < -hght) continue;
-			if(yy > surfh) break;
-			
-			BLEND_OVERRIDE
-			draw_sprite_stretched_ext(THEME.node_bg, 0, xx, yy, grid_size, grid_size, COLORS.node_base_bg);
-			BLEND_NORMAL
-			
-			var spr = content.getSpr();
-			
-			if(sprite_exists(spr)) {
-				var sw = sprite_get_width(spr);
-				var sh = sprite_get_height(spr);
-				var ss = img_size / max(sw, sh);
-				var sx = xx + (grid_size - sw * ss) / 2;
-				var sy = yy + (grid_size - sh * ss) / 2;
-				var sn = sprite_get_number(spr);
-				
-				draw_sprite_ext(spr, frame, sx, sy, ss, ss, 0, c_white, 1);
-				
-				var _txt = $"{sw}x{sh}";
-				if(sn) _txt = $"[{sn}] " + _txt;
-				
-				draw_set_text(_f_p4, fa_right, fa_bottom, COLORS._main_text_inner);
-				var _tw = string_width(_txt) + ui(6);
-				var _th = 14;
-				var _nx = xx + grid_size - 1 - _tw;
-				var _ny = yy + grid_size - _th;
-				
-				draw_sprite_stretched_ext(THEME.ui_panel, 0, _nx, _ny, _tw, _th - 1, COLORS.panel_bg_clear_inner, 0.85);
-				draw_text_add(xx + grid_size - ui(3), yy + grid_size - ui(2), _txt);
-				
-			} else if(spr == -1) {
-				var _rr = lerp(.075, .2, abs(dsin(current_time / 2)));
-				draw_circle_ui(xx + grid_size / 2, yy + grid_size / 2, grid_size * .25, _rr, COLORS._main_icon, 1);
+			if(_ind > 1 && _c == 0) {
+				yy += row_h;
+				hh += row_h;
+				row_h = grid_height;
 			}
 			
-			var _hov = sHOVER && asset_contentPane.hover && point_in_rectangle(_m[0], _m[1], xx, yy, xx + grid_size, yy + grid_size);
-			if(_hov) {
-				asset_contentPane.hover_content = true;
-				setTOOLTIP([ spr, "sprite" ]);
-				
-				draw_sprite_stretched_ext(THEME.node_bg, 1, xx, yy, grid_size, grid_size, COLORS._main_accent, 1);
-				if(mouse_lpress(sFOCUS)) _build = content;
-			}
+			var nam  = content.name;
 			
+			var draw = yy > -hght && yy < surfh;
+			if(draw) {
+				BLEND_OVERRIDE
+				draw_sprite_stretched_ext(THEME.node_bg, 0, xx, yy, grid_size, grid_size, COLORS.node_base_bg);
+				BLEND_NORMAL
+				
+				var spr = content.getSpr();
+				
+				if(sprite_exists(spr)) {
+					var sw = sprite_get_width(spr);
+					var sh = sprite_get_height(spr);
+					var ss = img_size / max(sw, sh);
+					var sx = xx + (grid_size - sw * ss) / 2;
+					var sy = yy + (grid_size - sh * ss) / 2;
+					var sn = sprite_get_number(spr);
+					
+					draw_sprite_ext(spr, frame, sx, sy, ss, ss, 0, c_white, 1);
+					
+					var _txt = $"{sw}x{sh}";
+					if(sn) _txt = $"[{sn}] " + _txt;
+					
+					draw_set_text(_f_p4, fa_right, fa_bottom, COLORS._main_text_inner);
+					var _tw = string_width(_txt) + ui(6);
+					var _th = 14;
+					var _nx = xx + grid_size - 1 - _tw;
+					var _ny = yy + grid_size - _th;
+					
+					draw_sprite_stretched_ext(THEME.ui_panel, 0, _nx, _ny, _tw, _th - 1, COLORS.panel_bg_clear_inner, 0.85);
+					draw_text_add(xx + grid_size - ui(3), yy + grid_size - ui(2), _txt);
+					
+				} else if(spr == -1) {
+					var _rr = lerp(.075, .2, abs(dsin(current_time / 2)));
+					draw_circle_ui(xx + grid_size / 2, yy + grid_size / 2, grid_size * .25, _rr, COLORS._main_icon, 1);
+				}
+				
+				draw_set_text(f_p4, fa_center, fa_top, COLORS._main_text);
+				gpu_set_scissor(xx, yy + grid_size, grid_size, grid_height);
+				draw_text_ext_add(xx + grid_size / 2, yy + grid_size + ui(1), nam, -1, grid_size);
+				gpu_set_scissor(scis);
+				
+				var th = grid_size + ui(1) + string_height_ext(nam, -1, grid_size) + ui(2);
+				row_h = max(row_h, th);
+				
+				var _hov = sHOVER && asset_contentPane.hover && point_in_rectangle(_m[0], _m[1], xx, yy, xx + grid_size, yy + grid_size);
+				if(_hov) {
+					asset_contentPane.hover_content = true;
+					setTOOLTIP([ spr, "sprite" ]);
+					
+					draw_sprite_stretched_ext(THEME.node_bg, 1, xx, yy, grid_size, grid_size, COLORS._main_accent, 1);
+					if(mouse_lpress(sFOCUS)) _build = content;
+				}
+				
+			} else {
+				var th = grid_size + ui(1) + string_height_ext(nam, -1, grid_size) + ui(2);
+				row_h = max(row_h, th);
+				
+			}
 		}
 		
 		if(_build != undefined) {
@@ -2034,4 +2073,29 @@ event_inherited();
 		
 		return hh;
 	});
+	
+#endregion
+
+#region asset search
+	assetSearchResult = [];
+	assetSearchPri    = ds_priority_create();
+
+	function searchAssets() {
+		assetSearchResult = [];
+		if(search_string == "") return;
+		
+		ds_priority_clear(assetSearchPri);
+		
+		search_lower  = string_lower(search_string);
+		search_array  = string_to_array(search_lower);
+		global.ASSETS.search(search_array, assetSearchPri);
+		
+		var amo = ds_priority_size(assetSearchPri);
+		repeat(amo) {
+			var _top = ds_priority_delete_max(assetSearchPri);
+			array_push(assetSearchResult, _top);
+		}
+		
+	}
+	
 #endregion

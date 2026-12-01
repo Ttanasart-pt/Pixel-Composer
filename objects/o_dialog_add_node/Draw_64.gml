@@ -255,20 +255,14 @@ DIALOG_DRAW_BG
 		ttw -= bgw + ui(8);
 		
 		if(keyboard_check_pressed(vk_tab))
-			mode = !mode;
+			setMode(!mode);
 	#endregion
 	
 	if(hk_editing == noone) {
-		if(mode == 0) {
-			draw_sprite_stretched_ext(THEME.textbox, 3, ttx, tty, ttw, tth, COLORS._main_icon_light);
-			tb_search.setFocusHover(sFOCUS, sHOVER);
-			tb_search.draw(ttx, tty, ttw, tth, search_string, mouse_ui);
-			draw_sprite_stretched_ext(THEME.textbox, 2, ttx, tty, ttw, tth, COLORS._main_icon, .5);
-			
-		} else {
-			draw_sprite_stretched_ext(THEME.textbox, 3, ttx, tty, ttw, tth, COLORS._main_icon_light, .5);
-			draw_sprite_stretched_ext(THEME.textbox, 2, ttx, tty, ttw, tth, COLORS._main_icon,       .2);
-		}
+		draw_sprite_stretched_ext(THEME.textbox, 3, ttx, tty, ttw, tth, COLORS._main_icon_light);
+		tb_search.setFocusHover(sFOCUS, sHOVER);
+		tb_search.draw(ttx, tty, ttw, tth, search_string, mouse_ui);
+		draw_sprite_stretched_ext(THEME.textbox, 2, ttx, tty, ttw, tth, COLORS._main_icon, .5);
 		
 		if(NODE_SEARCH_INDEXED == 1) {
 			var ix = ttx + tth / 2 + ui(8);

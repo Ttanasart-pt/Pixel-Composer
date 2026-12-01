@@ -832,7 +832,7 @@ function nodeIndexStep() {
 		
 		for( var k = 0, p = array_length(_node.tags); k < p; k++ ) {
 			indexData.alias[k]      = _node.tags[k];
-			indexData.aliasArray[k] = string_to_array(_node.tags[k]);
+			indexData.aliasArray[k] = string_to_array(string_lower(_node.tags[k]));
 		}
 		
 		// Preset

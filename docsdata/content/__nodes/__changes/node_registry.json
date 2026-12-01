@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.102",
+    "changes": [
+      {
+        "date": "2026-12-01T04:00:34.059Z",
+        "node": "Add Node] Now show asset file name. - [Add Node",
+        "commit": "**Add Node] Now show asset file name. - [Add Node**: Add asset searching."
+      }
+    ]
+  },
+  {
     "version": "1.22.3.107",
     "changes": [
       {

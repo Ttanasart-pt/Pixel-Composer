@@ -371,6 +371,21 @@ function DirectoryObject(_path) constructor {
 		scan(scanType, true);
 	}
 	
+	static search = function(_keyArr, _resPri) {
+		for( var i = 0, n = array_length(content); i < n; i++ ) {
+			var _file = content[i];
+			var _namA = string_to_array(string_lower(_file.name));
+			
+			var _match     = string_partial_match_array(_namA, _keyArr);
+			var _matchNode = _match[0] > -1000;
+			
+			if(_matchNode) ds_priority_add(_resPri, _file, _match[0]);
+		}
+		
+		for( var i = 0, n = array_length(subDir); i < n; i++ )
+			subDir[i].search(_keyArr, _resPri);
+	}
+	
 	static forEach = function(fn) {
 		for( var i = 0, n = array_length(content); i < n; i++ )
 			fn(content[i]);
