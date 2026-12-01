@@ -862,6 +862,8 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 		exportLog = log && !IS_CMD;
 		
 		var surf = getSurface();
+		if(surf == noone) return;
+		
 		var path = getInputData( 1);
 		var fnam = getInputData(20);
 		
@@ -1002,6 +1004,9 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 	
 	static doExport = function(_resetRegion = true) {
 		if(LOADING || APPENDING) return;
+		
+		var surf = getSurface();
+		if(surf == noone) return;
 		
 		directory = $"{TEMPDIR}{irandom_range(100000, 999999)}";
 		
@@ -1258,6 +1263,7 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 			return;
 		}
 		
+		if(surf == noone) return;
 		if(!PROJECT.animator.is_playing) { playing = false; return; }
 		if(!playing) return;
 		

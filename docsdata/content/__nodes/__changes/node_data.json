@@ -6,6 +6,11 @@
         "date": "2026-12-01T00:30:04.644Z",
         "node": "",
         "commit": "Fix library search for parent folder."
+      },
+      {
+        "date": "2026-12-01T04:27:31.596Z",
+        "node": "Export",
+        "commit": "**Export**: Fix node still trying to export even with no surface connected."
       }
     ]
   },

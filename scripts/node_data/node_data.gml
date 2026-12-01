@@ -2036,17 +2036,8 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 		var inspc = insp1 + insp2;
 		var ind   = 1;
 		
-		if(insp1) {
-			inspectInput1.x = xx + w * _s * ind / (inspc + 1);
-			inspectInput1.y = yy;
-			ind++;
-		}
-		
-		if(insp2) {
-			inspectInput2.x = xx + w * _s * ind / (inspc + 1);
-			inspectInput2.y = yy;
-			ind++;
-		}
+		if(insp1) { inspectInput1.x = xx + w * _s * ind / (inspc + 1); inspectInput1.y = yy; ind++; }
+		if(insp2) { inspectInput2.x = xx + w * _s * ind / (inspc + 1); inspectInput2.y = yy; ind++; }
 		
 		updatedInTrigger.x  = xx;
 		updatedInTrigger.y  = yy + name_height / 2 * _s;
