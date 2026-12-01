@@ -4,7 +4,7 @@ function Panel_Preview_3D_SDF_Setting(panel) : Panel_Linear_Setting() constructo
 	scene   = PANEL_PREVIEW.d3_scene;
 	
 	properties_default = [
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("View Plane"),
 			new vectorBox(2, function(value, index) /*=>*/ { 
 				if(index == 0)		preview.d3_camera.view_near = value;
@@ -15,7 +15,7 @@ function Panel_Preview_3D_SDF_Setting(panel) : Panel_Linear_Setting() constructo
 			[ 0.01, 50 ],
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Draw BG"),
 			new checkBox(function() /*=>*/ { preview.d3_drawBG = !preview.d3_drawBG; }),
 			function()    /*=>*/   {return preview.d3_drawBG},

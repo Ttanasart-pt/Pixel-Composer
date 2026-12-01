@@ -3,7 +3,7 @@ function Panel_Preview_Snap_Setting() : Panel_Linear_Setting() constructor {
 	previewPanel = PROJECT.previewSetting;
 	
 	properties = [
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Snap"),
 			new checkBox(function() /*=>*/ { previewPanel.d3_tool_snap = !previewPanel.d3_tool_snap; }),
 			function( ) /*=>*/   {return previewPanel.d3_tool_snap},
@@ -13,7 +13,7 @@ function Panel_Preview_Snap_Setting() : Panel_Linear_Setting() constructor {
 			"project_previewSetting.d3_tool_snap",
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Linear"),
 			new textBox(TEXTBOX_INPUT.number, function(v) /*=>*/ { previewPanel.d3_tool_snap_position = v; }),
 			function( ) /*=>*/   {return previewPanel.d3_tool_snap_position},
@@ -23,7 +23,7 @@ function Panel_Preview_Snap_Setting() : Panel_Linear_Setting() constructor {
 			"project_previewSetting.d3_tool_snap_position",
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Rotation"),
 			new textBox(TEXTBOX_INPUT.number, function(v) /*=>*/ { previewPanel.d3_tool_snap_rotation = v; }),
 			function( ) /*=>*/   {return previewPanel.d3_tool_snap_rotation},

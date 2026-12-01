@@ -2,7 +2,7 @@ function Panel_Inspector_View_Settings() : Panel_Linear_Setting() constructor {
 	title = __txt("inspector_view_settings", "View Settings");
 	
 	prop_general = [
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Type"), 
 			new buttonGroup([ "Compact", "Spacious" ], function(val) /*=>*/ { 
         		PREFERENCES.inspector_view_default = val;
@@ -15,7 +15,7 @@ function Panel_Inspector_View_Settings() : Panel_Linear_Setting() constructor {
 			"inspector_view_default",
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Expands Section"),
 			new checkBox(function() /*=>*/ { PREFERENCES.inspector_expand_section = !PREFERENCES.inspector_expand_section; }),
 			function( ) /*=>*/   {return PREFERENCES.inspector_expand_section},
@@ -25,7 +25,7 @@ function Panel_Inspector_View_Settings() : Panel_Linear_Setting() constructor {
 			"inspector_expand_section",
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Simplified Icon"),
 			new checkBox(function() /*=>*/ { PREFERENCES.inspector_draw_key = !PREFERENCES.inspector_draw_key; }),
 			function( ) /*=>*/   {return PREFERENCES.inspector_draw_key},
@@ -35,7 +35,7 @@ function Panel_Inspector_View_Settings() : Panel_Linear_Setting() constructor {
 			"inspector_draw_key",
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Node Chain"),
 			new checkBox(function() /*=>*/ { PREFERENCES.inspector_show_node_chain = !PREFERENCES.inspector_show_node_chain; }),
 			function( ) /*=>*/   {return PREFERENCES.inspector_show_node_chain},
@@ -47,7 +47,7 @@ function Panel_Inspector_View_Settings() : Panel_Linear_Setting() constructor {
 		
 		-1,
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Favourite Button"),
 			new checkBox(function() /*=>*/ { PREFERENCES.widget_draw_favourite = !PREFERENCES.widget_draw_favourite; }),
 			function( ) /*=>*/   {return PREFERENCES.widget_draw_favourite},
@@ -62,7 +62,7 @@ function Panel_Inspector_View_Settings() : Panel_Linear_Setting() constructor {
 	];
 	
 	prop_exp = [
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Right Button"),
 			new toggleGroupOrder(function() /*=>*/ {return PREFERENCES.WIDGET_RIGHT_BUTTONS}, 
 				function(a,d) /*=>*/ { setPreference("widget_exp_draw_order", a); setPreference("WIDGET_RIGHT_BUTTONS", d); }
@@ -74,7 +74,7 @@ function Panel_Inspector_View_Settings() : Panel_Linear_Setting() constructor {
 			"widget_exp_draw_order",
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Right Button (anim)"),
 			new toggleGroupOrder(function() /*=>*/ {return PREFERENCES.WIDGET_RIGHT_ANIM_BUTTONS}, 
 				function(a,d) /*=>*/ { setPreference("widget_exp_draw_order_anim", a); setPreference("WIDGET_RIGHT_ANIM_BUTTONS", d); }
@@ -88,7 +88,7 @@ function Panel_Inspector_View_Settings() : Panel_Linear_Setting() constructor {
 	];
 	
 	prop_com = [
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Right Button"),
 			new toggleGroupOrder(function() /*=>*/ {return PREFERENCES.WIDGET_RIGHT_BUTTONS}, 
 				function(a,d) /*=>*/ { setPreference("widget_draw_order", a); setPreference("WIDGET_RIGHT_BUTTONS", d); }
@@ -100,7 +100,7 @@ function Panel_Inspector_View_Settings() : Panel_Linear_Setting() constructor {
 			"widget_draw_order",
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Right Button (anim)"),
 			new toggleGroupOrder(function() /*=>*/ {return PREFERENCES.WIDGET_RIGHT_ANIM_BUTTONS}, 
 				function(a,d) /*=>*/ { setPreference("widget_draw_order_anim", a); setPreference("WIDGET_RIGHT_ANIM_BUTTONS", d); }

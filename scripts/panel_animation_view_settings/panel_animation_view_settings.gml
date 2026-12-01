@@ -7,7 +7,7 @@ function Panel_Animation_View_Setting() : Panel_Linear_Setting() constructor {
 	
 	properties = [
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("View Context"),
 			new scrollBox( [
 	            __txt("All"),
@@ -24,7 +24,7 @@ function Panel_Animation_View_Setting() : Panel_Linear_Setting() constructor {
 		
 		-1, 
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Show Node Name"),
 			new checkBox(function() /*=>*/ { animDis.show_nodes = !animDis.show_nodes; }),
 			function( ) /*=>*/   {return animDis.show_nodes},
@@ -34,7 +34,7 @@ function Panel_Animation_View_Setting() : Panel_Linear_Setting() constructor {
 			"project_animationDisplay.show_nodes"
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Name Display Type"),
 			new scrollBox( [
 	            __txt("panel_animation_name_full", "Full name"),
@@ -50,7 +50,7 @@ function Panel_Animation_View_Setting() : Panel_Linear_Setting() constructor {
 		
 		-1, 
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Active Region"),
 			new checkBox(function() /*=>*/ { animDis.active_region = !animDis.active_region; }),
 			function( ) /*=>*/   {return animDis.active_region},
@@ -60,7 +60,7 @@ function Panel_Animation_View_Setting() : Panel_Linear_Setting() constructor {
 			"project_animationDisplay.active_region"
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Keyframe Scale"),
 			slider(0, 1, .01, function(v) /*=>*/ { animDis.keyframe_draw_scale = v; }),
 			function( ) /*=>*/   {return animDis.keyframe_draw_scale},
@@ -70,7 +70,7 @@ function Panel_Animation_View_Setting() : Panel_Linear_Setting() constructor {
 			"project_animationDisplay.keyframe_draw_scale"
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Ease Line Scale"),
 			textBox_Number(function(v) /*=>*/ { animDis.ease_draw_scale = v; }), 
 			function( ) /*=>*/   {return animDis.ease_draw_scale},
@@ -80,7 +80,7 @@ function Panel_Animation_View_Setting() : Panel_Linear_Setting() constructor {
 			"project_animationDisplay.ease_draw_scale"
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Status Line"),
 			new checkBox(function() /*=>*/ { animDis.stat_line = !animDis.stat_line; }),
 			function( ) /*=>*/   {return animDis.stat_line},

@@ -3,7 +3,7 @@ function Panel_Preview_3D_Grid_Setting() : Panel_Linear_Setting() constructor {
 	previewGrid = PROJECT.previewGrid;
 	
 	properties = [
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Enabled"),
 			new checkBox(function() /*=>*/ { previewGrid.d3_show = !previewGrid.d3_show; }),
 			function( ) /*=>*/   {return previewGrid.d3_show},
@@ -13,7 +13,7 @@ function Panel_Preview_3D_Grid_Setting() : Panel_Linear_Setting() constructor {
 			"project_previewGrid.d3_show",
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Grid size"),
 			textBox_Number(function(v) /*=>*/ { previewGrid.d3_scale = v; }),
 			function( ) /*=>*/   {return previewGrid.d3_scale},
@@ -23,7 +23,7 @@ function Panel_Preview_3D_Grid_Setting() : Panel_Linear_Setting() constructor {
 			"project_previewGrid.d3_scale",
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Grid opacity"),
 			slider(0, 1, .05, function(str) /*=>*/ { previewGrid.d3_opacity = clamp(real(str), 0, 1);	}),
 			function( ) /*=>*/   {return previewGrid.d3_opacity},
@@ -33,7 +33,7 @@ function Panel_Preview_3D_Grid_Setting() : Panel_Linear_Setting() constructor {
 			"project_previewGrid.d3_opacity",
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Grid color"),
 			new buttonColor(function(color) /*=>*/ { previewGrid.d3_color = color; }, self).hideAlpha(),
 			function( ) /*=>*/   {return previewGrid.d3_color},

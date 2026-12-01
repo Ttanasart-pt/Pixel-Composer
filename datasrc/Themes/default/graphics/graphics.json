@@ -176,6 +176,7 @@
     "keyframe_analyze":                   { "path": "./icon/s_keyframe_analyze.png",                        "s": 1, "x": 12, "y": 12 },
     "keyframe_override":                  { "path": "./icon/s_icon_keyframe_override.png",                  "s": 2, "x": 12, "y": 12 },
     "libraries":                          { "path": "./icon/s_libraries.png",                               "s": 1, "x": 12, "y": 12 },
+    "libraries_refresh":                  { "path": "./icon/s_libraries_refresh.png",                       "s": 1, "x": 12, "y": 12 },
     "loading_s":                          { "path": "./icon/s_loading_s.png",                               "s": 1, "x": 12, "y": 12 },
     "loading":                            { "path": "./icon/s_loading.png",                                 "s": 1, "x": 32, "y": 32 },
     "lock_12":                            { "path": "./icon/s_lock_12.png",                                 "s": 2, "x":  6, "y":  6 },

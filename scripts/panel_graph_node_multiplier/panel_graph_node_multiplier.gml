@@ -32,8 +32,8 @@ function Panel_Graph_Node_Multiplier(_node) : Panel_Linear_Setting() constructor
 	];
 	
 	properties = [
-		new __Panel_Linear_Setting_Item( __txt("Repeat"),  new vectorBox(2, function(v,i) /*=>*/ { amount[i]  = v; }), function() /*=>*/ {return amount}  ),
-		new __Panel_Linear_Setting_Item( __txt("Spacing"), new vectorBox(2, function(v,i) /*=>*/ { spacing[i] = v; }), function() /*=>*/ {return spacing} ),
+		new Setting_Item( __txt("Repeat"),  new vectorBox(2, function(v,i) /*=>*/ { amount[i]  = v; }), function() /*=>*/ {return amount}  ),
+		new Setting_Item( __txt("Spacing"), new vectorBox(2, function(v,i) /*=>*/ { spacing[i] = v; }), function() /*=>*/ {return spacing} ),
 	];
 	
 	setHeight();

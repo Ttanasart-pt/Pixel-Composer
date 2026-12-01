@@ -1,4 +1,4 @@
-function __Panel_Linear_Setting_Item(_name, _editWidget, _getter = noone, _onEdit = noone, _getDefault = noone, _action = noone, _prefKey = noone) constructor {
+function Setting_Item(_name, _editWidget, _getter = noone, _onEdit = noone, _getDefault = noone, _action = noone, _prefKey = noone) constructor {
 	active     = true;
 	
 	name       = _name;
@@ -20,7 +20,7 @@ function __Panel_Linear_Setting_Item(_name, _editWidget, _getter = noone, _onEdi
 	static patreon = function( ) /*=>*/ { is_patreon = true; return self; }
 }
 
-function __Panel_Linear_Setting_Label(_name, _sprite, _index = 0, _color = c_white) constructor {
+function Setting_Label(_name, _sprite, _index = 0, _color = c_white) constructor {
 	name    = _name;
 	sprite  = _sprite;
 	index   = _index;
@@ -67,9 +67,9 @@ function Panel_Linear_Setting() : PanelContent() constructor {
 			
 			if(_prop == -1) {     h += ui( 8); continue; }
 			if(is_array(_prop)) { h += ui(22); continue; }
-			if(is(_prop, __Panel_Linear_Setting_Label)) { h += prop_height; continue; }
+			if(is(_prop, Setting_Label)) { h += prop_height; continue; }
 			
-			if(is(_prop, __Panel_Linear_Setting_Item)) {
+			if(is(_prop, Setting_Item)) {
 				var _widg = _prop.editWidget;
 				var _data = _prop.data;
 				if(is_callable(_data)) _data = _data();
@@ -172,7 +172,7 @@ function Panel_Linear_Setting() : PanelContent() constructor {
                 continue;
 			}
 			
-			if(is(_prop, __Panel_Linear_Setting_Label)) {
+			if(is(_prop, Setting_Label)) {
 				var _text = _prop.name;
 				var _spr  = _prop.sprite;
 				var _ind  = _prop.index;
@@ -188,7 +188,7 @@ function Panel_Linear_Setting() : PanelContent() constructor {
 				continue;
 			}
 			
-			if(is(_prop, __Panel_Linear_Setting_Item)) {
+			if(is(_prop, Setting_Item)) {
 				var _actv = _prop.active;
 				var _text = _prop.name;
 				var _widg = _prop.editWidget;

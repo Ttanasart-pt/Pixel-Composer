@@ -5,7 +5,7 @@ function Panel_Animation_Setting() : Panel_Linear_Setting() constructor {
 	hotkey_play   = find_hotkey("", "Play/Pause");
 	hotkey_resume = find_hotkey("", "Resume");
 	
-	prop_anim_length = new __Panel_Linear_Setting_Item(
+	prop_anim_length = new Setting_Item(
 		__txt("anim_length", "Animation length"),
 		textBox_Number(function(str) /*=>*/ { PROJECT.animator.frames_total = round(real(str)); }),
 		function( ) /*=>*/   {return PROJECT.animator.frames_total},
@@ -16,7 +16,7 @@ function Panel_Animation_Setting() : Panel_Linear_Setting() constructor {
 	);
 	
 	properties = [
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Default Interpolation"),
 			new buttonGroup(__txts([ "Linear", "Ease", "Smooth", "Hold" ]), function(b) /*=>*/ { PROJECT.animationDisplay.default_interpolation = b; }),
 			function( ) /*=>*/   {return PROJECT.animationDisplay.default_interpolation},
@@ -25,7 +25,7 @@ function Panel_Animation_Setting() : Panel_Linear_Setting() constructor {
 		
 		-1, 
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Show Frames Preview"),
 			new checkBox(function() /*=>*/ { PANEL_ANIMATION.timeline_frame = !PANEL_ANIMATION.timeline_frame; }),
 			function( ) /*=>*/   {return PANEL_ANIMATION.timeline_frame},
@@ -35,7 +35,7 @@ function Panel_Animation_Setting() : Panel_Linear_Setting() constructor {
 			"panel_animation_frame", 
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Frame Separator"),
 			textBox_Number(function(str) /*=>*/ { PANEL_ANIMATION.timeline_sep_base = max(1, round(real(str))); }),
 			function( ) /*=>*/   {return PANEL_ANIMATION.timeline_sep_base},
@@ -49,7 +49,7 @@ function Panel_Animation_Setting() : Panel_Linear_Setting() constructor {
 		
 		prop_anim_length,
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("anim_frame_rate", "Preview frame rate"),
 			textBox_Number(function(str) /*=>*/ { PROJECT.animator.framerate = real(str); }),
 			function( ) /*=>*/   {return PROJECT.animator.framerate},
@@ -59,7 +59,7 @@ function Panel_Animation_Setting() : Panel_Linear_Setting() constructor {
 			"project_animation_framerate",
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("anim_on_end", "On end"),
 			new buttonGroup(__txts([ "Loop", "Stop", "Ping Pong"]), function(b) /*=>*/ { PROJECT.animator.playback = b; }),
 			function( ) /*=>*/   {return PROJECT.animator.playback},
@@ -68,7 +68,7 @@ function Panel_Animation_Setting() : Panel_Linear_Setting() constructor {
 		
 		-1, 
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Quantize on Scale"),
 			new checkBox(function() /*=>*/ { PREFERENCES.panel_animation_quan_scale = !PREFERENCES.panel_animation_quan_scale; }),
 			function( ) /*=>*/   {return PREFERENCES.panel_animation_quan_scale},
@@ -80,7 +80,7 @@ function Panel_Animation_Setting() : Panel_Linear_Setting() constructor {
 		
 		-1,
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Spacebar Action"),
 			new buttonGroup( [ "Stop", "Resume", "..." ], 
 				function(i) /*=>*/ {

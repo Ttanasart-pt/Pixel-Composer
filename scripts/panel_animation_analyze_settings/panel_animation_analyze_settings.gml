@@ -3,7 +3,7 @@ function Panel_Animation_Analyze_Settings() : Panel_Linear_Setting() constructor
 	w = ui(380);
 
 	properties = [
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Analyze"),
 			new checkBox(function() /*=>*/ { PANEL_ANIMATION.animation_analyze = !PANEL_ANIMATION.animation_analyze; }),
 			function( ) /*=>*/ {return PANEL_ANIMATION.animation_analyze},
@@ -13,7 +13,7 @@ function Panel_Animation_Analyze_Settings() : Panel_Linear_Setting() constructor
 		
 		-1, 
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Velocity"),
 			new checkBox(function() /*=>*/ { PANEL_ANIMATION.analyze_velocity = !PANEL_ANIMATION.analyze_velocity; }),
 			function( ) /*=>*/ {return PANEL_ANIMATION.analyze_velocity},
@@ -21,7 +21,7 @@ function Panel_Animation_Analyze_Settings() : Panel_Linear_Setting() constructor
 			false,
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Pixel Delta"),
 			new checkBox(function() /*=>*/ { PANEL_ANIMATION.analyze_delta_pixel = !PANEL_ANIMATION.analyze_delta_pixel; }),
 			function( ) /*=>*/ {return PANEL_ANIMATION.analyze_delta_pixel},

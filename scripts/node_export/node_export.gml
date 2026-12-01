@@ -245,7 +245,7 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 	array_push(attributeEditors, Node_Attribute("Delete temp Folder", function() /*=>*/ {return attributes.clear_directory}, function() /*=>*/ {return new checkBox(function() /*=>*/ {return toggleAttribute("clear_directory")})}));
 	
 	array_push(attributeEditors, "Libraries");
-	array_push(attributeEditors, Node_Attribute("ImageMagick", function() /*=>*/ {return PREFERENCES.ImageMagick_path}, function() /*=>*/ {return textBox_Text(function(txt) /*=>*/ {return setPreference("ImageMagick_path", txt)})} ));
+	array_push(attributeEditors, Node_Attribute("ImageMagick", function() /*=>*/ {return PREFERENCES.imagemagick_path}, function() /*=>*/ {return textBox_Text(function(txt) /*=>*/ {return setPreference("imagemagick_path", txt)})} ));
 	array_push(attributeEditors, Node_Attribute("Webp",        function() /*=>*/ {return PREFERENCES.webp_path},        function() /*=>*/ {return textBox_Text(function(txt) /*=>*/ {return setPreference("webp_path",        txt)})} ));
 	array_push(attributeEditors, Node_Attribute("GifSki",      function() /*=>*/ {return PREFERENCES.gifski_path},      function() /*=>*/ {return textBox_Text(function(txt) /*=>*/ {return setPreference("gifski_path",      txt)})} ));
 	array_push(attributeEditors, Node_Attribute("FFmpeg",      function() /*=>*/ {return PREFERENCES.ffmpeg_path},      function() /*=>*/ {return textBox_Text(function(txt) /*=>*/ {return setPreference("ffmpeg_path",      txt)})} ));
@@ -275,8 +275,8 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 	// initial lib check
 	switch(OS) {
 		case os_windows : 
-			converter = directory_search_file(filepath_resolve(PREFERENCES.ImageMagick_path), "convert.exe", 2);
-			magick    = directory_search_file(filepath_resolve(PREFERENCES.ImageMagick_path), "magick.exe",  2);
+			converter = directory_search_file(filepath_resolve(PREFERENCES.imagemagick_path), "convert.exe", 2);
+			magick    = directory_search_file(filepath_resolve(PREFERENCES.imagemagick_path), "magick.exe",  2);
 			webp      = directory_search_file(filepath_resolve(PREFERENCES.webp_path),        "webpmux.exe", 2);
 			gifski    = directory_search_file(filepath_resolve(PREFERENCES.gifski_path),      "gifski.exe",  2);
 			
@@ -288,8 +288,8 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 			break;
 		
 		case os_linux : 
-			converter = directory_search_file(string_lower(filepath_resolve(PREFERENCES.ImageMagick_path)), "imagemagick.appimage", 2);
-			magick    = directory_search_file(string_lower(filepath_resolve(PREFERENCES.ImageMagick_path)), "imagemagick.appimage", 2);
+			converter = directory_search_file(string_lower(filepath_resolve(PREFERENCES.imagemagick_path)), "imagemagick.appimage", 2);
+			magick    = directory_search_file(string_lower(filepath_resolve(PREFERENCES.imagemagick_path)), "imagemagick.appimage", 2);
 			webp      = directory_search_file(string_lower(filepath_resolve(PREFERENCES.webp_path)),        "webpmux",              2);
 			gifski    = directory_search_file(string_lower(filepath_resolve(PREFERENCES.gifski_path)),      "gifski",               2);
 			

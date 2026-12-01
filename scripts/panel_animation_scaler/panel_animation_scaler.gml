@@ -6,12 +6,12 @@ function Panel_Animation_Scaler() : Panel_Linear_Setting() constructor {
 	quantize = false;
 	
 	properties = [
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("anim_scale_target_frame_length", "Target frame length"),
 			new textBox(TEXTBOX_INPUT.number, function(to) /*=>*/ { scale_to = toNumber(to); }), 
 			function() /*=>*/ {return scale_to},
 		),
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("anim_scale_quantize", "Quantize Keyframes"),
 			new checkBox(function() /*=>*/ { quantize = !quantize; }), 
 			function() /*=>*/ {return quantize},

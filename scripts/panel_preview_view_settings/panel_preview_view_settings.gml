@@ -4,7 +4,7 @@ function Panel_Preview_View_Setting(_panel) : Panel_Linear_Setting() constructor
 	previewPanel = PROJECT.previewSetting;
 	
 	properties = [
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Background Texture"),
 			new buttonGroup(__txts([ "Solid", "Checkered" ]), function(val) /*=>*/ { previewPanel.bg_type = val; }),
 			function()    /*=>*/   {return previewPanel.bg_type},
@@ -14,7 +14,7 @@ function Panel_Preview_View_Setting(_panel) : Panel_Linear_Setting() constructor
 			"project_previewSetting.bg_type",
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Background Color"),
 			new buttonColor(function(val) /*=>*/ { previewPanel.bg_color = val; }).hideAlpha(),
 			function()    /*=>*/   {return previewPanel.bg_color},
@@ -24,7 +24,7 @@ function Panel_Preview_View_Setting(_panel) : Panel_Linear_Setting() constructor
 			"project_previewSetting.bg_color",
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Background Sub Color"),
 			new buttonColor(function(val) /*=>*/ { previewPanel.bg_color_ch = val; }).hideAlpha(),
 			function()    /*=>*/   {return previewPanel.bg_color_ch},
@@ -36,7 +36,7 @@ function Panel_Preview_View_Setting(_panel) : Panel_Linear_Setting() constructor
 		
 		-1, 
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Info"),
 			new buttonGroup(__txts([ "None", "Stacked", "Compact" ]), function(val) /*=>*/ { previewPanel.status_display = val; }),
 			function()    /*=>*/   {return previewPanel.status_display},
@@ -46,7 +46,7 @@ function Panel_Preview_View_Setting(_panel) : Panel_Linear_Setting() constructor
 			"project_previewSetting.status_display",
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Toolbar Direction"),
 			new buttonGroup(__txts([ "Vertical", "Horizontal" ]), function(val) /*=>*/ { PREFERENCES.panel_preview_toolbar_horizontal = val; }),
 			function()    /*=>*/   {return PREFERENCES.panel_preview_toolbar_horizontal},
@@ -56,7 +56,7 @@ function Panel_Preview_View_Setting(_panel) : Panel_Linear_Setting() constructor
 			"panel_preview_toolbar_horizontal",
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("View Control"),
 			new buttonGroup(__txts([ "None", "Left", "Right" ]), function(val) /*=>*/ { previewPanel.show_view_control = val; }),
 			function()    /*=>*/   {return previewPanel.show_view_control},
@@ -66,7 +66,7 @@ function Panel_Preview_View_Setting(_panel) : Panel_Linear_Setting() constructor
 			"project_previewSetting.show_view_control",
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Quick Nav"),
 			new checkBox(function() /*=>*/ { previewPanel.quick_nav = !previewPanel.quick_nav; }),
 			function()    /*=>*/   {return previewPanel.quick_nav},
@@ -76,7 +76,7 @@ function Panel_Preview_View_Setting(_panel) : Panel_Linear_Setting() constructor
 			"project_previewSetting.quick_nav",
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Color Format (RGBA)"),
 			new buttonGroup(__txts([ "HEX (Alpha)", "Percentage" ]), function(val) /*=>*/ { previewPanel.color_format = val; }),
 			function()    /*=>*/   {return previewPanel.color_format},
@@ -88,7 +88,7 @@ function Panel_Preview_View_Setting(_panel) : Panel_Linear_Setting() constructor
 		
 		-1, 
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Always show Left toolbar"),
 			new checkBox(function() /*=>*/ { previewPanel.tool_always_l = !previewPanel.tool_always_l; }),
 			function()    /*=>*/   {return previewPanel.tool_always_l},
@@ -98,7 +98,7 @@ function Panel_Preview_View_Setting(_panel) : Panel_Linear_Setting() constructor
 			"project_previewSetting.tool_always_l",
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Always show Right toolbar"),
 			new checkBox(function() /*=>*/ { previewPanel.tool_always_r = !previewPanel.tool_always_r; }),
 			function()    /*=>*/   {return previewPanel.tool_always_r},
@@ -110,7 +110,7 @@ function Panel_Preview_View_Setting(_panel) : Panel_Linear_Setting() constructor
 		
 		-1,
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Ruler"),
 			new checkBox(function() /*=>*/ { previewPanel.show_ruler = !previewPanel.show_ruler; }),
 			function()    /*=>*/   {return previewPanel.show_ruler},
@@ -119,7 +119,7 @@ function Panel_Preview_View_Setting(_panel) : Panel_Linear_Setting() constructor
 			["Preview", "Toggle Ruler"],
 			"project_previewSetting.show_ruler",
 		),
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Ruler Spacing"),
 			textBox_Number(function(n) /*=>*/ { previewPanel.ruler_spacing = max(1, n); }),
 			function()    /*=>*/   {return previewPanel.ruler_spacing},
@@ -128,7 +128,7 @@ function Panel_Preview_View_Setting(_panel) : Panel_Linear_Setting() constructor
 			noone,
 			"project_previewSetting.ruler_spacing",
 		),
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Ruler Line Color"),
 			new buttonColor(function(c) /*=>*/ { previewPanel.ruler_color = c; }),
 			function()    /*=>*/   {return previewPanel.ruler_color},

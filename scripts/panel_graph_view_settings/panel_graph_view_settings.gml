@@ -7,7 +7,7 @@ function Panel_Graph_View_Setting(_graphPanel, _display) : Panel_Linear_Setting(
 	dparam = _display;
 	
 	properties = [
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Grid"),
 			new checkBox(function() /*=>*/ { dparam.show_grid = !dparam.show_grid; GraphRefresh(); }),
 			function()    /*=>*/   {return dparam.show_grid},
@@ -19,7 +19,7 @@ function Panel_Graph_View_Setting(_graphPanel, _display) : Panel_Linear_Setting(
 		
 		-1, ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Meta View"),
 			new buttonGroup(__txts([ "Floating", "Compact", "Compact on Expands" ]), function(val) /*=>*/ { dparam.node_meta_view = val; GraphRefresh(); }),
 			function()    /*=>*/   {return dparam.node_meta_view},
@@ -29,7 +29,7 @@ function Panel_Graph_View_Setting(_graphPanel, _display) : Panel_Linear_Setting(
 			"project_graphDisplay.node_meta_view",
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("graph_visibility_dim", "Dimension"),
 			new checkBox(function() /*=>*/ { dparam.show_dimension = !dparam.show_dimension; GraphRefresh(); }),
 			function()    /*=>*/   {return dparam.show_dimension},
@@ -39,7 +39,7 @@ function Panel_Graph_View_Setting(_graphPanel, _display) : Panel_Linear_Setting(
 			"project_graphDisplay.show_dimension",
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("graph_visibility_compute", "Compute Time"),
 			new checkBox(function() /*=>*/ { dparam.show_compute = !dparam.show_compute; GraphRefresh(); }),
 			function()    /*=>*/   {return dparam.show_compute},
@@ -49,7 +49,7 @@ function Panel_Graph_View_Setting(_graphPanel, _display) : Panel_Linear_Setting(
 			"project_graphDisplay.show_compute",
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("graph_visibility_avoid_label", "Avoid Label"),
 			new checkBox(function() /*=>*/ { dparam.avoid_label = !dparam.avoid_label; GraphRefresh(); }),
 			function()    /*=>*/   {return dparam.avoid_label},
@@ -59,7 +59,7 @@ function Panel_Graph_View_Setting(_graphPanel, _display) : Panel_Linear_Setting(
 			"project_graphDisplay.avoid_label",
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("graph_visibility_slideshow", "Show Controller"),
 			new checkBox(function() /*=>*/ { PREFERENCES.panel_graph_show_control = !PREFERENCES.panel_graph_show_control; GraphRefresh(); }),
 			function()    /*=>*/   {return PREFERENCES.panel_graph_show_control},
@@ -71,7 +71,7 @@ function Panel_Graph_View_Setting(_graphPanel, _display) : Panel_Linear_Setting(
 		
 		-1, ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("graph_visibility_preview_scale", "Preview Scale"),
 			slider(50, 100, 1, function(val) /*=>*/ { dparam.preview_scale = val; GraphRefresh(); }),
 			function()    /*=>*/   {return dparam.preview_scale},
@@ -81,7 +81,7 @@ function Panel_Graph_View_Setting(_graphPanel, _display) : Panel_Linear_Setting(
 			"project_graphDisplay.preview_scale",
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("graph_simplify_level", "Simplify Scale"),
 			slider(0, 1, .01, function(val) /*=>*/ { PREFERENCES.graph_zoom_simplify = val; GraphRefresh(); }),
 			function()    /*=>*/   {return PREFERENCES.graph_zoom_simplify},
@@ -91,7 +91,7 @@ function Panel_Graph_View_Setting(_graphPanel, _display) : Panel_Linear_Setting(
 			"graph_zoom_simplify",
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("View Control"),
 			new buttonGroup(__txts([ "None", "Left", "Right" ]), function(val) /*=>*/ { dparam.show_view_control = val; GraphRefresh(); }),
 			function()    /*=>*/   {return dparam.show_view_control},
@@ -101,7 +101,7 @@ function Panel_Graph_View_Setting(_graphPanel, _display) : Panel_Linear_Setting(
 			"project_graphDisplay.show_view_control",
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("graph_visibility_tooltip", "Show Tooltip"),
 			new checkBox(function() /*=>*/ { dparam.show_tooltip = !dparam.show_tooltip; GraphRefresh(); }),
 			function()    /*=>*/   {return dparam.show_tooltip},
@@ -113,7 +113,7 @@ function Panel_Graph_View_Setting(_graphPanel, _display) : Panel_Linear_Setting(
 		
 		-1, 
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Filter Animation"),
 			new checkBox(function() /*=>*/ { FILTER_ANIMATION = !FILTER_ANIMATION; GraphRefresh(); }),
 			function()    /*=>*/   {return FILTER_ANIMATION},

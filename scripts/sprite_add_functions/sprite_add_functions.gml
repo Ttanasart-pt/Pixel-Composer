@@ -86,8 +86,8 @@ function sprite_path_check_format(_path, noti = true) {
 	// initial lib check
 	switch(OS) {
 		case os_windows :
-			converter = directory_search_file(filepath_resolve(PREFERENCES.ImageMagick_path), "convert.exe", 2);
-			magick    = directory_search_file(filepath_resolve(PREFERENCES.ImageMagick_path), "magick.exe",  2);
+			converter = directory_search_file(filepath_resolve(PREFERENCES.imagemagick_path), "convert.exe", 2);
+			magick    = directory_search_file(filepath_resolve(PREFERENCES.imagemagick_path), "magick.exe",  2);
 			
 			var _w = function(s,p) /*=>*/ {return $"No {s} detected at {p}, please make sure the installation is complete and {s} path is set correctly in the preference."};
 			
@@ -98,8 +98,8 @@ function sprite_path_check_format(_path, noti = true) {
 			break;
 			
 		case os_linux : 
-			converter = directory_search_file(string_lower(filepath_resolve(PREFERENCES.ImageMagick_path)), "imagemagick.appimage", 2);
-			magick    = directory_search_file(string_lower(filepath_resolve(PREFERENCES.ImageMagick_path)), "imagemagick.appimage", 2);
+			converter = directory_search_file(string_lower(filepath_resolve(PREFERENCES.imagemagick_path)), "imagemagick.appimage", 2);
+			magick    = directory_search_file(string_lower(filepath_resolve(PREFERENCES.imagemagick_path)), "imagemagick.appimage", 2);
 			
 			var _w = function(s,p) /*=>*/ {return $"No {s} detected at {p}, please make sure the installation is complete and {s} path is set correctly in the preference."};
 			

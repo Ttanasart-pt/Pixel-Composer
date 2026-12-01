@@ -6,11 +6,11 @@ function Panel_Animation_Cleaner() : Panel_Linear_Setting() constructor {
 	delete_overflow = false;
 	
 	properties = [
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("anim_clean_quantize", "Quantize Time"),
 			new checkBox(function() /*=>*/ { quantize = !quantize; }), function() /*=>*/ {return quantize},
 		),
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("anim_clean_overflow", "Delete Overflow Keyframes"),
 			new checkBox(function() /*=>*/ { delete_overflow = !delete_overflow; }), function() /*=>*/ {return delete_overflow},
 		),

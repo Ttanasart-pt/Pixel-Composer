@@ -260,13 +260,14 @@
 		#region PATHS
 		
 			PREFERENCES.temp_path			= "%DIR%/temp/";
-			PREFERENCES.ImageMagick_path	= "%APP%/ImageMagick/";
+			PREFERENCES.imagemagick_path	= "%APP%/ImageMagick/";
 			PREFERENCES.webp_path			= "%APP%/webp/";
 			PREFERENCES.gifski_path			= "%APP%/gifski/";
-			PREFERENCES.ffmpeg_path			= "%APP%/ffmpeg/";              PREFERENCES._ffmpeg_path = "";
-				// D:/Project/MakhamDev/LTS-PixelComposer/PixelComposer/datafiles/ffmpeg/win/ffmpeg.exe
 			
+			PREFERENCES.ffmpeg_path			= "%APP%/ffmpeg/";              
+			PREFERENCES.ffmpeg_path_        = "";
 			PREFERENCES.ffmpeg_path_direct  = "";
+				// D:/Project/MakhamDev/LTS-PixelComposer/PixelComposer/datafiles/ffmpeg/win/ffmpeg.exe
 			
 			PREFERENCES.file_explorer             = "";
 			PREFERENCES.dialog_path               = "";
@@ -823,6 +824,11 @@
 		libLabel.setVisible(false);
 		
 		if(_lib == "FFmpeg") {
+			if(PREFERENCES.ffmpeg_path_ != PREFERENCES.ffmpeg_path)
+				PREFERENCES.ffmpeg_path_direct = "";
+			else if(file_exists_empty(PREFERENCES.ffmpeg_path_direct))
+				return PREFERENCES.ffmpeg_path_direct;
+			
 			switch(OS) {
 				case os_windows : 
 				case os_linux   : 
@@ -844,6 +850,13 @@
 					break;
 					
 				case os_macosx  : _lpath = "/opt/homebrew/bin/ffmpeg"; break;
+			}
+			
+			if(PREFERENCES.ffmpeg_path_ != PREFERENCES.ffmpeg_path) {
+				if(file_exists_empty(_lpath)) {
+					PREFERENCES.ffmpeg_path_direct = _lpath;
+					PREFERENCES.ffmpeg_path_ = PREFERENCES.ffmpeg_path;
+				}
 			}
 		}
 		

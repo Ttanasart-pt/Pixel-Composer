@@ -1,14 +1,31 @@
 globalvar PREFERENCE_FUNCTION_INIT; PREFERENCE_FUNCTION_INIT = false;
 
-function __Panel_Linear_Setting_Item_Preference(_name, _key, _editWidget, _data = noone) : __Panel_Linear_Setting_Item(_name, _editWidget, _data) constructor {
-	key = _key;
+#region item
+	function Setting_Item_Pref(_name, _key, _editWidget, _data = noone) : Setting_Item(_name, _editWidget, _data) constructor {
+		key = _key;
+		
+		data       = function( ) /*=>*/ {return getPreference(key)};
+		onEdit     = function(v) /*=>*/ {return setPreference(key, v)};
+		getDefault = function( ) /*=>*/ {return getPreference(key, PREFERENCES_DEF)};
+		
+		registerLFunction("Preference", name, "", 0, function(k) /*=>*/ {return prefOpenKey(k)}, key);
+	}
 	
-	data       = function( ) /*=>*/ {return getPreference(key)};
-	onEdit     = function(v) /*=>*/ {return setPreference(key, v)};
-	getDefault = function( ) /*=>*/ {return getPreference(key, PREFERENCES_DEF)};
+	function Setting_Item_Pref_Lib(_lib) : Setting_Item_Pref("", "", undefined, noone) constructor {
+		lib        = _lib;
+		name       = __txt($"pref_directory_{lib}", $"{lib} path");
+		key        = $"{string_lower(lib)}_path";
+		keyDir     = $"{key}_direct";
+		hasDirect  = has(PREFERENCES, keyDir);
+		
+		editWidget = textBox_Text(function(txt) /*=>*/ {return prefSet(key, txt)})
+			.setSideButton(button(function() /*=>*/ { PREFERENCES[$ key] = get_open_directory_compat(PREFERENCES[$ key]); PREF_SAVE(); }, 
+				THEME.button_path_icon))
+			.setFont(f_p2)
+			.setEmpty();
+	}
 	
-	registerLFunction("Preference", name, "", 0, function(k) /*=>*/ {return prefOpenKey(k)}, key);
-}
+#endregion
 
 function Panel_Preference() : PanelContent() constructor {
 	title    = "Preference";
@@ -28,6 +45,7 @@ function Panel_Preference() : PanelContent() constructor {
 	
 	hotkey_cont_h = ui(240);
 	hotkey_height = panel_height - hotkey_cont_h - ui(32);
+	libHeader();
     
     function prefSet(_key, _val, _restart = false) {
     	struct_set(PREFERENCES, _key, _val);
@@ -169,62 +187,62 @@ function Panel_Preference() : PanelContent() constructor {
     	
     	ds_list_add(pref_global, __txt("Inputs"));
     	
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference( 
+    		ds_list_add(pref_global, new Setting_Item_Pref( 
     			__txt("pref_double_click_delay", "Double click delay"), 
     			"double_click_delay",
     			slider(0, 1, 0.01, function(val) /*=>*/ {return prefSet("double_click_delay", val)})
     		));
     		
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_global, new Setting_Item_Pref(
     			__txt("pref_mouse_wheel_speed", "Scroll speed"),
     			"mouse_wheel_speed",
     			textBox_Number(function(val) /*=>*/ {return prefSet("mouse_wheel_speed", val)})
     		));
     		
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_global, new Setting_Item_Pref(
     			__txt("pref_keyboard_hold_start", "Keyboard hold start"),
     			"keyboard_repeat_start",
     			slider(0, 1, 0.01, function(val) /*=>*/ {return prefSet("keyboard_repeat_start", val)})
     		));
     		
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_global, new Setting_Item_Pref(
     			__txt("pref_keyboard_repeat_delay", "Keyboard repeat delay"),
     			"keyboard_repeat_speed",
     			slider(0, 1, 0.01, function(val) /*=>*/ {return prefSet("keyboard_repeat_speed", val)})
     		));
     		
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_global, new Setting_Item_Pref(
     			__txt("pref_keyboard_check_sweep", "Keyboard check sweep"),
     			"keyboard_check_sweep",
     			new checkBox(function() /*=>*/ {return prefToggle("keyboard_check_sweep")})
     		));
     		
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_global, new Setting_Item_Pref(
     			__txt("pref_keyboard_capture_direct", "Direct Key Capture"),
     			"keyboard_capture_direct",
     			new checkBox(function() /*=>*/ {return prefToggle("keyboard_capture_direct")})
     		));
     		
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_global, new Setting_Item_Pref(
     			__txt("pref_expand_hovering_panel", "Expand hovering panel"),
     			"expand_hover",
     			new checkBox(function() /*=>*/ {return prefToggle("expand_hover")})
     		));
     	
     		if(OS == os_macosx) {
-	    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference(
+	    		ds_list_add(pref_global, new Setting_Item_Pref(
 	    			__txt("pref_gesture_enabled", "Use Gesture for Pan/Zoom"),
 	    			"gesture_enabled",
 	    			new checkBox(function() /*=>*/ {return prefToggle("gesture_enabled")})
 	    		));
 	    		
-	    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference(
+	    		ds_list_add(pref_global, new Setting_Item_Pref(
 	    			__txt("pref_gesture_sensitivity", "Pan Sensitivity"),
 	    			"gesture_pan_sensitivity",
 	    			textBox_Number(function(val) /*=>*/ {return prefSet("gesture_pan_sensitivity", max(0, val))})
 	    		));
 	    		
-	    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference(
+	    		ds_list_add(pref_global, new Setting_Item_Pref(
 	    			__txt("pref_gesture_sensitivity", "Zoom Sensitivity"),
 	    			"gesture_zoom_sensitivity",
 	    			textBox_Number(function(val) /*=>*/ {return prefSet("gesture_zoom_sensitivity", max(0, val))})
@@ -232,13 +250,13 @@ function Panel_Preference() : PanelContent() constructor {
     		}
     		
     		if(OS == os_windows) {
-	    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference(
+	    		ds_list_add(pref_global, new Setting_Item_Pref(
 	    			__txt("pref_expand_lock_mouse_slider", "Lock mouse when sliding"),
 	    			"slider_lock_mouse",
 	    			new checkBox(function() /*=>*/ {return prefToggle("slider_lock_mouse")})
 	    		));
 	    		
-	    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference(
+	    		ds_list_add(pref_global, new Setting_Item_Pref(
 	    			__txt("pref_pen_pool_delay", "Pen leave delay"),
 	    			"pen_pool_delay",
 	    			textBox_Number(function(val) /*=>*/ {return prefSet("pen_pool_delay", max(0, val))})
@@ -248,7 +266,7 @@ function Panel_Preference() : PanelContent() constructor {
     		
     	ds_list_add(pref_global, __txt("Save/Load"));
     		
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_global, new Setting_Item_Pref(
     			__txt("pref_auto_save_time", "Autosave delay (in seconds, -1 to disable)"),
     			"auto_save_time",
     			textBox_Number(function(val) /*=>*/ {return prefSet("auto_save_time", val)}).setSideButton(
@@ -258,51 +276,51 @@ function Panel_Preference() : PanelContent() constructor {
 				)
     		));
     		
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference(
-    			__txt("pref_directory_autosave", "Autosave Folder*"),
+    		ds_list_add(pref_global, new Setting_Item_Pref(
+    			__txt("pref_directory_autosave", "Autosave Folder") + "*",
     			"auto_save_location",
     			textBox_Text(function(txt) /*=>*/ {return prefSet("auto_save_location", txt)})
     				.setSideButton(button(function() /*=>*/ {return prefSet("auto_save_location", get_open_directory_compat(PREFERENCES.auto_save_location))}, THEME.button_path_icon))
     				.setFont(f_p2).setEmpty(),
     		));
     	
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_global, new Setting_Item_Pref(
     			__txt("pref_save_layout", "Save layout"),
     			"save_layout",
     			new checkBox(function() /*=>*/ {return prefToggle("save_layout")})
     		));
     		
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_global, new Setting_Item_Pref(
     			__txt("pref_save_preview", "Save preview settings"),
     			"save_preview_settings",
     			new checkBox(function() /*=>*/ {return prefToggle("save_preview_settings")})
     		));
     		
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_global, new Setting_Item_Pref(
     			__txt("pref_save_graph", "Save graph settings"),
     			"save_graph_settings",
     			new checkBox(function() /*=>*/ {return prefToggle("save_graph_settings")})
     		));
     		
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_global, new Setting_Item_Pref(
     			__txt("pref_save_file_minify", "Minify save file"),
     			"save_file_minify",
     			new checkBox(function() /*=>*/ {return prefToggle("save_file_minify")})
     		));
     		
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_global, new Setting_Item_Pref(
     			__txt("pref_save_backups", "Backup save(s) amount"),
     			"save_backup",
     			textBox_Number(function(val) /*=>*/ {return prefSet("save_backup", max(0, val))})
     		));
     		
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_global, new Setting_Item_Pref(
     			__txt("pref_save_file_thumbnail", "Save Thumbnail"),
     			"save_thumbnail",
     			new checkBox(function() /*=>*/ {return prefToggle("save_thumbnail")})
     		));
     	
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_global, new Setting_Item_Pref(
     			__txt("pref_save_thumbnail_size", "Thumbnail Size"),
     			"save_thumbnail_size",
     			textBox_Number(function(val) /*=>*/ {return prefSet("save_thumbnail_size", max(32, val))})
@@ -311,13 +329,13 @@ function Panel_Preference() : PanelContent() constructor {
 		if(OS == os_windows) {
     	ds_list_add(pref_global, __txt("Crash"));
 		
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_global, new Setting_Item_Pref(
     			__txt("pref_legacy_exception", "Use legacy exception handler"),
     			"use_legacy_exception",
     			new checkBox(function() /*=>*/ {return prefToggle("use_legacy_exception", true)})
     		));
     		
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_global, new Setting_Item_Pref(
     			__txt("pref_crash_dialog", "Show dialog after crash"),
     			"show_crash_dialog",
     			new checkBox(function() /*=>*/ {return prefToggle("show_crash_dialog", true)})
@@ -326,26 +344,26 @@ function Panel_Preference() : PanelContent() constructor {
     		
     	ds_list_add(pref_global, __txt("Misc"));
     		
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_global, new Setting_Item_Pref(
     			__txt("pref_clear_temp", "Clear temp file on close"),
     			"clear_temp_on_close",
     			new checkBox(function() /*=>*/ {return prefToggle("clear_temp_on_close")})
     		));
     		
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference(
-    			__txt("pref_enable_test_mode", "Developer mode*"),
+    		ds_list_add(pref_global, new Setting_Item_Pref(
+    			__txt("pref_enable_test_mode", "Developer mode") + "*",
     			"test_mode",
     			new checkBox(function() /*=>*/ {return prefToggle("test_mode", false, true)})
     		));
     		
 		if(TESTING) {
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_global, new Setting_Item_Pref(
     			__txt("Video mode"),
     			"video_mode",
     			new checkBox(function() /*=>*/ {return prefToggle("video_mode", false, true)})
     		));
     		
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_global, new Setting_Item_Pref(
     			__txt("Video title"),
     			"video_title",
     			textBox_Text(function(txt) /*=>*/ {return prefSet("video_title", txt)}).setEmpty()
@@ -356,8 +374,8 @@ function Panel_Preference() : PanelContent() constructor {
     	if(OS != os_macosx) {
     	ds_list_add(pref_global, __txt("Paths"));
     		
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item(
-    			__txt("pref_directory", "Main directory path*"),
+    		ds_list_add(pref_global, new Setting_Item(
+    			__txt("pref_directory", "Main directory path") + "*",
     			textBox_Text(function(txt) /*=>*/ { PRESIST_PREF.path = txt; PREF_PERSIST_SAVE(); })
     				.setSideButton(button(function() /*=>*/ { 
     					PRESIST_PREF.path = get_open_directory_compat(struct_try_get(PRESIST_PREF, "path", ""));
@@ -369,104 +387,76 @@ function Panel_Preference() : PanelContent() constructor {
     			APP_DIRECTORY,
     		).setKey("main_dir_path"));
     		
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference(
-    			__txt("pref_directory_temp", "Temp directory path*"),
+    		ds_list_add(pref_global, new Setting_Item_Pref(
+    			__txt("pref_directory_temp", "Temp directory path") + "*",
     			"temp_path",
     			textBox_Text(function(txt) /*=>*/ {return prefSet("temp_path", txt)})
     				.setSideButton(button(function() /*=>*/ { PREFERENCES.temp_path = get_open_directory_compat(PREFERENCES.temp_path); PREF_SAVE(); }, THEME.button_path_icon))
     				.setFont(f_p2).setEmpty(),
     		));
     	
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference(
-    			__txt("pref_directory_assets", "Assets directory paths*"),
+    		ds_list_add(pref_global, new Setting_Item_Pref(
+    			__txt("pref_directory_assets", "Assets directory paths") + "*",
     			"path_assets",
     			new folderArrayBox(PREFERENCES.path_assets, function() /*=>*/ {return PREF_SAVE()}).setFont(f_p2),
     		));
     	
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference(
-    			__txt("pref_directory_font", "Font directory paths*"),
+    		ds_list_add(pref_global, new Setting_Item_Pref(
+    			__txt("pref_directory_font", "Font directory paths") + "*",
     			"path_fonts",
     			new folderArrayBox(PREFERENCES.path_fonts, function() /*=>*/ {return PREF_SAVE()}).setFont(f_p2),
     		));
     		
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference(
-    			__txt("pref_directory_welcome", "Welcome file directory paths*"),
+    		ds_list_add(pref_global, new Setting_Item_Pref(
+    			__txt("pref_directory_welcome", "Welcome file directory paths") + "*",
     			"path_welcome",
     			new folderArrayBox(PREFERENCES.path_welcome, function() /*=>*/ {return PREF_SAVE()}).setFont(f_p2),
     		));
     	
     	ds_list_add(pref_global, __txt("Libraries"));
     	
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference(
-    			__txt("pref_directory_ImageMagick", "ImageMagick path*"),
-    			"ImageMagick_path",
-    			textBox_Text(function(txt) /*=>*/ {return prefSet("ImageMagick_path", txt)})
-    				.setSideButton(button(function() /*=>*/ { PREFERENCES.ImageMagick_path = get_open_directory_compat(PREFERENCES.ImageMagick_path); PREF_SAVE(); }, THEME.button_path_icon))
-    				.setFont(f_p2).setEmpty(),
-    		));
+    		ds_list_add(pref_global, new Setting_Item_Pref_Lib( "ImageMagick" ));
+    		ds_list_add(pref_global, new Setting_Item_Pref_Lib( "Webp"        ));
+    		ds_list_add(pref_global, new Setting_Item_Pref_Lib( "Gifski"      ));
+    		ds_list_add(pref_global, new Setting_Item_Pref_Lib( "FFmpeg"      ));
     		
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference(
-    			__txt("pref_directory_webp", "Webp path*"),
-    			"webp_path",
-    			textBox_Text(function(txt) /*=>*/ {return prefSet("webp_path", txt)})
-    				.setSideButton(button(function() /*=>*/ { PREFERENCES.webp_path = get_open_directory_compat(PREFERENCES.webp_path); PREF_SAVE(); }, THEME.button_path_icon))
-    				.setFont(f_p2).setEmpty(),
-    		));
-    		
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference(
-    			__txt("pref_directory_gifski", "Gifski path*"),
-    			"gifski_path",
-    			textBox_Text(function(txt) /*=>*/ {return prefSet("gifski_path", txt)})
-    				.setSideButton(button(function() /*=>*/ { PREFERENCES.gifski_path = get_open_directory_compat(PREFERENCES.gifski_path); PREF_SAVE(); }, THEME.button_path_icon))
-    				.setFont(f_p2).setEmpty(),
-    		));
-    		
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item_Preference(
-    			__txt("pref_directory_FFmpeg", "FFmpeg path*"),
-    			"ffmpeg_path",
-    			textBox_Text(function(txt) /*=>*/ {return prefSet("ffmpeg_path", txt)})
-    				.setSideButton(button(function() /*=>*/ { PREFERENCES.ffmpeg_path = get_open_directory_compat(PREFERENCES.ffmpeg_path); PREF_SAVE(); }, THEME.button_path_icon))
-    				.setFont(f_p2).setEmpty(),
-    		));
-    		
-    		// PREFERENCES.ffmpeg_path_direct
     	}
 	    	
     	ds_list_add(pref_global, __txt("Cleanups"));
     		
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item(
+    		ds_list_add(pref_global, new Setting_Item(
     			__txt("pref_clear_recents", "Recents"),
     			button(function() /*=>*/ { file_delete_safe(DIRECTORY + "recent.json"); }).setText($"Clear Recent Files"),
     		));
     		
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item(
+    		ds_list_add(pref_global, new Setting_Item(
     			__txt("pref_clear_temp", "Temp File"),
     			button(function() /*=>*/ { directory_clear(TEMPDIR); }).setText($"Clear Temp Folder"),
     		));
     		
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item(
+    		ds_list_add(pref_global, new Setting_Item(
     			__txt("pref_clear_theme", "Autosaves"),
     			button(function() /*=>*/ { directory_destroy(DIRECTORY + "Autosave"); }).setText($"Clear Autosaves"),
     		));
     	
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item(
+    		ds_list_add(pref_global, new Setting_Item(
     			__txt("pref_clear_theme", "Caches"),
     			button(function() /*=>*/ { directory_destroy(DIRECTORY + "Cache"); 
     			               directory_destroy(DIRECTORY + "font_cache"); }).setText($"Clear Caches"),
     		));
     	
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item(
+    		ds_list_add(pref_global, new Setting_Item(
     			__txt("pref_clear_collection", "Default Collections"),
     			button(function() /*=>*/ { clearDefaultCollection(); }).setText($"Clear Default Collections"),
     		));
     	
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item(
+    		ds_list_add(pref_global, new Setting_Item(
     			__txt("pref_clear_theme", "Default Theme"),
     			button(function() /*=>*/ { directory_destroy(DIRECTORY + "Themes/default"); file_delete_safe(DIRECTORY + "Themes/version"); })
     				.setText($"Clear Default Theme"),
     		));
     		
-    		ds_list_add(pref_global, new __Panel_Linear_Setting_Item(
+    		ds_list_add(pref_global, new Setting_Item(
     			__txt("pref_clear_nodes", "Default Nodes"),
     			button(function() /*=>*/ { directory_destroy(DIRECTORY + "Nodes/Internal"); file_delete_safe(DIRECTORY + "Nodes/version"); })
     				.setText($"Clear Nodes"),
@@ -509,8 +499,8 @@ function Panel_Preference() : PanelContent() constructor {
 		file_find_close();
 		array_push(locals, -1, locale_manager);
 		
-		item_locale = new __Panel_Linear_Setting_Item_Preference(
-			__txt("pref_interface_language", "Interface Language*"),
+		item_locale = new Setting_Item_Pref(
+			__txt("pref_interface_language", "Interface Language") + "*",
 			"local",
 			new scrollBox(locals, function(_idx) /*=>*/ { 
 				var _l = array_safe_get(locals, _idx, "en");
@@ -539,8 +529,8 @@ function Panel_Preference() : PanelContent() constructor {
     	ds_list_add(pref_appr, __txt("Interface")); // Interface
     	
     		PREFERENCES._display_scaling = PREFERENCES.display_scaling;
-    		ds_list_add(pref_appr, new __Panel_Linear_Setting_Item(
-    			__txt("pref_gui_scaling", "GUI scaling*"),
+    		ds_list_add(pref_appr, new Setting_Item(
+    			__txt("pref_gui_scaling", "GUI scaling") + "*",
     			slider(.5, 4, .01, function(val) /*=>*/ { 
     				PREFERENCES._display_scaling = val; 
     				resetScale(PREFERENCES._display_scaling, true);
@@ -564,8 +554,8 @@ function Panel_Preference() : PanelContent() constructor {
     			1,
     		).setKey("ui_scale"));
     		
-    		ds_list_add(pref_appr, new __Panel_Linear_Setting_Item(
-    			__txt("pref_ui_text_scaling", "Text scale*"),
+    		ds_list_add(pref_appr, new Setting_Item(
+    			__txt("pref_ui_text_scaling", "Text scale") + "*",
     			slider(.5,4,.01, function(v) /*=>*/ { PREFERENCES.text_scaling = v;                   should_restart = true; loadFonts(); setPanel(); }, 
     			function( ) /*=>*/ { PREFERENCES.text_scaling = clamp(PREFERENCES.text_scaling,.5,4); should_restart = true; loadFonts(); setPanel(); }),
     			function( ) /*=>*/   {return PREFERENCES.text_scaling},
@@ -573,13 +563,13 @@ function Panel_Preference() : PanelContent() constructor {
     			1,
     		).setKey("text_scaling"));
     		
-    		ds_list_add(pref_appr, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_appr, new Setting_Item_Pref(
     			__txt("pref_ui_frame_rate", "UI frame rate"),
     			"ui_framerate",
     			textBox_Number(function(str) /*=>*/ {return prefSet("ui_framerate", round(real(str)))})
     		));
     		
-    		ds_list_add(pref_appr, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_appr, new Setting_Item_Pref(
     			__txt("pref_ui_frame_rate", "UI inactive frame rate"),
     			"ui_framerate_non_focus",
     			textBox_Number(function(str) /*=>*/ {return prefSet("ui_framerate_non_focus", round(real(str)))})
@@ -587,7 +577,7 @@ function Panel_Preference() : PanelContent() constructor {
     		
     		ds_list_add(pref_appr, item_locale);
     		
-    		ds_list_add(pref_appr, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_appr, new Setting_Item_Pref(
     			__txt("pref_ui_font", "Overwrite UI font") + "*",
     			"font_overwrite",
     			textBox_Text(function(txt) /*=>*/ {return prefSet("font_overwrite", txt, true)})
@@ -596,14 +586,14 @@ function Panel_Preference() : PanelContent() constructor {
     		));
     		
     		if(OS == os_windows) 
-    		ds_list_add(pref_appr, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_appr, new Setting_Item_Pref(
     			__txt("pref_ui_native_file_selector", "Use native file selector"),
     			"use_native_file_browser",
     			new checkBox(function() /*=>*/ {return prefToggle("use_native_file_browser")})
     		));
     		
     		if(IS_PATREON)
-    		ds_list_add(pref_appr, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_appr, new Setting_Item_Pref(
     			__txt("pref_supporter_icon", "Show supporter icon"),
     			"show_supporter_icon",
     			new checkBox(function() /*=>*/ {return prefToggle("show_supporter_icon")})
@@ -612,25 +602,25 @@ function Panel_Preference() : PanelContent() constructor {
     	ds_list_add(pref_appr, __txt("Window")); // Window
     	
     		if(OS == os_windows) 
-    		ds_list_add(pref_appr, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_appr, new Setting_Item_Pref(
     			__txt("pref_ui_multi_window", "Multi windows") + "*",
     			"window_multi",
     			new checkBox(function() /*=>*/ {return prefToggle("window_multi", false, true)})
     		));
     		
-    		ds_list_add(pref_appr, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_appr, new Setting_Item_Pref(
     			__txt("pref_ui_fix_window_size", "Fix Window size on start"),
     			"window_fix",
     			new checkBox(function() /*=>*/ {return prefToggle("window_fix")})
     		));
     		
-    		ds_list_add(pref_appr, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_appr, new Setting_Item_Pref(
     			__txt("pref_ui_fix_width", "Fix Width"),
     			"window_fix_width",
     			textBox_Number(function(str) /*=>*/ {return prefSet("window_fix_width", max(1, round(real(str))))})
     		));
     		
-    		ds_list_add(pref_appr, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_appr, new Setting_Item_Pref(
     			__txt("pref_ui_fix_height", "Fix Height"),
     			"window_fix_height",
     			textBox_Number(function(str) /*=>*/ {return prefSet("window_fix_height", max(1, round(real(str))))})
@@ -638,13 +628,13 @@ function Panel_Preference() : PanelContent() constructor {
     	
     	ds_list_add(pref_appr, __txt("Menu")); // Menu
     	
-    		ds_list_add(pref_appr, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_appr, new Setting_Item_Pref(
     			__txt("pref_ui_use_pie", "Use pie menu"),
     			"menu_use_pie",
     			new checkBox(function() /*=>*/ {return prefToggle("menu_use_pie")})
     		));
     		
-    		ds_list_add(pref_appr, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_appr, new Setting_Item_Pref(
     			__txt("pref_ui_hotkey_use_pie", "Use pie menu for hotkey conflict."),
     			"hotkey_use_pie",
     			new checkBox(function() /*=>*/ {return prefToggle("hotkey_use_pie")})
@@ -653,19 +643,19 @@ function Panel_Preference() : PanelContent() constructor {
     	ds_list_add(pref_appr, __txt("Menu Bar")); // Menubar
     	
     		if(OS == os_windows) 
-    		ds_list_add(pref_appr, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_appr, new Setting_Item_Pref(
     			__txt("pref_windows_control", "Right align window controls."),
     			"panel_menu_right_control",
     			new checkBox(function() /*=>*/ {return prefToggle("panel_menu_right_control")})
     		));
     		
-    		ds_list_add(pref_appr, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_appr, new Setting_Item_Pref(
     			__txt("pref_menu_profile", "Show online account."),
     			"panel_menu_show_profile",
     			new checkBox(function() /*=>*/ {return prefToggle("panel_menu_show_profile")})
     		));
     		
-    		ds_list_add(pref_appr, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_appr, new Setting_Item_Pref(
     			__txt("pref_check_update", "Check for update on start."),
     			"check_update",
     			new checkBox(function() /*=>*/ {return prefToggle("check_update")})
@@ -673,37 +663,37 @@ function Panel_Preference() : PanelContent() constructor {
     		
     	ds_list_add(pref_appr, __txt("Graph")); // Graph
     	
-    		ds_list_add(pref_appr, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_appr, new Setting_Item_Pref(
     			__txt("pref_reset_panel", "Reset view on display refresh."),
     			"panel_reset_view_on_display_refresh",
     			new checkBox(function() /*=>*/ {return prefToggle("panel_reset_view_on_display_refresh")})
     		));
     	
-    		ds_list_add(pref_appr, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_appr, new Setting_Item_Pref(
     			__txt("pref_add_node_remember", "Remember add node position"),
     			"add_node_remember",
     			new checkBox(function() /*=>*/ {return prefToggle("add_node_remember")})
     		));
     		
-    		ds_list_add(pref_appr, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_appr, new Setting_Item_Pref(
     			__txt("pref_graph_group_in_tab", "Open group in new tab"),
     			"graph_open_group_in_tab",
     			new checkBox(function() /*=>*/ {return prefToggle("graph_open_group_in_tab")})
     		));
     		
-    		ds_list_add(pref_appr, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_appr, new Setting_Item_Pref(
     			__txt("pref_graph_zoom_smoothing", "Graph zoom smoothing"),
     			"graph_zoom_smoooth",
     			textBox_Number(function(str) /*=>*/ {return prefSet("graph_zoom_smoooth", max(1, round(real(str))))})
     		));
     		
-			ds_list_add(pref_appr, new __Panel_Linear_Setting_Item_Preference(
+			ds_list_add(pref_appr, new Setting_Item_Pref(
 				__txt("pref_node_add_select", "Select node on add"),
 				"node_add_select",
 				new checkBox(function() /*=>*/ {return prefToggle("node_add_select")})
 			));
 		
-			ds_list_add(pref_appr, new __Panel_Linear_Setting_Item_Preference(
+			ds_list_add(pref_appr, new Setting_Item_Pref(
 				__txt("pref_graph_paste_inline", "Paste node directly inside inline group."),
 				"panel_graph_paste_inline",
 				new checkBox(function() /*=>*/ {return prefToggle("panel_graph_paste_inline")})
@@ -711,7 +701,7 @@ function Panel_Preference() : PanelContent() constructor {
 		
     	ds_list_add(pref_appr, __txt("Preview")); // Preview
     	
-    		ds_list_add(pref_appr, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_appr, new Setting_Item_Pref(
     			__txt("pref_preview_show_real_fps", "Show real fps"),
     			"panel_preview_show_real_fps",
     			new checkBox(function() /*=>*/ {return prefToggle("panel_preview_show_real_fps")})
@@ -719,7 +709,7 @@ function Panel_Preference() : PanelContent() constructor {
     		
     	ds_list_add(pref_appr, __txt("Inspector")); // Inspector
     	
-    		ds_list_add(pref_appr, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_appr, new Setting_Item_Pref(
     			__txt("pref_inspector_focus_on_double_click", "Focus on double click"),
     			"inspector_focus_on_double_click",
     			new checkBox(function() /*=>*/ {return prefToggle("inspector_focus_on_double_click")})
@@ -727,7 +717,7 @@ function Panel_Preference() : PanelContent() constructor {
     		
     	ds_list_add(pref_appr, __txt("Collection")); // Collection
     	
-    		ds_list_add(pref_appr, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_appr, new Setting_Item_Pref(
     			__txt("pref_collection_preview_speed", "Collection preview speed"),
     			"collection_preview_speed",
     			textBox_Number(function(str) /*=>*/ {return prefSet("collection_preview_speed", max(1, round(real(str))))})
@@ -735,7 +725,7 @@ function Panel_Preference() : PanelContent() constructor {
     		
     	ds_list_add(pref_appr, __txt("Notification")); // Notification
     	
-    		ds_list_add(pref_appr, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_appr, new Setting_Item_Pref(
     			__txt("pref_warning_notification_time", "Warning notification time"),
     			"notification_time",
     			textBox_Number(function(str) /*=>*/ {return prefSet("notification_time", max(0, round(real(str))))})
@@ -743,26 +733,26 @@ function Panel_Preference() : PanelContent() constructor {
     		
     	ds_list_add(pref_appr, __txt("Text Area")); // Text area
     	
-    		ds_list_add(pref_appr, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_appr, new Setting_Item_Pref(
     			__txt("pref_widget_incremental", "Increment Buttons"),
     			"textbox_incremental",
     			new checkBox(function() /*=>*/ {return prefToggle("textbox_incremental")})
     		));
     	
-    		ds_list_add(pref_appr, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_appr, new Setting_Item_Pref(
     			__txt("pref_widget_autocomplete_delay", "Code Autocomplete delay"),
     			"widget_autocomplete_delay",
     			textBox_Number(function(str) /*=>*/ {return prefSet("widget_autocomplete_delay", round(real(str)))})
     		));
     	
     	if(IS_PATREON) {
-    		ds_list_add(pref_appr, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_appr, new Setting_Item_Pref(
     			__txt("pref_widget_textbox_shake", "Textbox shake"),
     			"textbox_shake",
     			textBox_Number(function(str) /*=>*/ {return prefSet("textbox_shake", real(str))})
     		).patreon());
     		
-    		ds_list_add(pref_appr, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_appr, new Setting_Item_Pref(
     			__txt("pref_widget_textbox_particles", "Textbox particles"),
     			"textbox_particle",
     			textBox_Number(function(str) /*=>*/ {return prefSet("textbox_particle", round(real(str)))})
@@ -772,7 +762,7 @@ function Panel_Preference() : PanelContent() constructor {
     	
     	ds_list_add(pref_appr, __txt("Checkbox")); // Checkbox
     	
-    		ds_list_add(pref_appr, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_appr, new Setting_Item_Pref(
     			__txt("pref_widget_checkbox_label", "Checkbox Label"),
     			"checkbox_label",
     			new checkBox(function() /*=>*/ {return prefToggle("checkbox_label")})
@@ -780,13 +770,13 @@ function Panel_Preference() : PanelContent() constructor {
     	
     	ds_list_add(pref_appr, __txt("Curve Box")); // Curvebox
     	
-    		ds_list_add(pref_appr, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_appr, new Setting_Item_Pref(
     			__txt("pref_widget_curvebox_full", "Expands to full width"),
     			"curvebox_full_width",
     			new checkBox(function() /*=>*/ {return prefToggle("curvebox_full_width")})
     		));
     	
-    		ds_list_add(pref_appr, new __Panel_Linear_Setting_Item_Preference(
+    		ds_list_add(pref_appr, new Setting_Item_Pref(
     			__txt("pref_widget_curvebox_height", "Default curvebox height"),
     			"curvebox_default_height",
     			textBox_Number(function(str) /*=>*/ {return prefSet("curvebox_default_height", round(real(str)))})
@@ -799,32 +789,32 @@ function Panel_Preference() : PanelContent() constructor {
 	
 		ds_list_add(pref_node, __txt("Rendering"));
 			
-			ds_list_add(pref_node, new __Panel_Linear_Setting_Item_Preference(
+			ds_list_add(pref_node, new Setting_Item_Pref(
 				__txt("pref_render_max_time", "Max render time per frame"),
 				"render_max_time",
 				textBox_Number(function(val) /*=>*/ {return prefSet("render_max_time", val)})
 			));
 			
-			ds_list_add(pref_node, new __Panel_Linear_Setting_Item_Preference(
+			ds_list_add(pref_node, new Setting_Item_Pref(
 				__txt("pref_export_max_sped", "Ignore framerate when exporting."),
 				"export_max_speed",
 				new checkBox(function() /*=>*/ {return prefToggle("export_max_speed")})
 			));
 				
 		ds_list_add(pref_node, __txt("Defaults"));
-			ds_list_add(pref_node, new __Panel_Linear_Setting_Item_Preference(
+			ds_list_add(pref_node, new Setting_Item_Pref(
 				__txt("pref_node_height", "Default node height"),
 				"node_def_height",
 				textBox_Number(function(val) /*=>*/ {return prefSet("node_def_height", val)})
 			));
 			
-			ds_list_add(pref_node, new __Panel_Linear_Setting_Item_Preference(
+			ds_list_add(pref_node, new Setting_Item_Pref(
 				__txt("pref_node_param_width", "Default param width"),
 				"node_param_width",
 				textBox_Number(function(val) /*=>*/ {return prefSet("node_param_width", val)})
 			));
 			
-			ds_list_add(pref_node, new __Panel_Linear_Setting_Item_Preference(
+			ds_list_add(pref_node, new Setting_Item_Pref(
 				__txt("pref_node_dim_unit", "Default value unit"),
 				"node_def_dim_unit",
 				new scrollBox([ "Pixel", "Fraction / Global" ], function(val) /*=>*/ {return prefSet("node_def_dim_unit", val)})
@@ -832,13 +822,13 @@ function Panel_Preference() : PanelContent() constructor {
 				
 		ds_list_add(pref_node, __txt("Display"));
 		
-			ds_list_add(pref_node, new __Panel_Linear_Setting_Item_Preference(
+			ds_list_add(pref_node, new Setting_Item_Pref(
 				__txt("pref_node_param_show", "Show parameter on new node"),
 				"node_param_show",
 				new checkBox(function() /*=>*/ {return prefToggle("node_param_show")})
 			));
 			
-			ds_list_add(pref_node, new __Panel_Linear_Setting_Item_Preference(
+			ds_list_add(pref_node, new Setting_Item_Pref(
 				__txt("pref_node_3d_preview", "3D Preview resolution"),
 				"node_3d_preview_size",
 				textBox_Number(function(val) /*=>*/ {return prefSet("node_3d_preview_size", clamp(val, 16, 1024))})
@@ -846,7 +836,7 @@ function Panel_Preference() : PanelContent() constructor {
 		
 		ds_list_add(pref_node, __txt("Files"));
 		
-			ds_list_add(pref_node, new __Panel_Linear_Setting_Item_Preference(
+			ds_list_add(pref_node, new Setting_Item_Pref(
 				__txt("pref_file_watcher_delay", "File watcher delay (s)"),
 				"file_watcher_delay",
 				textBox_Number(function(val) /*=>*/ {return prefSet("file_watcher_delay", val)})
@@ -2289,7 +2279,7 @@ function Panel_Preference() : PanelContent() constructor {
     				continue;
     			}
     			
-    			if(struct_try_get(collapsed, psect, 0)) continue;
+    			if(bool(collapsed[$ psect])) continue;
     			
     			var name = _pref.name;
     			var widg = _pref.editWidget;
@@ -2301,6 +2291,7 @@ function Panel_Preference() : PanelContent() constructor {
 				
     			if(search_text != "" && string_pos(_search_text, string_lower(name)) == 0) continue;
     			
+    			//// bg
     			if(prop_selecting_show == _pref) 
     				draw_sprite_stretched_ext(THEME.box_r2, 0, _bbx + ui(4), _bby, _bbw - ui(8), _bbh, COLORS._main_icon, .1);
     			if(_hover && point_in_rectangle(_m[0], _m[1], _bbx, _bby - ui(3), _bbx + _bbw, _bby + _bbh + ui(3)))
@@ -2315,6 +2306,7 @@ function Panel_Preference() : PanelContent() constructor {
     				draw_sprite_stretched_add( THEME.ui_panel,    1, _bbx, _bby, _bbw, _bbh, COLORS._main_accent, _hga*.5 );
     			}
     				
+				//// title
     			draw_set_text(font, fa_left, fa_center, COLORS._main_text);
     			draw_text_add(padx + ui(24), yy + th / 2, name);
     			
@@ -2331,6 +2323,7 @@ function Panel_Preference() : PanelContent() constructor {
     				draw_sprite_ui(THEME.patreon_supporter, 1, spr_x, spr_y, -1, 1, 0, COLORS._main_accent, 1);
     			}
     			
+    			//// widget
     			widg.setFont(font);
     			widg.setFocusHover(_focus, _hover); 
     			
@@ -2370,6 +2363,36 @@ function Panel_Preference() : PanelContent() constructor {
     				}
     			}
     			
+    			//// extra
+    			if(is(_pref, Setting_Item_Pref_Lib) && _pref.hasDirect) {
+    				var lbs = th;
+    				var lbx = widget_x - ui(4) - lbs;
+    				var lby = widget_y;
+    				var lbt = __txt("Verify Directory")
+    				
+    				if(buttonInstant_Pad(THEME.button_def, lbx, lby, lbs, lbs, _m, _hover, _focus, lbt, THEME.libraries_refresh) == 2)
+    					libCheck(_pref.lib);
+    				
+    				widget_y = yy + wdh + ui(4);
+    				widget_h = th;
+    				
+    				var _dirVal = PREFERENCES[$ _pref.keyDir];
+    				draw_set_text(f_p4, fa_left, fa_center, COLORS._main_text_sub);
+    				if(_dirVal == "") {
+    					draw_set_color(COLORS._main_value_negative);
+    					draw_text_add(widget_x + ui(8), widget_y + widget_h / 2, "File not found.");
+    					
+    				} else {
+    					if(!file_exists_empty(_dirVal))
+    						draw_set_color(COLORS._main_value_negative);
+    					draw_text_add(widget_x + ui(8), widget_y + widget_h / 2, _dirVal);
+    				}
+    				
+    				wdh += ui(4) + th;
+    			}
+    			
+    			
+    			//// section
     			if(currSec) currSec.y1 = max(currSec.y1, yy + wdh + pady + ui(6));
     			
     			yy += wdh + pady + ui(6);
@@ -2483,7 +2506,7 @@ function Panel_Preference() : PanelContent() constructor {
     		if(is_string(_pr))
     			contents[$ _pr] = { page: j, item: _pr };
     		
-    		if(is(_pr, __Panel_Linear_Setting_Item_Preference))
+    		if(is(_pr, Setting_Item_Pref))
     			contents[$ _pr.key] = { page: j, item: _pr };
     	}
     

@@ -66,7 +66,7 @@ function Panel_Keyframe_Driver() : PanelContent() constructor {
 			}
 		}, false);
 		
-		var item = __Panel_Linear_Setting_Item;
+		var item = Setting_Item;
 		var tNum = textBox_Number;
 		var chkB = checkBox;
 		
@@ -233,7 +233,7 @@ function Panel_Keyframe_Driver() : PanelContent() constructor {
                 continue;
 			}
 			
-			if(is(_prop, __Panel_Linear_Setting_Label)) {
+			if(is(_prop, Setting_Label)) {
 				var _text = _prop.name;
 				var _spr  = _prop.sprite;
 				var _ind  = _prop.index;
@@ -250,7 +250,7 @@ function Panel_Keyframe_Driver() : PanelContent() constructor {
 				continue;
 			}
 			
-			if(is(_prop, __Panel_Linear_Setting_Item)) {
+			if(is(_prop, Setting_Item)) {
 				var _text = _prop.name;
 				var _data = _prop.data;
 				var _widg = _prop.editWidget;

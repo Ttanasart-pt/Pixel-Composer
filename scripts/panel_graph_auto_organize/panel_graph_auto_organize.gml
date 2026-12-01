@@ -9,17 +9,17 @@ function Panel_Graph_Auto_Organize(_nodes) : Panel_Linear_Setting() constructor 
 	} node_organize();
 	
 	properties = [
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Horzontal padding"),
 			textBox_Number(function(v) /*=>*/ { param.padd_w = v; node_organize(); }),
 			function() /*=>*/ {return param.padd_w}
 		),
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Vertical padding"),
 			textBox_Number(function(v) /*=>*/ { param.padd_h = v; node_organize(); }),
 			function() /*=>*/ {return param.padd_h}
 		),
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Snap to grid"),
 			new checkBox(function() /*=>*/ { param.snap = !param.snap; node_organize(); }),
 			function() /*=>*/ {return param.snap}

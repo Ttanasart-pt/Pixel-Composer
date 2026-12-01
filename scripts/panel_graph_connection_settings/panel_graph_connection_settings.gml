@@ -4,7 +4,7 @@ function Panel_Graph_Connection_Setting() : Panel_Linear_Setting() constructor {
 	graphConnection = project.graphConnection;
 	
 	properties = [
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Type"), 
 			new buttonGroup(array_create(4, THEME.icon_curve_connection), function(val) /*=>*/ { graphConnection.type = val; }), 
 			function( ) /*=>*/   {return graphConnection.type},
@@ -14,7 +14,7 @@ function Panel_Graph_Connection_Setting() : Panel_Linear_Setting() constructor {
 			"project_graphConnection.type",
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("dialog_connection_thickness", "Line thickness"),
 			new textBox(TEXTBOX_INPUT.number, function(str) /*=>*/ { graphConnection.line_width = max(0.5, real(str)); }),
 			function( ) /*=>*/   {return graphConnection.line_width},
@@ -24,7 +24,7 @@ function Panel_Graph_Connection_Setting() : Panel_Linear_Setting() constructor {
 			"project_graphConnection.line_width",
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("dialog_connection_radius", "Corner radius"),
 			new textBox(TEXTBOX_INPUT.number, function(str) /*=>*/ { graphConnection.line_corner = max(0, real(str)); }),
 			function( ) /*=>*/   {return graphConnection.line_corner},
@@ -34,7 +34,7 @@ function Panel_Graph_Connection_Setting() : Panel_Linear_Setting() constructor {
 			"project_graphConnection.line_corner",
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("dialog_connection_extends", "Extends"),
 			new textBox(TEXTBOX_INPUT.number, function(str) /*=>*/ { graphConnection.line_extend = max(0, real(str)); }),
 			function( ) /*=>*/   {return graphConnection.line_extend},
@@ -44,7 +44,7 @@ function Panel_Graph_Connection_Setting() : Panel_Linear_Setting() constructor {
 			"project_graphConnection.line_extend",
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("pref_connection_quality", "Render quality"),
 			new textBox(TEXTBOX_INPUT.number, function(str) /*=>*/ { graphConnection.line_aa = clamp(real(str), 1, 4); }),
 			function( ) /*=>*/   {return graphConnection.line_aa},
@@ -54,7 +54,7 @@ function Panel_Graph_Connection_Setting() : Panel_Linear_Setting() constructor {
 			"project_graphConnection.line_aa",
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("pref_connection_highlight", "Highlight connection"),
 			new buttonGroup(__txts([ "None", "ALT", "Always" ]), function(val) /*=>*/ { graphConnection.line_highlight = val; }), 
 			function( ) /*=>*/   {return graphConnection.line_highlight},
@@ -64,7 +64,7 @@ function Panel_Graph_Connection_Setting() : Panel_Linear_Setting() constructor {
 			"project_graphConnection.line_highlight",
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("pref_connection_highlight_fade", "Fade connection"),
 			slider(0, 1, 0.05, function(val) /*=>*/ { graphConnection.line_highlight_fade = val; }),
 			function( ) /*=>*/   {return graphConnection.line_highlight_fade},
@@ -74,7 +74,7 @@ function Panel_Graph_Connection_Setting() : Panel_Linear_Setting() constructor {
 			"project_graphConnection.line_highlight_fade",
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("pref_connection_highlight_all", "Highlight all"),
 			new checkBox(function() /*=>*/ { graphConnection.line_highlight_all = !graphConnection.line_highlight_all; }),
 			function( ) /*=>*/   {return graphConnection.line_highlight_all},
@@ -86,7 +86,7 @@ function Panel_Graph_Connection_Setting() : Panel_Linear_Setting() constructor {
 		
 		-1, 
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("pref_connection_auto_connect", "Auto Connect"),
 			new checkBox(function() /*=>*/ { graphConnection.connect_on_create = !graphConnection.connect_on_create; }),
 			function( ) /*=>*/   {return graphConnection.connect_on_create},

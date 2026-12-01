@@ -7,14 +7,14 @@ function Remote_Terminal_Settings(_addon) : PanelContent() constructor {
 	h = ui(400);
 	
 	settings = [
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Active"),
 			new checkBox(function() /*=>*/ { if(addonInst.active) addonInst.deactivate(); else addonInst.activate(); }),
 			function()    /*=>*/   {return addonInst.active},
 			function(val) /*=>*/ { addonInst.active = val; },
 		),
 		
-		new __Panel_Linear_Setting_Item(
+		new Setting_Item(
 			__txt("Port"),
 			textBox_Number(function(_p) /*=>*/ { addonInst.setPort(_p); }),
 			function()    /*=>*/   {return addonInst.port},
