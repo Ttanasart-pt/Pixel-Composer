@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.102",
+    "changes": [
+      {
+        "date": "2026-12-01T07:46:23.001Z",
+        "node": "",
+        "commit": "**Mirror**: Rename \"flip\" to \"swap side\" and add \"flip\" property that apply flipping in the mirrored side."
+      }
+    ]
+  },
+  {
     "version": "1.22.4.101",
     "changes": [
       {

@@ -4,7 +4,7 @@ function Node_Trigger(_x, _y, _group = noone) : Node(_x, _y, _group) constructor
 	reactive_on_hover = true;
 	setDimension(96, 56);
 	
-	newInput( 0, nodeValue_Trigger( "Trigger" )).setDisplay(VALUE_DISPLAY.button, { name: "Trigger" });
+	newInput( 0, nodeValue_Trigger( "Trigger" )).setDisplay(VALUE_DISPLAY.button, { name: "Trigger", onClick: function() /*=>*/ {return insp1button.onClick()} });
 	newInput( 1, nodeValue_Bool(    "UI Mode" )).setTooltip("Trigger event asynchronously in UI loop.");
 	// 2
 	
@@ -40,6 +40,7 @@ function Node_Trigger(_x, _y, _group = noone) : Node(_x, _y, _group) constructor
 		var _val = inputs[0].getValue();
 		ui_mode  = inputs[1].getValue();
 		
+		inputs[0].setType(ui_mode? VALUE_TYPE.action : VALUE_TYPE.trigger);
 		outputs[0].setType(ui_mode? VALUE_TYPE.action : VALUE_TYPE.trigger);
 	}
 	

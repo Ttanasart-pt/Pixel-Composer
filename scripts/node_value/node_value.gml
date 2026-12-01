@@ -1249,7 +1249,7 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 			var _onClick = has(display_data, "onClick")? method(node, display_data.onClick) : 
 				function() /*=>*/ { setAnim(true, true); setValueDirect(true); };
 			
-			editWidget = button(_onClick).setText(struct_try_get(display_data, "name", "Trigger"));
+			editWidget = button(_onClick).setText(display_data[$ "name"] ?? "Trigger");
 			visible    = false;
 			rejectArray();
 			return;

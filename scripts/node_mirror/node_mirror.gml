@@ -21,19 +21,20 @@ function Node_Mirror(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 	////- =Mirror
 	newInput( 1, nodeValue_Vec2(     "Position", [.5,.5] )).setHotkey("G").setUnitSimple().setPieMenu();
 	newInput( 2, nodeValue_Rotation( "Angle",     0      )).setHotkey("R").hideLabel().setPieMenu();
-	newInput( 5, nodeValue_Bool(     "Flip",      false  )).setPieMenu();
+	newInput( 5, nodeValue_Bool(     "Swap Side", false  )).setPieMenu();
 	newInput( 4, nodeValue_Bool(     "Both Side", false  )).setPieMenu();
+	newInput(12, nodeValue_Bool(     "Flip",      false  )).setPieMenu();
 	
 	////- =Pre-Transform
 	newInput(11, nodeValue_Vec2(     "Position", [0,0]   )).setUnitSimple();
-	// 12
+	// 13
 	
 	newOutput( 0, nodeValue_Output( "Surface Out", VALUE_TYPE.surface, noone ));
 	newOutput( 1, nodeValue_Output( "Mirror Mask", VALUE_TYPE.surface, noone )).setCustomData(global.SURFACE_MASK_JUNC);
 	
 	input_display_list = [  3, 10, 
 		[ "Surfaces",      false ],  0,  6,  7,  8,  9,  
-		[ "Mirror",        false ],  1,  2,  5,  4, 
+		[ "Mirror",        false ],  1,  2,  5,  4, 12, 
 		[ "Pre-Transform", false ], 11, 
 	];
 	
@@ -78,6 +79,7 @@ function Node_Mirror(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 			var _pos  = _data[ 1];
 			var _ang  = _data[ 2];
 			var _inv  = _data[ 5];
+			var _flp  = _data[12];
 			var _bth  = _data[ 4];
 			
 			var _ppos = _data[11];
@@ -95,6 +97,7 @@ function Node_Mirror(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 			shader_set_f( "angle",     _ang );
 			shader_set_i( "bothSide",  _bth );
 			shader_set_i( "invert",    _inv );
+			shader_set_i( "flip",      _flp );
 			
 			shader_set_2( "pre_position", _ppos );
 			

@@ -6,6 +6,11 @@
         "date": "2026-12-01T05:59:05.737Z",
         "node": "",
         "commit": "**Trigger**: Add UI mode for connecting directly to node event."
+      },
+      {
+        "date": "2026-12-01T07:46:23.000Z",
+        "node": "",
+        "commit": "**Mirror**: Rename \"flip\" to \"swap side\" and add \"flip\" property that apply flipping in the mirrored side."
       }
     ]
   },

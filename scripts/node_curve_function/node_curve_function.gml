@@ -8,7 +8,7 @@ function Node_Curve_Function(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 	newInput( 5, nodeValue_Range(   "Range",     [0,1] ));
 	newInput( 6, nodeValue_Float(   "Frequency",  1    ));
 	newInput( 7, nodeValue_Float(   "Phase",      0    ));
-	newInput( 8, nodeValue_Int(     "Resolution", 0    ));
+	newInput( 8, nodeValue_Int(     "Resolution", 8    ));
 	newInput( 9, nodeValue_Int(     "Step",       4    ));
 	
 	////- =Curve 
@@ -33,7 +33,7 @@ function Node_Curve_Function(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 			var _range = getInputData( 5); 
 			var _freq  = getInputData( 6); 
 			var _phase = getInputData( 7); 
-			var _reso  = getInputData( 8); 
+			var _reso  = getInputData( 8); _reso = max(1, _reso);
 			var _step  = getInputData( 9); 
 			
 			var _shft  = getInputData( 1); 
@@ -164,6 +164,7 @@ function Node_Curve_Function(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 				break;
 				
 		}
+		
 	}
 	
 }

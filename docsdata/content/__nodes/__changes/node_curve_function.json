@@ -1,0 +1,12 @@
+[
+  {
+    "version": "1.22.4.102",
+    "changes": [
+      {
+        "date": "2026-12-01T07:53:16.627Z",
+        "node": "Curve Fn] Change Resolution default value to 8. - [Curve Fn",
+        "commit": "**Curve Fn] Change Resolution default value to 8. - [Curve Fn**: Fix empty output when setting resolution to zero."
+      }
+    ]
+  }
+]
