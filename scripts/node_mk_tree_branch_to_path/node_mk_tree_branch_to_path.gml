@@ -9,7 +9,7 @@ function Node_MK_Tree_Branch_To_Path(_x, _y, _group = noone) : Node(_x, _y, _gro
 	
 	newInput( 0, nodeValue_Struct("Branch", noone)).setVisible(true, true).setCustomData(global.MKTREE_JUNC);
 	
-	newOutput(0, nodeValue_Output("Path", VALUE_TYPE.pathnode, self));
+	newOutput(0, nodeValue_Output("Path", VALUE_TYPE.pathnode, noone));
 	
 	input_display_list = [ s_MKFX, 0, 
 		// [ "Branches", false ], 
@@ -18,110 +18,6 @@ function Node_MK_Tree_Branch_To_Path(_x, _y, _group = noone) : Node(_x, _y, _gro
 	////- Nodes
 	
 	static getDimension = function() /*=>*/ {return is(inline_context, Node_MK_Tree_Inline)? inline_context.getDimension() : DEF_SURF};
-	
-	#region ---- path ----
-		path_loop    = false;
-		path_amo     = 1;
-		anchors		 = [];
-		lengths		 = [];
-		lengthAccs	 = [];
-		lengthTotal	 = 0;
-		boundary     = [];
-	
-		cached_pos   = {};
-	#endregion
-	
-	static updateLength = function(ind) {
-		var _ancs = anchors[ind];
-		if(array_empty(_ancs)) return;
-		
-		var _boundary    = new BoundingBox();
-		var _lengths     = [];
-		var _lengthAccs  = [];
-		var _lengthTotal = 0;
-		
-		var nx, ny;
-		var ox = _ancs[0][0];
-		var oy = _ancs[0][1];
-		
-		for( var i = 1, n = array_length(_ancs); i < n; i++ ) {
-			var _anc = _ancs[i];
-			
-			var nx = _ancs[i][0];
-			var ny = _ancs[i][1];
-			var  l  = point_distance(ox, oy, nx, ny);
-			
-			_boundary.addPoint(nx, ny);
-			
-			_lengths[i]    = l;
-			_lengthTotal  += l;
-			_lengthAccs[i] = _lengthTotal;
-			
-			ox = nx;
-			oy = ny;
-		}
-		
-		boundary[ind]    = _boundary;
-		lengths[ind]     = _lengths;
-		lengthAccs[ind]  = _lengthAccs;
-		lengthTotal[ind] = _lengthTotal;
-	}
-	
-	static updateLengths = function() {
-		path_amo    = array_length(anchors);
-		
-		boundary    = array_create(path_amo);
-		lengths     = array_create(path_amo);
-		lengthAccs  = array_create(path_amo);
-		lengthTotal = array_create(path_amo);
-		
-		for( var i = 0; i < path_amo; i++ ) updateLength(i)
-	}
-	
-	static getLineCount		= function(   ) /*=>*/ {return path_amo};
-	static getSegmentCount	= function(i=0) /*=>*/ {return array_length(lengths[i])};
-	static getBoundary		= function(i=0) /*=>*/ {return boundary[i]};
-	
-	static getLength		= function(i=0) /*=>*/ {return lengthTotal[i]};
-	static getAccuLength	= function(i=0) /*=>*/ {return lengthAccs[i]};
-	
-	static getPointRatio    = function(_rat,  ind = 0, out = undefined) { return getPointDistance(clamp(_rat, 0, 0.99) * lengthTotal[ind], ind, out); }
-	static getPointDistance = function(_dist, ind = 0, out = undefined) {
-		if(!is(out, PathPoint)) out = new PathPoint(); else out.reset();
-		
-		var _cKey = $"{ind}, {string_format(_dist, 0, 6)}";
-		if(has(cached_pos, _cKey))
-			return out.apply(cached_pos[$ _cKey]);
-		
-		var _ancs = anchors[ind];
-		if(array_empty(_ancs)) return out;
-		
-		var nx, ny, nt;
-		var ox, oy, ot;
-		var _lens = lengths[ind], _t;
-		
-		for( var i = 1, n = array_length(_ancs); i < n; i++ ) {
-			if(_dist > _lens[i]) { _dist -= _lens[i]; continue; }
-			
-			ox = _ancs[i-1][0];
-			oy = _ancs[i-1][1];
-			ot = _ancs[i-1][2];
-			
-			nx = _ancs[i][0];
-			ny = _ancs[i][1];
-			nt = _ancs[i][2];
-			_t = _dist / _lens[i];
-			
-			out.x = lerp(ox, nx, _t);
-			out.y = lerp(oy, ny, _t);
-			out.w = lerp(ot, nt, _t);
-			
-			cached_pos[$ _cKey] = out.clone();
-			return out;
-		}
-		
-		return out;
-	}
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
 		var _resT = inputs[0].getValue();
@@ -135,27 +31,20 @@ function Node_MK_Tree_Branch_To_Path(_x, _y, _group = noone) : Node(_x, _y, _gro
 	static update = function() {
 		if(!is(inline_context, Node_MK_Tree_Inline)) return;
 		
-		outputs[0].setValue(self);
+		var _outPath = outputs[0].getValue();
+		if(!is(_outPath, PathSegment))
+			_outPath = new PathSegment(self);
+		outputs[0].setValue(_outPath);
+		
 		var _tree = getInputData(0);
-		anchors   = [];
+		var _ancs = [];
 		
 		if(!is_array(_tree)) return;
 		
-		for( var i = 0, n = array_length(_tree); i < n; i++ ) {
-			var _bran = _tree[i];
-			var _segs = _bran.segments;
-			var _ancs = [];
-			
-			for( var j = 0, m = array_length(_segs); j < m; j++ ) {
-				var _s = _segs[j];
-				_ancs[j] = [ _s.x, _s.y, _s.thickness ];
-			}
-			
-			anchors[i] = _ancs;
-		}
+		for( var i = 0, n = array_length(_tree); i < n; i++ )
+			_ancs[i]  = _tree[i].segments;
 		
-		updateLengths();
-		
+		_outPath.setSegment(_ancs);
 	}
 	
 }

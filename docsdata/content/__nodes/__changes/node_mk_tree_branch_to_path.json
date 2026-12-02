@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.103",
+    "changes": [
+      {
+        "date": "2026-12-02T08:54:36.987Z",
+        "node": "MK Tree > Branch to Path",
+        "commit": "**MK Tree > Branch to Path**: Fix output not reset when adjusting branch input."
+      }
+    ]
+  },
+  {
     "version": "1.22.1.203",
     "changes": [
       {
