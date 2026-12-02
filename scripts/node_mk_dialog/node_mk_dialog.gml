@@ -171,9 +171,9 @@ function Node_MK_Dialog(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 		newInput(index+ 9, nodeValue_Anchor(  "Anchor Position", [.5,.5])).setTooltip("Anchor point for transformation, absolute value for global type, relative for local.");
 		newInput(index+10, nodeValue_Color(   "Color",             ca_white ));
 		newInput(index+11, nodeValue_Slider(  "Alpha",             1        ));
-		newInput(index+12, nodeValue_Vec2(    "Amplitude",        [4,4], { linked: true } ));
-		newInput(index+15, nodeValue_Vec2(    "Frequency",        [4,4], { linked: true } ));
-		newInput(index+16, nodeValue_Vec2(    "Speed",            [4,4], { linked: true } ));
+		newInput(index+12, nodeValue_Vec2(    "Amplitude",        [4,4], true ));
+		newInput(index+15, nodeValue_Vec2(    "Frequency",        [4,4], true ));
+		newInput(index+16, nodeValue_Vec2(    "Speed",            [4,4], true ));
 		// index+17
 		
 		refreshDynamicDisplay();

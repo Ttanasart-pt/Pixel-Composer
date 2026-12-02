@@ -691,15 +691,13 @@ function drawWidget(xx, yy, ww, _m, _jun, global_var = true, _hover = false, _fo
 			} else 
 				wid.setInteract(false);
 			
-			var param = drawParam;
-			param.set(editBoxX, editBoxY, editBoxW, editBoxH, _m).setR(rx,ry)
-				.setData(_showVal)
-				.setDisplay(jun.display_data ?? {})
-				.setFont(_viewSpac? f_p2 : f_p3)
-				.setSepAxis(jun.sep_axis)
-				.setBoxColor(_boxColr)
+			drawParam.set(editBoxX, editBoxY, editBoxW, editBoxH, _m).setR(rx,ry)
+				     .setData(_showVal)
+				     .setFont(_viewSpac? f_p2 : f_p3)
+				     .setSepAxis(jun.sep_axis)
+				     .setBoxColor(_boxColr)
 			
-			if(_blend != c_white) param.setBoxColor(_blend);
+			if(_blend != c_white) drawParam.setBoxColor(_blend);
 			
 			switch(jun.type) {
 				case VALUE_TYPE.float : 
@@ -707,7 +705,7 @@ function drawWidget(xx, yy, ww, _m, _jun, global_var = true, _hover = false, _fo
 					switch(jun.display_type) {
 						case VALUE_DISPLAY.puppet_control : 
 						case VALUE_DISPLAY.transform : 
-							param.h = _viewSpac? param.h : lb_h;
+							drawParam.h = _viewSpac? drawParam.h : lb_h;
 							break;
 					}
 					break;
@@ -715,7 +713,7 @@ function drawWidget(xx, yy, ww, _m, _jun, global_var = true, _hover = false, _fo
 				case VALUE_TYPE.surface : 
 				case VALUE_TYPE.d3Material : 
 				case VALUE_TYPE.dynaSurface : 
-					param.h = breakLine? ui(96) : ui(48);
+					drawParam.h = breakLine? ui(96) : ui(48);
 					break;
 				
 			}
@@ -727,7 +725,7 @@ function drawWidget(xx, yy, ww, _m, _jun, global_var = true, _hover = false, _fo
 			jun.visible_in_inspector = true;
 			
 			wid.junction = jun;
-			_widH = wid.drawParam(param) ?? 0;
+			_widH = wid.drawParam(drawParam) ?? 0;
 			if(breakLine) _widH += ui(4);
 			else          _widH -= lb_h;
 			_widH = max(0, _widH);
@@ -784,8 +782,10 @@ function fetchWidgetH(xx, yy, ww, _m, jun, global_var = true, _hover = false, _f
 			_widH = wd_h - (TEXTBOX_HEIGHT * !breakLine);
 			
 		} else if(wid && jun.display_type != VALUE_DISPLAY.none) {
-			var param = new widgetParam(editBoxX, editBoxY, editBoxW, editBoxH, jun.def_val, jun.display_data, _m, rx, ry)
-				.setFont(_viewSpac? f_p2 : f_p3).setSepAxis(jun.sep_axis);
+			drawParam.set(editBoxX, editBoxY, editBoxW, editBoxH, _m).setR(rx,ry)
+				     .setData(jun.def_val)
+				     .setFont(_viewSpac? f_p2 : f_p3)
+				     .setSepAxis(jun.sep_axis)
 			
 			switch(jun.type) {
 				case VALUE_TYPE.float : 
@@ -793,7 +793,7 @@ function fetchWidgetH(xx, yy, ww, _m, jun, global_var = true, _hover = false, _f
 					switch(jun.display_type) {
 						case VALUE_DISPLAY.puppet_control : 
 						case VALUE_DISPLAY.transform : 
-							param.h = _viewSpac? param.h : lb_h;
+							drawParam.h = _viewSpac? drawParam.h : lb_h;
 							break;
 					}
 					break;
@@ -801,24 +801,24 @@ function fetchWidgetH(xx, yy, ww, _m, jun, global_var = true, _hover = false, _f
 				case VALUE_TYPE.boolean : 
 					if(is(wid, checkBoxActive)) break;
 					
-					param.halign = breakLine? fa_left : fa_center;
-					param.s      = editBoxH;
+					drawParam.halign = breakLine? fa_left : fa_center;
+					drawParam.s      = editBoxH;
 					
 					if(!breakLine) {
-						param.w = ww - min(ui(80) + ww * 0.2, ui(200));
-						param.x = editBoxX + editBoxW - param.w;
+						drawParam.w = ww - min(ui(80) + ww * 0.2, ui(200));
+						drawParam.x = editBoxX + editBoxW - drawParam.w;
 					}
 					break;
 					
 				case VALUE_TYPE.surface : 
 				case VALUE_TYPE.d3Material : 
 				case VALUE_TYPE.dynaSurface : 
-					param.h = breakLine? ui(96) : ui(48);
+					drawParam.h = breakLine? ui(96) : ui(48);
 					break;
 				
 			}
 			
-			_widH = wid.fetchHeight(param) ?? 0;
+			_widH = wid.fetchHeight(drawParam) ?? 0;
 			if(breakLine) _widH += ui(4);
 			else          _widH -= lb_h;
 			_widH = max(0, _widH);

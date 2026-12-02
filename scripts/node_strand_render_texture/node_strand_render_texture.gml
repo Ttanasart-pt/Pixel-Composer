@@ -20,7 +20,7 @@ function Node_Strand_Render_Texture(_x, _y, _group = noone) : Node(_x, _y, _grou
 	
 	////- =Strand
 	newInput( 1, nodeValue_Strand());
-	newInput( 2, nodeValue_Range("Thickness", [ 8, 8 ], { linked : true }));
+	newInput( 2, nodeValue_Range("Thickness", [ 8, 8 ], true));
 	
 	////- =Texture
 	newInput( 4, nodeValue_Surface(  "Texture" ));

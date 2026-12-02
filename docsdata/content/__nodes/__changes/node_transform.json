@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.103",
+    "changes": [
+      {
+        "date": "2026-12-02T02:06:38.144Z",
+        "node": "",
+        "commit": "**Widget**: Values linking (e.g. in range input) is now an input attributes. So link setting can be shared between all editor instances."
+      }
+    ]
+  },
+  {
     "version": "1.22.3.105",
     "changes": [
       {

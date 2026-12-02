@@ -548,13 +548,13 @@ function Node_Composite(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 				var wd_bld = jn_bld.getEditWidget();
 				var wd_alp = jn_alp.getEditWidget();
 				
-				var _param = new widgetParam(_px + ui(4), _py + ui(4), _pww, _pwh, jn_bld.showValue(), jn_bld.display_data, _m, layer_renderer.rx, layer_renderer.ry);
+				var _param = new widgetParam(_px + ui(4), _py + ui(4), _pww, _pwh, jn_bld.showValue(), _m, layer_renderer.rx, layer_renderer.ry);
 				    _param.font = f_p2;
 				    
 				wd_bld.setFocusHover(_focus, _hover);
 				wd_bld.drawParam(_param);
 				
-				var _param = new widgetParam(_px + ui(4) + _pww + ui(8), _py + ui(4), _pww, _pwh, jn_alp.showValue(), jn_alp.display_data, _m, layer_renderer.rx, layer_renderer.ry);
+				var _param = new widgetParam(_px + ui(4) + _pww + ui(8), _py + ui(4), _pww, _pwh, jn_alp.showValue(), _m, layer_renderer.rx, layer_renderer.ry);
 				    _param.font = f_p2;
 				    
 				wd_alp.setFocusHover(_focus, _hover);

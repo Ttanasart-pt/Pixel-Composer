@@ -835,7 +835,7 @@ function Panel_Randomizer() : PanelContent() constructor {
 					var ex = bx - edw - ui(4) - ew;
 					var ey = yy + hg / 2 - eh / 2;
 					
-					var dp = new widgetParam(ex, ey, ew, eh, _trk.type, undefined, _m, rx, ry).setFont(f_p4);
+					var dp = new widgetParam(ex, ey, ew, eh, _trk.type, _m, rx, ry).setFont(f_p4);
 					
 					_typeWidget.register(sc_randomize);
 					_typeWidget.setFocusHover(foc, hov);
@@ -851,7 +851,7 @@ function Panel_Randomizer() : PanelContent() constructor {
 					
 					var _edt = _editWidget;
 					if(is(_edt, widget)) {
-						var dp = new widgetParam(ex, ey, ew, eh, _trk.getDisplayVal(), undefined, _m, rx, ry).setFont(f_p3);
+						var dp = new widgetParam(ex, ey, ew, eh, _trk.getDisplayVal(), _m, rx, ry).setFont(f_p3);
 						
 						_edt.register(sc_randomize);
 						_edt.setFocusHover(foc, hov);
@@ -867,7 +867,7 @@ function Panel_Randomizer() : PanelContent() constructor {
 					
 					var _edt = _editWidget[0];
 					if(is(_edt, widget)) {
-						var dp = new widgetParam(ex, ey, ew, eh, _trk.max_val, undefined, _m, rx, ry).setFont(f_p3);
+						var dp = new widgetParam(ex, ey, ew, eh, _trk.max_val, _m, rx, ry).setFont(f_p3);
 						
 						_edt.register(sc_randomize);
 						_edt.setFocusHover(foc, hov);
@@ -878,7 +878,7 @@ function Panel_Randomizer() : PanelContent() constructor {
 					ex -= ew + ui(4);
 					var _edt = _editWidget[1];
 					if(is(_edt, widget)) {
-						var dp = new widgetParam(ex, ey, ew, eh, _trk.min_val, undefined, _m, rx, ry).setFont(f_p3);
+						var dp = new widgetParam(ex, ey, ew, eh, _trk.min_val, _m, rx, ry).setFont(f_p3);
 						
 						_edt.register(sc_randomize);
 						_edt.setFocusHover(foc, hov);
@@ -956,7 +956,7 @@ function Panel_Randomizer() : PanelContent() constructor {
 					var vedh = eh;
 					
 					var bw   = vedw - bs - ui(2);
-					var dp   = new widgetParam(vedx, vedy, vedw, vedh, _trk.varAmo, undefined, _m, rx, ry).setFont(f_p3);
+					var dp   = new widgetParam(vedx, vedy, vedw, vedh, _trk.varAmo, _m, rx, ry).setFont(f_p3);
 					
 					vedt.register(sc_randomize);
 					vedt.setFocusHover(foc, hov);
@@ -1126,7 +1126,7 @@ function Panel_Randomizer() : PanelContent() constructor {
 					
 					if(name_editing == lb) {
 						name_editor.setFocusHover(pFOCUS, pHOVER);
-						name_editor.drawParam(new widgetParam(tx0, ty0, bx - tx0 - ui(8), th, _name, undefined, _m).setFont(f_p3));
+						name_editor.drawParam(new widgetParam(tx0, ty0, bx - tx0 - ui(8), th, _name, _m).setFont(f_p3));
 						
 					} else {
 						draw_text_add(tx, ty, _name);

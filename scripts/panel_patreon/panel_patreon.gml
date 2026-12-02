@@ -116,7 +116,7 @@ function Panel_Patreon() : PanelContent() constructor {
 				tb_email.setFocusHover(pFOCUS, pHOVER);
 				
 				_yy += line_get_height();
-				var _tb_param = new widgetParam(16, _yy, w - 32, TEXTBOX_HEIGHT, mail,, [ mx, my ]);
+				var _tb_param = new widgetParam(16, _yy, w - 32, TEXTBOX_HEIGHT, mail, [ mx, my ]);
 				tb_email.drawParam(_tb_param);
 				
 				_yy += TEXTBOX_HEIGHT + 12;
@@ -141,7 +141,7 @@ function Panel_Patreon() : PanelContent() constructor {
 				tb_code.setFocusHover(pFOCUS, pHOVER);
 				
 				_yy += line_get_height();
-				var _tb_param = new widgetParam(16, _yy, w - 32, TEXTBOX_HEIGHT, code,, [ mx, my ]);
+				var _tb_param = new widgetParam(16, _yy, w - 32, TEXTBOX_HEIGHT, code, [ mx, my ]);
 				tb_code.drawParam(_tb_param);
 				
 				_yy += TEXTBOX_HEIGHT + 12;

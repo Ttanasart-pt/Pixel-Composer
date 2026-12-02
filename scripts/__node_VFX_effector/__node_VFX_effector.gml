@@ -20,7 +20,7 @@ function Node_VFX_effector(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 	newInput(4, nodeValue_Vec2(           "Effect Vector",    [-1,0] ));
 	newInput(5, nodeValue_Float(          "Strength",           1    ));
 	newInput(6, nodeValue_Rotation_Range( "Rotate particle",   [0,0] ));
-	newInput(7, nodeValue_Vec2_Range(     "Scale particle",    [0,0,0,0], { linked : true } ));
+	newInput(7, nodeValue_Vec2_Range(     "Scale particle",    [0,0,0,0], true ));
 	
 	// input 9
 	

@@ -150,6 +150,7 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 		attributes    = {};   // serialized
 		parameters    = {};   // non-serialized
 		
+		attributes.linked = false;
 		attributes.override_instance = false;
 		
 		setAttribute  = function(k, v, r = false) /*=>*/ { 
@@ -1267,7 +1268,6 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 						editWidget = new textBox(_txt, function(val) /*=>*/ {return setValueInspector(val)});
 						editWidget.unit = display_data[$ "unit"] ?? editWidget.unit;
 						
-						if(has(display_data, "front_button")) editWidget.setFrontButton(display_data.front_button);
 						if(type == VALUE_TYPE.integer)        editWidget.setSlideInt();
 						
 						_ext = "Node_Number";
@@ -1275,8 +1275,6 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 						
 					case VALUE_DISPLAY.range :		
 						editWidget = new rangeBox(function(val, i) /*=>*/ {return setValueInspector(val, i)});
-						
-						if(!has(display_data, "linked")) display_data.linked = false;
 						
 						for( var i = 0, n = animVector; i < n; i++ )
 							animatorSuffix[i] = " " + array_safe_get_fast(global.displaySuffix_Range, i);
@@ -1290,7 +1288,6 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 						editWidget = new vectorBox(len, function(val, i) /*=>*/ {return setValueInspector(val, i)}, unit );
 						editWidget.axis       = display_data[$ "label"]    ?? editWidget.axis;
 						editWidget.linkable   = display_data[$ "linkable"] ?? editWidget.linkable;
-						editWidget.linked     = display_data[$ "linked"]   ?? editWidget.linked;
 						
 						editWidget.per_line   = display_data[$ "per_line"]   ?? editWidget.per_line;
 						editWidget.draw_label = display_data[$ "draw_label"] ?? editWidget.draw_label;
@@ -1313,9 +1310,6 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 						var val = animator.getValue();
 						
 						editWidget = new vectorRangeBox(array_length(val), _txt, function(val, i) /*=>*/ {return setValueInspector(val, i)}, unit );
-						
-						if(!has(display_data, "linked")) display_data.linked = false;
-						if(!has(display_data, "ranged")) display_data.ranged = false;
 						
 							 if(array_length(val) == 2) _ext = "Node_Vector2";
 						else if(array_length(val) == 3) _ext = "Node_Vector3";
@@ -1727,23 +1721,26 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 		
 		if(_ext != undefined && extract_node == "")
 			extract_node = _ext;
+			
+		if(!is(editWidget, widget)) return;
+		
 		editWidgetRaw = editWidget;
 		
-		if(has(display_data, "side_button") && editWidget.side_button == noone)
-			editWidget.setSideButton(display_data.side_button);
+		if(has(display_data, "side_button"))  editWidget.setSideButton(  display_data.side_button  );
+		if(has(display_data, "front_button")) editWidget.setFrontButton( display_data.front_button );
 		
-		if(editWidget) {
-			editWidget.attributes  = attributes;
-			graphWidget    = undefined;
-			timelineWidget = undefined;
-			
-			if(unitUse) {
-				editWidget.unit = unit;
-				editWidget.onSurfaceSize = unit.reference;
-			}
-			
-			if(onInitWidget) onInitWidget();
+		editWidget.display_data  = display_data;
+		editWidget.attributes    = attributes;
+		
+		graphWidget    = undefined;
+		timelineWidget = undefined;
+		
+		if(unitUse) {
+			editWidget.unit = unit;
+			editWidget.onSurfaceSize = unit.reference;
 		}
+		
+		if(onInitWidget) onInitWidget();
 		
 	} 
 	
@@ -3112,9 +3109,6 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 		if(bypass_use)  _map.bypass       = bypass_use;
 		if(extendFactor != 1) _map.extendFactor = extendFactor;
 		
-		if(has(display_data, "linked")) _map.linked       = display_data.linked;
-		if(has(display_data, "ranged")) _map.ranged       = display_data.ranged;
-		
 		#region attributes
 			attri = variable_clone(attributes);
 			if(struct_try_get(attri, "mapped") == 0)                   struct_remove(attri, "mapped");
@@ -3187,9 +3181,6 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 				attributes.use_project_dimension = node.load_map.attri.use_project_dimension;
 			
 			if(has(_map, "attri"))  struct_append(attributes, _map.attri);
-			if(has(_map, "linked")) display_data.linked = _map.linked;
-			if(has(_map, "ranged")) display_data.ranged = _map.ranged;
-			
 		#endregion
 			
 		if(has(_map, "global_name")) {

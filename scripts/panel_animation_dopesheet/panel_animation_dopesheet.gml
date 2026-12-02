@@ -3007,7 +3007,7 @@ function Panel_Animation_Dopesheet() {
 	    //    	var _wrx = mouse_mx - msx;
 	    //    	var _wry = mouse_my - msy;
 	    //    	
-	    //    	var _par = new widgetParam(_wdx, _wdy, _wdw, _wdh, prop.showValue(), prop.display_data, m, _wrx, _wry)
+	    //    	var _par = new widgetParam(_wdx, _wdy, _wdw, _wdh, prop.showValue(), m, _wrx, _wry)
 	    //    		.setFont(f_p4).setHide(1)
 	    //    		
         //		if(drw) {

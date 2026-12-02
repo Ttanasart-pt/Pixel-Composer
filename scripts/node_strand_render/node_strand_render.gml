@@ -20,7 +20,7 @@ function Node_Strand_Render(_x, _y, _group = noone) : Node(_x, _y, _group) const
 	
 	////- =Strand
 	newInput( 1, nodeValue_Strand());
-	newInput( 2, nodeValue_Range( "Thickness", [1,1], { linked : true } )).setCurvable(3, CURVE_DEF_11, "over length");
+	newInput( 2, nodeValue_Range( "Thickness", [1,1], true )).setCurvable(3, CURVE_DEF_11, "over length");
 	
 	////- =Scatter
 	newInput( 9, nodeValue_Bool(  "Use Scatter",    false ));

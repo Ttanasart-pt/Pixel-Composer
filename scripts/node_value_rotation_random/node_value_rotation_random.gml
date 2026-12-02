@@ -7,6 +7,8 @@
 function nodeValue_Rotation_Random(_name, _value, _tooltip = "") { return new __NodeValue_Rotation_Random(_name, self, _value, _tooltip); }
 
 function __NodeValue_Rotation_Random(_name, _node, _value, _tooltip = "") : __NodeValue_Array(_name, _node, _value, _tooltip, ROTRAN_LENGTH) constructor {
+	attributes.mode = 0;
+	
 	setDisplay(VALUE_DISPLAY.rotation_random);
 	def_length = ROTRAN_LENGTH;
 	

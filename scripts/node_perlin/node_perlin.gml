@@ -24,7 +24,7 @@ function Node_Perlin(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 	////- =Transform
 	newInput( 1, nodeValue_Vec2(     "Position",  [0,0]  )).setHotkey("G").setUnitSimple().setPieMenu();
 	newInput(11, nodeValue_Rotation( "Rotation",   0     )).setHotkey("R").setPieMenu();
-	newInput( 2, nodeValue_Vec2(     "Scale",     [4,4], {linked : true} )).setHotkey("S").setMappable(10).setPieMenu();
+	newInput( 2, nodeValue_Vec2(     "Scale",     [4,4], true )).setHotkey("S").setMappable(10).setPieMenu();
 	
 	////- =Iteration
 	newInput(20, nodeValue_EScroll( "Blend Method", 0, [ "Add", "Max", "Min", "Multiply" ] ));

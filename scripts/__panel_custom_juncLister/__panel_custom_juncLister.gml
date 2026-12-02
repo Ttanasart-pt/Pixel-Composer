@@ -87,23 +87,23 @@ function JuncLister(_data, _name, _type = CONNECT_TYPE.input, _widget = false, _
 			var scw = wdw / 2 - ui(4);
 			
 			var _data  = node_scroll.getter();
-			var _param = new widgetParam(wdx, wdy, scw, wdh, _data, undefined, _m, rx, ry).setFont(f_p4);
+			var _param = new widgetParam(wdx, wdy, scw, wdh, _data, _m, rx, ry).setFont(f_p4);
 			node_scroll.editWidget.setFocusHover(foc, hov);
 			node_scroll.editWidget.drawParam(_param);
 			
 			var _data  = junction? junction.name : "";
-			var _param = new widgetParam(wdx + scw + ui(4), wdy, scw, wdh, _data, undefined, _m, rx, ry).setFont(f_p4);
+			var _param = new widgetParam(wdx + scw + ui(4), wdy, scw, wdh, _data, _m, rx, ry).setFont(f_p4);
 			junc_selector.editWidget.setFocusHover(foc, hov);
 			junc_selector.editWidget.drawParam(_param);
 			
 		} else if(mode == "global") {
 			var scw = wdw / 2 - ui(4);
 			
-			var _param = new widgetParam(wdx, wdy, scw, wdh, "Globalvar", undefined, _m, rx, ry).setFont(f_p4);
+			var _param = new widgetParam(wdx, wdy, scw, wdh, "Globalvar", _m, rx, ry).setFont(f_p4);
 			node_scroll.editWidget.setFocusHover(foc, hov);
 			node_scroll.editWidget.drawParam(_param);
 			
-			var _param = new widgetParam(wdx + scw + ui(4), wdy, scw, wdh, globalkey, undefined, _m, rx, ry).setFont(f_p4);
+			var _param = new widgetParam(wdx + scw + ui(4), wdy, scw, wdh, globalkey, _m, rx, ry).setFont(f_p4);
 			glob_selector.editWidget.setFocusHover(foc, hov);
 			glob_selector.editWidget.drawParam(_param);
 			
@@ -111,7 +111,7 @@ function JuncLister(_data, _name, _type = CONNECT_TYPE.input, _widget = false, _
 			getNode();
 			
 			var _data  = node_scroll.getter();
-			var _param = new widgetParam(wdx, wdy, wdw, wdh, _data, undefined, _m, rx, ry).setFont(f_p4);
+			var _param = new widgetParam(wdx, wdy, wdw, wdh, _data, _m, rx, ry).setFont(f_p4);
 			node_scroll.editWidget.setFocusHover(foc, hov);
 			node_scroll.editWidget.drawParam(_param);
 			

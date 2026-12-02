@@ -151,7 +151,7 @@ function Panel_MenuItems_Editor(_menuId, _pie = false) : PanelContent() construc
 		draw_set_text(f_p3, fa_left, fa_center, _cc);
 		if(item_renaming == _menu) {
 			tb_rename.setFocusHover(pFOCUS, pHOVER);
-			tb_rename.drawParam(new widgetParam(xx, yy, ww, hg, _name, undefined, _m == infinity? [0,0] : _m).setFont(f_p3));
+			tb_rename.drawParam(new widgetParam(xx, yy, ww, hg, _name, _m == infinity? [0,0] : _m).setFont(f_p3));
 			_hov = false;
 			
 		} else 

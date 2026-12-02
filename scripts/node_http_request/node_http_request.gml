@@ -75,10 +75,10 @@ function Node_HTTP_request(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 			#endregion
 			
 			var _wdw   = ww / 2 - ui(16);
-			var _param = new widgetParam(xx, _y0, _wdw, ss, key, undefined, _m).setFont(f_p3).setFocusHover(_focus, _hover);
+			var _param = new widgetParam(xx, _y0, _wdw, ss, key, _m).setFont(f_p3).setFocusHover(_focus, _hover);
 			wKey.drawParam(_param);
 			
-			var _param = new widgetParam(xx + _wdw + ui(16), _y0, _wdw, ss, val, undefined, _m).setFont(f_p3).setFocusHover(_focus, _hover);
+			var _param = new widgetParam(xx + _wdw + ui(16), _y0, _wdw, ss, val, _m).setFont(f_p3).setFocusHover(_focus, _hover);
 			wVal.drawParam(_param);
 			
 			draw_set_text(f_p2, fa_center, fa_center, COLORS._main_text_sub);

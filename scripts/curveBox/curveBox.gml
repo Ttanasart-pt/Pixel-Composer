@@ -38,7 +38,6 @@ function curveBox(_onModify) : widget() constructor {
 		scale_control  = true;
 		control_zoom   = 64;
 		
-		range_display_data = {};
 		show_x_control     = false;
 	#endregion
 	
@@ -888,7 +887,7 @@ function curveBox(_onModify) : widget() constructor {
 		bx += bs + ui(2); tbw -= bs + ui(2);
 		
 		tb_range.setFocusHover(active, hover);
-		tb_range.draw(bx, tby, tbw, tbh, [_miny, _maxy], range_display_data, _m);
+		tb_range.draw(bx, tby, tbw, tbh, [_miny, _maxy], _m);
 		tby -= ui(4);
 		
 		resetFocus();

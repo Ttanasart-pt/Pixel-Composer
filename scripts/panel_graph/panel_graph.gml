@@ -3553,7 +3553,7 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
 	    	var bb  = THEME.button_hide_fill;
 	    	var val = PROJECT.attributes.surface_dimension;
 	    	topbar_widget_dim.setFocusHover(pFOCUS, pHOVER);
-	    	topbar_widget_dim.drawParam(new widgetParam(wdx, wdy, wdw, wdh, val, undefined, _m, x, y).setFont(f_p3));
+	    	topbar_widget_dim.drawParam(new widgetParam(wdx, wdy, wdw, wdh, val, _m, x, y).setFont(f_p3));
 	    	ttw += wdw + pad;
 	    	
 	    	var pad = topbar_padding;

@@ -395,7 +395,7 @@ function Panel_Nodes_Manager() : PanelContent() constructor {
 				}
 				
 				_wdg.setFocusHover(pFOCUS, pHOVER);
-				var _pa = new widgetParam(wgx, by, wgw, bh, _dat, undefined, m, rx, ry)
+				var _pa = new widgetParam(wgx, by, wgw, bh, _dat, m, rx, ry)
 				           .setFont(f_p2);
 				var _wh = _wdg.drawParam(_pa);
 				

@@ -1,13 +1,15 @@
 function vectorRangeBox(_size, _type, _onModify, _unit = noone) : widget() constructor {
 	#region data
+		attributes = {
+			linked : false,
+			ranged : false,
+		};
+		
 		size     = _size;
 		dim      = ceil(_size / 2);
 		type     = _type;
 		onModify = _onModify;
 		unit	 = _unit;
-		
-		linked   = false;
-		ranged   = false;
 		
 		disp_h = 0;
 		
@@ -21,20 +23,20 @@ function vectorRangeBox(_size, _type, _onModify, _unit = noone) : widget() const
 		onModifyIndex = function(val, index) { 
 			var v = toNumber(val);
 			
-			if(!linked && ranged) return onModify(v, index);
+			if(!attributes.linked && attributes.ranged) return onModify(v, index);
 			var modi = false;
 			
-			if(linked && !ranged) {
+			if(attributes.linked && !attributes.ranged) {
 				for( var i = 0; i < size; i++ ) {
 					var m = onModify(v, i); modi = modi || m;
 				}
 				
-			} else if(linked) {
+			} else if(attributes.linked) {
 				if(dim >= 1) { var m = onModify(v, 0 + (index % 2)); modi = modi || m; }
 				if(dim >= 2) { var m = onModify(v, 2 + (index % 2)); modi = modi || m; }
 				if(dim >= 3) { var m = onModify(v, 4 + (index % 2)); modi = modi || m; }
 				
-			} else if(!ranged) {
+			} else if(!attributes.ranged) {
 				var m = onModify(v, index + 0); modi = modi || m;
 				var m = onModify(v, index + 1); modi = modi || m;
 			}
@@ -48,8 +50,8 @@ function vectorRangeBox(_size, _type, _onModify, _unit = noone) : widget() const
 	
 	#region menu
 		context_menu = [];
-		array_push(context_menu, menuItem(__txt("Link Axis"), function() /*=>*/ {return function() /*=>*/ { linked = !linked }}).setToggle(function() /*=>*/ {return linked}));
-		array_push(context_menu, menuItem(__txt("Use Range"), function() /*=>*/ {return function() /*=>*/ { ranged = !ranged }}).setToggle(function() /*=>*/ {return ranged}));
+		array_push(context_menu, menuItem(__txt("Link Axis"), function() /*=>*/ {return function() /*=>*/ { attributes.linked = !attributes.linked }}).setToggle(function() /*=>*/ {return attributes.linked}));
+		array_push(context_menu, menuItem(__txt("Use Range"), function() /*=>*/ {return function() /*=>*/ { attributes.ranged = !attributes.ranged }}).setToggle(function() /*=>*/ {return attributes.ranged}));
 	#endregion
 	
 	////- Textbox
@@ -86,21 +88,17 @@ function vectorRangeBox(_size, _type, _onModify, _unit = noone) : widget() const
 		return false;
 	}
 	
-	static fetchHeight = function(params) { 
-		if(has(params.display_data, "ranged")) ranged = params.display_data.ranged;
-		return ranged? params.h * 2 : params.h; 
-	}
-	
 	////- Draw
 	
-	static drawParam = function(params) {
+	static fetchHeight = function(params) { return attributes.ranged? params.h * 2 : params.h; }
+	static drawParam   = function(params) {
 		setParam(params);
 		for(var i = 0; i < size; i++) tb[i].setParam(params);
 		
-		return draw(params.x, params.y, params.w, params.h, params.data, params.display_data, params.m);
+		return draw(params.x, params.y, params.w, params.h, params.data, params.m);
 	}
 	
-	static draw = function(_x, _y, _w, _h, _data, _display_data, _m) {
+	static draw = function(_x, _y, _w, _h, _data, _m) {
 		x = _x;
 		y = _y;
 		w = _w;
@@ -108,10 +106,7 @@ function vectorRangeBox(_size, _type, _onModify, _unit = noone) : widget() const
 		_data = array_verify(_data, size);
 		for( var i = 0, n = array_length(tb); i < n; i++ ) tb[i].junction = junction; 
 		
-		if(has(_display_data, "linked")) linked = _display_data.linked;
-		if(has(_display_data, "ranged")) ranged = _display_data.ranged;
-		
-		h = ranged? _h * 2 : _h;
+		h = attributes.ranged? _h * 2 : _h;
 		
 		var bs = min(_h, ui(32));
 		if(hide == 0) draw_sprite_stretched_ext(THEME.textbox, 3, x, y, w, h, boxColor, 1);
@@ -136,14 +131,13 @@ function vectorRangeBox(_size, _type, _onModify, _unit = noone) : widget() const
 	
 		var bx = _x;
 		var by = _y + _h / 2 - bs / 2;
-		var bc = linked? COLORS._main_accent : COLORS._main_icon;
+		var bc = attributes.linked? COLORS._main_accent : COLORS._main_icon;
 		
 		if(hide == 0) draw_sprite_stretched_ext(THEME.textbox, 3, bx, _y, bs * 2, h, CDEF.main_mdwhite, 1);
-		if(buttonInstant_Pad(THEME.button_hide_fill, bx, by, bs, bs, _m, hover, active, __txt("Link axis"), THEME.value_link, linked, bc) == 2) {
-			linked = !linked;
-			_display_data.linked = linked;
+		if(buttonInstant_Pad(THEME.button_hide_fill, bx, by, bs, bs, _m, hover, active, __txt("Link axis"), THEME.value_link, attributes.linked, bc) == 2) {
+			attributes.linked = !attributes.linked;
 			
-			if(linked) {
+			if(attributes.linked) {
 				if(dim >= 1) { onModifyIndex(_data[0], 0); onModifyIndex(_data[1], 1); }
 				if(dim >= 2) { onModifyIndex(_data[0], 2); onModifyIndex(_data[1], 3); }
 				if(dim >= 3) { onModifyIndex(_data[0], 4); onModifyIndex(_data[1], 5); }
@@ -152,17 +146,16 @@ function vectorRangeBox(_size, _type, _onModify, _unit = noone) : widget() const
 		
 		bx += bs;
 		
-		tooltip_ranged.index = ranged;
-		var b  = buttonInstant_Pad(THEME.button_hide_fill, bx, by, bs, bs, _m, hover, active, tooltip_ranged, THEME.value_range, ranged);
+		tooltip_ranged.index = attributes.ranged;
+		var b  = buttonInstant_Pad(THEME.button_hide_fill, bx, by, bs, bs, _m, hover, active, tooltip_ranged, THEME.value_range, attributes.ranged);
 		var tg = false;
 		if(b == 1 && key_mod_press(SHIFT) && MOUSE_WHEEL != 0) tg = true;
 		if(b == 2) tg = true;
 		
 		if(tg) {
-			ranged = !ranged;
-			_display_data.ranged = ranged;
+			attributes.ranged = !attributes.ranged;
 			
-			if(!ranged) {
+			if(!attributes.ranged) {
 				if(dim >= 1) { onModifyIndex(_data[0], 1); }
 				if(dim >= 2) { onModifyIndex(_data[2], 3); }
 				if(dim >= 3) { onModifyIndex(_data[4], 5); }
@@ -176,7 +169,7 @@ function vectorRangeBox(_size, _type, _onModify, _unit = noone) : widget() const
 		
 		if(hide == 0) draw_sprite_stretched_ext(THEME.textbox, 0, x, y, w, h, boxColor, 0.5 + 0.5 * interactable);	
 		
-		if(linked) {
+		if(attributes.linked) {
 			draw_sprite_stretched_ext(THEME.ui_scrollbar, 0, _x + ww / 2 - ui(2), _y + _h / 2, _w - ww, ui(4), COLORS._main_accent, .2);
 		}
 		
@@ -187,7 +180,7 @@ function vectorRangeBox(_size, _type, _onModify, _unit = noone) : widget() const
 			var _sc = power(2, _dt);
 			var _ed = false;
 			
-			if(ranged) {
+			if(attributes.ranged) {
 				for( var i = 0; i < dim; i++ ) {
 					var ind = i * 2 + rangeDrag - 1;
 					var _v = rangeDrag_ss[ind] * _sc;
@@ -219,7 +212,7 @@ function vectorRangeBox(_size, _type, _onModify, _unit = noone) : widget() const
 		var bxHover = hover && point_in_rectangle(_m[0], _m[1], x, y, x + w, y + h);
 		var tbHover = bxHover;
 		
-		if(ranged) {
+		if(attributes.ranged) {
 			for( var j = 0; j < 2; j++ ) {
 				var by  = _y + _h * j;
 				

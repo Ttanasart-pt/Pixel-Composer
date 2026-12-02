@@ -80,10 +80,10 @@ function quarternionBox(_junc, _onModify) : widget() constructor {
 		setParam(params);
 		for(var i = 0; i < 4; i++) tb[i].setParam(params);
 		
-		return draw(params.x, params.y, params.w, params.h, params.data, params.display_data, params.m);
+		return draw(params.x, params.y, params.w, params.h, params.data, params.m);
 	}
 	
-	static draw = function(_x, _y, _w, _h, _data, _display_data, _m) {
+	static draw = function(_x, _y, _w, _h, _data, _m) {
 		x = _x;
 		y = _y;
 		w = _w;

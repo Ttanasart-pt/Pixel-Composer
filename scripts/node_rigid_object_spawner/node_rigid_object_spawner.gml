@@ -21,7 +21,7 @@ function Node_Rigid_Object_Spawner(_x, _y, _group = noone) : Node(_x, _y, _group
 	
 	////- =Color
 	newInput(8, nodeValue_Gradient( "Random Color", gra_white));
-	newInput(9, nodeValue_Range(    "Alpha", [ 1, 1 ], { linked : true }));
+	newInput(9, nodeValue_Range(    "Alpha", [ 1, 1 ], true));
 	// inputs 10
 	
 	for( var i = 1, n = array_length(inputs); i < n; i++ ) inputs[i].rejectArray();

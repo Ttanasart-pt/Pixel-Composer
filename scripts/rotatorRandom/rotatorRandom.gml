@@ -64,7 +64,7 @@ function rotatorRandom(_onModify) : widget() constructor {
 	
 	static setMode = function(_data, _mode) {
 		onModify(_mode, 0);
-					
+			
 		if(_mode == 0) {
 			onModify(  0, 1);
 			onModify(180, 2);

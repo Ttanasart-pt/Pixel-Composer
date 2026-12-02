@@ -102,7 +102,7 @@ function Node_Array_Randomizer(_x, _y, _group = noone) : Node(_x, _y, _group) co
 			draw_sprite_stretched_ext(THEME.textbox, 0, wdx, wdy, wdw,  wdh, c_white, .5 + .5 * weightList.interactable);
 			
 			if(weightList.interactable)
-				wdgt.drawParam(new widgetParam(wdx, wdy, wdw, wdh, _wei, undefined, _m, rx, ry).setFont(f_p3));
+				wdgt.drawParam(new widgetParam(wdx, wdy, wdw, wdh, _wei, _m, rx, ry).setFont(f_p3));
 			else {
 				draw_set_text(f_p3, fa_center, fa_center, COLORS._main_text_sub);
 				draw_text_add(wdx + wdw / 2, wdy + wdh / 2, _wei);

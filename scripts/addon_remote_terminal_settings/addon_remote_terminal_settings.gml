@@ -90,7 +90,7 @@ function Remote_Terminal_Settings(_addon) : PanelContent() constructor {
 			
 			var wgx = w - pd - ww;
 			wdgt.setFocusHover(pFOCUS, pHOVER);
-			wdgt.drawParam(new widgetParam(wgx, wy, ww, wh, vall, undefined, [mx,my], x, y).setFont(f_p3));
+			wdgt.drawParam(new widgetParam(wgx, wy, ww, wh, vall, [mx,my], x, y).setFont(f_p3));
 			
 			py += wh + ui(2);
 			ph -= wh + ui(2);

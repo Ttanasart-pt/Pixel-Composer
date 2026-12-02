@@ -9,7 +9,9 @@ function widget() constructor {
 	
 	minWidth = ui(32);
 	
-	onModify = undefined;
+	display_data = undefined;
+	attributes   = undefined;
+	onModify     = undefined;
 	
 	active   = false;
 	hover    = false;
@@ -168,7 +170,7 @@ function widget() constructor {
 	}
 	
 	static inBBOX    = function(_m) /*=>*/ {return point_in_rectangle(_m[0], _m[1], x, y, x + w, y + h)};
-	static clone     = function(  ) /*=>*/ {return variable_clone(self,1)};
+	static clone     = function(  ) /*=>*/ {return variable_clone(self,0)};
 	
 	static fetchHeight = function(params) { return params.h; }
 	static drawParam   = function(params) {}
@@ -177,9 +179,7 @@ function widget() constructor {
 	static free = function() {}
 }
 
-function widgetParam(_x, _y, _w, _h, _data, _display_data = undefined, _m = mouse_ui, _rx = 0, _ry = 0) constructor {
-	static EMPTYPARAM = {};
-	
+function widgetParam(_x, _y, _w, _h, _data, _m = mouse_ui, _rx = 0, _ry = 0) constructor {
 	x = _x; y = _y;
 	w = _w; h = _h;
 	m = _m;
@@ -191,8 +191,6 @@ function widgetParam(_x, _y, _w, _h, _data, _display_data = undefined, _m = mous
 	halign = fa_left;
 	valign = fa_top;
 	font   = f_p1;
-	
-	display_data = _display_data ?? EMPTYPARAM;
 	
 	sep_axis   = false;
 	color      = undefined;
@@ -219,7 +217,6 @@ function widgetParam(_x, _y, _w, _h, _data, _display_data = undefined, _m = mous
 	static setR          = function(_x,_y) /*=>*/ { rx = _x; ry = _y; return self; }
 	
 	static setData       = function( d) /*=>*/ { data         = d;    return self; }
-	static setDisplay    = function( d) /*=>*/ { display_data = d;    return self; }
 	
 	static setColor      = function( c) /*=>*/ { color = c;           return self; }
 	static setBoxColor   = function( c) /*=>*/ { boxColor = c;        return self; }

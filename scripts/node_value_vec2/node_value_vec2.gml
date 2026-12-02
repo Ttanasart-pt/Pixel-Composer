@@ -3,6 +3,7 @@ function nodeValue_IVec2(_name, _value, _data = {}) { return new __NodeValue_IVe
 
 function __NodeValue_Vec2(_name, _node, _value, _data = {}) : NodeValue(_name, _node, CONNECT_TYPE.input, VALUE_TYPE.float, _value, "") constructor {
 	if(is_bool(_data)) _data = {linked: _data};
+	attributes.linked = _data[$ "linked"] ?? false;
 	
 	_data.length = 2;
 	setDisplay(VALUE_DISPLAY.vector, _data);

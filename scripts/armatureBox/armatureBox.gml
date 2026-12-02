@@ -31,7 +31,7 @@ function armatureBox(_junction) : widget() constructor {
         	expanded = false;
         	if(interactable) {
 	            b_new.setFocusHover(active, hover);
-	            var param = new widgetParam(x, y, w, h, noone, undefined, _m, rx, ry).setFont(font);
+	            var param = new widgetParam(x, y, w, h, noone, _m, rx, ry).setFont(font);
 	            b_new.drawParam(param);
             
         	} else {

@@ -19,16 +19,16 @@ function Node_MK_Fall(_x, _y, _group = noone) : Node(_x, _y, _group) constructor
 	newInput(4, nodeValue_Int(  "Amount", 10         ));
 	
 	////- =Physics
-	newInput(10, nodeValue_Range( "Speed",   [1,1], { linked : true } ));
+	newInput(10, nodeValue_Range( "Speed",   [1,1], true ));
 	newInput( 5, nodeValue_Float( "Gravity",  0    ));
 	newInput(12, nodeValue_Vec2(  "Wind",    [0,0] ));
 	
 	////- =Swing
-	newInput( 8, nodeValue_Range( "Swing frequency", [1,1],       { linked : true } ));
-	newInput( 6, nodeValue_Range( "X Swing",         [1,1],       { linked : true } ));
-	newInput( 7, nodeValue_Range( "Y Swing",         [0.25,0.25], { linked : true } ));
-	newInput(11, nodeValue_Range( "X Momentum",      [0,0],       { linked : true } ));
-	newInput(17, nodeValue_Range( "Y Momentum",      [0,0],       { linked : true } ));
+	newInput( 8, nodeValue_Range( "Swing frequency", [1,1],       true ));
+	newInput( 6, nodeValue_Range( "X Swing",         [1,1],       true ));
+	newInput( 7, nodeValue_Range( "Y Swing",         [0.25,0.25], true ));
+	newInput(11, nodeValue_Range( "X Momentum",      [0,0],       true ));
+	newInput(17, nodeValue_Range( "Y Momentum",      [0,0],       true ));
 	
 	////- =Leaf
 	newInput(22, nodeValue_EScroll( "Shape",   0, [ 
@@ -39,7 +39,7 @@ function Node_MK_Fall(_x, _y, _group = noone) : Node(_x, _y, _group) constructor
 	newInput( 9, nodeValue_Vec2(    "Size",     [4,2]       ));
 	newInput(24, nodeValue_Surface( "Surface"               ));
 	newInput(25, nodeValue_RotRand( "Rotation", [0,0,0,0,0] ));
-	newInput(21, nodeValue_Range(   "Scale",    [1,1], { linked : true } ));
+	newInput(21, nodeValue_Range(   "Scale",    [1,1], true ));
 	
 	////- =Render
 	newInput(13, nodeValue_Gradient( "Color", gra_white )).addShift(26);

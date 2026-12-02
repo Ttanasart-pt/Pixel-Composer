@@ -46,7 +46,7 @@ function Node_Repeat(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 	newInput(16, nodeValue_EButton(  "Array Select",        0 )).setChoices([ "Order", "Random", "Spread" ])
 		.setTooltip("Whether to select image from an array in order, at random, or spread each image to its own output.");
 		
-	newInput(55, nodeValue_Range(    "Animation Speed", [0,0], { linked : true } ));
+	newInput(55, nodeValue_Range(    "Animation Speed", [0,0], true ));
 	newInput(57, nodeValue_Bool(     "Integer Speed",    false ));
 	newInput(56, nodeValue_EScroll(  "Animated End",     0, [ "Loop", "Ping Pong", "Hide", "Stop" ] ));
 	

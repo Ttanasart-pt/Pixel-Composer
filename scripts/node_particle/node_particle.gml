@@ -16,7 +16,7 @@ function Node_Particle(_x, _y, _group = noone) : Node(_x, _y, _group) constructo
 	newInput(22, nodeValue_EScroll( "Surface Array", 0, [ "Random", "Order", "Animation", "Scale" ] ))
 		.setTooltip("Whether to select image from an array in order, at random, or treat array as animation.");
 	
-	newInput(23, nodeValue_Range(   "Animation Speed",   [1,1], { linked : true } ));
+	newInput(23, nodeValue_Range(   "Animation Speed",   [1,1], true ));
 	newInput(49, nodeValue_Bool(    "Stretch Animation", false                    ));
 	newInput(26, nodeValue_EButton( "On Animation End",  ANIM_END_ACTION.loop     )).setChoices([ "Loop", "Ping pong", "Destroy" ]);
 	
@@ -170,7 +170,7 @@ function Node_Particle(_x, _y, _group = noone) : Node(_x, _y, _group) constructo
 			_hh += _th;
 			
 			_wig.setFocusHover(_focus, _hover);
-			var _hg = _wig.drawParam(new widgetParam(_x, _y, _w, 0, _dat, undefined, _m, dynaDraw_parameter.rx, dynaDraw_parameter.ry).setFont(f_p2));
+			var _hg = _wig.drawParam(new widgetParam(_x, _y, _w, 0, _dat, _m, dynaDraw_parameter.rx, dynaDraw_parameter.ry).setFont(f_p2));
 			
 			_y  += _hg + ui(8);
 			_hh += _hg + ui(8);

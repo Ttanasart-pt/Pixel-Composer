@@ -1164,7 +1164,7 @@ function Panel_Inspector() : PanelContent() constructor {
             	if((filtering && filter_text != "") || FILTER_ANIMATION) continue;
             	if(!jun.visible) continue;
             	
-                var param = new widgetParam(ui(6), yy, con_w - ui(12), TEXTBOX_HEIGHT, noone, undefined, _m, x, y)
+                var param = new widgetParam(ui(6), yy, con_w - ui(12), TEXTBOX_HEIGHT, noone, _m, x, y)
                 	.setFont(_font);
                 	
                 jun.setFocusHover(pFOCUS, pHOVER);
@@ -1538,7 +1538,7 @@ function Panel_Inspector() : PanelContent() constructor {
 					editBoxW -= bs + ui(4);
 				#endregion
 				
-                var param = new widgetParam(editBoxX, editBoxY, editBoxW, editBoxH, _val, undefined, _m, rrx, rry)
+                var param = new widgetParam(editBoxX, editBoxY, editBoxW, editBoxH, _val, _m, rrx, rry)
                 	.setFont(_font);
                 	
             	_wdgt.setFocusHover(_focus, _hover);
@@ -1615,7 +1615,7 @@ function Panel_Inspector() : PanelContent() constructor {
                 	var wdh = line_get_height(_font, 4 + viewMode * 2);
                 	
                 	tb_rename.setFocusHover(_focus, _hover);
-                	tb_rename.drawParam(new widgetParam(wdx, wdy, wdw, wdh, jun.getName(), undefined, _m).setFont(_font));
+                	tb_rename.drawParam(new widgetParam(wdx, wdy, wdw, wdh, jun.getName(), _m).setFont(_font));
                 }
             #endregion
             
@@ -1881,7 +1881,7 @@ function Panel_Inspector() : PanelContent() constructor {
                 draw_text_add(wx0 - ui(8), yy + _att_h / 2, _att_key.toString());
             }
             
-            var _param = new widgetParam(wx0, yy, wdgw, _att_h, _att_val, undefined, _m, x + contentPane.x, y + contentPane.y);
+            var _param = new widgetParam(wx0, yy, wdgw, _att_h, _att_val, _m, x + contentPane.x, y + contentPane.y);
                 _param.s    = _att_h;
                 _param.font = _font;
                 
@@ -2304,7 +2304,7 @@ function Panel_Inspector() : PanelContent() constructor {
 	        var _wdh = TEXTBOX_HEIGHT;
 	        
 	        var _data  = PROJECT.attributes.bind_gamemaker_path;
-	    	var _param = new widgetParam(_wdx, _wdy, _wdw, _wdh, _data, undefined, _m, rx, ry)
+	    	var _param = new widgetParam(_wdx, _wdy, _wdw, _wdh, _data, _m, rx, ry)
 	    					.setFont(_font)
 	    					.setFocusHover(pFOCUS, _hover)
 	    					.setScrollpane(contentPane);
@@ -2577,7 +2577,7 @@ function Panel_Inspector() : PanelContent() constructor {
                         var _wdw  = w - ui(48) - _wdx;
                         var _wdh  = spac? TEXTBOX_HEIGHT  : _lh;
                         
-                        var _param = new widgetParam(_wdx, _wdy, _wdw, _wdh, _data, undefined, _m, rx, ry)
+                        var _param = new widgetParam(_wdx, _wdy, _wdw, _wdh, _data, _m, rx, ry)
                         					.setFont(_font).setScrollpane(contentPane);
 					    if(is(editW, checkBox)) _param.setHalign(fa_center);
 					    					
@@ -2647,7 +2647,7 @@ function Panel_Inspector() : PanelContent() constructor {
                         var _wdy  = yy;
                         var _wdh  = _whh * display[2];
                         
-                        var _param = new widgetParam(_wdx, _wdy, _wdw, _wdh, _data, undefined, _m, rx, ry)
+                        var _param = new widgetParam(_wdx, _wdy, _wdw, _wdh, _data, _m, rx, ry)
                         					.setFont(_font)
 					    					.setFocusHover(pFOCUS, _hover, _edt)
 					    					.setScrollpane(contentPane);
@@ -2668,7 +2668,7 @@ function Panel_Inspector() : PanelContent() constructor {
                         draw_text_add(ui(16), spac? yy : yy + ui(3), __txt("Show Avatar"));
                         yy += lpd; hh += lpd;
                         
-                        var _param = new widgetParam(_wdx, yy, _wdw, TEXTBOX_HEIGHT, STEAM_UGC_ITEM_AVATAR, undefined, _m, rx, ry)
+                        var _param = new widgetParam(_wdx, yy, _wdw, TEXTBOX_HEIGHT, STEAM_UGC_ITEM_AVATAR, _m, rx, ry)
                         					.setFont(_font).setFocusHover(pFOCUS, _hover).setScrollpane(contentPane);
                         wh = meta_steam_avatar.drawParam(_param);
 			        	yy += wh + pad; 
@@ -2761,7 +2761,7 @@ function Panel_Inspector() : PanelContent() constructor {
                 		if(panel_rename == _p) {
                 			var tbw = w - pbw - _tx0 - ui(104);
                 			panel_rename_tb.setFocusHover(_focus, _hover)
-                			panel_rename_tb.drawParam(new widgetParam(_tx0, yy + 1, tbw, _ph - 2, _txt, undefined, _m)
+                			panel_rename_tb.drawParam(new widgetParam(_tx0, yy + 1, tbw, _ph - 2, _txt, _m)
                 				.setFont(_font));
 	                		
                 		} else {

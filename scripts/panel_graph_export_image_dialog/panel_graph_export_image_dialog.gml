@@ -110,7 +110,7 @@ function Panel_Graph_Export_Image(_panel) : PanelContent() constructor {
 			var _wid = _wdgt[1];
 			var _dat = _wdgt[2]();
 			
-			var _param = new widgetParam(_tx - _ww, _tyy - _hh / 2, _ww, _hh, _dat, undefined, _m, sc_settings.x + x, sc_settings.y + y).setFont(f_p3);
+			var _param = new widgetParam(_tx - _ww, _tyy - _hh / 2, _ww, _hh, _dat, _m, sc_settings.x + x, sc_settings.y + y).setFont(f_p3);
 			
 			_wid.setFocusHover(hover, focus);
 			_wid.drawParam(_param);

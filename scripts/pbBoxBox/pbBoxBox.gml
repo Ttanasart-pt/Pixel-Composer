@@ -1,10 +1,15 @@
 function pbBoxBox(_junction = undefined) : widget() constructor {
-	always_break_line = true;
-	curr_pbbox = new __pbBox();
-	node       = _junction? _junction.node : undefined;
-	
-	locked = false;
-	linked = false;
+	#region data
+		attributes = {
+			linked : false,
+		};
+		
+		always_break_line = true;
+		curr_pbbox = new __pbBox();
+		node       = _junction? _junction.node : undefined;
+		
+		locked = false;
+	#endregion
 	
 	#region textboxes
 		setBBOX    = function(b) /*=>*/ { curr_pbbox.setBBOX(b); trigRender(); }
@@ -12,10 +17,10 @@ function pbBoxBox(_junction = undefined) : widget() constructor {
 		
 		tb_anchor_w = textBox_Number(function(v) /*=>*/ { curr_pbbox.anchor_w = v; trigRender(); }).setLabel("w");
 		tb_anchor_h = textBox_Number(function(v) /*=>*/ { curr_pbbox.anchor_h = v; trigRender(); }).setLabel("h");
-		tb_anchor_l = textBox_Number(function(v) /*=>*/ { if(linked) setLinked(v); else { curr_pbbox.anchor_l = v; trigRender(); } });
-		tb_anchor_t = textBox_Number(function(v) /*=>*/ { if(linked) setLinked(v); else { curr_pbbox.anchor_t = v; trigRender(); } });
-		tb_anchor_r = textBox_Number(function(v) /*=>*/ { if(linked) setLinked(v); else { curr_pbbox.anchor_r = v; trigRender(); } });
-		tb_anchor_b = textBox_Number(function(v) /*=>*/ { if(linked) setLinked(v); else { curr_pbbox.anchor_b = v; trigRender(); } });
+		tb_anchor_l = textBox_Number(function(v) /*=>*/ { if(attributes.linked) setLinked(v); else { curr_pbbox.anchor_l = v; trigRender(); } });
+		tb_anchor_t = textBox_Number(function(v) /*=>*/ { if(attributes.linked) setLinked(v); else { curr_pbbox.anchor_t = v; trigRender(); } });
+		tb_anchor_r = textBox_Number(function(v) /*=>*/ { if(attributes.linked) setLinked(v); else { curr_pbbox.anchor_r = v; trigRender(); } });
+		tb_anchor_b = textBox_Number(function(v) /*=>*/ { if(attributes.linked) setLinked(v); else { curr_pbbox.anchor_b = v; trigRender(); } });
 		
 		//// L
 		tb_anchor_l.setFrontButton(button(function() /*=>*/ {
@@ -168,10 +173,10 @@ function pbBoxBox(_junction = undefined) : widget() constructor {
         	var bs = ui(24);
 			var bx = _x0 + ui(8);
 			var by = _y0 + ui(8);
-			var bb = linked? COLORS._main_accent : COLORS._main_icon;
+			var bb = attributes.linked? COLORS._main_accent : COLORS._main_icon;
 			
-			var b  = buttonInstant_Pad(THEME.button_hide_fill, bx, by, bs, bs, _m, hover, active, "", THEME.value_link, linked, bb, 1, ui(6));
-			if(b == 2) linked = !linked;
+			var b  = buttonInstant_Pad(THEME.button_hide_fill, bx, by, bs, bs, _m, hover, active, "", THEME.value_link, attributes.linked, bb, 1, ui(6));
+			if(b == 2) attributes.linked = !attributes.linked;
         #endregion
         
         #region width

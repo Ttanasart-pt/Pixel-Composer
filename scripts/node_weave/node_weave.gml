@@ -17,7 +17,7 @@ function Node_Weave(_x, _y, _group = noone) : Node_Shader_Generator(_x, _y, _gro
 	////- =Weave
 	newInput(18, nodeValue_EScroll( "Weave Pattern", 0, [ "Random", "Checker", "Map" ] )).setShaderProp("wtype");
 	newInput(19, nodeValue_Surface( "Weave Map",           )).setShaderProp("wmap");
-	newInput(10, nodeValue_Vec2(    "Width", [.5, .5], { linked: true } )).setShaderProp("wwidth");
+	newInput(10, nodeValue_Vec2(    "Width", [.5, .5], true )).setShaderProp("wwidth");
 	
 	////- =Color
 	newInput( 7, nodeValue_Color(    "BG Color",     ca_black )).setShaderProp("color1");

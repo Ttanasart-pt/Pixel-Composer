@@ -1,7 +1,10 @@
 function rangeBox(_onModify) : widget() constructor {
 	#region data
+		attributes = {
+			linked : false,
+		};
+		
 		onModify = _onModify;
-		linked   = false;
 		disp_w   = 0;
 		extras   = -1;
 		
@@ -18,7 +21,7 @@ function rangeBox(_onModify) : widget() constructor {
 		onModifyIndex = function(val, _i) /*=>*/ { 
 			var modi = false;
 			
-			if(linked) {
+			if(attributes.linked) {
 				modi = onModify(toNumber(val), 0) || modi;
 				modi = onModify(toNumber(val), 1) || modi;
 				return modi;
@@ -37,7 +40,8 @@ function rangeBox(_onModify) : widget() constructor {
 	
 	#region menu
 		context_menu = [];
-		array_push(context_menu, menuItem(__txt("Link Axis"), function() /*=>*/ {return function() /*=>*/ { linked = !linked }}).setToggle(function() /*=>*/ {return linked}));
+		array_push(context_menu, menuItem(__txt("Link Axis"), function() /*=>*/ {return function() /*=>*/ { attributes.linked = !attributes.linked }})
+			.setToggle(function() /*=>*/ {return attributes.linked}));
 	#endregion
 	
 	////- Set
@@ -65,12 +69,12 @@ function rangeBox(_onModify) : widget() constructor {
 		interactable = _inter;
 		
 		tb[0].interactable = _inter;
-		if(!linked) tb[1].interactable = _inter;
+		if(!attributes.linked) tb[1].interactable = _inter;
 	} 
 	
 	static register = function(_parent = noone) /*=>*/ { 
 		tb[0].register(_parent);
-		if(!linked) tb[1].register(_parent);
+		if(!attributes.linked) tb[1].register(_parent);
 	} 
 	
 	static isHovering = function() /*=>*/ {return tb[0].isHovering() || tb[1].isHovering()};
@@ -84,10 +88,10 @@ function rangeBox(_onModify) : widget() constructor {
 	
 	static drawParam = function(params) { 
 		setParam(params);
-		return draw(params.x, params.y, params.w, params.h, params.data, params.display_data, params.m);
+		return draw(params.x, params.y, params.w, params.h, params.data, params.m);
 	} 
 	
-	static draw = function(_x, _y, _w, _h, _data, _display_data, _m) { 
+	static draw = function(_x, _y, _w, _h, _data, _m) { 
 		x = _x;
 		y = _y;
 		w = _w;
@@ -96,10 +100,9 @@ function rangeBox(_onModify) : widget() constructor {
 		if(array_invalid(_data)) return h;
 		
 		for( var i = 0, n = array_length(tb); i < n; i++ ) tb[i].junction = junction;
-		linked = _display_data[$ "linked"] ?? linked;
-		tooltip.index = linked;
+		tooltip.index = attributes.linked;
 		
-		var _icon_blend = linked? COLORS._main_accent : COLORS._main_icon;
+		var _icon_blend = attributes.linked? COLORS._main_accent : COLORS._main_icon;
 		var bs = min(_h, ui(32));
 		
 		if(hide == 0) draw_sprite_stretched_ext(THEME.textbox, 3, x, y, w, h, boxColor,  1);
@@ -126,17 +129,15 @@ function rangeBox(_onModify) : widget() constructor {
 		var by = _y + _h / 2 - bs / 2;
 		
 		if(hide == 0) draw_sprite_stretched_ext(THEME.textbox, 3, bx, _y, bs, _h, CDEF.main_mdwhite, 1);
-		var b  = buttonInstant_Pad(THEME.button_hide_fill, bx, by, bs, bs, _m, hover, active, tooltip, THEME.value_link, linked, _icon_blend);
+		var b  = buttonInstant_Pad(THEME.button_hide_fill, bx, by, bs, bs, _m, hover, active, tooltip, THEME.value_link, attributes.linked, _icon_blend);
 		var tg = false;
 		
 		if(b == 1 && key_mod_press(SHIFT) && MOUSE_WHEEL != 0) tg = true;
 		if(b == 2) tg = true;
 		
 		if(tg) {
-			linked = !linked;
-			_display_data.linked = linked;
-		
-			if(linked) {
+			attributes.linked = !attributes.linked;
+			if(attributes.linked) {
 				onModify(_data[0], 0);
 				onModify(_data[0], 1);
 			}
@@ -175,7 +176,7 @@ function rangeBox(_onModify) : widget() constructor {
 			}
 		}
 		
-		if(linked) {
+		if(attributes.linked) {
 			disp_w = _w;
 			tb[0].setFocusHover(active, hover);
 			tb[0].draw(_x, _y, disp_w, _h, _data[0], _m);

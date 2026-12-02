@@ -1,17 +1,17 @@
 function surfaceBox(_onModify, _def_path = "") : widget() constructor {
 	onModify = _onModify;	
 	def_path = _def_path;
-	junction = undefined;
 	
 	open_rx = 0;
 	open_ry = 0;
 	
 	align        = fa_center;
-	display_data = {};
 	current_data = noone;
 	
-	cb_atlas_crop = new checkBox(function() /*=>*/ { display_data.atlas_crop = !display_data.atlas_crop; });
-	cb_mask_alpha = new checkBox(function() /*=>*/ { junction.attributes.mask_alpha_only = !junction.attributes.mask_alpha_only; junction.node.triggerRender(); });
+	cb_mask_alpha = new checkBox(function() /*=>*/ { 
+		attributes.mask_alpha_only = !attributes.mask_alpha_only; 
+		junction.node.triggerRender(); 
+	});
 	
 	static trigger = function() {
 		var _assetBox = new Panel_Asset_Selector(function(v) /*=>*/ {return onModify(v)}, current_data, def_path);
@@ -22,14 +22,13 @@ function surfaceBox(_onModify, _def_path = "") : widget() constructor {
 	
 	static setInteract = function(_interactable) { 
 		interactable = _interactable;
-		cb_atlas_crop.interactable = true;
 	}
 	
 	static drawParam = function(params) {
-		return draw(params.x, params.y, params.w, params.h, params.data, params.display_data, params.m, params.rx, params.ry);
+		return draw(params.x, params.y, params.w, params.h, params.data, params.m, params.rx, params.ry);
 	}
 	
-	static draw = function(_x, _y, _w, _h, _surface, _display_data, _m, _rx, _ry) {
+	static draw = function(_x, _y, _w, _h, _surface, _m, _rx, _ry) {
 		x = _x;
 		y = _y;
 		w = _w;
@@ -37,7 +36,6 @@ function surfaceBox(_onModify, _def_path = "") : widget() constructor {
 		
 		open_rx = _rx;
 		open_ry = _ry;
-		display_data = _display_data;
 		
 		var boxx = _x;
 		var boxy = _y;
@@ -182,7 +180,7 @@ function surfaceBox(_onModify, _def_path = "") : widget() constructor {
 				draw_text_add(_x, yy + _hg / 2, _txt);
 				
 				var _tw  = max(string_width(_txt) + ui(16), _w * .3);
-				var _par = new widgetParam(_x + _tw, yy, _w - _tw, _hg, _val, undefined, _m, _rx, _ry).setFont(f_p3);
+				var _par = new widgetParam(_x + _tw, yy, _w - _tw, _hg, _val, _m, _rx, _ry).setFont(f_p3);
 				_par.s = _hg;
 				if(is(_wid, checkBox)) _par.halign = fa_center;
 				
@@ -211,7 +209,7 @@ function surfaceBox(_onModify, _def_path = "") : widget() constructor {
 					wgw -= ui(40);
 					
 					cb_mask_alpha.setFocusHover(iactive, ihover);
-					cb_mask_alpha.draw(wgx, wgy, wgw, wgh, junction.attributes.mask_alpha_only, _m);
+					cb_mask_alpha.draw(wgx, wgy, wgw, wgh, attributes.mask_alpha_only, _m);
 					
 					h += ui(4) + wgh;
 					break;

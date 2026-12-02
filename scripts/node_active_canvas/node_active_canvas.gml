@@ -10,7 +10,7 @@ function Node_Active_Canvas(_x, _y, _group = noone) : Node(_x, _y, _group) const
 	////- =Brush Position
 	newInput( 2, nodeValue_Vec2(  "Position",        [0,0] ));
 	newInput(13, nodeValue_Range( "Position Jitter", [0,0] ));
-	newInput( 8, nodeValue_Range( "Distance", [1,1], { linked : true } ));
+	newInput( 8, nodeValue_Range( "Distance", [1,1], true ));
 	
 	////- =Brush Rotation
 	newInput( 3, nodeValue_Rotation( "Base Rotation",       0     ));

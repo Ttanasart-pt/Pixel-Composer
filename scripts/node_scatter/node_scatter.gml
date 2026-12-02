@@ -37,7 +37,7 @@ function Node_Scatter(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 		
 	newInput(24, nodeValue_IArray(  "Array Indices" )).setArrayDepth(1);
 	newInput(25, nodeValue_Surface( "Array Texture" ));
-	newInput(26, nodeValue_Range(   "Animation Speed",  [0,0], { linked : true } ));
+	newInput(26, nodeValue_Range(   "Animation Speed",  [0,0], true ));
 	newInput(63, nodeValue_Bool(    "Integer Speed",    false ));
 	newInput(27, nodeValue_EScroll( "Animated End", 0, [ "Loop", "Ping Pong", "Hide", "Stop" ] ));
 	

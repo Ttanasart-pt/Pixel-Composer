@@ -25,7 +25,7 @@ function Panel_Canvas_Brush_Pressure(_brush) : PanelContent() constructor {
 		draw_set_text(f_p3, fa_left, fa_center, COLORS._main_text);
 		draw_text_add(px + ui(8), wdy + TEXTBOX_HEIGHT / 2, __txt("Active"));
 		
-		var param = new widgetParam(wdx, wdy, wdw, wdh, brush.pressureUse, undefined, [mx,my], x, y).setFont(f_p3);
+		var param = new widgetParam(wdx, wdy, wdw, wdh, brush.pressureUse, [mx,my], x, y).setFont(f_p3);
 		editActive.setFocusHover(pFOCUS, pHOVER);
 		editActive.drawParam(param);
 		wdy += wdh + ui(8);
@@ -33,13 +33,13 @@ function Panel_Canvas_Brush_Pressure(_brush) : PanelContent() constructor {
 		draw_set_text(f_p3, fa_left, fa_center, COLORS._main_text);
 		draw_text_add(px + ui(8), wdy + TEXTBOX_HEIGHT / 2, __txt("Range"));
 		
-		var param = new widgetParam(wdx, wdy, wdw, wdh, brush.pressureRange, undefined, [mx,my], x, y).setFont(f_p3);
+		var param = new widgetParam(wdx, wdy, wdw, wdh, brush.pressureRange, [mx,my], x, y).setFont(f_p3);
 		editSize.setFocusHover(pFOCUS, pHOVER);
 		editSize.drawParam(param);
 		wdy += wdh + ui(8);
 		
 		wdh = max(ui(32), h - padding - wdy);
-		var param = new widgetParam(px, wdy, pw, wdh, brush.pressureCurve, undefined, [mx,my], x, y).setFont(f_p3);
+		var param = new widgetParam(px, wdy, pw, wdh, brush.pressureCurve, [mx,my], x, y).setFont(f_p3);
 		editCurve.h = wdh;
 		editCurve.setFocusHover(pFOCUS, pHOVER);
 		editCurve.drawParam(param);

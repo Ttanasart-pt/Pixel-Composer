@@ -76,7 +76,7 @@ function Node_MK_Facet(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 			
 			var _edt = jun.getEditWidget();
 			_edt.setFocusHover(_focus, _hover);
-			_edt.drawParam(new widgetParam(_ffx, _ffy, _ffw, _ffh, _fc, undefined, _m, facet_builder.rx, facet_builder.ry).setFont(f_p3));
+			_edt.drawParam(new widgetParam(_ffx, _ffy, _ffw, _ffh, _fc, _m, facet_builder.rx, facet_builder.ry).setFont(f_p3));
 			
 			var _fww = _ffw / 4;
 			var _hov = _hover && point_in_rectangle(_m[0], _m[1], _ffx, _ffy, _ffx + _fww, _ffy + _ffh);

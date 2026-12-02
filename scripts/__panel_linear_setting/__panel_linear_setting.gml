@@ -77,7 +77,7 @@ function Panel_Linear_Setting() : PanelContent() constructor {
 				var _x1  = sw - ui(4);
 				var _wdw = ww - ui(4);
 				
-				var params = new widgetParam(_x1 - ww, 0, _wdw, wh, _data, undefined, [0,0], x, y).setFont(font);
+				var params = new widgetParam(_x1 - ww, 0, _wdw, wh, _data, [0,0], x, y).setFont(font);
 				var wdh    = _widg.fetchHeight(params) + padd; 
 				
 				h += max(wdh, th);
@@ -208,7 +208,7 @@ function Panel_Linear_Setting() : PanelContent() constructor {
 				if(_prop.prefKey    != noone) _wdw -= ui(24) + ui(4);
 				if(_prop.getDefault != noone) _wdw -= ui(24) + ui(4);
 				
-				var params = new widgetParam(_x1 - ww, yy + th / 2 - wh / 2, _wdw, wh, _data, undefined, _m, x, y).setFont(font);
+				var params = new widgetParam(_x1 - ww, yy + th / 2 - wh / 2, _wdw, wh, _data, _m, x, y).setFont(font);
 				var wdgh   = _widg.drawParam(params) + padd; 
 				
 				var _whover = false;

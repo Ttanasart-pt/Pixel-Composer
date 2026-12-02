@@ -58,7 +58,7 @@ function Panel_Custom_Sprite(_name = "") constructor {
 		
 		var hh = 0;
 		
-		var _param = new widgetParam(wdx, wdy, wdw, wdh, path, undefined, _m, _rx, _ry).setFont(f_p3);
+		var _param = new widgetParam(wdx, wdy, wdw, wdh, path, _m, _rx, _ry).setFont(f_p3);
 		spriteEdit.editWidget.setFocusHover(foc, hov);
 		spriteEdit.editWidget.drawParam(_param);
 		wdy += wdh + ui(2);
@@ -67,20 +67,20 @@ function Panel_Custom_Sprite(_name = "") constructor {
 		draw_set_text(f_p3, fa_right, fa_center, COLORS._main_text_sub);
 		draw_text_add(wdx - ui(8), wdy + wdh / 2, "Slice");
 		
-		var _param = new widgetParam(wdx, wdy, wdw, wdh, slice.enabled, undefined, _m, _rx, _ry).setFont(f_p3);
+		var _param = new widgetParam(wdx, wdy, wdw, wdh, slice.enabled, _m, _rx, _ry).setFont(f_p3);
 		sliceEnableBox.setFocusHover(foc, hov);
 		sliceEnableBox.drawParam(_param);
 		wdy += wdh + ui(2);
 		hh  += wdh + ui(2);
 		
 		if(slice.enabled) {
-			var _param = new widgetParam(wdx, wdy, wdw, wdh, [slice.left, slice.right, slice.top, slice.bottom], undefined, _m, _rx, _ry).setFont(f_p3);
+			var _param = new widgetParam(wdx, wdy, wdw, wdh, [slice.left, slice.right, slice.top, slice.bottom], _m, _rx, _ry).setFont(f_p3);
 			sliceSize.setFocusHover(foc, hov);
 			sliceSize.drawParam(_param);
 			wdy += wdh + ui(2);
 			hh  += wdh + ui(2);
 				
-			var _param = new widgetParam(wdx, wdy, wdw, wdh, slice.tilemode[0], undefined, _m, _rx, _ry).setFont(f_p3);
+			var _param = new widgetParam(wdx, wdy, wdw, wdh, slice.tilemode[0], _m, _rx, _ry).setFont(f_p3);
 			sliceMode.setFocusHover(foc, hov);
 			sliceMode.drawParam(_param);
 			wdy += wdh + ui(2);

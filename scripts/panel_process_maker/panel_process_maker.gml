@@ -1744,7 +1744,7 @@ function Panel_Process_Maker() : PanelContent() constructor {
 				var dw = ui(64);
 				
 				tb_track_range.setFocusHover(pFOCUS, pHOVER);
-				tb_track_range.draw(dx, ty, dw, th, track_sel.frameRange, {}, m);
+				tb_track_range.draw(dx, ty, dw, th, track_sel.frameRange, m);
 			    dx += dw + ui(4);
 			    tw -= dw + ui(4);
 			    

@@ -1,5 +1,9 @@
 function matrixGrid(_type, _onModify, _unit = noone) : widget() constructor {
 	#region data
+		attributes = {
+			linked : false,
+		};
+		
 		type     = _type;
 		size	 = [1, 1];
 		vsize    = 0;
@@ -8,7 +12,7 @@ function matrixGrid(_type, _onModify, _unit = noone) : widget() constructor {
 		current_data = undefined;
 		
 		tb     = [];
-		linked = false;
+		
 		tbsize = new vectorBox(2, function(v,i) /*=>*/ { 
 			if(current_data == undefined) return;
 			
@@ -20,12 +24,12 @@ function matrixGrid(_type, _onModify, _unit = noone) : widget() constructor {
 			onModify(current_data.raw[0], 0); 
 		});
 			
-		b_link = button(function() /*=>*/ { linked = !linked; }).setIcon(THEME.value_link).iconPad();
+		b_link = button(function() /*=>*/ { attributes.linked = !attributes.linked; }).setIcon(THEME.value_link).iconPad();
 		
 		onModifyIndex = function(val, index) { 
 			var modi = false;
 			
-			if(linked) {
+			if(attributes.linked) {
 				for( var i = 0; i < vsize; i++ ) 
 					modi = onModify(toNumber(val), i) || modi;
 				return modi;
@@ -39,7 +43,7 @@ function matrixGrid(_type, _onModify, _unit = noone) : widget() constructor {
 	
 	#region menu
 		context_menu = [];
-		array_push(context_menu, menuItem(__txt("Link Axis"), function() /*=>*/ {return function() /*=>*/ { linked = !linked }}).setToggle(function() /*=>*/ {return linked}));
+		array_push(context_menu, menuItem(__txt("Link Axis"), function() /*=>*/ {return function() /*=>*/ { attributes.linked = !attributes.linked }}).setToggle(function() /*=>*/ {return attributes.linked}));
 	#endregion
 	
 	////- Setters
@@ -93,7 +97,7 @@ function matrixGrid(_type, _onModify, _unit = noone) : widget() constructor {
 	
 	static fetchHeight = function(params) { 
 		if(is(params.data, Matrix)) setSize(params.data.size); 
-		var resize = params.display_data[$ "resizeable"] ?? true;
+		var resize = display_data[$ "resizeable"] ?? true;
 		    resize = resize && interactable;
 		    
 		return resize * (params.h + ui(4)) + params.h * size[1]; 
@@ -107,14 +111,14 @@ function matrixGrid(_type, _onModify, _unit = noone) : widget() constructor {
 	
 	static drawParam   = function(params) {
 		setParam(params);
-		return draw(params.x, params.y, params.w, params.h, params.data, params.display_data, params.m);
+		return draw(params.x, params.y, params.w, params.h, params.data, params.m);
 	}
 	
-	static draw = function(_x, _y, _w, _h, _data, _display_data, _m) {
+	static draw = function(_x, _y, _w, _h, _data, _m) {
 		if(is(_data, Matrix)) setSize(_data.size);
 		
 		var gridh  = _h * size[1];
-		var resize = _display_data[$ "resizeable"] ?? true;
+		var resize = display_data[$ "resizeable"] ?? true;
 		    resize = resize && interactable;
 		current_data = _data;
 		for( var i = 0, n = array_length(tb); i < n; i++ ) tb[i].junction = junction;
@@ -126,7 +130,7 @@ function matrixGrid(_type, _onModify, _unit = noone) : widget() constructor {
 		
 		if(resize) {
 			tbsize.setFocusHover(active, hover);
-			tbsize.draw(_x, _y, _w, _h, size, {}, _m);
+			tbsize.draw(_x, _y, _w, _h, size, _m);
 			_y += _h + ui(4);
 		}
 		
@@ -143,9 +147,9 @@ function matrixGrid(_type, _onModify, _unit = noone) : widget() constructor {
 		}
 	
 		b_link.setFocusHover(active, hover);
-		b_link.icon_index = linked;
-		b_link.icon_blend = linked? COLORS._main_accent : COLORS._main_icon;
-		b_link.tooltip = linked? __txt("Unlink values") : __txt("Link values");
+		b_link.icon_index = attributes.linked;
+		b_link.icon_blend = attributes.linked? COLORS._main_accent : COLORS._main_icon;
+		b_link.tooltip = attributes.linked? __txt("Unlink values") : __txt("Link values");
 		
 		var bx = _x;
 		var by = _y;

@@ -167,7 +167,7 @@ function timelineItemNode(_node) : timelineItem() constructor {
 		}
 		
 		if(renaming && tb_rename != undefined) {
-			var _param = new widgetParam(txx - ui(4), _y + ui(2), _w - ui(24), h - ui(4), node.display_name,, [ _msx, _msy ]);
+			var _param = new widgetParam(txx - ui(4), _y + ui(2), _w - ui(24), h - ui(4), node.display_name, [ _msx, _msy ]);
 			    _param.font = f_p3;
 			
 			tb_rename.highlight_color = cc;
@@ -339,7 +339,7 @@ function timelineItemGroup() : timelineItem() constructor {
 		
 		draw_set_text(f_p3, fa_left, fa_center);
 		if(renaming && tb_rename != undefined) {
-			var _param = new widgetParam(txx - ui(4), _y + ui(2), _w - ui(24), h - ui(4), name,, [ _msx, _msy ]);
+			var _param = new widgetParam(txx - ui(4), _y + ui(2), _w - ui(24), h - ui(4), name, [ _msx, _msy ]);
 			    _param.font = f_p3;
 			
 			tb_rename.highlight_color = cc;

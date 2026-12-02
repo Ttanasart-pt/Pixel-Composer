@@ -26,10 +26,10 @@ function materialBox(_onModify) : widget() constructor {
 		// 	tb[i].setParam(params);
 		setParam(params);
 		
-		return draw(params.x, params.y, params.w, params.h, params.data, params.display_data, params.m, params.rx, params.ry);
+		return draw(params.x, params.y, params.w, params.h, params.data, params.m, params.rx, params.ry);
 	}
 	
-	static draw = function(_x, _y, _w, _h, _surface, _display_data, _m, _rx, _ry) {
+	static draw = function(_x, _y, _w, _h, _surface, _m, _rx, _ry) {
 		x = _x;
 		y = _y;
 		w = _w;

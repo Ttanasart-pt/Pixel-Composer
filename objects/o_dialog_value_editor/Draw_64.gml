@@ -12,7 +12,7 @@ DIALOG_WINDOW_START
 	var eY = _dialog_y + ui(4);
 	var eW =  dialog_w - ui(8);
 	
-	var param = new widgetParam(eX, eY, eW, TEXTBOX_HEIGHT, keyframe.value, junction.display_data);
+	var param = new widgetParam(eX, eY, eW, TEXTBOX_HEIGHT, keyframe.value);
 	
 	var _h = editWidget.drawParam(param);
 	dialog_h = _h + ui(8);

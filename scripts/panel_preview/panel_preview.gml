@@ -2157,7 +2157,7 @@ function Panel_Preview() : PanelContent() constructor {
             if(ttip != "" && _hover && point_in_rectangle(mx, my, tolx, toly, tolx + tolw, toly + tolh))
     			setTOOLTIP(ttip);
             			
-            var params = new widgetParam(tolx, toly, tolw, tolh, _val, undefined, [ mx, my ], x, y)
+            var params = new widgetParam(tolx, toly, tolw, tolh, _val, [ mx, my ], x, y)
             				.setFont(_font)
             
             wdg.drawParam(params);

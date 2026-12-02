@@ -1,12 +1,15 @@
 function cornerBox(_onModify, _unit = noone) : widget() constructor {
 	#region data
+		attributes = {
+			linked : false,
+		};
+		
 		onModify = _onModify;
 		unit     = _unit;
-		linked   = false;
-		b_link   = button(function() /*=>*/ { linked = !linked; }).setIcon(THEME.value_link).iconPad();
+		b_link   = button(function() /*=>*/ { attributes.linked = !attributes.linked; }).setIcon(THEME.value_link).iconPad();
 		
 		onModifyIndex = function(val, index) { 
-			if(linked) {
+			if(attributes.linked) {
 				for( var i = 0; i < 4; i++ )
 					onModify(toNumber(val), i); 
 				return;
@@ -31,7 +34,7 @@ function cornerBox(_onModify, _unit = noone) : widget() constructor {
 	
 	#region menu
 		context_menu = [];
-		array_push(context_menu, menuItem(__txt("Link Axis"), function() /*=>*/ {return function() /*=>*/ { linked = !linked }}).setToggle(function() /*=>*/ {return linked}));
+		array_push(context_menu, menuItem(__txt("Link Axis"), function() /*=>*/ {return function() /*=>*/ { attributes.linked = !attributes.linked }}).setToggle(function() /*=>*/ {return attributes.linked}));
 	#endregion
 	
 	////- Setters
@@ -78,9 +81,9 @@ function cornerBox(_onModify, _unit = noone) : widget() constructor {
 		if(hide == 0) draw_sprite_stretched_ext(THEME.textbox, 3, x, y, w, h, boxColor, 1);
 		for( var i = 0, n = array_length(tb); i < n; i++ ) tb[i].junction = junction; 
 		
-		b_link.icon_index = linked;
-		b_link.icon_blend = linked? COLORS._main_accent : COLORS._main_icon;
-		b_link.tooltip    = linked? __txt("Unlink values") : __txt("Link values");
+		b_link.icon_index = attributes.linked;
+		b_link.icon_blend = attributes.linked? COLORS._main_accent : COLORS._main_icon;
+		b_link.tooltip    = attributes.linked? __txt("Unlink values") : __txt("Link values");
 	
 		var _bx = _x;
 		var _by = _y + _h / 2 - _bs / 2;

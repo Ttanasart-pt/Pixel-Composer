@@ -899,7 +899,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 	
 	////- JUNCTIONS
 	
-	static newActiveInput = function(i  ) /*=>*/ { newInput(i, nodeValue_Active()); active_index = i; }
+	static newActiveInput = function(i  ) /*=>*/ { var _inp = newInput(i, nodeValue_Active()); active_index = i; return _inp; }
 	static newInput       = function(i,j) /*=>*/ { 
 		if(array_length(inputs) < i) array_resize(inputs, i);
 		

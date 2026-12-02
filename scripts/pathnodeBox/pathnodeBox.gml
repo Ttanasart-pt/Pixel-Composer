@@ -41,12 +41,12 @@ function pathnodeBox(_junction) : widget() constructor {
         	if(interactable) {
 	        	var exts = junction.extract_node;
 	        	var ext  = is_array(exts)? exts[0] : exts;
-				var bPar = new widgetParam(x, y, w, h, noone, undefined, _m, rx, ry).setFont(font);
+				var bPar = new widgetParam(x, y, w, h, noone, _m, rx, ry).setFont(font);
 				
 				if(is_array(exts)) {
 					var bs = h;
 					b_newPathMenu.setFocusHover(active, hover);
-		            b_newPathMenu.drawParam(new widgetParam(x + w - bs, y, bs, bs, noone, undefined, _m, rx, ry));
+		            b_newPathMenu.drawParam(new widgetParam(x + w - bs, y, bs, bs, noone, _m, rx, ry));
 					bPar.w -= bs + ui(4);
 				}
 				

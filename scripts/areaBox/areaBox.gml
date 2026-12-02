@@ -1,10 +1,13 @@
 function areaBox(_onModify, _unit = noone) : widget() constructor {
 	#region data
+		attributes = {
+			linked : false,
+		};
+		
 		onModify = _onModify;
 		unit	 = _unit;
 		onSurfaceSize = -1;
 		
-		linked       = false;
 		current_data = [ 0, 0, 0, 0 ];
 		adjust_shape = true;
 		mode         = AREA_MODE.area;
@@ -18,7 +21,7 @@ function areaBox(_onModify, _unit = noone) : widget() constructor {
 			var v = toNumber(val);
 			var m = onModify(v, 0);
 			
-			if(!linked) return m;
+			if(!attributes.linked) return m;
 			
 			switch(mode) {
 				case AREA_MODE.area : 
@@ -42,7 +45,7 @@ function areaBox(_onModify, _unit = noone) : widget() constructor {
 			var v = toNumber(val);
 			var m = onModify(v, 1);
 			
-			if(!linked) return m;
+			if(!attributes.linked) return m;
 			
 			switch(mode) {
 				case AREA_MODE.area : 
@@ -66,7 +69,7 @@ function areaBox(_onModify, _unit = noone) : widget() constructor {
 			var v = toNumber(val);
 			var m = onModify(v, 2);
 			
-			if(!linked) return m;
+			if(!attributes.linked) return m;
 			
 			switch(mode) {
 				case AREA_MODE.area : 
@@ -90,7 +93,7 @@ function areaBox(_onModify, _unit = noone) : widget() constructor {
 			var v = toNumber(val);
 			var m = onModify(v, 3);
 					
-			if(!linked) return m;
+			if(!attributes.linked) return m;
 			
 			switch(mode) {
 				case AREA_MODE.area : 
@@ -127,7 +130,7 @@ function areaBox(_onModify, _unit = noone) : widget() constructor {
 	
 	#region menu
 		context_menu = [];
-		array_push(context_menu, menuItem(__txt("Link Axis"), function() /*=>*/ {return function() /*=>*/ { linked = !linked }}).setToggle(function() /*=>*/ {return linked}));
+		array_push(context_menu, menuItem(__txt("Link Axis"), function() /*=>*/ {return function() /*=>*/ { attributes.linked = !attributes.linked }}).setToggle(function() /*=>*/ {return attributes.linked}));
 	#endregion
 	
 	////- Setters
@@ -237,10 +240,10 @@ function areaBox(_onModify, _unit = noone) : widget() constructor {
 		setParam(params);
 		for(var i = 0; i < 4; i++) tb[i].setParam(params);
 		
-		return draw(params.x, params.y, params.w, params.h, params.data, params.display_data, params.m);
+		return draw(params.x, params.y, params.w, params.h, params.data, params.m);
 	}
 	
-	static draw = function(_x, _y, _w, _h, _data, _display_data, _m) { 
+	static draw = function(_x, _y, _w, _h, _data, _m) { 
 		x = _x;
 		y = _y;
 		w = _w;
@@ -249,8 +252,8 @@ function areaBox(_onModify, _unit = noone) : widget() constructor {
 		var drawMode = is_real(mode);
 		
 		for( var i = 0, n = array_length(tb); i < n; i++ ) tb[i].junction = junction;
-		onSurfaceSize = struct_try_get(_display_data, "onSurfaceSize", -1);
-		useShape      = struct_try_get(_display_data, "useShape", true);
+		onSurfaceSize = struct_try_get( display_data, "onSurfaceSize", -1   );
+		useShape      = struct_try_get( display_data, "useShape",      true );
 		
 		var _bs = min(_h, ui(32));
 		var _bx   = _x;
@@ -270,12 +273,12 @@ function areaBox(_onModify, _unit = noone) : widget() constructor {
 			unit.draw(_bx, _y, _bs, _bs, _m);
 		}
 		
-		var cc    = linked? COLORS._main_accent : COLORS._main_icon;
+		var cc    = attributes.linked? COLORS._main_accent : COLORS._main_icon;
 		var _btxt = __txt("Link values");
 		var _bby  = _y + _bs;
 	
-		if(buttonInstant_Pad(THEME.button_hide_fill, _bx, _bby, _bs, _bs, _m, hover, active, _btxt, THEME.value_link, linked, cc) == 2)
-			linked = !linked;
+		if(buttonInstant_Pad(THEME.button_hide_fill, _bx, _bby, _bs, _bs, _m, hover, active, _btxt, THEME.value_link, attributes.linked, cc) == 2)
+			attributes.linked = !attributes.linked;
 		
 		_bx -= _bs;
 		_w  -= _bs;

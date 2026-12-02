@@ -497,7 +497,7 @@ function Panel_Nodes() : PanelContent() constructor {
 		var th = ui(24);
 		
 		tb_search.setFocusHover(pFOCUS, pHOVER);
-		tb_search.drawParam(new widgetParam(px - ui(8), py - ui(8), pw + ui(16), th, search_string, undefined, [mx,my])
+		tb_search.drawParam(new widgetParam(px - ui(8), py - ui(8), pw + ui(16), th, search_string, [mx,my])
 			.setFont(f_p3));
 		
 		py += th + ui(4);

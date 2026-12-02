@@ -1010,7 +1010,7 @@ function Panel_Preference() : PanelContent() constructor {
     		}
     		
     		var _wdw  = ui(128);
-    		var _wpar = new widgetParam(ww - _h - ui(4) - _wdw, _y, _wdw, _h, 0, 0, _m, _rx, _ry)
+    		var _wpar = new widgetParam(ww - _h - ui(4) - _wdw, _y, _wdw, _h, 0, _m, _rx, _ry)
     			.setFont(f_p3).setFocusHover(_focus, _hover);
     		
     		var thName = themeCurrent == noone? PREFERENCES.theme : themeCurrent.name;
@@ -1936,7 +1936,7 @@ function Panel_Preference() : PanelContent() constructor {
     			var wdy = yy;
     			
     			var val = _gett();
-    			var par = new widgetParam(wdx, wdy, wdw, wdh, val, undefined, _m, _rx, _ry)
+    			var par = new widgetParam(wdx, wdy, wdw, wdh, val, _m, _rx, _ry)
     				.setFont(f_p3).setFocusHover(focus, hover);
     			if(is(_wdgt, checkBox)) par.setHalign(fa_center);
     			_wdgt.drawParam(par);
@@ -2351,7 +2351,7 @@ function Panel_Preference() : PanelContent() constructor {
     				widget_w -= ui(32 + 8);
     			
     			var data    = _pref.data == noone? _pref.data : _pref.data();
-    			var params  = new widgetParam(widget_x, widget_y, widget_w, widget_h, data, undefined, _m, rx, ry);
+    			var params  = new widgetParam(widget_x, widget_y, widget_w, widget_h, data, _m, rx, ry);
     			params.s    = th;
     			params.font = font;
     			
@@ -2632,7 +2632,7 @@ function Panel_Preference() : PanelContent() constructor {
 	    	by -= bh + ui(6);
 	    	
 	    	sc_preset.setFocusHover(pFOCUS, pHOVER);
-	    	sc_preset.drawParam(new widgetParam(bx, by, page_w - bh - ui(4), bh, PREF_VERSION, undefined, m, x, y).setFont(f_p3));
+	    	sc_preset.drawParam(new widgetParam(bx, by, page_w - bh - ui(4), bh, PREF_VERSION, m, x, y).setFont(f_p3));
 	    	
 	    	var bt = __txt("Open in Explorer");
 	    	var bc = COLORS._main_icon;

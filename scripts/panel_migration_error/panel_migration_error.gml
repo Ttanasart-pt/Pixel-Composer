@@ -61,7 +61,7 @@ function Panel_Migration_Error(_project) : PanelContent() constructor {
 			
 			if(_fix) {
 				_fix.setFocusHover(focus, hover);
-				_fix.drawParam(new widgetParam(bx, by, bw, bh, undefined, undefined, _m));
+				_fix.drawParam(new widgetParam(bx, by, bw, bh, undefined, _m));
 			}
 			
 			draw_set_text(f_p3, fa_left, fa_center, COLORS._main_text);

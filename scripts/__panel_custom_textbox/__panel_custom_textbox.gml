@@ -99,7 +99,7 @@ function Panel_Custom_Textbox(_data) : Panel_Custom_Element(_data) constructor {
 		}
 		
 		var _currVal = input_junc? input_junc.showValue() : "";
-		var _param   = new widgetParam(x, y, w, h, _currVal, undefined, _m, rx, ry)
+		var _param   = new widgetParam(x, y, w, h, _currVal, _m, rx, ry)
 			.setFont(_font)
 			.setColor(color)
 			.setHalign(halign)

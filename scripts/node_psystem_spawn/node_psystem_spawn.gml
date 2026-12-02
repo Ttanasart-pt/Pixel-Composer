@@ -50,7 +50,7 @@ function Node_pSystem_Spawn(_x, _y, _group = noone) : Node(_x, _y, _group) const
 	////- =Render
 	newInput(16, nodeValue_Gradient( "Base Color",     gra_white  ));
 	newInput(17, nodeValue_Palette(  "Color by Index", [ca_white] )).setOptions("Select by:", "array_select", [ "Index Loop", "Index Ping-pong", "Random" ], THEME.array_select_type).iconPad();
-	newInput(18, nodeValue_Range(    "Alpha",          [1,1], { linked : true } ));
+	newInput(18, nodeValue_Range(    "Alpha",          [1,1], true ));
 	
 	////- =Events
 	newInput(21, nodeValue_Range(   "Step Period", [1,1], true )).setCurvable(22, CURVE_DEF_11, "Over Lifespan");

@@ -87,7 +87,7 @@ function Panel_Canvas_Palette() : PanelContent() constructor {
 		var sh = ui(32);
 		palette_selector.presetName = paletteName;
 		palette_selector.setFocusHover(pFOCUS, pHOVER);
-		palette_selector.drawParam(new widgetParam(px, py, pw, sh, palette, undefined, [mx,my], x, y));
+		palette_selector.drawParam(new widgetParam(px, py, pw, sh, palette, [mx,my], x, y));
 		
 		py += sh + ui(16);
 		ph -= sh + ui(16);

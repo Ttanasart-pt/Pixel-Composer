@@ -10,7 +10,7 @@ function Node_VFX_Spawner_Base(_x, _y, _group = noone) : Node(_x, _y, _group) co
 	newInput(22, nodeValue_EScroll(  "Surface Array", 0, [ "Random", "Order", "Animation", "Scale" ]))
 		.setTooltip("Whether to select image from an array in order, at random, or treat array as animation.");
 	
-	newInput(23, nodeValue_Range(    "Animation Speed",   [1,1], { linked : true } ));
+	newInput(23, nodeValue_Range(    "Animation Speed",   [1,1], true ));
 	newInput(49, nodeValue_Bool(     "Stretch Animation", false                    ));
 	newInput(26, nodeValue_EButton(  "On Animation End",  ANIM_END_ACTION.loop     )).setChoices([ "Loop", "Ping pong", "Destroy" ]);
 	
@@ -61,14 +61,14 @@ function Node_VFX_Spawner_Base(_x, _y, _group = noone) : Node(_x, _y, _group) co
 	newInput(61, nodeValue_Float(    "Snap Rotation",         0                 ));
 	
 	////- =Scale
-	newInput(10, nodeValue_Vec2_Range( "Scale",        [1,1,1,1], { linked : true }   ));
-	newInput(17, nodeValue_Range(      "Size",         [1,1],     { linked : true }   )).setCurvable(11, CURVE_DEF_11, "Over Lifespan");
+	newInput(10, nodeValue_Vec2_Range( "Scale",        [1,1,1,1], true   ));
+	newInput(17, nodeValue_Range(      "Size",         [1,1],     true   )).setCurvable(11, CURVE_DEF_11, "Over Lifespan");
 	
 	////- =Color
 	newInput(28, nodeValue_Gradient(  "Color on Spawn",      gra_white                ));
 	newInput(50, nodeValue_Palette(   "Color by Index",      [ca_white]               )).setOptions("Select by:", "array_select", [ "Index Loop", "Index Ping-pong", "Random" ], THEME.array_select_type).iconPad();
 	newInput(12, nodeValue_Gradient(  "Color over Lifetime", gra_white                ));
-	newInput(13, nodeValue_Range(     "Alpha",               [1,1], { linked : true } )).setCurvable(14, CURVE_DEF_11, "Over Lifespan");
+	newInput(13, nodeValue_Range(     "Alpha",               [1,1], true )).setCurvable(14, CURVE_DEF_11, "Over Lifespan");
 		
 		////- =/Sampler
 	newInput(56, nodeValue_Surface(   "Sample Surface" ));
@@ -81,22 +81,22 @@ function Node_VFX_Spawner_Base(_x, _y, _group = noone) : Node(_x, _y, _group) co
 	
 	////- =Physics
 	newInput(57, nodeValue_Bool(     "Use Physics",            false                     ));
-	newInput(54, nodeValue_Range(    "Friction",               [0,0], { linked : true }  ));
-	newInput( 7, nodeValue_Range(    "Acceleration",           [0,0], { linked : true }  ));
+	newInput(54, nodeValue_Range(    "Friction",               [0,0], true  ));
+	newInput( 7, nodeValue_Range(    "Acceleration",           [0,0], true  ));
 	
 		////- =/Gravity
-	newInput(19, nodeValue_Range(    "Gravity",                [0,0], { linked : true }  ));
+	newInput(19, nodeValue_Range(    "Gravity",                [0,0], true  ));
 	newInput(33, nodeValue_Rotation( "Gravity Direction",      -90                       ));
 	
 		////- =/Turning
-	newInput(34, nodeValue_Range(    "Turning",                [0,0], { linked : true }  ));
+	newInput(34, nodeValue_Range(    "Turning",                [0,0], true  ));
 	newInput(35, nodeValue_Bool(     "Turn Both Directions",   false                     )).setTooltip("Apply randomized 1, -1 multiplier to the turning speed.");
 	newInput(36, nodeValue_Float(    "Turn Scale with Speed",  false                     ));
 	
 	////- =Ground
 	newInput(37, nodeValue_Bool(    "Collide Ground",      false                         ));
 	newInput(63, nodeValue_EButton( "Ground Offset Type",  0, [ "Relative", "Absolute" ] ));
-	newInput(38, nodeValue_Range(   "Ground Offset",       [0,0], { linked : true }      ));
+	newInput(38, nodeValue_Range(   "Ground Offset",       [0,0], true      ));
 	
 		////- =/Bounce
 	newInput(39, nodeValue_Slider(  "Bounce Amount",       .5                            ));
@@ -148,7 +148,7 @@ function Node_VFX_Spawner_Base(_x, _y, _group = noone) : Node(_x, _y, _group) co
 			_hh += _th;
 			
 			_wig.setFocusHover(_focus, _hover);
-			var _hg = _wig.drawParam(new widgetParam(_x, _y, _w, 0, _dat, undefined, _m, dynaDraw_parameter.rx, dynaDraw_parameter.ry).setFont(f_p2));
+			var _hg = _wig.drawParam(new widgetParam(_x, _y, _w, 0, _dat, _m, dynaDraw_parameter.rx, dynaDraw_parameter.ry).setFont(f_p2));
 			
 			_y  += _hg + ui(8);
 			_hh += _hg + ui(8);

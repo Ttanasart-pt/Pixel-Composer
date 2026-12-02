@@ -75,10 +75,10 @@ function Node_MIDI_In(_x, _y, _group = noone) : Node(_x, _y, _group) constructor
 			wid .setFocusHover(_focus, _hover);
 			nwid.setFocusHover(_focus, _hover);
 			
-			var param = new widgetParam(_wx, _wy, _ww, _wh, shw, jun.display_data, _m);
+			var param = new widgetParam(_wx, _wy, _ww, _wh, shw, _m);
 			var hh = wid.drawParam(param) + ui(8);
 			
-			param   = new widgetParam(_wx + _ww + ui(8), _wy, _wh, _wh, nshw, nor.display_data, _m);
+			param   = new widgetParam(_wx + _ww + ui(8), _wy, _wh, _wh, nshw, _m);
 			param.s = _wh;
 			nwid.drawParam(param);
 			

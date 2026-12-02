@@ -113,7 +113,7 @@ function Panel_Canvas_Tool_Settings() : PanelContent() constructor {
 		}
 		
 		_edtw.setFocusHover(pFOCUS, pHOVER);
-		_edtw.drawParam(new widgetParam(wdx, wdy, wdw, wdh, val, undefined, [mx,my], x, y).setFont(f_p3));
+		_edtw.drawParam(new widgetParam(wdx, wdy, wdw, wdh, val, [mx,my], x, y).setFont(f_p3));
 		
 		// draw_set_color(c_red); draw_rectangle(wdx, wdy, wdx + wdw, wdy + wdh, true)
 		

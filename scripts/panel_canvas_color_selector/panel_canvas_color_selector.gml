@@ -34,12 +34,12 @@ function Panel_Canvas_Color() : PanelContent() constructor {
 		var wdy = h  - padding + ui(8) - wdh;
 		
 		bColorSub.setFocusHover(pFOCUS, pHOVER);
-		bColorSub.drawParam(new widgetParam(wdx, wdy, wdw, wdh, canvas.tool_color_sub, undefined, [mx,my], x, y));
+		bColorSub.drawParam(new widgetParam(wdx, wdy, wdw, wdh, canvas.tool_color_sub, [mx,my], x, y));
 		wdy -= wdh + ui(4);
 		ph  -= wdh + ui(4);
 		
 		bColor.setFocusHover(pFOCUS, pHOVER);
-		bColor.drawParam(new widgetParam(wdx, wdy, wdw, wdh, canvas.tool_color, undefined, [mx,my], x, y));
+		bColor.drawParam(new widgetParam(wdx, wdy, wdw, wdh, canvas.tool_color, [mx,my], x, y));
 		wdy -= wdh + ui(4);
 		ph  -= wdh + ui(4);
 		

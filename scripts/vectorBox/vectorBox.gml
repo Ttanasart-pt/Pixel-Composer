@@ -5,17 +5,17 @@ enum DIMENSION {
 
 function vectorBox(_size, _onModify, _unit = noone) : widget() constructor {
 	#region data
+		attributes = {
+			linked : false,
+		};
+		
 		size     = _size;
 		onModify = _onModify;
 		unit	 = _unit;
 		
 		linkable      = true;
-		linked        = false;
-		
 		per_line      = false;
 		current_value = [];
-		side_button   = noone;
-		display_data  = noone;
 		draw_label    = true;
 		
 		drawType      = "";
@@ -28,7 +28,7 @@ function vectorBox(_size, _onModify, _unit = noone) : widget() constructor {
 		context_menu = [];
 		
 		if(linkable) 
-			array_push(context_menu, menuItem(__txt("Link Axis"), function() /*=>*/ {return toggleLink()}).setToggle(function() /*=>*/ {return linked}));
+			array_push(context_menu, menuItem(__txt("Link Axis"), function() /*=>*/ {return toggleLink()}).setToggle(function() /*=>*/ {return attributes.linked}));
 		if(unit != noone && unit.reference) 
 			array_push(context_menu, unit.contextMenu);
 	#endregion
@@ -59,7 +59,7 @@ function vectorBox(_size, _onModify, _unit = noone) : widget() constructor {
 			return onModify(current_value, setValueForceUpdate);
 		}
 		
-		if(linked) {
+		if(attributes.linked) {
 			var modi = false;
 			for( var i = 0; i < size; i++ ) {
 				tb[i]._input_text = v;
@@ -83,7 +83,7 @@ function vectorBox(_size, _onModify, _unit = noone) : widget() constructor {
 	////- Setters
 	
 	static setSlideInt = function(_v=1) /*=>*/ { for(var i = 0; i < 4; i++) tb[i].setSlideInt(_v); return self; }
-	static setLink     = function(  )   /*=>*/ { linked = true;                                    return self; }
+	static setLink     = function(  )   /*=>*/ { attributes.linked = true;                         return self; }
 	static setLinkable = function(_l)   /*=>*/ { linkable = _l;                                    return self; }
 	static setSuffix   = function(_v)   /*=>*/ { for(var i = 0; i < 4; i++) tb[i].setSuffix(_v);   return self; }
 	static setBoxColor = function(_v)   /*=>*/ { for(var i = 0; i < 4; i++) tb[i].setBoxColor(_v); return self; }
@@ -91,13 +91,8 @@ function vectorBox(_size, _onModify, _unit = noone) : widget() constructor {
 	static setLinkInactiveColor = function(_c) /*=>*/ { link_inactive_color = _c;                  return self; }
 	
 	static toggleLink = function() /*=>*/ {
-		if(display_data == noone) return;
-		
-		linked = !linked;
-		if(is_struct(display_data))
-			display_data.linked = linked;
-	
-		if(linked) 
+		attributes.linked = !attributes.linked;
+		if(attributes.linked) 
 		for( var i = 0; i < size; i++ )
 			onModify(current_value[0], i);
 	}
@@ -151,21 +146,18 @@ function vectorBox(_size, _onModify, _unit = noone) : widget() constructor {
 	
 	static drawParam   = function(params) {
 		setParam(params);
-		return draw(params.x, params.y, params.w, params.h, params.data, params.display_data, params.m);
+		return draw(params.x, params.y, params.w, params.h, params.data, params.m);
 	}
 	
-	static draw = function(_x, _y, _w, _h, _data, _display_data, _m) {
+	static draw = function(_x, _y, _w, _h, _data, _m) {
 		x = _x;
 		y = _y;
 		w = _w;
 		h = per_line? (_h + ui(4)) * size - ui(4) : _h;
 		
-		if(has(_display_data, "linked"))      linked      = _display_data.linked;
-		if(has(_display_data, "side_button")) side_button = _display_data.side_button;
-		tooltip.index = linked;
+		tooltip.index = attributes.linked;
 		current_value = _data;
 		array_editing = false;
-		display_data  = _display_data;
 		
 		for( var i = 0, n = array_length(tb); i < n; i++ ) tb[i].junction = junction; 
 		var d = array_get_depth(_data);
@@ -328,11 +320,11 @@ function vectorBox(_size, _onModify, _unit = noone) : widget() constructor {
 		}
 		
 		if(linkable) {
-			var _icon_blend = linked? COLORS._main_accent : (link_inactive_color == noone? COLORS._main_icon : link_inactive_color);
+			var _icon_blend = attributes.linked? COLORS._main_accent : (link_inactive_color == noone? COLORS._main_icon : link_inactive_color);
 			var bx = _x;
 			
 			if(!per_line && hide == 0) draw_sprite_stretched_ext(THEME.textbox, 3, bx, _y, bs, _h, CDEF.main_mdwhite, 1);
-			var b  = buttonInstant_Pad(THEME.button_hide_fill, bx, by, bs, bs, _m, hover, active, tooltip, THEME.value_link, linked, _icon_blend);
+			var b  = buttonInstant_Pad(THEME.button_hide_fill, bx, by, bs, bs, _m, hover, active, tooltip, THEME.value_link, attributes.linked, _icon_blend);
 			
 			var tg = false;
 			if(b == 1 && key_mod_press(SHIFT) && MOUSE_WHEEL != 0) tg = true;
@@ -379,7 +371,7 @@ function vectorBox(_size, _onModify, _unit = noone) : widget() constructor {
 				draw_set_alpha(1);
 			}
 			
-			tb[i].postBlend = linked && i > 0? COLORS._main_text_sub : COLORS._main_text;
+			tb[i].postBlend = attributes.linked && i > 0? COLORS._main_text_sub : COLORS._main_text;
 			tb[i].draw(bx, by, ww - 1, _h, _data[i], _m);
 			tbHover &= !tb[i].isHovering();
 		}

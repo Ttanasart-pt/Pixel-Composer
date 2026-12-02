@@ -124,7 +124,7 @@ doRefocus();
 				var th = hght;
 				
 				addTb.setFocusHover(sFOCUS, sHOVER);
-				addTb.drawParam(new widgetParam(tx, ty, tw, th, "", undefined, _m, rx, ry));
+				addTb.drawParam(new widgetParam(tx, ty, tw, th, "", _m, rx, ry));
 				
 				_ly += hght;
 				_h  += hght;

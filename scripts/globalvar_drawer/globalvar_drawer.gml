@@ -72,7 +72,7 @@ function GlobalVarDrawer() constructor {
 			var wdx = _wd_xx;
 			var wdw = _wd_ww / 2;
 			_edit.tb_name.draw(wdx, _yy, wdw - ui(4), _wd_h, _inpu.name, _m, TEXTBOX_INPUT.text);
-			_ewid.drawParam(new widgetParam(wdx + wdw, _yy, wdw, _wd_h, _inpu.def_val, undefined, _m, rx, ry).setFont(_font));
+			_ewid.drawParam(new widgetParam(wdx + wdw, _yy, wdw, _wd_h, _inpu.def_val, _m, rx, ry).setFont(_font));
 			
 			if(buttonInstant(noone, xx + ww - _wd_h, _yy, _wd_h, _wd_h * 2 + ui(4), _m, _hov, _foc, "", 
 				THEME.icon_delete, 0, CARRAY.button_negative) == 2) del = j;
@@ -195,7 +195,7 @@ function GlobalVarDrawer() constructor {
             	var wdh = line_get_height(_font, 4 + viewMode * 2);
             	
             	tb_rename.setFocusHover(focus, hover);
-            	tb_rename.drawParam(new widgetParam(wdx, wdy, wdw, wdh, _inp.name, undefined, _m).setFont(_font));
+            	tb_rename.drawParam(new widgetParam(wdx, wdy, wdw, wdh, _inp.name, _m).setFont(_font));
             }
             
 			yy += widH + _padd;
