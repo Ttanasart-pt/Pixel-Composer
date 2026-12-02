@@ -17,9 +17,10 @@ function drawWidgetInit() {
 	widgNameX     = 0;
 	widgPrevW     = 0;
 	
-	min_w     = ui(160);
-	viewMode  = PREFERENCES.inspector_view_default;
-	drawParam = new widgetParam(0,0,1,1,0);
+	min_w      = ui(160);
+	viewMode   = PREFERENCES.inspector_view_default;
+	drawParam  = new widgetParam(0,0,1,1,0);
+	fetchParam = new widgetParam(0,0,1,1,0);
 	
 	tooltip_loop_type = new tooltipSelector(__txt("panel_animation_looping_mode", "Looping mode"), global.junctionEndName);
 }
@@ -782,10 +783,10 @@ function fetchWidgetH(xx, yy, ww, _m, jun, global_var = true, _hover = false, _f
 			_widH = wd_h - (TEXTBOX_HEIGHT * !breakLine);
 			
 		} else if(wid && jun.display_type != VALUE_DISPLAY.none) {
-			drawParam.set(editBoxX, editBoxY, editBoxW, editBoxH, _m).setR(rx,ry)
-				     .setData(jun.def_val)
-				     .setFont(_viewSpac? f_p2 : f_p3)
-				     .setSepAxis(jun.sep_axis)
+			fetchParam.set(editBoxX, editBoxY, editBoxW, editBoxH, _m).setR(rx,ry)
+				      .setData(jun.def_val)
+				      .setFont(_viewSpac? f_p2 : f_p3)
+				      .setSepAxis(jun.sep_axis)
 			
 			switch(jun.type) {
 				case VALUE_TYPE.float : 
@@ -793,7 +794,7 @@ function fetchWidgetH(xx, yy, ww, _m, jun, global_var = true, _hover = false, _f
 					switch(jun.display_type) {
 						case VALUE_DISPLAY.puppet_control : 
 						case VALUE_DISPLAY.transform : 
-							drawParam.h = _viewSpac? drawParam.h : lb_h;
+							fetchParam.h = _viewSpac? fetchParam.h : lb_h;
 							break;
 					}
 					break;
@@ -801,24 +802,24 @@ function fetchWidgetH(xx, yy, ww, _m, jun, global_var = true, _hover = false, _f
 				case VALUE_TYPE.boolean : 
 					if(is(wid, checkBoxActive)) break;
 					
-					drawParam.halign = breakLine? fa_left : fa_center;
-					drawParam.s      = editBoxH;
+					fetchParam.halign = breakLine? fa_left : fa_center;
+					fetchParam.s      = editBoxH;
 					
 					if(!breakLine) {
-						drawParam.w = ww - min(ui(80) + ww * 0.2, ui(200));
-						drawParam.x = editBoxX + editBoxW - drawParam.w;
+						fetchParam.w = ww - min(ui(80) + ww * 0.2, ui(200));
+						fetchParam.x = editBoxX + editBoxW - fetchParam.w;
 					}
 					break;
 					
 				case VALUE_TYPE.surface : 
 				case VALUE_TYPE.d3Material : 
 				case VALUE_TYPE.dynaSurface : 
-					drawParam.h = breakLine? ui(96) : ui(48);
+					fetchParam.h = breakLine? ui(96) : ui(48);
 					break;
 				
 			}
 			
-			_widH = wid.fetchHeight(drawParam) ?? 0;
+			_widH = wid.fetchHeight(fetchParam) ?? 0;
 			if(breakLine) _widH += ui(4);
 			else          _widH -= lb_h;
 			_widH = max(0, _widH);

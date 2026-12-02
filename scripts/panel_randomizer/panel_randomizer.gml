@@ -641,8 +641,12 @@ function Panel_Randomizer() : PanelContent() constructor {
 		var x1 = ww - pd;
 		var yy = _y + ui(8);
 		
-		var edw = x1 * .4;
-			
+		var widw = x1 * .4;
+		var labw = ww - widw;
+		
+		var newLine = editing && widw < ui(200);
+		if(newLine) widw = ww;
+		
 		var bs = hg;
 		var bc = [COLORS._main_icon, COLORS._main_icon_light];
 		
@@ -732,7 +736,7 @@ function Panel_Randomizer() : PanelContent() constructor {
 			
 			if(hv) {
 				draw_sprite_stretched_ext(THEME.box_r2, 0, ui(4), yy, ww - ui(8), thh, COLORS._main_icon, .1);
-				if(_m[0] < edw && foc && DOUBLE_CLICK) inspectorFocusProp(_val);
+				if(_m[0] < widw && foc && DOUBLE_CLICK) inspectorFocusProp(_val);
 			}
 			
 			if(editing) {
@@ -759,7 +763,7 @@ function Panel_Randomizer() : PanelContent() constructor {
 			if(!editing) {
 				draw_set_color(COLORS._main_text_sub);
 				draw_text_add(tx, yy + hg / 2, _nnam);
-				tx += string_width(_nnam) + ui(4)
+				tx += string_width(_nnam) + ui(4);
 			}
 			
 			draw_set_color(COLORS._main_text);
@@ -769,50 +773,18 @@ function Panel_Randomizer() : PanelContent() constructor {
 			var _vars = _trk.varients;
 			var _vind = _trk.varIndex;
 			
+			var vs  = ui(10);
+			var vx  = bx - ui(4) - vs;
+			var vy  = yy + hg / 2 - vs / 2;
+			
+			var vpd = ui(1);
+			var vpx = widw - vs - ui(8);
+			var vdr = -1;
+			
 			if(!editing) {
 				if(buttonInstant_Pad(noone, bx, by, bs, bs, _m, hov, foc, __txt("Randomize"), THEME.icon_random, 0, bc, 1, ui(6)) == 2)
 					_trk.Random();
 				bx -= ui(4);
-				
-				if(_trk.varUse) {
-					var vs  = ui(10);
-					var vx  = bx - ui(4) - vs;
-					var vy  = yy + hg / 2 - vs / 2;
-					
-					var vpd = ui(1);
-					var vx0 = pd + edw;
-				
-					for( var j = 0, m = array_length(_vars); j < m; j++ ) {
-						var v  = m-1-j;
-						var vh = hov && point_in_rectangle(_m[0], _m[1], vx - vpd, vy - vpd, vx + vs + vpd, vy + vs + vpd);
-						if(section_var_setting == _trk)  vh = hov && _m[0] >= vx - vpd && _m[0] <= vx + vs + vpd;
-						
-						if(v == _vind)
-							draw_sprite_stretched_ext(THEME.palette_mask, 1, vx, vy, vs, vs, COLORS._main_icon, 1);
-							
-						draw_sprite_stretched_ext(THEME.palette_mask_outline, 1, vx, vy, vs, vs, COLORS._main_icon, .75);
-						if(vh) {
-							setTOOLTIP([string(_vars[v]), _val.type]);
-							draw_sprite_stretched_add(THEME.palette_mask_outline, 1, vx, vy, vs, vs, COLORS._main_icon, 1);
-							
-							if(mouse_lpress(foc)) section_var_setting = _trk;
-							if(section_var_setting == _trk) _trk.setVarients(v);
-						}
-						
-						if(v == _trk.varHigh)
-							draw_sprite_stretched_ext(THEME.palette_mask, 1, vx, vy, vs, vs, COLORS._main_accent, 1);
-							
-						vx -= vs + vpd*2 + 1;
-						
-						if(vx < vx0) {
-							draw_set_text(f_p4, fa_right, fa_center, COLORS._main_text_sub);
-							draw_text_add(vx + vs - ui(2), vy + vs / 2 - ui(1), $"+{m-j}");
-							break;
-						}
-					}
-				}
-				
-				_trk.varHigh = undefined;
 				
 			} else {
 				var bc = [COLORS._main_icon, COLORS._main_value_negative];
@@ -829,10 +801,11 @@ function Panel_Randomizer() : PanelContent() constructor {
 				
 				var _typeWidget = _trk.typeWidget;
 				var _editWidget = _trk.getEditWidget();
+				var wdgh = hg;
 				
 				if(_typeWidget) {
 					var ew = x1 * .2;
-					var ex = bx - edw - ui(4) - ew;
+					var ex = bx - widw - ui(4) - ew;
 					var ey = yy + hg / 2 - eh / 2;
 					
 					var dp = new widgetParam(ex, ey, ew, eh, _trk.type, _m, rx, ry).setFont(f_p4);
@@ -845,9 +818,17 @@ function Panel_Randomizer() : PanelContent() constructor {
 				}
 				
 				if(is(_editWidget, widget)) {
-					var ew = edw;
-					var ex = bx - ew;
-					var ey = yy + hg / 2 - eh / 2;
+					if(newLine) {
+						var ew = ww - pd * 2;
+						var ex = pd;
+						var ey = yy + hg + ui(2) + hg / 2 - eh / 2;
+						
+					} else {
+						var ew = widw;
+						var ex = bx - ew;
+						var ey = yy + hg / 2 - eh / 2;
+						
+					}
 					
 					var _edt = _editWidget;
 					if(is(_edt, widget)) {
@@ -856,23 +837,33 @@ function Panel_Randomizer() : PanelContent() constructor {
 						_edt.register(sc_randomize);
 						_edt.setFocusHover(foc, hov);
 						var wh = _edt.drawParam(dp);
-						hgh = max(hg, wh);
+						wdgh = max(wdgh, wh);
 					}
 					
 					
 				} else if(is_array(_editWidget)) {
-					var ew = (edw - ui(4)) / 2;
-					var ex = bx - ew;
-					var ey = yy + hg / 2 - eh / 2;
+					if(newLine) {
+						var ew = (ww - pd * 2 - ui(4)) / 2;
+						var ex = ww - pd - ew;
+						var ey = yy + hg + ui(2) + hg / 2 - eh / 2;
+						
+					} else {
+						var ew = (widw - ui(4)) / 2;
+						var ex = bx - ew;
+						var ey = yy + hg / 2 - eh / 2;
+						
+					}
 					
 					var _edt = _editWidget[0];
+					
 					if(is(_edt, widget)) {
 						var dp = new widgetParam(ex, ey, ew, eh, _trk.max_val, _m, rx, ry).setFont(f_p3);
 						
 						_edt.register(sc_randomize);
 						_edt.setFocusHover(foc, hov);
 						var wh = _edt.drawParam(dp);
-						hgh = max(hg, wh);
+						
+						wdgh = max(wdgh, wh);
 					}
 					
 					ex -= ew + ui(4);
@@ -883,49 +874,43 @@ function Panel_Randomizer() : PanelContent() constructor {
 						_edt.register(sc_randomize);
 						_edt.setFocusHover(foc, hov);
 						var wh = _edt.drawParam(dp);
-						hgh = max(hg, wh);
+						
+						wdgh = max(wdgh, wh);
 					}
+					
 				}
 				
+				if(!newLine) hgh = max(hg, wdgh);
+				else         hgh += ui(2) + wdgh;
+				
 				if(_trk.varUse) {
-					var vs = ui(10);
-					var vx = tx;
-					var vy = yy + hg + hg / 2 - vs / 2;
-					
-					var vpd = ui(1);
-					var vpx = edw - vs - ui(8);
-					
-					for( var j = 0, m = array_length(_vars); j < m; j++ ) {
-						var v  = j;
-						var vh = hov && point_in_rectangle(_m[0], _m[1], vx - vpd, vy - vpd, vx + vs + vpd, vy + vs + vpd);
+					if(!newLine) {
+						vx = tx;
+						vy = yy + hg + hg / 2 - vs / 2;
+						vdr = 1;
 						
-						if(v == _vind)
-							draw_sprite_stretched_ext(THEME.palette_mask, 1, vx, vy, vs, vs, COLORS._main_icon, 1);
-							
-						draw_sprite_stretched_ext(THEME.palette_mask_outline, 1, vx, vy, vs, vs, COLORS._main_icon, .75);
-						if(vh) {
-							setTOOLTIP([string(_vars[v]), _val.type]);
-							draw_sprite_stretched_add(THEME.palette_mask_outline, 1, vx, vy, vs, vs, COLORS._main_icon, 1);
-							if(mouse_lclick(foc)) _trk.setVarients(v);
-						}
+						var vew = widw;
+						var veh = hg;
 						
-						vx += vs + vpd*2 + 1;
+						var vex = bx - vew;
+						var vey = yy + veh;
 						
-						if(vx > vpx) {
-							draw_set_text(f_p4, fa_left, fa_center, COLORS._main_text_sub);
-							draw_text_add(vx + ui(2), vy + vs / 2 - ui(1), $"+{m-j}");
-							break;
-						}
+						var vx0 = vex;
+						var vx1 = vex + vew;
+						
+					} else {
+						vx = bx - ui(8);
+						
+						var vew = ww - pd * 2;
+						var veh = hg;
+						
+						var vex = pd;
+						var vey = yy + hg + veh + ui(2);
+						
+						var vx0 = vex;
+						var vx1 = vex + vew;
+						
 					}
-					
-					var vew = edw;
-					var veh = hg;
-					
-					var vex = bx - vew;
-					var vey = yy + veh + ui(2);
-					
-					var vx0 = vex;
-					var vx1 = vex + vew;
 					
 					by = vey;
 					bs = veh;
@@ -962,11 +947,43 @@ function Panel_Randomizer() : PanelContent() constructor {
 					vedt.setFocusHover(foc, hov);
 					vedt.drawParam(dp);
 					
-					hgh += veh + ui(4);
+					hgh += ui(2) + veh;
 				}
 				
 			}
 			
+			if(_trk.varUse) {
+				for( var j = 0, m = array_length(_vars); j < m; j++ ) {
+					var v  = m-1-j;
+					var vh = hov && point_in_rectangle(_m[0], _m[1], vx - vpd, vy - vpd, vx + vs + vpd, vy + vs + vpd);
+					if(section_var_setting == _trk)  vh = hov && _m[0] >= vx - vpd && _m[0] <= vx + vs + vpd;
+					
+					if(v == _vind)
+						draw_sprite_stretched_ext(THEME.palette_mask, 1, vx, vy, vs, vs, COLORS._main_icon, 1);
+						
+					draw_sprite_stretched_ext(THEME.palette_mask_outline, 1, vx, vy, vs, vs, COLORS._main_icon, .75);
+					if(vh) {
+						setTOOLTIP([string(_vars[v]), _val.type]);
+						draw_sprite_stretched_add(THEME.palette_mask_outline, 1, vx, vy, vs, vs, COLORS._main_icon, 1);
+						
+						if(mouse_lpress(foc)) section_var_setting = _trk;
+						if(section_var_setting == _trk) _trk.setVarients(v);
+					}
+					
+					if(v == _trk.varHigh)
+						draw_sprite_stretched_ext(THEME.palette_mask, 1, vx, vy, vs, vs, COLORS._main_accent, 1);
+						
+					vx += vdr * (vs + vpd*2 + 1);
+					
+					if((vdr == -1 && vx < labw) || (vdr == 1 && vx > vpx)) {
+						draw_set_text(f_p4, fa_right, fa_center, COLORS._main_text_sub);
+						draw_text_add(vx + vs - ui(2), vy + vs / 2 - ui(1), $"+{m-j}");
+						break;
+					}
+				}
+			}
+			
+			_trk.varHigh = undefined;
 			_trk.h = hgh;
 			
 			if(currSec) currSec.y1 = max(currSec.y1, yy + hgh + ui(2));
