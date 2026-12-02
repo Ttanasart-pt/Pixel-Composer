@@ -43,6 +43,7 @@ function smoothstep_bounce(t) {
 	return 1 + c3 * power(t - 1, 3) + c1 * power(t - 1, 2);
 }
 
+function  fract(_t)  { return frac(_t);              }
 function pfract(_t)  { return frac(frac(_t) + 1);    }
 function pmod(_t,_n) { return ((_t % _n) + _n) % _n; }
 

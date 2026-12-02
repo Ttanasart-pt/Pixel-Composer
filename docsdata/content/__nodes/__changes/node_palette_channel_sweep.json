@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.103",
+    "changes": [
+      {
+        "date": "2026-12-02T08:38:45.106Z",
+        "node": "Palette Channel Sweep",
+        "commit": "**Palette Channel Sweep**: Fix non-hue channel wrap value 1 to 0."
+      }
+    ]
+  },
+  {
     "version": "1.22.4",
     "changes": [
       {

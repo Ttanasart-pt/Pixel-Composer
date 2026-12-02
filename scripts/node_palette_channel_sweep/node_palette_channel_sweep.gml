@@ -155,9 +155,13 @@ function Node_Palette_Channel_Sweep(_x, _y, _group = noone) : Node_Processor(_x,
 			var _tb = _rngbC? _rngbC.get(_t) : _t;
 			var _tc = _rngcC? _rngcC.get(_t) : _t;
 			
-			var _va = pfract(_shfa + lerp(_rnga[0], _rnga[1], _ta));
-			var _vb = pfract(_shfb + lerp(_rngb[0], _rngb[1], _tb));
-			var _vc = pfract(_shfc + lerp(_rngc[0], _rngc[1], _tc));
+			var _va = _shfa + lerp(_rnga[0], _rnga[1], _ta);
+			var _vb = _shfb + lerp(_rngb[0], _rngb[1], _tb);
+			var _vc = _shfc + lerp(_rngc[0], _rngc[1], _tc);
+			
+			_va = _chan == 1? pfract(_va) : clamp(_va, 0, 1);
+			_vb =                           clamp(_vb, 0, 1);
+			_vc = _chan == 2? pfract(_va) : clamp(_vc, 0, 1);
 			
 			switch(_chan) {
 				case 0 : _c = _make_color_rgba(_va, _vb, _vc, 1); break;
