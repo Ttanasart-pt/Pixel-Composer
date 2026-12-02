@@ -211,6 +211,7 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 				}
 			} 
 		}
+		
 		if(key == vk_right) {
 			if(key_mod_press(SHIFT)) {
 				if(cursor_select == -1)

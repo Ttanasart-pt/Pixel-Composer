@@ -230,7 +230,7 @@ DIALOG_DRAW_BG
 		
 		bx -= bs + sp;
 		var b  = buttonInstant_Pad(bb, bx, by, bs, bs, mm, sHOVER, sFOCUS, __txt("Open in Explorer"), THEME.dPath_open, 0, bc, 1, ui(8));
-		if(b == 2) shellOpenExplorer(dirContext.path);
+		if(b == 2) shellOpenExplorer(global.ASSET_CURRENT.path);
 		tw -= bs + sp;
 		
 	}

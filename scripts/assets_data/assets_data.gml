@@ -1,6 +1,9 @@
 #region assets
-	global.ASSET_MAP   = ds_map_create();
-	global.ASSET_CACHE = ds_map_create();
+	global.ASSET_MAP     = ds_map_create();
+	global.ASSET_CACHE   = ds_map_create();
+	
+	global.ASSETS        = undefined;
+	global.ASSET_CURRENT = undefined;
 	
 	function __initAssets(_force = false) {
 		ds_map_clear(global.ASSET_MAP);
@@ -28,6 +31,7 @@
 		}
 		
 		__init_dynaDraw();
+		global.ASSET_CURRENT = global.ASSETS;
 	}
 	
 	function __initAssetsFolder(_dir) {

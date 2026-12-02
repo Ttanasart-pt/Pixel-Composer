@@ -1902,8 +1902,9 @@ event_inherited();
 #endregion
 
 #region asset
-	dirContext    = global.ASSETS;
 	assetGridSize = ui(64);
+	if(global.ASSET_CURRENT == undefined)
+		global.ASSET_CURRENT = global.ASSETS;
 	
 	function gotoDir(dirName) {
 		for(var i = 0; i < array_length(global.ASSETS.subDir); i++) {
@@ -1916,7 +1917,7 @@ event_inherited();
 	}
 	
 	function setContext(cont) {
-		dirContext = cont;
+		global.ASSET_CURRENT = cont;
 		asset_contentPane.scroll_y_raw = 0;
 		asset_contentPane.scroll_y_to	 = 0;
 	}
@@ -1938,7 +1939,7 @@ event_inherited();
 			hold    : true,
 			padding : ui(2), 
 			
-			context   : dirContext, 
+			context   : global.ASSET_CURRENT, 
 			ctxSetter : _setter, 
 		}
 		
@@ -1956,7 +1957,7 @@ event_inherited();
 	asset_contentPane = new scrollPane(0, 0, function(_y, _m) {
 		draw_clear_alpha(c_white, 0);
 		
-		var contents = search_string == ""? dirContext.content : assetSearchResult;
+		var contents = search_string == ""? global.ASSET_CURRENT.content : assetSearchResult;
 		var amo   = array_length(contents);
 		var surfh = asset_contentPane.surface_h + 4;
 		var frame = current_time * PREFERENCES.collection_preview_speed / 8000;

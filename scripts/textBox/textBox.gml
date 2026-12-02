@@ -254,19 +254,14 @@ function textBox(_input, _onModify) : textInput(_input, _onModify) constructor {
 	////- Edit
 	
 	static onKey = function(key) {
-		if(keyboard_check_pressed(vk_left)) {
+		if(key == vk_left) {
 			if(key_mod_press(SHIFT)) {
 				if(cursor_select == -1)
 					cursor_select = cursor;
-			}
-			
-			if(cursor_select == -1)
-				moveCursor(-1);
-			else {
-				cursor = min(cursor, cursor_select);
+			} else 
 				cursor_select = -1;
-			}
 			
+			moveCursor(-1);
 			if(key_mod_press(KCONTROL)) {
 				while(cursor > 0) {
 					var ch = string_char_at(_input_text, cursor);
@@ -276,19 +271,14 @@ function textBox(_input, _onModify) : textInput(_input, _onModify) constructor {
 			}
 		}
 				
-		if(keyboard_check_pressed(vk_right)) {
+		if(key == vk_right) {
 			if(key_mod_press(SHIFT)) {
 				if(cursor_select == -1)
 					cursor_select = cursor;
-			}
-			
-			if(cursor_select == -1)
-				moveCursor(1);
-			else {
-				cursor = max(cursor, cursor_select);
+			} else 
 				cursor_select = -1;
-			}
 			
+			moveCursor(1);
 			if(key_mod_press(KCONTROL)) {
 				while(cursor < string_length(_input_text)) {
 					var ch = string_char_at(_input_text, cursor);

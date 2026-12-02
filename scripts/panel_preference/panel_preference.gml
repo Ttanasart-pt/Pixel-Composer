@@ -2295,11 +2295,15 @@ function Panel_Preference() : PanelContent() constructor {
 				var _bbw = ww - padx * 2;
 				var _bbh = max(widg.h, th) + pady * 2;
 				
+				if(is(_pref, Setting_Item_Pref_Lib)) 
+					_bbh += ui(4) + th;
+				
     			if(search_text != "" && string_pos(_search_text, string_lower(name)) == 0) continue;
     			
     			//// bg
     			if(prop_selecting_show == _pref) 
     				draw_sprite_stretched_ext(THEME.box_r2, 0, _bbx + ui(4), _bby, _bbw - ui(8), _bbh, COLORS._main_icon, .1);
+    				
     			if(_hover && point_in_rectangle(_m[0], _m[1], _bbx, _bby - ui(3), _bbx + _bbw, _bby + _bbh + ui(3)))
     				_propHover = _pref;
     			
