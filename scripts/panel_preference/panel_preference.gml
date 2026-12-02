@@ -22,7 +22,7 @@ globalvar PREFERENCE_FUNCTION_INIT; PREFERENCE_FUNCTION_INIT = false;
 		
 		editWidget = textBox_Text(function(txt) /*=>*/ { 
 			PREFERENCES[$ key] = txt; 
-			libCheck(key);
+			libCheck(lib);
 			PREF_SAVE(); 
 		}).setSideButton(button(function() /*=>*/ { PREFERENCES[$ key] = get_open_directory_compat(PREFERENCES[$ key]); PREF_SAVE(); }, 
 				THEME.button_path_icon))
@@ -2389,19 +2389,25 @@ function Panel_Preference() : PanelContent() constructor {
     				widget_h = th;
     				
     				var _ldir   = filepath_resolve(PREFERENCES[$ _pref.key]);
-    				if(!string_ends_with(_ldir, "/")) _ldir += "/";
-    				
     				var _dirVal = PREFERENCES[$ _pref.keyDir];
     				
     				draw_set_text(f_p3, fa_left, fa_center, COLORS._main_text_sub);
     				if(_dirVal == "") {
     					draw_set_color(COLORS._main_value_negative);
-    					draw_text_add(widget_x + ui(8), widget_y + widget_h / 2, "File not found.");
+    					draw_text_add(widget_x + ui(8), widget_y + widget_h / 2, "File not found");
     					
-    				} else {
+    				} else if(directory_exists(_ldir)) {
+    					if(!string_ends_with(_ldir, "/")) _ldir += "/";
+    					
     					draw_set_color(file_exists_empty(_dirVal)? COLORS._main_value_positive : COLORS._main_value_negative);
     					var _dirRel = string_replace(string_replace_all(_dirVal, "\\", "/"), _ldir, "./");
     					draw_text_add(widget_x + ui(8), widget_y + widget_h / 2, _dirRel);
+    					
+    				} else if(file_exists(_ldir)) {
+    					draw_set_color(file_exists_empty(_dirVal)? COLORS._main_value_positive : COLORS._main_value_negative);
+    					var _dirRel = file_exists(_ldir)? filename_name(_ldir) : "File not found";
+    					draw_text_add(widget_x + ui(8), widget_y + widget_h / 2, _dirRel);
+    					
     				}
     				
     				wdh += ui(4) + th;

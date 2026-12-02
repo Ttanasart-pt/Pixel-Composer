@@ -108,7 +108,7 @@ function Node_Fn_WaveTable(_x, _y, _group = noone) : Node_Fn(_x, _y, _group) con
 		draw_set_color(COLORS._main_accent);
 		draw_set_alpha(1);
 		
-		var _ind = safe_mod(abs(pattern), _len) / _len * yr;
+		var _ind = pmod(pattern, _len) / _len * yr;
 		
 		var _crv   = wavetable_display_curent;
 		var _gra_y = ys - _gra_l * _ind;
@@ -250,7 +250,8 @@ function Node_Fn_WaveTable(_x, _y, _group = noone) : Node_Fn(_x, _y, _group) con
 	} resetDisplayTable();
 	
 	static __evalRaw = function(_patt, _x = 0) {
-		_patt = abs(_patt);
+		var _len = array_length(attributes.wavetable);
+		_patt = pmod(_patt, _len);
 		
 		var _p0 = floor(_patt);
 		var _p1 = floor(_patt) + 1;
@@ -298,6 +299,8 @@ function Node_Fn_WaveTable(_x, _y, _group = noone) : Node_Fn(_x, _y, _group) con
 		
 		return val;
 	}
+	
+	////- Serialize
 	
 	static postApplyDeserialize  = function() {
 		resetDisplayTable();
