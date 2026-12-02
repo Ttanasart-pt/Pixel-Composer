@@ -267,6 +267,24 @@ float sdRegularPolygon(in vec2 p, in float r, in int n, in float ang ) {
     return c * sign(p.x);
 }
 
+float sdSegment( in vec2 _p, in vec2 _a, in vec2 _b ) {
+	vec2 p = _p * ratio;
+	vec2 a = _a * ratio;
+	vec2 b = _b * ratio;
+	
+    vec2  pa  = p - a, ba = b - a;
+    float h   = clamp( dot(pa, ba) / dot(ba, ba), 0.0, 1.0 );
+    vec2  p2  = pa - ba * h;
+          //p2 /= ratio;
+    
+    if(cornerShape == 0) return length(p2);
+    
+    float rr = atan(ba.x, ba.y) + PI / 4.;
+    p2 *= mat2(cos(rr), -sin(rr), sin(rr), cos(rr));
+    
+    return abs(p2.x) + abs(p2.y);
+}
+
 // signed distance to a n-star polygon with external angle en
 float sdStar(in vec2 p, in float r, in int n, in float m, in float ang) { //m=[2,n]
     // these 4 lines can be precomputed for a given shape
@@ -287,6 +305,19 @@ float sdStar(in vec2 p, in float r, in int n, in float m, in float ang) { //m=[2
     return c * sign(p.x);
 } 
 
+float sdShine(in vec2 p, in float thk, in int side, in float inn, in float ang) { //m=[2,n]
+    float d = 9999.;
+    for(int i = 0; i < side; i++) {
+    	float rr  = ang + TAU / float(side) * float(i);
+    	vec2  pp  = p * mat2(cos(rr), -sin(rr), sin(rr), cos(rr));
+    	
+	    float seg = sdSegment(pp, vec2(inn, 0.), vec2(1.,  0.)) - thk;
+	    d = min( d, seg );
+    }
+    
+    return d;
+} 
+
 // sca is the sin/cos of the orientation
 // scb is the sin/cos of the aperture
 float sdArc( in vec2 p, in vec2 sca, in vec2 scb, in float ra, in float rb ) {
@@ -298,24 +329,6 @@ float sdArc( in vec2 p, in vec2 sca, in vec2 scb, in float ra, in float rb ) {
     
     if(endcap == 1) return (k? length(p - scb * ra) : abs(length(p) - ra)) - rb;
 	                return (k? 1. : abs(length(p) - ra)) - rb;
-}
-
-float sdSegment( in vec2 p, in vec2 a, in vec2 b ) {
-	p *= ratio;
-	a *= ratio;
-	b *= ratio;
-	
-    vec2  pa  = p - a, ba = b - a;
-    float h   = clamp( dot(pa, ba) / dot(ba, ba), 0.0, 1.0 );
-    vec2  p2  = pa - ba * h;
-          //p2 /= ratio;
-    
-    if(cornerShape == 0) return length(p2);
-    
-    float rr = atan(ba.x, ba.y) + PI / 4.;
-    p2 *= mat2(cos(rr), -sin(rr), sin(rr), cos(rr));
-    
-    return abs(p2.x) + abs(p2.y);
 }
 
 float sdRoundBox( in vec2 p, in vec2 b, in vec4 r ) {
@@ -667,8 +680,9 @@ void main() {
 		
 		d = sdQuadrilateral(coord, pt0, pt1, pt2, pt3) - corn;
 	}
+	else if(shape == 25) { d = sdShine(         coord, thickness, sides, 1. - inner, angle );                                            } 
 	
-	// gl_FragData[0] = vec4(d,d,d,1.); return;
+	// return;
 	
 	float ap = 1. / max(dimension.x, dimension.y);
 	float cc = d < 0.? 1. : 0.;

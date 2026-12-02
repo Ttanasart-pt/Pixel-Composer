@@ -4584,6 +4584,7 @@
     {"name":"s_node_shape_quadrilateral","order":40,"path":"sprites/s_node_shape_quadrilateral/s_node_shape_quadrilateral.yy",},
     {"name":"s_node_shape_rectangle","order":3,"path":"sprites/s_node_shape_rectangle/s_node_shape_rectangle.yy",},
     {"name":"s_node_shape_sdf","order":6,"path":"sprites/s_node_shape_sdf/s_node_shape_sdf.yy",},
+    {"name":"s_node_shape_shine","order":41,"path":"sprites/s_node_shape_shine/s_node_shape_shine.yy",},
     {"name":"s_node_shape_squircle","order":38,"path":"sprites/s_node_shape_squircle/s_node_shape_squircle.yy",},
     {"name":"s_node_shape_star","order":29,"path":"sprites/s_node_shape_star/s_node_shape_star.yy",},
     {"name":"s_node_shape_superelli","order":23,"path":"sprites/s_node_shape_superelli/s_node_shape_superelli.yy",},

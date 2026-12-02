@@ -3,7 +3,7 @@
 		    "Rectangle", "Diamond", "Trapezoid", "Parallelogram", "Quadrilateral", "Half", 
 		-1, "Triangle", 
 		-1, "Ellipse", "Arc", "Donut", "Crescent", "Disk Segment", "Pie", "Squircle", "Superellipse", 
-		-1, "Regular Polygon", "Star", "Cross", "Rounded Cross",  
+		-1, "Regular Polygon", "Star", "Cross", "Rounded Cross",  "Shine", 
 		-1, "Line", "Arrow", 
 		-1, "Teardrop", "Leaf", "Heart", "Gear", 
 	];
@@ -37,6 +37,7 @@
 	global.node_shape_types_map[$ "Star"]            = new scrollItem("Star",            s_node_shape_star          );
 	global.node_shape_types_map[$ "Cross"]           = new scrollItem("Cross",           s_node_shape_cross         );
 	global.node_shape_types_map[$ "Rounded Cross"]   = new scrollItem("Rounded Cross",   s_node_shape_cross_round   );
+	global.node_shape_types_map[$ "Shine"]           = new scrollItem("Shine",           s_node_shape_shine         );
 	
 	global.node_shape_types_map[$ "Line"]            = new scrollItem("Line",            s_node_shape_line          );
 	global.node_shape_types_map[$ "Arrow"]           = new scrollItem("Arrow",           s_node_shape_arrow         );
@@ -1021,6 +1022,22 @@ function Node_Shape(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 					shader_set_f("inner", 1 - _data[5]);
 					break;
 					
+				case "Shine" :
+					inputs[ 4].setVisible(true);
+					inputs[ 5].setVisible(true);
+					inputs[ 7].setVisible(true);
+					inputs[34].setVisible(true);
+					inputs[36].setVisible(true);
+					
+					inputs[5].name = "Inner radius";
+					
+					shader_set_i("shape", 25);
+					shader_set_i("sides", _data[4]);
+					shader_set_f("angle", degtorad(_data[7]));
+					shader_set_f("inner", 1 - _data[5]);
+					shader_set_f("thickness", _data[34]);
+					break;
+					
 				case "Cross" :
 					inputs[ 9].setVisible(true);
 					inputs[13].setVisible(true);
@@ -1123,30 +1140,30 @@ function Node_Shape(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 			shader_set_f("dimension",   _dim    );
 			
 			shader_set_mask(_mask, inputs[50] );
-			shader_set_i("multiplyAlpha",_mulpA );
+			shader_set_i(  "multiplyAlpha",_mulpA );
 			
-			shader_set_i("drawBG",      _bg     );
-			shader_set_i("bgBlend",     _bgBlnd );
-			shader_set_s("bgSurf",      _bgSurf );
-			shader_set_c("bgColor",     _bgcol  );
+			shader_set_i(  "drawBG",      _bg     );
+			shader_set_i(  "bgBlend",     _bgBlnd );
+			shader_set_s(  "bgSurf",      _bgSurf );
+			shader_set_c(  "bgColor",     _bgcol  );
 			
-			shader_set_i("aa",          _aa     );
-			shader_set_i("drawOpacity", _draOpa );
-			shader_set_i("drawDF",      _hegiht );
-			shader_set_2("dfLevel",     _level  );
-			shader_set_i("tile",        _tile   );
-			shader_set_f("corner",      _corner );
-			shader_set_curve("w",       _curve  );
-			shader_set_i("cornerShape", _crnPro );
+			shader_set_i(  "aa",          _aa     );
+			shader_set_i(  "drawOpacity", _draOpa );
+			shader_set_i(  "drawDF",      _hegiht );
+			shader_set_2(  "dfLevel",     _level  );
+			shader_set_i(  "tile",        _tile   );
+			shader_set_f(  "corner",      _corner );
+			shader_set_cr( "w",           _curve  );
+			shader_set_i(  "cornerShape", _crnPro );
 			
-			shader_set_f("twist",	    _twst   );
-			shader_set_2("shear",	    _sher   );
+			shader_set_f(  "twist",	    _twst   );
+			shader_set_2(  "shear",	    _sher   );
 			
-			shader_set_2("center",      _center );
-			shader_set_2("scale",       _scale  );
-			shader_set_f("shapeScale",  _shpSca );
-			shader_set_f("rotation",    degtorad(_rotat));
-			shader_set_c("baseColor",   _color  );
+			shader_set_2(  "center",      _center );
+			shader_set_2(  "scale",       _scale  );
+			shader_set_f(  "shapeScale",  _shpSca );
+			shader_set_f(  "rotation",    degtorad(_rotat));
+			shader_set_c(  "baseColor",   _color  );
 			
 			draw_empty();
 		surface_reset_shader();
