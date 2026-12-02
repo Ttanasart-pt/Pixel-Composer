@@ -1296,8 +1296,8 @@ function Panel_Inspector() : PanelContent() constructor {
 	                #region Draw Toggle button
 		                var cc, aa = 1;
 		                
-		                if(togl != noone) {
-			                var toging = togl != noone? _inspecting.getInputData(togl) : false;
+		                if(hasTog) {
+			                var toging = _inspecting.getInputData(togl);
 			                if(is_array(toging)) toging = false;
 		                
 		                	var tgx = _x + subk * ui(6);
@@ -1407,6 +1407,12 @@ function Panel_Inspector() : PanelContent() constructor {
 		        	#endregion
 	                
 	                hh += lbh + padd;
+	                
+	                if(PREFERENCES.inspector_show_section_toggle && hasTog && !coll) {
+	                	_keyJunc = true;
+	                	kjun     = tgJun;
+	                	yy += lbh + padd;
+	                }
                 }
                 
                 if(!showAll && coll) { // Skip 

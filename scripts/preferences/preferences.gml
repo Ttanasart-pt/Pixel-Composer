@@ -151,6 +151,7 @@
 			PREFERENCES.inspector_focus_on_double_click   = true;
 			PREFERENCES.inspector_view_default            = INSP_VIEW_MODE.compact;
 			PREFERENCES.inspector_show_node_chain         = false;
+			PREFERENCES.inspector_show_section_toggle     = false;
 			PREFERENCES.inspector_expand_section          = true;
 			
 			PREFERENCES.node_show_render_status           = false;

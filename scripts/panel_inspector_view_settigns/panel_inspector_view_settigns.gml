@@ -26,6 +26,16 @@ function Panel_Inspector_View_Settings() : Panel_Linear_Setting() constructor {
 		),
 		
 		new Setting_Item(
+			__txt("Show Section Toggle as Prop"),
+			new checkBox(function() /*=>*/ { PREFERENCES.inspector_show_section_toggle = !PREFERENCES.inspector_show_section_toggle; }),
+			function( ) /*=>*/   {return PREFERENCES.inspector_show_section_toggle},
+			function(v) /*=>*/ { PREFERENCES.inspector_show_section_toggle = v; },
+			PREFERENCES.inspector_show_section_toggle,
+			noone,
+			"inspector_show_section_toggle",
+		),
+		
+		new Setting_Item(
 			__txt("Simplified Icon"),
 			new checkBox(function() /*=>*/ { PREFERENCES.inspector_draw_key = !PREFERENCES.inspector_draw_key; }),
 			function( ) /*=>*/   {return PREFERENCES.inspector_draw_key},
