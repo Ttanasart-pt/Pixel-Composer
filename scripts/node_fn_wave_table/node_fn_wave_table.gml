@@ -27,12 +27,21 @@ function Node_Fn_WaveTable(_x, _y, _group = noone) : Node_Fn(_x, _y, _group) con
 		triggerRender();
 	}
 	
+	wavetable_delete = function(ind) {
+		if(ind == noone) return; 
+		array_delete(attributes.wavetable, ind, 1);
+		resetDisplayTable();
+		triggerRender();
+	}
+	
 	wavetable_selecting = noone;
 	wavetable_menu = [
 		new MenuItem("Sine",     function() /*=>*/ {return wavetable_apply(WAVETABLE_FN.sine)}   , [ s_inspector_wavetable, 0 ]),
 		new MenuItem("Square",   function() /*=>*/ {return wavetable_apply(WAVETABLE_FN.square)} , [ s_inspector_wavetable, 1 ]),
 		new MenuItem("Triangle", function() /*=>*/ {return wavetable_apply(WAVETABLE_FN.tri)}    , [ s_inspector_wavetable, 2 ]),
 		new MenuItem("Sawtooth", function() /*=>*/ {return wavetable_apply(WAVETABLE_FN.saw)}    , [ s_inspector_wavetable, 3 ]),
+		-1, 
+		new MenuItem("Remove",   function() /*=>*/ {return wavetable_delete(wavetable_selecting)}, THEME.cross),
 	];
 	
 	wavetable_editor = new Inspector_Custom_Renderer(function(_x, _y, _w, _m, _hover, _focus, _panel = noone) {
@@ -223,6 +232,21 @@ function Node_Fn_WaveTable(_x, _y, _group = noone) : Node_Fn(_x, _y, _group) con
 		return 0;
 	}
 	
+	static refreshDisplay = function() {
+		wavetable_display_curent = array_verify(wavetable_display_curent, graph_res);
+		graph_display_min = undefined;
+		graph_display_max = undefined;
+		
+		for( var i = 0; i < graph_res; i++ ) {
+			var _c = __evalRaw(pattern, i / graph_res * 2);
+			wavetable_display_curent[i] = _c;
+			
+			graph_display[i] = _c;
+			graph_display_min = graph_display_min == undefined? _c : min(graph_display_min, _c);
+			graph_display_max = graph_display_max == undefined? _c : max(graph_display_max, _c);
+		}
+	}
+	
 	function resetDisplayTable() {
 		var xr   = graph_res;
 		var yr   = attributes.wavetable_y_res;
@@ -292,10 +316,6 @@ function Node_Fn_WaveTable(_x, _y, _group = noone) : Node_Fn(_x, _y, _group) con
 		
 		var val = __fnEval(_frame / TOTAL_FRAMES);
 		text_display = val;
-		
-		wavetable_display_curent = array_verify(wavetable_display_curent, graph_res);
-		for( var j = 0; j < graph_res; j++ )
-			wavetable_display_curent[j] = __evalRaw(pattern, j / graph_res * 2);
 		
 		return val;
 	}

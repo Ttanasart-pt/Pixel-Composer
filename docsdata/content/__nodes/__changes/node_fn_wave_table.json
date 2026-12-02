@@ -11,6 +11,11 @@
         "date": "2026-12-02T00:40:22.084Z",
         "node": "WaveTable",
         "commit": "**WaveTable**: Fix triangle and sawtooth icon swapped."
+      },
+      {
+        "date": "2026-12-02T00:55:57.264Z",
+        "node": "",
+        "commit": "**WaveTable**: Graph display now update on animation."
       }
     ]
   },

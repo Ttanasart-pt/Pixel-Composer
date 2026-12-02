@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.103",
+    "changes": [
+      {
+        "date": "2026-12-02T00:55:57.264Z",
+        "node": "WaveTable",
+        "commit": "**WaveTable**: Graph display now update on animation."
+      }
+    ]
+  },
+  {
     "version": "1.21.4.008",
     "changes": [
       {

@@ -6,14 +6,15 @@ function Node_Fn(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) constr
 	setDimension(96, 96);
 	
 	newInput(0, nodeValue_EScroll("Display",  1 , [ "Number", "Graph" ]));
+	inl = array_length(inputs);
 	
 	newOutput(0, nodeValue_Output("Output", VALUE_TYPE.float, 0));
-	
-	inl = array_length(inputs);
 	
 	input_display_list = [
 		["Display",	 true],	0, 
 	];
+	
+	////- Node
 	
 	text_display      = 0;
 	graph_res         = 64;
@@ -38,11 +39,11 @@ function Node_Fn(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) constr
 	static refreshDisplayX = function(i) { return i / graph_res; }
 	static getDisplayX     = function(i) { return graph_display[i]; }
 	
-	static postPostProcess = function() { if(!IS_PLAYING) refreshDisplay(); }
+	static postPostProcess = function() { refreshDisplay(); }
 	
 	static processData = function(_output, _data, _array_index = 0, _frame = CURRENT_FRAME) { }
 	
-	static onDrawNode = function(xx, yy, _mx, _my, _s, _hover, _focus) { #region
+	static onDrawNode = function(xx, yy, _mx, _my, _s, _hover, _focus) {
 		var bbox = draw_bbox;
 		
 		var disp = array_safe_get_fast(current_data, 0);
@@ -99,5 +100,5 @@ function Node_Fn(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) constr
 				draw_rectangle(x0, y0, x1, y1, true);
 				break;
 		}
-	} #endregion
+	}
 }
