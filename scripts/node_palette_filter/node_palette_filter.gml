@@ -88,7 +88,7 @@ function Node_Palette_Filter(_x, _y, _group = noone) : Node_Processor(_x, _y, _g
         [ "Range",   false ],  
         	bar0, 1,  4, -2, 
         	bar1, 2, -2, 
-        	bar2, 3, -2, 
+        	bar2, 3, 
 	];
 	
 	////- Node

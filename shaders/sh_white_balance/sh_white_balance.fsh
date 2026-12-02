@@ -2,9 +2,11 @@ varying vec2 v_vTexcoord;
 varying vec4 v_vColour;
 
 uniform int   useWhite;
+uniform float whiteIntens;
 uniform vec4  whitePoint;
 
 uniform int   useTemp;
+uniform float tempIntens;
 uniform float tempBase;
 uniform float tempTarg;
 
@@ -23,13 +25,14 @@ void main() {
 	vec4  base = v_vColour * texture2D(gm_BaseTexture, v_vTexcoord);
 	
 	if(useWhite == 1) {
-		base.rgb /= whitePoint.rgb;
+		base.rgb = mix(base.rgb, base.rgb / whitePoint.rgb, whiteIntens);
 	}
 	
 	if(useTemp == 1) {
 		vec4  wbas = vec4(temp_to_rgb(tempBase / 100.), 1.);
 		vec4  wtrg = vec4(temp_to_rgb(tempTarg / 100.), 1.);
-		base *= wtrg / wbas;
+		
+		base = mix(base, base * (wtrg / wbas), tempIntens);
 	}
 	
 	gl_FragColor = base;

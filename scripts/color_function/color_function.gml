@@ -338,7 +338,7 @@
 	} 
 #endregion
 
-#region cmyk
+#region CMYK
 	function make_color_cmyk(c, a = 1) {
 		INLINE
 		var k = c[3];
@@ -380,7 +380,7 @@
 
 #endregion
 
-#region grey
+#region Grey
 	function make_color_grey(g)      { INLINE return int64(round(g*255) + (round(g*255) << 8) + (round(g*255) << 16) + (255 << 24)); }
 	function _color_get_light(color) { INLINE return 0.299 * _color_get_red(color) + 0.587 * _color_get_green(color) + 0.114 * _color_get_blue(color); }
 	
@@ -390,6 +390,21 @@
 		var g2 = color_get_green(clr) / (normalize? 255 : 1);
 		var b2 = color_get_blue(clr)  /	(normalize? 255 : 1);
 		return 0.299 * r2 + 0.587 * g2 + 0.224 * b2;
+	}
+#endregion
+	
+#region Blackbody
+	function make_color_blackbody(_temp, _alph = 1) {
+		var temp = _temp / 100;
+		var red = temp > 66? 329.698727446  * power(temp - 60., -0.1332047592) : 255.;
+		var grn = temp > 66? 288.1221695283 * power(temp - 60., -0.0755148492) : 99.4708025861 * ln(temp) - 161.1195681661;
+		var blu = temp >= 66? 255 : (temp > 19? 138.5177312231 * ln(temp - 10.) - 305.0447927307 : 0.);
+		
+		red = clamp(round(red), 0, 255);
+		grn = clamp(round(grn), 0, 255);
+		blu = clamp(round(blu), 0, 255);
+		
+		return make_color_rgba(red, grn, blu, _alph * 255);
 	}
 #endregion
 	

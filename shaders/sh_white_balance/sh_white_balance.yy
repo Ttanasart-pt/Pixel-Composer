@@ -3,8 +3,8 @@
   "%Name":"sh_white_balance",
   "name":"sh_white_balance",
   "parent":{
-    "name":"colors",
-    "path":"folders/nodes/data/filter/colors.yy",
+    "name":"white balance",
+    "path":"folders/nodes/data/filter/colors/white balance.yy",
   },
   "resourceType":"GMShader",
   "resourceVersion":"2.0",
