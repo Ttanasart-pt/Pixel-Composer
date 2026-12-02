@@ -1,0 +1,12 @@
+{
+  "$GMShader":"",
+  "%Name":"sh_white_balance",
+  "name":"sh_white_balance",
+  "parent":{
+    "name":"colors",
+    "path":"folders/nodes/data/filter/colors.yy",
+  },
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}

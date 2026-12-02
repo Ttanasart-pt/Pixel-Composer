@@ -1,0 +1,6 @@
+{
+    "name":          "White Balance",
+    "spr":           "s_node_white_balance",
+    "baseNode":      "Node_White_Balance",
+    "pxc_version":    122040,
+}
