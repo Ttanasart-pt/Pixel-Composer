@@ -201,8 +201,12 @@ function Panel_Inspector() : PanelContent() constructor {
         timeline_scrubbing  = false;
         inline_expands      = false;
         
-        renaming  = undefined;
-		tb_rename = textBox_Text(function(_n) /*=>*/ { if(renaming != undefined) renaming.setName(_n, false); renaming = undefined; });
+        junc_renaming = undefined;
+		tb_rename     = textBox_Text(function(_n) /*=>*/ { 
+			if(junc_renaming != undefined) 
+				junc_renaming.setName(_n, true); 
+			junc_renaming = undefined;
+		});
     #endregion
     
     #region ---- Header Tabs ----
@@ -1608,11 +1612,11 @@ function Panel_Inspector() : PanelContent() constructor {
                 }
                 
                 if(lbHov && DOUBLE_CLICK) {
-                	renaming = jun;
+                	junc_renaming = jun;
 					tb_rename.activate(jun.getName());
                 }
                 
-                if(renaming == jun) {
+                if(junc_renaming == jun) {
                 	var pdx = ui(12 + 4 * viewMode);
                 	var wdx = lb_x - pdx / 2;
                 	var wdy = yy;
