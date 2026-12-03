@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.104",
+    "changes": [
+      {
+        "date": "2026-12-03T04:39:37.042Z",
+        "node": "Array Unique",
+        "commit": "**Array Unique**: Add option to compare surface content as well."
+      }
+    ]
+  },
+  {
     "version": "1.22.1.206",
     "changes": [
       {
