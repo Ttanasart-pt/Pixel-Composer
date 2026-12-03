@@ -82,8 +82,8 @@
             ])} ).setMenu("export_menu",, true);
         }
         
-        registerFunction("", "Undo",                "Z",    c,   UNDO     ).setMenu("undo", THEME.undo )
-        registerFunction("", "Redo",                "Z",    c|s, REDO     ).setMenu("redo", THEME.redo )
+        registerFunction("", "Undo",                "Z",    c,   UNDO     ).setHold().setMenu("undo", THEME.undo )
+        registerFunction("", "Redo",                "Z",    c|s, REDO     ).setHold().setMenu("redo", THEME.redo )
         
         registerFunction("", "Full Panel",          vk_f9,  n,   set_focus_fullscreen     ).setMenu("full_panel"      )
         registerFunction("", "Lock Panel",          "",     n,   function() /*=>*/ { PREFERENCES.panel_lock = !PREFERENCES.panel_lock; PREF_SAVE(); } )

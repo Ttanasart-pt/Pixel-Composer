@@ -56,11 +56,11 @@ function Path(_node) constructor {
 	
 	static getLoop          = function() /*=>*/ {return loop};
 	
-	static getBoundary      = function(i) /*=>*/ {return boundary};
-	static getAccuLength    = function(i) /*=>*/ {return lengthAccs};
-	static getLength        = function(i) /*=>*/ {return lengthTotal};
-	static getSegmentCount  = function(i) /*=>*/ {return 1};
-	static getLineCount     = function( ) /*=>*/ {return 1};
+	static getBoundary      = function(i=0) /*=>*/ {return boundary};
+	static getAccuLength    = function(i=0) /*=>*/ {return lengthAccs};
+	static getLength        = function(i=0) /*=>*/ {return lengthTotal};
+	static getSegmentCount  = function(i=0) /*=>*/ {return 1};
+	static getLineCount     = function(   ) /*=>*/ {return 1};
 	static getTangentRatio  = function(_rat) /*=>*/ {return 0};
 	
 	static getPointDistance = function(_dis, _ind = 0, out = undefined) { return new PathPoint(); }
@@ -87,11 +87,11 @@ function PathSegment(_node) : Path(_node) constructor {
 	segments      = [];
 	segment_count = 0;
 	
-	static getBoundary      = function(i) /*=>*/ {return boundary[i]};
-	static getAccuLength    = function(i) /*=>*/ {return lengthAccs[i]};
-	static getLength        = function(i) /*=>*/ {return lengthTotal[i]};
-	static getSegmentCount  = function(i) /*=>*/ {return array_length(segments[i])};
-	static getLineCount		= function( ) /*=>*/ {return segment_count};
+	static getBoundary      = function(i=0) /*=>*/ {return boundary[i]};
+	static getAccuLength    = function(i=0) /*=>*/ {return lengthAccs[i]};
+	static getLength        = function(i=0) /*=>*/ {return lengthTotal[i]};
+	static getSegmentCount  = function(i=0) /*=>*/ {return array_length(segments[i])};
+	static getLineCount		= function(   ) /*=>*/ {return segment_count};
 	
 	static setBoundary = function() {
 		boundary = [];

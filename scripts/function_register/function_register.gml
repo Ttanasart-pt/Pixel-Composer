@@ -112,8 +112,8 @@ function functionObject(_context, _name, _key, _mod, _action, _param = noone) co
 	static setSpr  = function(_spr    ) /*=>*/ { spr = _spr; if(menu) menu.spr = _spr;               return self; }
 	static setArg  = function(_args=[]) /*=>*/ { CMD_FUNCTIONS[$ fnName] = { action, args: _args };  return self; }
 	
-	static setHold = function() /*=>*/ { hotkey.setHold();                                           return self; }
-	static setDev  = function() /*=>*/ { dev = true; if(menu) menu.color = CDEF.red;                 return self; }
+	static setHold = function(_spd=1  ) /*=>*/ { hotkey.setHold(_spd);                               return self; }
+	static setDev  = function(        ) /*=>*/ { dev = true; if(menu) menu.color = CDEF.red;         return self; }
 	
 	static setMenuAlt = function(_name, _id, _spr = noone, shelf = false) { 
 		menu = menuItem(__txt(_name), method(self, action), _spr, [ context, name ], noone, params);

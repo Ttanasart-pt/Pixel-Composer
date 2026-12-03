@@ -50,12 +50,12 @@
 		
         registerFunction("", "First Frame",            vk_home,    n, panel_animation_first_frame    ).setTContext(an).setMenu("first_frame")
         registerFunction("", "Last Frame",             vk_end,     n, panel_animation_last_frame     ).setTContext(an).setMenu("last_frame")
-        registerFunction("", "Previous Frame",         vk_left,    n, panel_animation_prev_frame     ).setTContext(an).setHold().setMenu("previous_frame")
-        registerFunction("", "Next Frame",             vk_right,   n, panel_animation_next_frame     ).setTContext(an).setHold().setMenu("next_frame")
-        registerFunction("", "Previous Keyframe",      vk_left,    s, panel_animation_prev_keyframe  ).setTContext(an).setHold().setMenu("previous_keyframe")
-        registerFunction("", "Next Keyframe",          vk_right,   s, panel_animation_next_keyframe  ).setTContext(an).setHold().setMenu("next_keyframe")
-        registerFunction("", "Previous Node Keyframe", vk_left,  c|s, panel_animation_prev_keyframeS ).setTContext(an).setHold().setMenu("previous_keyframeS")
-        registerFunction("", "Next Node Keyframe",     vk_right, c|s, panel_animation_next_keyframeS ).setTContext(an).setHold().setMenu("next_keyframeS")
+        registerFunction("", "Previous Frame",         vk_left,    n, panel_animation_prev_frame     ).setTContext(an).setHold(0).setMenu("previous_frame")
+        registerFunction("", "Next Frame",             vk_right,   n, panel_animation_next_frame     ).setTContext(an).setHold(0).setMenu("next_frame")
+        registerFunction("", "Previous Keyframe",      vk_left,    s, panel_animation_prev_keyframe  ).setTContext(an).setHold(0).setMenu("previous_keyframe")
+        registerFunction("", "Next Keyframe",          vk_right,   s, panel_animation_next_keyframe  ).setTContext(an).setHold(0).setMenu("next_keyframe")
+        registerFunction("", "Previous Node Keyframe", vk_left,  c|s, panel_animation_prev_keyframeS ).setTContext(an).setHold(0).setMenu("previous_keyframeS")
+        registerFunction("", "Next Node Keyframe",     vk_right, c|s, panel_animation_next_keyframeS ).setTContext(an).setHold(0).setMenu("next_keyframeS")
         
         registerFunction(an, "Toggle Marker",      "M",        n,  panel_animation_toggle_marker  ).setTContext(an).setMenu("toggle_marker")
     	registerFunction("", "Previous Marker",    vk_left,    c,  panel_animation_prev_marker    ).setTContext(an).setMenu("previous_marker")

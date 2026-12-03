@@ -43,6 +43,7 @@ function Hotkey(_context, _name, _key = "", _mod = MOD_KEY.none, _action = noone
 	name           = _name;
 	
 	holdable       = false;
+	hold_speed     = 1;
 	holding        = 0;
 	hold_timer     = 0;
 	
@@ -57,11 +58,11 @@ function Hotkey(_context, _name, _key = "", _mod = MOD_KEY.none, _action = noone
 	fnObject  = undefined;
 	
 	static set          = function(k,m) /*=>*/ {return key.set(k,m)};
-	static setParam     = function(p) /*=>*/ { param = p;        return self; }
-	static setAction    = function(a) /*=>*/ { rawAction = a;    return self; }
-	static setInterrupt = function( ) /*=>*/ { interrupt = true; return self; }
-	static setFn        = function(f) /*=>*/ { fnObject  = f;    return self; }
-	static setHold      = function( ) /*=>*/ { holdable  = true; return self; }
+	static setParam     = function(p)   /*=>*/ { param = p;        return self; }
+	static setAction    = function(a)   /*=>*/ { rawAction = a;    return self; }
+	static setInterrupt = function( )   /*=>*/ { interrupt = true; return self; }
+	static setFn        = function(f)   /*=>*/ { fnObject  = f;    return self; }
+	static setHold      = function(s=1) /*=>*/ { holdable  = true; hold_speed = s; return self; }
 	
 	static hasKey = function() /*=>*/ {return key.hasKey()};
 	static modify = function() /*=>*/ { key.modify(); return self; }
@@ -121,7 +122,7 @@ function Hotkey(_context, _name, _key = "", _mod = MOD_KEY.none, _action = noone
 		
 		if(holdable) {
 			if(_press) {
-				var _fr = 1 / PROJECT.animator.framerate;
+				var _fr = hold_speed == 0? 1 / PROJECT.animator.framerate : PREFERENCES.keyboard_repeat_speed / hold_speed;
 				_press  = false;
 				
 				if(holding == 0 && hold_timer == 0) 
