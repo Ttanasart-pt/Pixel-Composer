@@ -245,9 +245,10 @@
 	
 		return _sw == w && _sh == h && _f == format;
 	}
-
-	global.__surface_is_empty_buffer = buffer_create(1, buffer_grow,  1);
-	global.__surface_is_color_buffer = buffer_create(4, buffer_fixed, 1);
+	
+	global.__surface_is_empty_buffer  = buffer_create(1, buffer_grow,  1);
+	global.__surface_is_color_buffer  = buffer_create(4, buffer_fixed, 1);
+	global.__surface_is_equal_surface = undefined;
 	
 	function surface_is_empty(surf) {
 		if(!is_surface(surf)) return true;
@@ -273,6 +274,29 @@
 		buffer_write(global.__surface_is_color_buffer, buffer_u8, color_get_alpha(color));
 		
 		return surface_is_color_c(buffer_get_address(global.__surface_is_empty_buffer), _size/4, buffer_get_address(global.__surface_is_color_buffer));
+	}
+	
+	function surface_is_equal(surf0, surf1) {
+		if(!is_surface(surf0) || !is_surface(surf1)) return false;
+		
+		var sw0 = surface_get_width(surf0);
+		var sh0 = surface_get_height(surf0);
+		
+		var sw1 = surface_get_width(surf1);
+		var sh1 = surface_get_height(surf1);
+		
+		if(sw0 != sw1 || sh0 != sh1) return false;
+		
+		global.__surface_is_equal_surface = surface_verify(global.__surface_is_equal_surface, sw0, sh0);
+		
+		surface_set_shader(global.__surface_is_equal_surface, sh_surface_compare_substract, true, BLEND.over);
+			shader_set_s( "surface0", surf0 );
+			shader_set_s( "surface1", surf1 );
+			
+			draw_empty();
+		surface_reset_shader();
+		
+		return surface_is_empty(global.__surface_is_equal_surface);
 	}
 	
 #endregion ==================================== CHECK ====================================
