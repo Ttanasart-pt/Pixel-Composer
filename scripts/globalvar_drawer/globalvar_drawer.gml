@@ -163,6 +163,7 @@ function GlobalVarDrawer() constructor {
 		
 		for( var i = 0, n = array_length(_node.inputs); i < n; i++ ) {
 			var _inp = _node.inputs[i];
+			
 			var widg    = drawWidget(xx, yy, ww, _m, _inp, true, hover, focus, _scrollPane, rx, ry, ID);
 			var widH    = widg[0];
 			var mbRight = widg[1];

@@ -12,16 +12,20 @@ function Node_Feedback_Inline_Input(_x, _y, _group = noone) : Node(_x, _y, _grou
 	inline_input         = false;
 	manual_ungroupable	 = false;
 	
-	newInput( 0, nodeValue("Init Input", self, CONNECT_TYPE.input, VALUE_TYPE.any, 0 )).setVisible(true, true);
+	newInput( 0, nodeValue("Init Input", self, CONNECT_TYPE.input, VALUE_TYPE.any, 0 )).setVisible(true, true).setRequired();
+	inputs[0].requirementPass = function() /*=>*/ {return inputs[0].value_from != noone};
 	// 1
 	
 	newOutput(0, nodeValue_Output("Init value", VALUE_TYPE.any, 0 ));
 	
+	
 	////- Node
 		
 	static update = function() {
-		var _vto  = outputs[0].getJunctionTo();
-		var _type = array_empty(_vto)? VALUE_TYPE.any : _vto[0].type;
+		var _vfrm = inputs[0].value_from;
+		var _type = VALUE_TYPE.any;
+		if(_vfrm) _type = _vfrm.type;
+		else      _type = loop.output_node.inputs[0].type;
 		
 		inputs[0].setType(_type);
 		outputs[0].setType(_type);

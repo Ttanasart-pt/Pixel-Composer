@@ -2509,6 +2509,7 @@
     {"id":{"name":"node_gap_contract","path":"scripts/node_gap_contract/node_gap_contract.yy",},},
     {"id":{"name":"node_global","path":"scripts/node_global/node_global.yy",},},
     {"id":{"name":"node_globalvar","path":"scripts/node_globalvar/node_globalvar.yy",},},
+    {"id":{"name":"node_globalvar_set","path":"scripts/node_globalvar_set/node_globalvar_set.yy",},},
     {"id":{"name":"node_glow","path":"scripts/node_glow/node_glow.yy",},},
     {"id":{"name":"node_gm_room","path":"scripts/node_gm_room/node_gm_room.yy",},},
     {"id":{"name":"node_gradient_cos","path":"scripts/node_gradient_cos/node_gradient_cos.yy",},},

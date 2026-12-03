@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"node_globalvar_set",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"node_globalvar_set",
+  "parent":{
+    "name":"project",
+    "path":"folders/nodes/data/misc/project.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

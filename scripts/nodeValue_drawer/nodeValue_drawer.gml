@@ -57,8 +57,7 @@ function drawWidget(xx, yy, ww, _m, _jun, global_var = true, _hover = false, _fo
 		
 		if(_ID != undefined) {
 			var _map = jun.editWidgetMap;
-			if(!has(_map, _ID)) 
-				_map[$ _ID] = wid.clone();
+			if(!has(_map, _ID)) _map[$ _ID] = wid.clone();
 			wid = _map[$ _ID];
 		}
 		

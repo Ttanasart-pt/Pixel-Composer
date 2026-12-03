@@ -6,6 +6,11 @@
         "date": "2026-12-03T04:05:21.509Z",
         "node": "",
         "commit": "Fix custom junction name not saved."
+      },
+      {
+        "date": "2026-12-03T05:46:42.706Z",
+        "node": "",
+        "commit": "**GlobalVar**: Fix vector type display empty box."
       }
     ]
   },

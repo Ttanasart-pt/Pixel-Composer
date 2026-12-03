@@ -176,6 +176,11 @@ function variable_editor(nodeVal) constructor {
 							value.setValue( 0);
 							value.def_val = 0;
 					}
+					
+					value.display_data.length = array_safe_length(value.def_val);
+					value.def_length          = array_safe_length(value.def_val);
+					
+					print(value.display_data.length)
 					break;
 					
 				case VALUE_TYPE.color : 
