@@ -10,12 +10,11 @@ create_list  = [];
 	if(has(content, "version"))  { vs = content.version;  vv = content.version; }
 	if(has(content, "versions"))   vs = content.versions;
 	
-	if(PREFERENCES.notify_load_version) {
-		if(vv == 0) log_warning("LOAD", $"File version mismatch : loading old format to Pixel Composer {VERSION_STRING}");
-		else if(floor(vv) != floor(SAVE_VERSION)) {
-			var warn = $"File version mismatch : loading file version {vs} to Pixel Composer {VERSION_STRING}";
-			log_warning("LOAD", warn);
-		}
+	if(PREFERENCES.notify_load_version && floor(vv) != floor(SAVE_VERSION)) {
+		var _warn = "Loading project made in older version";
+		if(vs != "") _warn += $" ({vs})"
+		
+		log_warning("LOAD", _warn);
 	}
 	
 	if(vv != 0) {

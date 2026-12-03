@@ -16,7 +16,6 @@ function Panel_Release_Note() : PanelContent() constructor {
 	#region note
 		note_pre = "https://gist.githubusercontent.com/Ttanasart-pt/f21a140906a60c6e12c99ebfecec1645/raw/";
 		note_dir = "https://raw.githubusercontent.com/Ttanasart-pt/Pixel-Composer/refs/heads/main/releases/"
-		note_get = http_get(note_dir + RELEASE_STRING + ".md");
 		note     = "";
 		noteMd   = [];
 		
@@ -24,8 +23,26 @@ function Panel_Release_Note() : PanelContent() constructor {
 		note_issues     = "";
 		note_issuesMd   = [];
 		
-		if(OS == os_linux) 
-			note_issues_get = http_get(note_dir + "Linux Known issues.md");
+		if(OS == os_linux) {
+			asyncCall(http_get(note_dir + "Linux Known issues.md"), function(_param, _res) /*=>*/ {
+				var _status = ds_map_find_value(_res, "status");
+				if(_status != 0) return;
+			
+				note_issues   = ds_map_find_value(_res, "result");
+		        note_issuesMd = markdown_parse(note_issues);
+				alarm[0] = 1;
+			});
+		}
+		
+		asyncCall(http_get(note_dir + RELEASE_STRING + ".md"), function(_param, _res) /*=>*/ {
+			var _status = ds_map_find_value(_res, "status");
+			if(_status != 0) return;
+			
+	        note   = ds_map_find_value(_res, "result");
+	        noteMd = markdown_parse(note);
+			alarm[0] = 1;
+			
+		});
 		
 		sp_note = new scrollPane(content_w, content_h, function(_y, _m) {
 			draw_clear_alpha(COLORS.dialog_splash_badge, 1);
@@ -53,16 +70,80 @@ function Panel_Release_Note() : PanelContent() constructor {
 	#endregion
 	
 	#region downloads
-		dl_get = undefined;
-		
 		if(!DEMO) {
-			dl_get       = http_get(DOWNLOAD_LINKS);
 			dls          = [];
-			downloading  = {};
 			dl_selecting = noone;
 			
 			section_list     = [];
 			section_collapse = {};
+			
+			asyncCall(http_get(DOWNLOAD_LINKS), function(_param, _res) /*=>*/ {
+				var _status = ds_map_find_value(_res, "status");
+				if(_status != 0) return;
+				
+				var res = ds_map_find_value(_res, "result");
+				dls = json_try_parse(res, []);
+				
+				for( var i = 0, n = array_length(dls); i < n; i++ ) {
+					var  d = dls[i];
+					var _v = d.version;
+					
+					d.status            = 0;
+					d.statusMsg         = "";
+					d.download_path     = "";
+					
+					d.size_total      = 0;
+					d.size_downloaded = 0;
+					
+					if(struct_has(PREFERENCES.versions, _v)) {
+						var _path =  PREFERENCES.versions[$ _v];
+						
+						if(file_exists(_path)) {
+							d.status          = 2;
+							d.download_path   = _path;
+							d.size_total      = file_size(_path);
+						}
+					}
+					
+					var oss  = struct_has(d, "links");
+					if(oss) {
+						var _ls = d.links;
+						_menu = [ menuItem("Download for Windows", function(p) /*=>*/ {return toggleDownload(p)}).setParam([d, _ls.windows, ""]) ];
+						if(struct_has(_ls, "linux")) 
+							array_push(_menu, menuItem("Download for Linux",  function(p) /*=>*/ {return toggleDownload(p)})
+								.setParam([d, _ls.linux, $"PixelComposer {_v}.AppImage"]));
+							
+						if(struct_has(_ls, "mac"))   
+							array_push(_menu, menuItem("Download for Mac OS", function(p) /*=>*/ {return toggleDownload(p)})
+								.setParam([d, _ls.mac, $""]));
+						
+					} else
+						_menu = [ menuItem("Download", function(p) /*=>*/ {return toggleDownload(p).setParam(d)}) ];
+						
+					d.dMenu = _menu;
+				}
+				
+				var prevLab = "";
+				for( var i = 0; i < array_length(dls); i++ ) {
+					var dl   = dls[i];
+					if(!is_struct(dl)) continue;
+					if(dl.type != "stable") continue;
+					
+					var stxt = dl.version;
+					var splt = string_split(stxt, ".");
+					
+					var vmaj = array_safe_get(splt, 1, "0");
+					var slab = $"1.{vmaj}";
+					
+					if(prevLab != slab) {
+						array_insert(dls, i, slab);
+						prevLab = slab;
+						i++;
+					}
+				}
+				
+				if(!array_empty(dls) && !is_string(dls)) array_insert(dls, 0, "wip");
+			});
 			
 			function toggleDownload(dl) {
 				var verObj = dl;
@@ -79,19 +160,15 @@ function Panel_Release_Note() : PanelContent() constructor {
 				
 				if(!is_struct(verObj)) return;
 				
-				if(fname == "")
-					fname = $"PixelComposer {verObj.version}.zip";
+				if(fname == "") fname = $"PixelComposer {verObj.version}.zip";
 				
 				var _path = get_save_filename_ext("Any", fname, "", "Download location");
 				var _dir  = filename_dir(_path);
+				if(_dir == "") return;
 				
-				if(_dir != "") {
-					verObj.status        = 1;
-					verObj.download_path = _path;
-					
-					var _get = http_get_file(link, _path);
-					downloading[$ _get] = verObj;
-				}
+				verObj.status        = 1;
+				verObj.download_path = _path;
+				asyncCall(http_get_file(link, _path), function(_param, _res) /*=>*/ {return asyncDownloading(_param, _res)}, { verObj: verObj })
 			}
 			
 			sp_dl = new scrollPane(content_w, content_h, function(_y, _m) {
@@ -379,116 +456,35 @@ function Panel_Release_Note() : PanelContent() constructor {
 		}
 	#endregion
 	
-	static asyncCallback = function(async_load) {
-		var _id     = ds_map_find_value(async_load, "id");
-		var _status = ds_map_find_value(async_load, "status");
+	static asyncDownloading = function(_param, _res) {
+		var _status = ds_map_find_value(_res, "status");
+		var dl = _param.verObj;
 		
-		if (_id == note_get) {
-		    if (_status == 0) {
-		        note   = ds_map_find_value(async_load, "result");
-		        noteMd = markdown_parse(note);
-				alarm[0] = 1;
-			}
-			
-		} else if (_id == note_issues_get) {
-		    if (_status == 0) {
-		        note_issues   = ds_map_find_value(async_load, "result");
-		        note_issuesMd = markdown_parse(note_issues);
-				alarm[0] = 1;
-			}
-			
-		} else if (_id == dl_get) {
-			if (_status == 0) {
-		        var res = ds_map_find_value(async_load, "result");
-				dls = json_try_parse(res, []);
-				
-				for( var i = 0, n = array_length(dls); i < n; i++ ) {
-					var  d = dls[i];
-					var _v = d.version;
-					
-					d.status            = 0;
-					d.statusMsg         = "";
-					d.download_path     = "";
-					
-					d.size_total      = 0;
-					d.size_downloaded = 0;
-					
-					if(struct_has(PREFERENCES.versions, _v)) {
-						var _path =  PREFERENCES.versions[$ _v];
-						
-						if(file_exists(_path)) {
-							d.status          = 2;
-							d.download_path   = _path;
-							d.size_total      = file_size(_path);
-						}
-					}
-					
-					var oss  = struct_has(d, "links");
-					if(oss) {
-						var _ls = d.links;
-						_menu = [ menuItem("Download for Windows", function(p) /*=>*/ {return toggleDownload(p)}).setParam([d, _ls.windows, ""]) ];
-						if(struct_has(_ls, "linux")) 
-							array_push(_menu, menuItem("Download for Linux",  function(p) /*=>*/ {return toggleDownload(p)})
-								.setParam([d, _ls.linux, $"PixelComposer {_v}.AppImage"]));
-							
-						if(struct_has(_ls, "mac"))   
-							array_push(_menu, menuItem("Download for Mac OS", function(p) /*=>*/ {return toggleDownload(p)})
-								.setParam([d, _ls.mac, $""]));
-						
-					} else
-						_menu = [ menuItem("Download", function(p) /*=>*/ {return toggleDownload(p).setParam(d)}) ];
-						
-					d.dMenu = _menu;
-				}
-				
-				var prevLab = "";
-				for( var i = 0; i < array_length(dls); i++ ) {
-					var dl   = dls[i];
-					if(!is_struct(dl)) continue;
-					if(dl.type != "stable") continue;
-					
-					var stxt = dl.version;
-					var splt = string_split(stxt, ".");
-					
-					var vmaj = array_safe_get(splt, 1, "0");
-					var slab = $"1.{vmaj}";
-					
-					if(prevLab != slab) {
-						array_insert(dls, i, slab);
-						prevLab = slab;
-						i++;
-					}
-				}
-				
-				if(!array_empty(dls) && !is_string(dls)) array_insert(dls, 0, "wip");
-			}
-			
-		} else if (struct_has(downloading, _id)) {
-			var dl = downloading[$ _id];
-			
-			if(ds_map_exists(async_load, "http_status")) {
-				var _http_status   = ds_map_find_value(async_load, "http_status");
-				dl.statusMsg = _http_status;
-			}
-			
-			if(_status == 0) {
-				if(dl.size_downloaded < 10000) {
-					dl.status = -1;
-					
-				} else {
-					dl.status = 2;
-					PREFERENCES.versions[$ dl.version] = dl.download_path;
-					PREF_SAVE();
-				}
-				
-			} else if(_status == 1) {
-				dl.size_total      = ds_map_find_value(async_load, "contentLength");
-				dl.size_downloaded = ds_map_find_value(async_load, "sizeDownloaded");
-				
-			} else 
-				noti_warning($"HTTP get error {_status}");
+		if(ds_map_exists(_res, "http_status")) {
+			var _http_status   = ds_map_find_value(_res, "http_status");
+			dl.statusMsg = _http_status;
 		}
+		
+		if(_status == 0) {
+			if(dl.size_downloaded < 10000) {
+				dl.status = -1;
+				
+			} else {
+				dl.status = 2;
+				PREFERENCES.versions[$ dl.version] = dl.download_path;
+				PREF_SAVE();
+			}
+			
+		} else if(_status == 1) {
+			dl.size_total      = ds_map_find_value(_res, "contentLength");
+			dl.size_downloaded = ds_map_find_value(_res, "sizeDownloaded");
+			
+		} else 
+			noti_warning($"HTTP get error {_status}");
+		
 	}
+	
+	////- Draw
 	
 	function drawContent(panel) {
 	    draw_clear_alpha(COLORS.panel_bg_clear, 1);
