@@ -454,6 +454,17 @@ function Node_Display_Text(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 			case "f10" :                    return keyboard_check(vk_f10);
 			case "f11" :                    return keyboard_check(vk_f11);
 			case "f12" :                    return keyboard_check(vk_f12);
+			
+			case "num0" :                    return keyboard_check(vk_numpad0);
+			case "num1" :                    return keyboard_check(vk_numpad1);
+			case "num2" :                    return keyboard_check(vk_numpad2);
+			case "num3" :                    return keyboard_check(vk_numpad3);
+			case "num4" :                    return keyboard_check(vk_numpad4);
+			case "num5" :                    return keyboard_check(vk_numpad5);
+			case "num6" :                    return keyboard_check(vk_numpad6);
+			case "num7" :                    return keyboard_check(vk_numpad7);
+			case "num8" :                    return keyboard_check(vk_numpad8);
+			case "num9" :                    return keyboard_check(vk_numpad9);
 		}
 		
 		if(string_length(key) == 1) return keyboard_check(ord(string_upper(key)));

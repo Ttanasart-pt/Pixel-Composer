@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.104",
+    "changes": [
+      {
+        "date": "2026-12-03T09:56:48.590Z",
+        "node": "Display Text] Add \"num[n",
+        "commit": "**Display Text] Add \"num[n**: \" for detecting numpad key."
+      }
+    ]
+  },
+  {
     "version": "1.22.0",
     "changes": [
       {
