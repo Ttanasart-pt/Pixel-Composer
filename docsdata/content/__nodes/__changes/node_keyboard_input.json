@@ -1,5 +1,20 @@
 [
   {
+    "version": "1.22.4.104",
+    "changes": [
+      {
+        "date": "2026-12-03T06:55:47.543Z",
+        "node": "Keyboard Input, Keyboard Press",
+        "commit": "**Keyboard Input, Keyboard Press**: Add \"suppress hotkey\" button to disable hotkey activation."
+      },
+      {
+        "date": "2026-12-03T07:00:40.947Z",
+        "node": "Keyboard Input",
+        "commit": "**Keyboard Input**: Add \"Pressing key\" output (separate from Last Character as it sweep through all keys)."
+      }
+    ]
+  },
+  {
     "version": "1.22.3.107",
     "changes": [
       {

@@ -18,13 +18,17 @@ function Node_Keyboard_Press(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 	newInput( 1, nodeValue_EScroll( "Type",      0, { data : __type_list, horizontal : 1 } ));
 	newInput( 2, nodeValue_Text(    "Character", "" ));
 	newInput( 3, nodeValue_Int(     "Index",     0  ));
-	// 4
+	newInput( 4, nodeValue_Toggle(  "Modifiers", 0, [ "Ctrl", "Shift", "Alt" ]  ));
+	// 5
 	
 	newOutput( 0, nodeValue_Output( "Pressing",  VALUE_TYPE.boolean, false ));
 	
-	input_display_list  = [ 
+	suppress_key = false;
+	b_suppress_key = button(function() /*=>*/ { suppress_key = !suppress_key }).setText("Suppress Hotkey");
+	
+	input_display_list  = [ b_suppress_key, 
 		[ "Update", false ],  0,
-		[ "Key",    false ],  1,  2,  3,  
+		[ "Key",    false ],  1,  2,  3,  4, 
 	];
 	
 	////- Nodes
@@ -34,6 +38,9 @@ function Node_Keyboard_Press(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 	
 	static step = function() {
 		LIVE_UPDATE |= live_update == 0;
+		
+		if(suppress_key) HOTKEY_BLOCK = true;
+		b_suppress_key.setBaseColor(suppress_key? COLORS._main_value_negative : c_white);
 		
 		if(live_update == 1) {
 			var _event = keyboard_check_pressed(key_detect) || keyboard_check_released(key_detect);
@@ -48,6 +55,7 @@ function Node_Keyboard_Press(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 			var _type = inputs[ 1].getValue();
 			var _char = inputs[ 2].getValue();
 			var _indx = inputs[ 3].getValue();
+			var _modi = inputs[ 4].getValue();
 			
 			inputs[2].setVisible(_type == 0);
 			inputs[3].setVisible(_type == 1);
@@ -120,6 +128,9 @@ function Node_Keyboard_Press(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 			
 		}
 		
-		outputs[0].setValue(__keyboard_check(key_detect));
+		var _key = __keyboard_check(key_detect);
+		var _mod = _modi == HOTKEY_MOD;
+		
+		outputs[0].setValue(_key && _mod);
 	}
 }

@@ -6,6 +6,11 @@
         "date": "2026-12-03T05:54:27.765Z",
         "node": "",
         "commit": "Introduced"
+      },
+      {
+        "date": "2026-12-03T07:40:43.680Z",
+        "node": "Preset",
+        "commit": "**Preset**: Fix crash when trying to create new preset."
       }
     ]
   }

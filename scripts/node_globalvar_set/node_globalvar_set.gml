@@ -24,13 +24,11 @@ function Node_Globalvar_Set(_x, _y, _group = noone) : Node(_x, _y, _group) const
 		var _globalInput = project.globalNode.getInputKey(_key);
 		if(_globalInput == noone) return;
 		
-		outputs[0].display_data = _globalInput.display_data;
 		outputs[0].setType(_globalInput.type);
-		outputs[0].setDisplay(_globalInput.display_type);
+		outputs[0].setDisplay(_globalInput.display_type, _globalInput.display_data);
 		
-		inputs[1].display_data = _globalInput.display_data;
 		inputs[1].setType(_globalInput.type);
-		inputs[1].setDisplay(_globalInput.display_type);
+		inputs[1].setDisplay(_globalInput.display_type, _globalInput.display_data);
 		
 		if(inputs[1].value_from != noone) {
 			_globalInput.setValue(_val);

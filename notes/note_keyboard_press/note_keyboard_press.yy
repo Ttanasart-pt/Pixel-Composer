@@ -1,0 +1,11 @@
+{
+  "$GMNotes":"v1",
+  "%Name":"note_keyboard_press",
+  "name":"note_keyboard_press",
+  "parent":{
+    "name":"device",
+    "path":"folders/nodes/data/io/device.yy",
+  },
+  "resourceType":"GMNotes",
+  "resourceVersion":"1.1",
+}

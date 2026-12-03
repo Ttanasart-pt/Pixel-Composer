@@ -198,10 +198,10 @@ function Panel_Presets(_node) : PanelContent() constructor {
 			if(preset.content == undefined) preset.content = json_load_struct(preset.path);
 				
 			#region side buttons
+				var tw = _hh;
+				var th = _hh;
+				
 				if(TESTING) {
-					var tw = _hh;
-					var th = _hh;
-					
 					var dir    = $"D:/Project/MakhamDev/LTS-PixelComposer/PixelComposer/datasrc/Presets/{nodeType}/";
 					var defPth = filename_combine(dir, _name);
 					var isDef  = file_exists_empty(defPth);
@@ -229,6 +229,7 @@ function Panel_Presets(_node) : PanelContent() constructor {
 				var asNode = preset.content[$ "asNode"] ?? false;
 				
 				draw_sprite_stretched(THEME.ui_panel_bg, 3, tx, ty, tw, th);
+				
 				if(pHOVER && sc_presets.hover && point_in_rectangle(_m[0], _m[1], tx, ty, tx + tw, ty + th)) {
 					draw_sprite_stretched_ext(THEME.node_bg, 1, tx, ty, tw, th, COLORS._main_accent, 1);
 					setTOOLTIP(__txt("Show as Node"));
