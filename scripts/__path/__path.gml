@@ -221,7 +221,7 @@ function PathDrawOverlay(_path, _x, _y, _s) {
 	
 	var _amo = _path.getLineCount();
 	var _p   = new PathPoint();
-	var _sam = 16;
+	var _sam = PREFERENCES.graph_path_preview_resolution;
 	var _stp = 1 / _sam;
 	
 	for( var i = 0; i < _amo; i++ ) {

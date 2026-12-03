@@ -133,6 +133,11 @@
 			PREFERENCES.panel_graph_paste_inline          = true;
 			PREFERENCES.panel_graph_show_control          = false;
 		
+			PREFERENCES.graph_zoom_smoooth                =  4;
+			PREFERENCES.graph_zoom_simplify               = .5;
+			PREFERENCES.graph_open_group_in_tab           = false;
+			PREFERENCES.graph_path_preview_resolution     = 32;
+			
 			PREFERENCES.panel_preview_dragging            = MOD_KEY.alt;
 			PREFERENCES.panel_preview_show_real_fps       = false;
 			PREFERENCES.panel_preview_show_tiles          = false;
@@ -161,10 +166,6 @@
 			
 			PREFERENCES.expand_hover                      = false;
 		
-			PREFERENCES.graph_zoom_smoooth                =  4;
-			PREFERENCES.graph_zoom_simplify               = .5;
-			PREFERENCES.graph_open_group_in_tab           = false;
-			
 			PREFERENCES.collection_animated               = true;
 			PREFERENCES.collection_label                  = true;
 			PREFERENCES.collection_name_force_cut         = true;

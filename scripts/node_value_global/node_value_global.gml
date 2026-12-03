@@ -7,7 +7,8 @@
 		VALUE_TYPE.gradient, 
 		VALUE_TYPE.path, 
 		VALUE_TYPE.curve, 
-		VALUE_TYPE.text 
+		VALUE_TYPE.text,
+		VALUE_TYPE.surface,
 	];
 	
 	global.GLOBALVAR_TYPES_NAME = [ 
@@ -18,7 +19,8 @@
 		"Gradient", 
 		"Path", 
 		"Curve", 
-		"Text" 
+		"Text",
+		"Surface",
 	];
 	
 	global.GLOBALVAR_TYPES_ENUM = undefined;
@@ -31,14 +33,15 @@
 	}
 	
 	global.GLOBALVAR_DISPLAY    = [
-		/*Integer*/	[ "Default", "Range", "Rotation", "Rotation range", "Slider", "Slider range", "Padding", "Vector2", "Vector3", "Vector4", "Vector range", "Vector2 range", "Area" ],
-		/*Float*/	[ "Default", "Range", "Rotation", "Rotation range", "Slider", "Slider range", "Padding", "Vector2", "Vector3", "Vector4", "Vector range", "Vector2 range", "Area" ],
-		/*Boolean*/	[ "Default" ],
-		/*Color*/	[ "Default", "Palette" ],
-		/*Gradient*/[ "Default" ],
-		/*Path*/	[ "Read", "Write" ],
-		/*Curve*/	[ "Default", ],
-		/*Text*/	[ "Default", ],
+		/*Integer*/  [ "Default", "Range", "Rotation", "Rotation range", "Slider", "Slider range", "Padding", "Vector2", "Vector3", "Vector4", "Vector range", "Vector2 range", "Area" ],
+		/*Float*/    [ "Default", "Range", "Rotation", "Rotation range", "Slider", "Slider range", "Padding", "Vector2", "Vector3", "Vector4", "Vector range", "Vector2 range", "Area" ],
+		/*Boolean*/  [ "Default" ],
+		/*Color*/    [ "Default", "Palette" ],
+		/*Gradient*/ [ "Default" ],
+		/*Path*/     [ "Read", "Write" ],
+		/*Curve*/    [ "Default", ],
+		/*Text*/     [ "Default", ],
+		/*Surface*/  [ "Default", ],
 	];
 	
 	global.GLOBALVAR_DISPLAY_MAP = {}
@@ -210,6 +213,11 @@ function variable_editor(nodeVal) constructor {
 					value.setValue( CURVE_DEF_01);
 					value.def_val = CURVE_DEF_01;
 					break;
+					
+				case VALUE_TYPE.surface :  
+					value.setValue( noone );
+					value.def_val = noone;
+					break;
 			}
 		}
 		
@@ -252,7 +260,7 @@ function variable_editor(nodeVal) constructor {
 		var _font = viewMode == INSP_VIEW_MODE.spacious? f_p0 : f_p2;
 		
 		var _wd_h = viewMode == INSP_VIEW_MODE.spacious? ui(32) : ui(24);
-		var _pd_h = viewMode == INSP_VIEW_MODE.spacious? ui(4)  : ui(2)
+		var _pd_h = viewMode == INSP_VIEW_MODE.spacious? ui(4)  : ui(2);
 
 		switch(sc_disp.data_list[disp_index]) {
 			case "Slider" :			

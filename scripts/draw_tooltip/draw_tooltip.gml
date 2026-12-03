@@ -680,7 +680,7 @@ function draw_tooltip_path(_path) {
 		_x0 = _cx - _ss / 2; _x1 = _cx + _ss / 2;
 		_y0 = _cy - _ss / 2; _y1 = _cy + _ss / 2;
 		
-		var _step = 32;
+		var _step = PREFERENCES.graph_path_preview_resolution;
 		var ox, oy, nx, ny;
 		var p = new __vec2();
 		

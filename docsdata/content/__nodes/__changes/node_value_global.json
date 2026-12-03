@@ -16,6 +16,11 @@
         "date": "2026-12-03T06:40:06.302Z",
         "node": "",
         "commit": "Introduced"
+      },
+      {
+        "date": "2026-12-03T07:55:26.766Z",
+        "node": "Preference",
+        "commit": "**Preference**: Add the setting for controlling path preview resolution."
       }
     ]
   },

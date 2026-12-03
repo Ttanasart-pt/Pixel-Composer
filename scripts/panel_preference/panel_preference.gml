@@ -693,6 +693,12 @@ function Panel_Preference() : PanelContent() constructor {
     			textBox_Number(function(str) /*=>*/ {return prefSet("graph_zoom_smoooth", max(1, round(real(str))))})
     		));
     		
+    		ds_list_add(pref_appr, new Setting_Item_Pref(
+    			__txt("pref_graph_path_preview_res", "Path preview sampling"),
+    			"graph_path_preview_resolution",
+    			textBox_Number(function(str) /*=>*/ {return prefSet("graph_path_preview_resolution", max(1, round(real(str))))})
+    		));
+    		
 			ds_list_add(pref_appr, new Setting_Item_Pref(
 				__txt("pref_node_add_select", "Select node on add"),
 				"node_add_select",
