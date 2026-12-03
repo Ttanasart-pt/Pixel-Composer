@@ -9,11 +9,9 @@ function Panel_Migration_Error(_project) : PanelContent() constructor {
 	
 	version_conflict = undefined; 
 	selecting = undefined;
+	switching = false;
 	
-	static setConflict = function(c) /*=>*/ { 
-		version_conflict = c; 
-		return self; 
-	}
+	static setConflict = function(c) /*=>*/ { version_conflict = c; return self; }
 	
 	sp_content = new scrollPane(0, 0, function(_y, _m) /*=>*/ {
 		draw_clear_alpha(COLORS.panel_bg_clear_inner, 1);
@@ -102,7 +100,7 @@ function Panel_Migration_Error(_project) : PanelContent() constructor {
 		var vs = version_conflict ?? project.versions;
 		
 		if(floor(vv) != floor(SAVE_VERSION)) {
-			var _warn = "Loading project made in older version";
+			var _warn = "Project made in older version";
 			if(vs != "") _warn += $" ({vs})"
 			
 			var lx = px;
@@ -115,6 +113,8 @@ function Panel_Migration_Error(_project) : PanelContent() constructor {
 			var bh = lh;
 			var bx = lx + lw - bw;
 			var by = ly;
+			
+			var lnw = WIN_W;
 			
 			var vf = PREFERENCES[$ "versions"][$ version_conflict];
 			if(vf != undefined) {
@@ -135,11 +135,31 @@ function Panel_Migration_Error(_project) : PanelContent() constructor {
 				
 			draw_set_text(f_p2, fa_center, fa_center);
 			if(vf != undefined) {
-				var bt = __txt("Switch Version");
-				if(buttonInstantGlass(pHOVER, pFOCUS, mx, my, bx, by, bw, bh, bt, .15) == 2)
-					shell_run_exe(vf, $"{project} --nodir --nopref");
-				
-				lw -= bw + ui(8);
+				if(switching) {
+					_warn = $"Before switching to older version of Pixel Composer. It's recommended to rename/backup preference folder first.";
+					
+					var bt = __txt("Open Folder");
+					var bb = buttonInstantGlass(pHOVER, pFOCUS, mx, my, bx, by, bw, bh, bt, .15);
+					if(bb == 2) shellOpenExplorer(DIRECTORY);
+					by += lh + ui(4);
+					
+					var bt = __txt("Confirm Switching");
+					var bb = buttonInstantGlass(pHOVER, pFOCUS, mx, my, bx, by, bw, bh, bt, .15);
+					if(bb == 2) {
+						shell_run_exe(vf, $"{project} --nodir --nopref");
+						game_end();
+					}
+					lw -= bw + ui(8);
+					lh  = lh * 2 + ui(4)
+					
+					lnw = lw - ui(16);
+					
+				} else {
+					var bt = __txt("Switch Version");
+					var bb = buttonInstantGlass(pHOVER, pFOCUS, mx, my, bx, by, bw, bh, bt, .15);
+					if(bb == 2) switching = true;
+					lw -= bw + ui(8);
+				}
 				
 			} else {
 				var bt = __txt("Go to Download");
@@ -156,7 +176,7 @@ function Panel_Migration_Error(_project) : PanelContent() constructor {
 			var scis = gpu_get_scissor();
 			gpu_set_scissor(lx + ui(4), ly + ui(4), lw - ui(8), lh - ui(8));
 			draw_set_text(f_p2, fa_left, fa_center, COLORS._main_text);
-			draw_text_add(px + ui(8), yc, _warn);
+			draw_text_ext_add(round(px + ui(8)), round(ly+lh/2), _warn, -1, lnw);
 			gpu_set_scissor(scis);
 			
 			py += lh + ui(16);
