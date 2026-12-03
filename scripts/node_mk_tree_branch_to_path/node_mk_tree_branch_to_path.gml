@@ -45,7 +45,6 @@ function Node_MK_Tree_Branch_To_Path(_x, _y, _group = noone) : Node(_x, _y, _gro
 			_ancs[i]  = _tree[i].segments;
 		
 		_outPath.setSegment(_ancs);
-		print(_outPath.boundary);
 	}
 	
 }

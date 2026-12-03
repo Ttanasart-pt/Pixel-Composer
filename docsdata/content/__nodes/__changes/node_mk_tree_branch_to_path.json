@@ -6,6 +6,11 @@
         "date": "2026-12-03T09:12:32.943Z",
         "node": "Graph Panel",
         "commit": "**Graph Panel**: Fix crash when previewing segmented path."
+      },
+      {
+        "date": "2026-12-03T09:39:25.535Z",
+        "node": "MacOS",
+        "commit": "**MacOS**: Fix command+tab back to the software cause command key to stuck."
       }
     ]
   },

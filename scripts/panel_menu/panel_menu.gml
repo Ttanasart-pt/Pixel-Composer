@@ -100,12 +100,12 @@
         if(MAC) {
         	registerFunction("", "Close File",          "W",    c,   global_project_close     ).setMenu("close_file"      )
 	        registerFunction("", "Close All Files",     "W",    c|s, global_project_close_all ).setMenu("close_all_files" )
-	        registerFunction("", "Close Program",       "Q",    c,   window_close             ).setMenu("close_software", THEME.window_exit_icon )
+	        registerFunction("", "Close Program",       "W",    c,   window_close             ).setMenu("close_software", THEME.window_exit_icon )
 	        registerFunction("", "Close Project",       "",     n,   closeProject             ).setMenu("close_project"   ).setArg([ ARG("project", function() /*=>*/ {return PROJECT}, true) ])
 	        
         } else {
-	        registerFunction("", "Close File",          "Q",    c,   global_project_close     ).setMenu("close_file"      )
-	        registerFunction("", "Close All Files",     "Q",    c|s, global_project_close_all ).setMenu("close_all_files" )
+	        registerFunction("", "Close File",          "W",    c,   global_project_close     ).setMenu("close_file"      )
+	        registerFunction("", "Close All Files",     "W",    c|s, global_project_close_all ).setMenu("close_all_files" )
 	        registerFunction("", "Close Program",       vk_f4,  a,   window_close             ).setMenu("close_software", THEME.window_exit_icon )
 	        registerFunction("", "Close Project",       "",     n,   closeProject             ).setMenu("close_project"   ).setArg([ ARG("project", function() /*=>*/ {return PROJECT}, true) ])
         }

@@ -105,6 +105,15 @@ if(os_is_paused()) OS_PAUSED = true;
 		CLICK_REFRESH = false;
 		display_refresh();
 	}
+	
+	
+	// if(OS_PAUSED && mouse_press(mb_any)) OS_PAUSED = false;
+	if(OS_PAUSED && window_has_focus()) {
+		OS_PAUSED = false;
+		
+		if(OS == os_macosx) COMM = KEY_STAT.up;
+	}
+	
 #endregion
 
 #region FPS
@@ -139,8 +148,6 @@ if(os_is_paused()) OS_PAUSED = true;
 #region Window & Mouse
 	mouse_step();
 	pen_step();
-	
-	if(OS_PAUSED && mouse_press(mb_any)) OS_PAUSED = false;
 	
 	if(_cursor != CURSOR) {
 		window_set_cursor(CURSOR);
