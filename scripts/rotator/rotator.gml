@@ -10,7 +10,7 @@ function rotator(_onModify, _step = -1) : widget() constructor {
 		drag_sv  = 0;
 		halign   = fa_center;
 		
-		tb_value = textBox_Number(function(v) /*=>*/ {return onModify(v)});
+		tb_value = textBox_Number(function(v) /*=>*/ {return onModify(v)}).setSlideSpeed(1/50);
 		tb_value.quickedit = 1;
 	#endregion
 	

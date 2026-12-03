@@ -14,8 +14,8 @@ function rotatorRange(_onModify) : widget() constructor {
 		rangeDrag_my = 0;
 		rangeDrag_ss = 0;
 		
-		tb_min = textBox_Number(function(v) /*=>*/ {return onModify(v, 0)}).setHide(true);
-		tb_max = textBox_Number(function(v) /*=>*/ {return onModify(v, 1)}).setHide(true);
+		tb_min = textBox_Number(function(v) /*=>*/ {return onModify(v, 0)}).setSlideSpeed(1/50).setHide(true);
+		tb_max = textBox_Number(function(v) /*=>*/ {return onModify(v, 1)}).setSlideSpeed(1/50).setHide(true);
 	#endregion
 	
 	////- Set

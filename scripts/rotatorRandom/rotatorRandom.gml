@@ -23,10 +23,10 @@ function rotatorRandom(_onModify) : widget() constructor {
 		rangeDrag_ss   = 0;
 		
 		mode     = 0;
-		tb_min_0 = textBox_Number(function(v) /*=>*/ {return onModify(v, 1)}).setHide(true);
-		tb_max_0 = textBox_Number(function(v) /*=>*/ {return onModify(v, 2)}).setHide(true);
-		tb_min_1 = textBox_Number(function(v) /*=>*/ {return onModify(v, 3)}).setHide(true);
-		tb_max_1 = textBox_Number(function(v) /*=>*/ {return onModify(v, 4)}).setHide(true);
+		tb_min_0 = textBox_Number(function(v) /*=>*/ {return onModify(v, 1)}).setSlideSpeed(1/50).setHide(true);
+		tb_max_0 = textBox_Number(function(v) /*=>*/ {return onModify(v, 2)}).setSlideSpeed(1/50).setHide(true);
+		tb_min_1 = textBox_Number(function(v) /*=>*/ {return onModify(v, 3)}).setSlideSpeed(1/50).setHide(true);
+		tb_max_1 = textBox_Number(function(v) /*=>*/ {return onModify(v, 4)}).setSlideSpeed(1/50).setHide(true);
 		
 		tooltip  = new tooltipSelector("Mode", [
 			__txt("widget_rotator_random_range",        "Range"), 

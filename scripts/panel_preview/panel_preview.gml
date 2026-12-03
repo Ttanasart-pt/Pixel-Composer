@@ -3917,8 +3917,10 @@ function Panel_Preview() : PanelContent() constructor {
 			var spr = THEME.preview_measure;
 			var cc  = measure_mode? COLORS._main_accent : COLORS._main_icon;
 			bx -= bs + ui(2);
-			if(buttonInstant_Pad(bb, bx, by, bs, bs, m, pHOVER, pFOCUS, __txt("Measure..."), spr, 0, cc) == 2)
+			if(buttonInstant_Pad(bb, bx, by, bs, bs, m, pHOVER, pFOCUS, __txt("Measure..."), spr, 0, cc) == 2) {
 				measure_mode = !measure_mode;
+				if(measure_mode) measure_tool_curr = measure_tool_ruler;
+			}
 			_trw += bs + ui(2); 
 			
 			_trw += ui(8); 
