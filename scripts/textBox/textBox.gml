@@ -968,7 +968,7 @@ function textBox(_input, _onModify) : textInput(_input, _onModify) constructor {
 				} else {
 					MOUSE_BLOCK = true;
 					var _sc  = power(10, slider_mulp);
-					var _sli = slide_speed * _sc;
+					var _sli = slide_speed * _sc * PREFERENCES.textbox_slide_speed;
 					
 					if(!mlock && is_array(slide_range)) _sli = (slide_range[1] - slide_range[0]) / _w * _sc;
 					

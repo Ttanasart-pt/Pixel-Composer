@@ -752,6 +752,12 @@ function Panel_Preference() : PanelContent() constructor {
     		));
     	
     		ds_list_add(pref_appr, new Setting_Item_Pref(
+    			__txt("pref_widget_textbox_slide_speed", "Textbox sliding speed"),
+    			"textbox_slide_speed",
+    			textBox_Number(function(str) /*=>*/ {return prefSet("textbox_slide_speed", round(real(str)))})
+    		));
+    	
+    		ds_list_add(pref_appr, new Setting_Item_Pref(
     			__txt("pref_widget_autocomplete_delay", "Code Autocomplete delay"),
     			"widget_autocomplete_delay",
     			textBox_Number(function(str) /*=>*/ {return prefSet("widget_autocomplete_delay", round(real(str)))})
