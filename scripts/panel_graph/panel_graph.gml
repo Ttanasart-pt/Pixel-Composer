@@ -1726,6 +1726,18 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
         dragNodeAnchor();
     }
     
+    function dragNodeEnd() {
+    	for( var i = 0, n = array_length(nodes_selecting); i < n; i++ ) {
+            var _node = nodes_selecting[i];
+            if(!is(_node, Node)) continue;
+            
+            if(_node.__drag_sx != _node.x) recordAction(ACTION_TYPE.var_modify, _node, [ _node.__drag_sx, "x", "node x position" ]);
+            if(_node.__drag_sy != _node.y) recordAction(ACTION_TYPE.var_modify, _node, [ _node.__drag_sy, "y", "node y position" ]);
+            
+        }
+        
+    }
+    
     function dragNodeAnchor() {
         node_drag_anchor_x = [];
         node_drag_anchor_y = [];
@@ -1921,18 +1933,6 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
             			draw_line(0, ly, w, ly);
                 	}
                 	draw_set_alpha(1);
-                	
-                	// draw_set_color(c_yellow);
-                	// for( var i = 0, n = array_length(node_drag_anchor_x); i < n; i++ ) {
-                	// 	var _ax = (graph_x + node_drag_anchor_x[i]) * graph_s;
-                	// 	draw_line(_ax, 0, _ax, h);
-                	// }
-                	
-                	// for( var i = 0, n = array_length(node_drag_anchor_y); i < n; i++ ) {
-                	// 	var _ay = (graph_y + node_drag_anchor_y[i]) * graph_s;
-                	// 	draw_line(0, _ay, w, _ay);
-                	// }
-                	
                 }
                 
                 for( var i = 0, n = array_length(nodes_selecting); i < n; i++ ) {
@@ -1952,23 +1952,10 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
                 
 	            if(!key_mod_press(SHIFT)) array_foreach(frame_draggings, function(f,_) /*=>*/ {return f.reFrame()});
 	            
-	            if(mouse_lrelease() && (dx != 0 || dy != 0)) {
-	                var shfx = dx;
-	                var shfy = dy;
-	                
-	                UNDO_HOLDING = false;    
-	                for( var i = 0, n = array_length(nodes_selecting); i < n; i++ ) {
-	                    var _n = nodes_selecting[i];
-	                    if(_n == noone) continue;
-	                    
-	                    if(shfx != 0) recordAction(ACTION_TYPE.var_modify, _n, [ _n.x + shfx, "x", "node x position" ]);
-	                    if(shfy != 0) recordAction(ACTION_TYPE.var_modify, _n, [ _n.y + shfy, "y", "node y position" ]);
-	                }
-	            }
-	            
 	            if(!node_drag_add && mouse_lrelease()) {
 	            	node_dragging   = noone;
 	            	frame_draggings = [];
+	            	dragNodeEnd();
 	            }
     			break;
     		
@@ -4601,8 +4588,9 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
     	var dy = ty - node_dragging.y;
     	
     	for( var i = 0, n = array_length(nodes_selecting); i < n; i++ ) {
-			nodes_selecting[i].x += dx;
-			nodes_selecting[i].y += dy;
+    		var _n = nodes_selecting[i];
+			_n.x += dx;
+			_n.y += dy;
     	}
     		
 		dragNodeStart(node_dragging);
