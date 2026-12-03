@@ -52,7 +52,35 @@ function shell_execute_async(path, command, ref = noone, _log = true) {
 	
 	return res;
 }
+
+function shell_run_exe(path, param = "") {
+	if(!file_exists_empty(path)) return;
 	
+	var dir = string_quote(filename_dir(path));
+	var pth = string_quote(filename_name(path));
+	var cmd = "";
+	
+	switch(OS) {
+		case os_windows : 
+			dir = string_replace_all(dir, "/", "\\"); 
+			cmd = $"cmd.exe /c start \"\" /D {dir} {pth} {param}"; 
+			break;
+			
+		case os_linux   : 
+			pth = string_replace_all(pth, "\\", "/");
+			// cmd = $"sh -c exec {pth} {param}";    
+			cmd = $"sh -c \"{pth} {param}\"";
+			break;
+			
+		case os_macosx  : 
+			pth = string_replace_all(pth, "\\", "/");
+			cmd = $"open -a {pth} {param}"; 
+			break;
+	}
+	
+	var res = ProcessExecute(cmd);
+}
+
 function env_user() {
 	INLINE
 	

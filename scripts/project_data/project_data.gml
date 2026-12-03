@@ -58,6 +58,7 @@ function Project() constructor {
 	path	    = "";
 	thumbnail   = "";													
 	version     = SAVE_VERSION;
+	versions    = VERSION_STRING;
 	is_nightly  = NIGHTLY;
 	freeze      = false;
 	
@@ -773,6 +774,7 @@ function Project() constructor {
 		var _map = {};
 		_map.version    = SAVE_VERSION;
 		_map.versions   = VERSION_STRING;
+		
 		_map.is_nightly = NIGHTLY;
 		_map.readonly   = _readonly;
 		_map.freeze     = freeze;
@@ -893,6 +895,9 @@ function Project() constructor {
 			}
 			
 		}
+		
+		version     = _map[$ "version"]     ?? version;
+		versions    = _map[$ "versions"]    ?? versions;
 		
 		readonly    = _map[$ "readonly"]    ?? readonly;
 		usage_timer = _map[$ "usage_timer"] ?? usage_timer;

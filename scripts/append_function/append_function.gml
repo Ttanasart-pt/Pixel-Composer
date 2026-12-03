@@ -25,14 +25,17 @@ function __APPEND_MAP(_map, context = PANEL_GRAPH.getCurrentContext(), appended_
 	UNDO_HOLDING = true;
 	PROJECT.migrationError = [];
 	
+	version_conflict = undefined;
 	if(has(_map, "version")) {
 		var _v = _map.version;
 		var vs = _map[$ "versions"] ?? _v;
 		LOADING_VERSION = _v;
 		
 		if(PREFERENCES.notify_load_version && floor(_v) != floor(SAVE_VERSION))
-			log_warning("APPEND", $"Loading collection made in older version ({vs})");
-	}
+			version_conflict = vs;
+		
+	} else 
+		version_conflict = true;
 	
 	if(!has(_map, "nodes")) return noone;
 	var _node_list	  = _map.nodes;
@@ -173,7 +176,8 @@ function __APPEND_MAP(_map, context = PANEL_GRAPH.getCurrentContext(), appended_
 	for(var i = 0; i < _append_len; i++)
 		appended_list[i].onValueRefresh();
 	
-    if(!array_empty(PROJECT.migrationError)) dialogPanelCall(new Panel_Migration_Error(PROJECT), WIN_W / 2, WIN_H * 2/3);
+    if(!array_empty(PROJECT.migrationError) || version_conflict != undefined) 
+    	dialogPanelCall(new Panel_Migration_Error(PROJECT).setConflict(version_conflict), WIN_W / 2, WIN_H * 2/3);
     
 	return node_create;
 }

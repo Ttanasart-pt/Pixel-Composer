@@ -2,6 +2,8 @@
 	globalvar PREFERENCES_DEF, PREFERENCES_DIR;
 	
 	globalvar PREF_SAVABLE; PREF_SAVABLE = true;
+	globalvar PREF_LOADBLE; PREF_LOADBLE = true;
+	
 	globalvar PREFERENCES; PREFERENCES  = {};
 	globalvar HOTKEYS_DATA; HOTKEYS_DATA = {};
 	globalvar PREFERENCES_MENUITEMS; PREFERENCES_MENUITEMS = {};
@@ -539,8 +541,9 @@
 	}
 	
 	function PREF_SAVE() {
+		if(DEMO)          return;
 		if(!PREF_SAVABLE) return;
-		if(IS_CMD) return;
+		if(IS_CMD)        return;
 		
 		directory_verify($"{DIRECTORY}Preferences");
 		directory_verify($"{DIRECTORY}Preferences/{PREF_VERSION}");
@@ -564,6 +567,9 @@
 	}
 	
 	function PREF_LOAD() {
+		if(DEMO)          { PREF_LOAD_INIT(); return; }
+		if(!PREF_LOADBLE) { PREF_LOAD_INIT(); return; }
+		
 		try {
 			directory_verify($"{DIRECTORY}Preferences");
 			

@@ -10,17 +10,8 @@ create_list  = [];
 	if(has(content, "version"))  { vs = content.version;  vv = content.version; }
 	if(has(content, "versions"))   vs = content.versions;
 	
-	if(PREFERENCES.notify_load_version && floor(vv) != floor(SAVE_VERSION)) {
-		var _warn = "Loading project made in older version";
-		if(vs != "") _warn += $" ({vs})"
-		
-		log_warning("LOAD", _warn);
-	}
-	
-	if(vv != 0) {
-		PROJECT.version = vv;
-		LOADING_VERSION = vv;
-	}
+	version_conflict = floor(vv) != floor(SAVE_VERSION);
+	if(vv != 0) LOADING_VERSION = vv;
 #endregion
 
 printIf(log, $" > Load meta : {(get_timer() - t1) / 1000} ms"); t1 = get_timer();

@@ -1,12 +1,19 @@
 function Panel_Migration_Error(_project) : PanelContent() constructor {
 	title = "Migration Assistance";
 	w = ui(600);
-	h = ui(200);
+	h = ui(240);
+	
 	auto_pin = true;
 	padding  = ui(8);
 	project  = _project;
 	
+	version_conflict = undefined; 
 	selecting = undefined;
+	
+	static setConflict = function(c) /*=>*/ { 
+		version_conflict = c; 
+		return self; 
+	}
 	
 	sp_content = new scrollPane(0, 0, function(_y, _m) /*=>*/ {
 		draw_clear_alpha(COLORS.panel_bg_clear_inner, 1);
@@ -90,7 +97,72 @@ function Panel_Migration_Error(_project) : PanelContent() constructor {
 		var py = padding;
 		var pw = w - padding * 2;
 		var ph = h - padding * 2;
-	
+		
+		var vv = project.version;
+		var vs = version_conflict ?? project.versions;
+		
+		if(floor(vv) != floor(SAVE_VERSION)) {
+			var _warn = "Loading project made in older version";
+			if(vs != "") _warn += $" ({vs})"
+			
+			var lx = px;
+			var ly = py;
+			var lw = pw;
+			var lh = ui(32);
+			var yc = py + lh / 2;
+			
+			var bw = ui(160);
+			var bh = lh;
+			var bx = lx + lw - bw;
+			var by = ly;
+			
+			var vf = PREFERENCES[$ "versions"][$ version_conflict];
+			if(vf != undefined) {
+				var fname = filename_name_only(vf);
+				if(fname != "PixelComposer") {
+					if(directory_exists(vf)) {
+						switch(OS) {
+							case os_windows : vf = filename_combine(vf, "PixelComposer.exe");      break;
+							case os_linux   : vf = filename_combine(vf, "PixelComposer.AppImage"); break;
+							case os_macosx  : vf = filename_combine(vf, "PixelComposer.app");      break;
+						}
+					}
+				}
+				
+				if(!file_exists_empty(vf))
+					vf = undefined;
+			}
+				
+			draw_set_text(f_p2, fa_center, fa_center);
+			if(vf != undefined) {
+				var bt = __txt("Switch Version");
+				if(buttonInstantGlass(pHOVER, pFOCUS, mx, my, bx, by, bw, bh, bt, .15) == 2)
+					shell_run_exe(vf, $"{project} --nodir --nopref");
+				
+				lw -= bw + ui(8);
+				
+			} else {
+				var bt = __txt("Go to Download");
+				if(buttonInstantGlass(pHOVER, pFOCUS, mx, my, bx, by, bw, bh, bt, .15) == 2)
+					dialogPanelCall(new Panel_Release_Note().highlightVersion(vs));
+				
+				lw -= bw + ui(8);
+				
+			}
+			
+			draw_sprite_stretched_ext(THEME.box_r5, 0, lx, ly, lw, lh, COLORS._main_accent, .1);
+			draw_sprite_stretched_ext(THEME.box_r5, 1, lx, ly, lw, lh, COLORS._main_accent, .75);
+			
+			var scis = gpu_get_scissor();
+			gpu_set_scissor(lx + ui(4), ly + ui(4), lw - ui(8), lh - ui(8));
+			draw_set_text(f_p2, fa_left, fa_center, COLORS._main_text);
+			draw_text_add(px + ui(8), yc, _warn);
+			gpu_set_scissor(scis);
+			
+			py += lh + ui(16);
+			ph -= lh + ui(16);
+		}
+		
 		draw_sprite_stretched(THEME.ui_panel_bg, 1, px - ui(8), py - ui(8), pw + ui(16), ph + ui(16));
 		sp_content.setFocusHover(pFOCUS, pHOVER);
 		sp_content.verify(pw, ph);

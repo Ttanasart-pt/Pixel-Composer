@@ -107,8 +107,14 @@ function loadGraphic(theme = "default") {
 		noti_warning("Init Theme: meta.json not found");
 	else {
 		var _meta = json_load_struct(_metaP);
+        
+		if(_meta[$ "version"] > VERSION) {
+			noti_warning($"Init Theme: Theme made for newer version. Resetting to default");
+			theme = "default";
+		}
+		
 		if(_meta[$ "version"] < VERSION)
-			noti_warning($"Init Theme: Loading theme made for older version [{_meta[$ "version"]} < {VERSION}].");
+			noti_warning($"Init Theme: Theme made for older version [{_meta[$ "version"]} < {VERSION}].");
 			
 		SPRITE_FALLBACK  = _meta[$ "fallback"] ?? "default"; 
 	}

@@ -191,7 +191,8 @@ switch(load_process) {
     	
         instance_destroy();
     
-    if(!array_empty(PROJECT.migrationError)) dialogPanelCall(new Panel_Migration_Error(PROJECT), WIN_W / 2, WIN_H * 2/3);
+    if(!array_empty(PROJECT.migrationError) || version_conflict) 
+    	dialogPanelCall(new Panel_Migration_Error(PROJECT).setConflict(PROJECT[$ "versions"]), WIN_W / 2, WIN_H * 2/3);
     
     try      { array_foreach(PROJECT.allNodes, function(n,i) /*=>*/ {return n.afterLoad()});  } 
     catch(e) { log_warning("LOAD, afterLoad", exception_print(e)); }

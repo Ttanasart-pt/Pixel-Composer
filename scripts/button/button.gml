@@ -364,7 +364,7 @@ function buttonInstantGlass(hover, focus, mx, my, bx, by, bw, bh, txt = "", aa =
 		if(mouse_lclick(focus)) _clk = true; 
 		if(mouse_lpress(focus)) _res = 2;
 	}
-	
+		
 	draw_sprite_stretched_ext(THEME.ui_panel, 0,           bx, by, bw, bh, _col, aa     + _hov * .10);
 	draw_sprite_stretched_ext(THEME.ui_panel, _clk? 0 : 1, bx, by, bw, bh, _col, aa * 2 + _hov * .25);
 	

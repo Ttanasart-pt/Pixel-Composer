@@ -52,6 +52,7 @@
 				case "-s"  : case "--server"  : PROGRAM_ARGUMENTS._persist = true; useTCP = true; break;
 				case "-l"  : case "--lua"     : PROGRAM_ARGUMENTS._lua     = true;                break;
 				case "-nd" : case "--nodir"   : PROGRAM_ARGUMENTS._nodir   = true;                break;
+				case "-np" : case "--nopref"  : PREF_SAVABLE = false; PREF_LOADBLE = false;       break;
 				default : paramType = string_trim(param, ["-"]); break;
 			}
 			
