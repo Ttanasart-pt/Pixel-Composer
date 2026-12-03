@@ -33,7 +33,7 @@ function Node_Feedback_Inline_Input(_x, _y, _group = noone) : Node(_x, _y, _grou
 		var val  = loop.feedback_active? loop.output_node.inputs[0].getValue() : inputs[0].getValue();
 		var outp = outputs[0].getValue();
 		
-		if(_type == VALUE_TYPE.surface) {
+		if(_type == VALUE_TYPE.surface) { 
 			surface_array_free(outp);
 			val = surface_array_clone(val);
 		}

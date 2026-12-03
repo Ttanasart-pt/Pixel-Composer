@@ -6,6 +6,11 @@
         "date": "2026-12-03T05:46:42.705Z",
         "node": "GlobalVar",
         "commit": "**GlobalVar**: Fix vector type display empty box."
+      },
+      {
+        "date": "2026-12-03T05:55:36.016Z",
+        "node": "Feedback Input",
+        "commit": "**Feedback Input**: Init Input is now required."
       }
     ]
   },
