@@ -14,7 +14,7 @@ function rangeBox(_onModify) : widget() constructor {
 		rangeDrag_ss = 0;
 		
 		tooltip	 = new tooltipSelector("Value Type", [
-			__txt("widget_range_random",   "Random Range"),
+			__txt("widget_range_random",   "Range"),
 			__txt("widget_range_constant", "Constant"),
 		]);
 		

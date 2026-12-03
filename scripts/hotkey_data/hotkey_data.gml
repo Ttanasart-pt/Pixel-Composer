@@ -42,6 +42,10 @@ function Hotkey(_context, _name, _key = "", _mod = MOD_KEY.none, _action = noone
 	context        = _context;
 	name           = _name;
 	
+	holdable       = false;
+	holding        = 0;
+	hold_timer     = 0;
+	
 	dkey = new KeyCombination(_key, _mod);
 	key  = new KeyCombination(_key, _mod);
 	keys = undefined; // alternative keys?
@@ -57,6 +61,7 @@ function Hotkey(_context, _name, _key = "", _mod = MOD_KEY.none, _action = noone
 	static setAction    = function(a) /*=>*/ { rawAction = a;    return self; }
 	static setInterrupt = function( ) /*=>*/ { interrupt = true; return self; }
 	static setFn        = function(f) /*=>*/ { fnObject  = f;    return self; }
+	static setHold      = function( ) /*=>*/ { holdable  = true; return self; }
 	
 	static hasKey = function() /*=>*/ {return key.hasKey()};
 	static modify = function() /*=>*/ { key.modify(); return self; }
@@ -96,11 +101,52 @@ function Hotkey(_context, _name, _key = "", _mod = MOD_KEY.none, _action = noone
 	static getNameFull = function() /*=>*/ {return string_to_var(context == 0? $"global.{name}" : $"{context}.{name}")};
 	
 	static isPressing  = function(h=0) /*=>*/ { 
-		if(key.isPressing(h)) return key;
-		if(keys == undefined) return undefined;
+		__h = h || holdable;
 		
-		var ind = array_find_index(keys, function(k,i) /*=>*/ {return k.isPressing()});
-		return ind < 0? undefined : keys[ind];
+		var _press = false;
+		var _prkey = undefined;
+		
+		if(key.isPressing(__h)) {
+			_press = true;
+			_prkey = key;
+		}
+		
+		if(keys != undefined) {
+			var ind = array_find_index(keys, function(k,i) /*=>*/ {return k.isPressing(__h)});
+			if(ind) {
+				_press = true;
+				_prkey = keys[ind];
+			}
+		}
+		
+		if(holdable) {
+			if(_press) {
+				var _fr = 1 / PROJECT.animator.framerate;
+				_press  = false;
+				
+				if(holding == 0 && hold_timer == 0) 
+					_press = true;
+					
+				if(holding == 0 && hold_timer >= PREFERENCES.keyboard_repeat_start) {
+					hold_timer -= PREFERENCES.keyboard_repeat_start;
+					holding     = 1;
+					_press      = true; 
+				}
+				
+				if(holding == 1 && hold_timer >= _fr) {
+					hold_timer -= _fr;
+					_press      = true;
+				}
+				
+				hold_timer += DELTA_TIME;
+				
+			} else {
+				holding    = 0;
+				hold_timer = 0;
+			}
+		}
+		
+		return _press? _prkey : undefined;
 	}
 	static isModified  = function() /*=>*/ {return !key.isEqual(dkey) || keys != undefined};
 	static isEqual     = function(k) /*=>*/ {return key.isEqual(k.key)};

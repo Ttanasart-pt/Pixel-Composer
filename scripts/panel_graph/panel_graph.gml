@@ -1703,11 +1703,10 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
     ////- Drag
     
     function dragNodeStart(dragNode) {
-    	node_dragging = dragNode;
-        node_drag_mx  = mouse_graph_x;
-        node_drag_my  = mouse_graph_y;
-        
-        node_drag_bbox     = [infinity,infinity,-infinity,-infinity];
+    	node_dragging  = dragNode;
+        node_drag_mx   = mouse_graph_x;
+        node_drag_my   = mouse_graph_y;
+        node_drag_bbox = [infinity,infinity,-infinity,-infinity];
         
         for( var i = 0, n = array_length(nodes_selecting); i < n; i++ ) {
             var _node = nodes_selecting[i];
@@ -1715,6 +1714,15 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
             
             _node.__drag_sx = _node.x;
             _node.__drag_sy = _node.y;
+            
+            if(is(_node, Node_Frame)) {
+            	var _fns = _node.__nodes;
+            	for( var j = 0, m = array_length(_fns); j < m; j++ ) {
+            		var _fn = _fns[j];
+		            _fn.__drag_sx = _fn.x;
+		            _fn.__drag_sy = _fn.y;
+            	}
+            }
             
             node_drag_bbox[0] = min(node_drag_bbox[0], _node.x);
             node_drag_bbox[1] = min(node_drag_bbox[1], _node.y);
@@ -1733,6 +1741,15 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
             
             if(_node.__drag_sx != _node.x) recordAction(ACTION_TYPE.var_modify, _node, [ _node.__drag_sx, "x", "node x position" ]);
             if(_node.__drag_sy != _node.y) recordAction(ACTION_TYPE.var_modify, _node, [ _node.__drag_sy, "y", "node y position" ]);
+            
+            if(is(_node, Node_Frame)) {
+            	var _fns = _node.__nodes;
+            	for( var j = 0, m = array_length(_fns); j < m; j++ ) {
+            		var _fn = _fns[j];
+		            if(_fn.__drag_sx != _fn.x) recordAction(ACTION_TYPE.var_modify, _fn, [ _fn.__drag_sx, "x", "node x position" ]);
+		            if(_fn.__drag_sy != _fn.y) recordAction(ACTION_TYPE.var_modify, _fn, [ _fn.__drag_sy, "y", "node y position" ]);
+            	}
+            }
             
         }
         
