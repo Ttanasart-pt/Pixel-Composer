@@ -1208,7 +1208,6 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
     	
     	if(TESTING) array_push(global.menuItems_graph_node_select, new MenuItem("Copy Node ID", function() /*=>*/ {
     		if(array_empty(nodes_selecting)) return;
-    		print(nodes_selecting[0])
     		clipboard_set_text(nodes_selecting[0].node_id);
     	}), "graph_purge");
     	

@@ -1,1 +1,6 @@
-{"spr":"s_node_keyboard_input","baseNode":"Node_Keyboard_Input","name":"Keyboard Input","pxc_version":122012}
+{
+    "name":          "Keyboard Input",
+    "spr":           "s_node_keyboard_input",
+    "baseNode":      "Node_Keyboard_Input",
+    "pxc_version":    122012,
+}

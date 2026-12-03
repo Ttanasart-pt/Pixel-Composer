@@ -1284,7 +1284,6 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 						
 					case VALUE_DISPLAY.vector :		
 						var len = display_data[$ "length"] ?? def_length;
-						print(len)
 						
 						editWidget = new vectorBox(len, function(val, i) /*=>*/ {return setValueInspector(val, i)}, unit );
 						editWidget.axis       = display_data[$ "label"]    ?? editWidget.axis;

@@ -141,6 +141,8 @@ function variable_editor(nodeVal) constructor {
 		value.setType(global.GLOBALVAR_TYPES[type_index]);
 		sc_disp.data_list = global.GLOBALVAR_DISPLAY[type_index];
 		
+		var _display = {};
+		
 		if(_type_index != type_index || _disp_index != disp_index) {
 			switch(value.type) {
 				case VALUE_TYPE.integer :
@@ -177,8 +179,8 @@ function variable_editor(nodeVal) constructor {
 							value.def_val = 0;
 					}
 					
-					value.display_data.length = array_safe_length(value.def_val);
-					value.def_length          = array_safe_length(value.def_val);
+					_display.length  = array_safe_length(value.def_val);
+					value.def_length = array_safe_length(value.def_val);
 					break;
 					
 				case VALUE_TYPE.color : 
@@ -224,7 +226,7 @@ function variable_editor(nodeVal) constructor {
 			case "Write" : 
 				value.setDisplay(_dtype, { filter: "" }); break;
 			
-			default : value.setDisplay(_dtype); break;
+			default : value.setDisplay(_dtype, _display); break;
 		}
 		
 		value.resetDisplay();

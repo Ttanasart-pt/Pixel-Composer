@@ -21,9 +21,10 @@ function Node_Globalvar(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 		var _globalInput = project.globalNode.getInputKey(_key);
 		if(_globalInput == noone) return;
 		
-		var val = _globalInput.getValue();
 		outputs[0].setType(_globalInput.type);
-		outputs[0].setDisplay(_globalInput.display_type);
+		outputs[0].setDisplay(_globalInput.display_type, _globalInput.display_data);
+		
+		var val = _globalInput.getValue();
 		outputs[0].setValue(val);
 	}
 	

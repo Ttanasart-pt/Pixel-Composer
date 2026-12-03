@@ -2620,6 +2620,7 @@
     {"id":{"name":"node_json_file_write","path":"scripts/node_json_file_write/node_json_file_write.yy",},},
     {"id":{"name":"node_julia_set","path":"scripts/node_julia_set/node_julia_set.yy",},},
     {"id":{"name":"node_keyboard_input","path":"scripts/node_keyboard_input/node_keyboard_input.yy",},},
+    {"id":{"name":"node_keyboard_press","path":"scripts/node_keyboard_press/node_keyboard_press.yy",},},
     {"id":{"name":"node_keyframe_driver","path":"scripts/node_keyframe_driver/node_keyframe_driver.yy",},},
     {"id":{"name":"node_keyframe","path":"scripts/node_keyframe/node_keyframe.yy",},},
     {"id":{"name":"node_krita_file_read","path":"scripts/node_krita_file_read/node_krita_file_read.yy",},},

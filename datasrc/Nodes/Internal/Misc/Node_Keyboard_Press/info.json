@@ -1,0 +1,6 @@
+{
+    "name":          "Keyboard Press",
+    "spr":           "s_node_keyboard_input",
+    "baseNode":      "Node_Keyboard_Press",
+    "pxc_version":    122040,
+}
