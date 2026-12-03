@@ -3,20 +3,26 @@ load_step    = 0;
 load_total   = 0;
 create_list  = [];
 
-if(has(content, "version")) {
-	var _v = content.version;
+#region version
+	var vv = 0;
+	var vs = "";
 	
-	PROJECT.version = _v;
-	LOADING_VERSION = _v;
+	if(has(content, "version"))  { vs = content.version;  vv = content.version; }
+	if(has(content, "versions"))   vs = content.versions;
 	
-	if(PREFERENCES.notify_load_version && floor(_v) != floor(SAVE_VERSION)) {
-		var warn = $"File version mismatch : loading file version {_v} to Pixel Composer {SAVE_VERSION}";
-		log_warning("LOAD", warn);
+	if(PREFERENCES.notify_load_version) {
+		if(vv == 0) log_warning("LOAD", $"File version mismatch : loading old format to Pixel Composer {VERSION_STRING}");
+		else if(floor(vv) != floor(SAVE_VERSION)) {
+			var warn = $"File version mismatch : loading file version {vs} to Pixel Composer {VERSION_STRING}";
+			log_warning("LOAD", warn);
+		}
 	}
-} else {
-	var warn = $"File version mismatch : loading old format to Pixel Composer {SAVE_VERSION}";
-	log_warning("LOAD", warn);
-}
+	
+	if(vv != 0) {
+		PROJECT.version = vv;
+		LOADING_VERSION = vv;
+	}
+#endregion
 
 printIf(log, $" > Load meta : {(get_timer() - t1) / 1000} ms"); t1 = get_timer();
 load_process = 1;
