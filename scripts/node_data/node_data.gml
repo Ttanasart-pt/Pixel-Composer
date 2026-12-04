@@ -2253,9 +2253,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 		if(FILTER_ANIMATION && !isAnimated()) 
 			aa  = .25;
 		
-		var ic = icon;
-		if(instanceBase) 
-			ic = THEME.node_instance_icon;
+		var ic = instanceBase? THEME.node_instance_icon : icon;
 		
 		if(ic) {
 			var _icx = tx + 6 * _s;

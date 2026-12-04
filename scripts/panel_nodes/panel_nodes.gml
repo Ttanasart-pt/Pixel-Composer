@@ -51,8 +51,6 @@ function Panel_Nodes() : PanelContent() constructor {
 		 item_hovering  = noone;
 		_item_hovering  = noone;
 		
-		node_label_color_width = max(ui(6), sprite_get_width(THEME.box_r2));
-		
 		sec_color = merge_color(COLORS._main_icon, COLORS._main_icon_dark, .5);
 	#endregion
 	
@@ -271,6 +269,8 @@ function Panel_Nodes() : PanelContent() constructor {
 		}
 		
 		var spr = node.getMetaSpr();
+		var icn = node.instanceBase? THEME.node_instance_icon : node.icon;
+		
 		if(!_draw && spr) {
 			var _ss = sz / sprite_get_height(spr);
 			gpu_set_tex_filter(true);
@@ -285,10 +285,15 @@ function Panel_Nodes() : PanelContent() constructor {
 			tx += ui(10);
 		}
 		
-		if(colr != c_white) {
-			var _lbw = node_label_color_width;
-			draw_sprite_stretched_add(THEME.box_r2, 0, tx, _y + ui(3), _lbw, hg - ui(6), colr, .25);
-			draw_sprite_stretched_add(THEME.box_r2, 1, tx, _y + ui(3), _lbw, hg - ui(6), colr, .25);
+		var _lbw = hg - ui(6);
+		if(sprite_exists(icn)) {
+			draw_sprite_ui_uniform(icn, 0, tx + _lbw / 2, _y + hg / 2, .9, colr, .75);
+			tx += _lbw + ui(4);
+			
+		} else if(colr != c_white) {
+			var ty = _y + ui(3);
+			draw_sprite_stretched_add(THEME.box_r2, 0, tx + ui(2), ty + ui(2), _lbw - ui(4), _lbw - ui(4), colr, .25);
+			draw_sprite_stretched_add(THEME.box_r2, 1, tx + ui(2), ty + ui(2), _lbw - ui(4), _lbw - ui(4), colr, .25);
 			tx += _lbw + ui(4);
 		}
 		
