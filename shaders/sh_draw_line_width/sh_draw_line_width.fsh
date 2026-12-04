@@ -660,24 +660,43 @@ uniform float lineLength;
 uniform int capStart;
 uniform int capEnd;
 
+uniform float widthCurve_curve[CURVE_MAX];
+uniform int   widthCurve_curve_use;
+uniform int   widthCurve_amount;
+
+uniform float gradientShift;
+
+float pfract(in float f) { return fract(fract(f) + 1.); }
+
 void main() {
 	vec2 txc = v_vTexcoord;
 	
-	vec2 tx = txc * uvScale - uvPosition;
-	vec2 px = txc * vec2(lineLength, lineThickness);
+	float t = abs(txc.y - .5) * 2.;
+	float a = 1.;
 	
-	float wid = lineThickness / 2.;
-	float aa  = 1.;
-	
-	if(capStart == 1 && px.x < wid) { // start cap
-		float len = distance(px, vec2(wid, wid));
-		if(len > wid) aa = 0.;
+	if(widthCurve_curve_use == 1) {
+		float thk = curveEval(widthCurve_curve, widthCurve_amount, txc.x);
+		if(t > thk) a = 0.;
 		
-	} else if(capEnd == 1 && px.x > lineLength - wid) { 
-		float len = distance(px, vec2(lineLength - wid, wid));
-		if(len > wid) aa = 0.;
+		txc.y = .5 + (txc.y - .5) / thk;
 	}
 	
-	gl_FragColor = v_vColour * sampleTexture(gm_BaseTexture, tx);
-	gl_FragColor.a *= aa;
+	float cThk = lineThickness / 2.;
+	vec2  tx   = txc * uvScale - uvPosition;
+	vec2  px   = txc * vec2(lineLength, lineThickness);
+	
+	if(capStart == 1 && px.x < cThk) { // start cap
+		float len = distance(px, vec2(cThk, cThk));
+		if(len > cThk) a = 0.;
+		
+	} else if(capEnd == 1 && px.x > lineLength - cThk) { 
+		float len = distance(px, vec2(lineLength - cThk, cThk));
+		if(len > cThk) a = 0.;
+	}
+	
+	float grax = pfract(min(txc.x, .999) + gradientShift);
+	vec4  grac = gradientEval(grax);
+	
+	gl_FragColor    = sampleTexture(gm_BaseTexture, tx) * v_vColour * grac;
+	gl_FragColor.a *= a;
 }

@@ -207,6 +207,7 @@
 		#region WIDGET
 		
 			PREFERENCES.textbox_incremental             = true;
+			PREFERENCES.textbox_slide_speed             = 1;
 			PREFERENCES.widget_autocomplete_delay       = 500;
 			PREFERENCES.checkbox_label                  = true;
 			PREFERENCES.alt_picker						= true;

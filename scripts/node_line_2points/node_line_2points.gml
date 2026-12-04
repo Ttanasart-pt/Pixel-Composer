@@ -166,16 +166,14 @@ function Node_Line_2Points(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 					shader_set_f( "lineLength",    _len );
 				}
 				
+				shader_set_gradient( _cLen );
+				shader_set_f(  "gradientShift", _cLenS );
+				shader_set_cr( "widthCurve", inputs[ 5].attributes.curved? _widC : undefined );
+				
 				draw_primitive_begin_texture(pr_trianglelist, surface_get_texture(_text));
 				for( var j = 0; j < _segs; j++ ) {
 					var j0 = _subSt *  j;
 					var j1 = _subSt * (j + 1);
-					
-					var ci0 = pfract(min(j0, .999) + _cLenS);
-					var ci1 = pfract(min(j1, .999) + _cLenS);
-					
-					var c0 = colorMultiply(baseColor, _cLen.evalFast(ci0));
-					var c1 = colorMultiply(baseColor, _cLen.evalFast(ci1));
 					
 					var p0x = lerp(p0[0], p1[0], j0);
 					var p0y = lerp(p0[1], p1[1], j0);
@@ -183,13 +181,8 @@ function Node_Line_2Points(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 					var p1x = lerp(p0[0], p1[0], j1);
 					var p1y = lerp(p0[1], p1[1], j1);
 					
-					if(_1px) draw_line_color(p0x, p0y, p1x, p1y, c0, c1);
-					else {
-						var t0 = widthCurve? _thk * widthCurve.get(j0) : _thk;
-						var t1 = widthCurve? _thk * widthCurve.get(j1) : _thk;
-						
-						draw_line_width2_prim(p0x, p0y, p1x, p1y, t0, t1, _cap, c0, c1, j0, j1, 0, 1);
-					}
+					if(_1px) draw_line_color(p0x, p0y, p1x, p1y, c_white, c_white);
+					else     draw_line_width2_prim(p0x, p0y, p1x, p1y, _thk, _thk, _cap, c_white, c_white, j0, j1, 0, 1);
 				}
 				draw_primitive_end();
 			}

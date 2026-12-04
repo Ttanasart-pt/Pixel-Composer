@@ -405,7 +405,7 @@ function curveBox(_onModify) : widget() constructor {
 						display_sel   = 1;
 					}
 					
-					draw_set_color(ac);	
+					draw_set_color(ac);
 					draw_circle_prec(_x0, _y0, ar, false);
 					
 					if(msx >= _x1 && msx <= _x0)
@@ -414,7 +414,7 @@ function curveBox(_onModify) : widget() constructor {
 				}
 				
 				draw_set_color(COLORS._main_accent);
-				draw_curve(0, 0, cw, ch, _data, minx, maxx, miny, maxy);
+				draw_curve(0, 1, cw, ch-1, _data, minx, maxx, miny, maxy);
 				
 			surface_reset_target();
 		#endregion

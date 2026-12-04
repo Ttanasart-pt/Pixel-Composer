@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.104",
+    "changes": [
+      {
+        "date": "2026-12-04T00:30:59.008Z",
+        "node": "Draw Line 2 Points",
+        "commit": "**Draw Line 2 Points**: Width Curve, Color over Length now work regardless of segment count."
+      }
+    ]
+  },
+  {
     "version": "1.22.2.008",
     "changes": [
       {
