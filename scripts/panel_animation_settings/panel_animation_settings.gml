@@ -36,6 +36,16 @@ function Panel_Animation_Setting() : Panel_Linear_Setting() constructor {
 		),
 		
 		new Setting_Item(
+			__txt("Unclamp Scrub"),
+			new checkBox(function() /*=>*/ { PREFERENCES.panel_animation_overflow = !PREFERENCES.panel_animation_overflow; }),
+			function( ) /*=>*/   {return PREFERENCES.panel_animation_overflow},
+			function(v) /*=>*/ { PREFERENCES.panel_animation_overflow = v; },
+			PREFERENCES.panel_animation_overflow,
+			noone,
+			"panel_animation_overflow", 
+		),
+		
+		new Setting_Item(
 			__txt("Frame Separator"),
 			textBox_Number(function(str) /*=>*/ { PANEL_ANIMATION.timeline_sep_base = max(1, round(real(str))); }),
 			function( ) /*=>*/   {return PANEL_ANIMATION.timeline_sep_base},

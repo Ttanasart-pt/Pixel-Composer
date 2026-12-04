@@ -613,7 +613,8 @@ function Panel_Animation_Dopesheet() {
         
         if(timeline_scubbing) {
             var rfrm = (mx - bar_x - timeline_shift) / timeline_scale - 1;
-            if(!key_mod_press(KCONTROL)) rfrm = clamp(rfrm, 0, GLOBAL_TOTAL_FRAMES - 1);
+            if(!key_mod_press(KCONTROL) && !PREFERENCES.panel_animation_overflow) 
+            	rfrm = clamp(rfrm, 0, GLOBAL_TOTAL_FRAMES - 1);
             
             PROJECT.animator.setFrame(rfrm, !key_mod_press(ALT));
             
@@ -4824,7 +4825,7 @@ function Panel_Animation_Dopesheet() {
 
 function tooltipAnimEnd() constructor {
 	static drawTooltip = function() {
-		var lh = line_get_height(f_p1);
+		var lh = line_get_height(f_p2);
 		var _h = lh * 2 + ui(4);
 		var _w = ui(136);
 		var pd = ui(8);
@@ -4837,13 +4838,15 @@ function tooltipAnimEnd() constructor {
 		draw_sprite_stretched(THEME.tooltip, 0, 0, 0, tww, thh);
 		
 		var yy = ui(8);
-		draw_set_text(f_p1b, fa_left, fa_top, COLORS._main_text_sub);
-		draw_text_add(ui(116), yy,              "Ctrl");
-		draw_text_add(ui(116), yy + lh + ui(4), "Alt");
 		
-		draw_set_text(f_p1, fa_left, fa_top, COLORS._main_text);
+		draw_set_text(f_p2, fa_left, fa_top, COLORS._main_text);
 		draw_text_add(ui(8), yy,              "Adjust Length");
 		draw_text_add(ui(8), yy + lh + ui(4), "Stretch");
+		
+		draw_set_text(f_p2, fa_right, fa_top, COLORS._main_text_sub);
+		draw_text_add(tww - ui(8), yy,              "Ctrl");
+		draw_text_add(tww - ui(8), yy + lh + ui(4), "Alt");
+		
 		surface_reset_shader();
 	}
 }
