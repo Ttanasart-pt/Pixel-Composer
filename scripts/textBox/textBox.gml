@@ -394,7 +394,7 @@ function textBox(_input, _onModify) : textInput(_input, _onModify) constructor {
 				}
 				
 				if(keyboard_check_pressed(vk_escape) || KEYBOARD_ENTER) {
-				} else if(keyboard_check_pressed(vk_backspace)) {
+				} else if(KEYBOARD_PRESSED == vk_backspace) {
 					if(cursor_select == -1) {
 						var str_before, str_after;
 						
@@ -428,7 +428,7 @@ function textBox(_input, _onModify) : textInput(_input, _onModify) constructor {
 					cursor_select = -1;
 					moveCursor(-1);
 					
-				} else if(keyboard_check_pressed(vk_delete) || (keyboard_check_pressed(ord("X")) && key_mod_press(KCONTROL) && cursor_select != -1)) {
+				} else if(KEYBOARD_PRESSED == vk_delete || (keyboard_check_pressed(ord("X")) && key_mod_press(KCONTROL) && cursor_select != -1)) {
 					if(cursor_select == -1) {
 						var str_before	= string_copy(_input_text, 1, cursor);
 						var str_after	= string_copy(_input_text, cursor + 2, string_length(_input_text) - cursor - 1);
