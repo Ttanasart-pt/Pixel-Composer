@@ -217,8 +217,8 @@ float cellNoise(vec2 ntx, vec2 pos, float sca, float scaMax, float ang, float _s
 	        
 	        vec2 point = random2(pattern == 0? mod(i_st + neighbor, scaMax) : i_st + neighbor);
 			     point = 0.5 + 0.5 * sin(_seed + TAU * fract(point + phase)) * randomness;
-			
-	        vec2 _diff = neighbor + point - f_st;
+			     
+	        vec2 _diff = neighbor + (point - f_st);
 	        float dist = length(_diff);
 			      dist = curveEval(curve_curve, curve_amount, dist);
 
@@ -234,7 +234,7 @@ float cellNoise(vec2 ntx, vec2 pos, float sca, float scaMax, float ang, float _s
 		for(int x = -2; x <= 2; x++) {
 			vec2 g = mg + vec2(float(x), float(y));
 			vec2 point = random2(mod(i_st + g, scaMax));
-			point = 0.5 + 0.5 * sin(_seed + TAU * fract(point + phase));
+			     point = 0.5 + 0.5 * sin(_seed + TAU * fract(point + phase)) * randomness;
 		
 			vec2 r = g + point - f_st;
 			if(dot(mr - r, mr - r) > .000001)
@@ -268,7 +268,7 @@ float cellNoise(vec2 ntx, vec2 pos, float sca, float scaMax, float ang, float _s
 			int _amo = int(sca) + int(float(j) * radiusShatter);
 			for (int i = 0; i <= _amo; i++) {
 				float ang = TAU / float(_amo) * float(i) + float(j) + random(vec2(0.684, 1.387)) + _seed;
-				float rad = pow(float(j) / sca, radiusScale) * sca * .5 + random(vec2(ang)) * 0.1;
+				float rad = pow(float(j) / sca, radiusScale) * sca * .5 + random(vec2(ang)) * .1 * randomness;
 				vec2 neighbor = vec2(cos(ang + TAU * phase) * rad, sin(ang + TAU * phase) * rad);
 				vec2 point = neighbor + pos;
 			
