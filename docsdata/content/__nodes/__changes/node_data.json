@@ -6,6 +6,11 @@
         "date": "2026-12-04T00:48:02.793Z",
         "node": "Nodes",
         "commit": "**Nodes**: Now show node type icon."
+      },
+      {
+        "date": "2026-12-04T01:51:43.253Z",
+        "node": "Pack Sprite] Now accept multiple inputs. - [Pack Sprite",
+        "commit": "**Pack Sprite] Now accept multiple inputs. - [Pack Sprite**: Fix rendered output multiplied alpha to RGB values."
       }
     ]
   },

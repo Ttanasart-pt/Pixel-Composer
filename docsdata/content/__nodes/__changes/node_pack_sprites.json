@@ -1,0 +1,12 @@
+[
+  {
+    "version": "1.22.4.104",
+    "changes": [
+      {
+        "date": "2026-12-04T01:51:43.254Z",
+        "node": "",
+        "commit": "**Pack Sprite] Now accept multiple inputs. - [Pack Sprite**: Fix rendered output multiplied alpha to RGB values."
+      }
+    ]
+  }
+]

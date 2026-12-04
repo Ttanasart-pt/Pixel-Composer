@@ -2254,7 +2254,6 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 			aa  = .25;
 		
 		var ic = instanceBase? THEME.node_instance_icon : icon;
-		
 		if(ic) {
 			var _icx = tx + 6 * _s;
 			var _ics = _s / THEME_SCALE * .8;
