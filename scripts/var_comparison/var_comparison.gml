@@ -1,4 +1,4 @@
-function isEqual(val1, val2, struct_expand = false, _depth = 0) {
+function isEqual(val1, val2, struct_expand = false, _depth = 1) {
 	INLINE
 	
 	if(_depth > 8) return false;
@@ -12,7 +12,7 @@ function isEqual(val1, val2, struct_expand = false, _depth = 0) {
 	return val1 == val2;
 }
 
-function array_member_equal(arr1, arr2, _depth = 0) {
+function array_member_equal(arr1, arr2, _depth = 1) {
 	INLINE
 	
 	if(array_length(arr1) != array_length(arr2)) return false;

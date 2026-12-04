@@ -16,7 +16,7 @@ if(!LOADING && PROJECT.active && !PROJECT.safeMode) { //node step
 	IS_SAVING   = false;
 }
 
-#region hotkey
+#region Hotkey
 	if(!HOTKEY_BLOCK && keyboard_check(vk_anykey)) {
 		var hotkey_use = !HOTKEY_ACT;
 		HOTKEY_ACT = false;
@@ -91,7 +91,7 @@ if(!LOADING && PROJECT.active && !PROJECT.safeMode) { //node step
 	HOTKEY_BLOCK = false;
 #endregion
 
-#region file drop
+#region File Drop
 	if(OS == os_macosx) {		
 		file_dnd_set_files(file_dnd_pattern, file_dnd_allowfiles, file_dnd_allowdirs, file_dnd_allowmulti);
 		file_dnd_filelist = file_dnd_get_files();
@@ -105,7 +105,7 @@ if(!LOADING && PROJECT.active && !PROJECT.safeMode) { //node step
 	}
 #endregion
 
-#region window
+#region Window
 	var _name = filename_name_only(PROJECT.path);
 	var _proj = _name == ""? "Untitled" : _name;
 	
@@ -120,12 +120,12 @@ if(!LOADING && PROJECT.active && !PROJECT.safeMode) { //node step
 	}
 #endregion
 
-#region notification lifespan
+#region Notification
 	for( var i = ds_list_size(WARNING) - 1; i >= 0; i-- )
 		if(--WARNING[| i].life <= 0) ds_list_delete(WARNING, i);	
 #endregion
 
-#region steam
+#region Steam
 	if(STEAM_ENABLED) {
 		steam_update();
 		

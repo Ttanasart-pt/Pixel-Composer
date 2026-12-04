@@ -50,7 +50,8 @@ function buttonGradient(_onModify, dialog = noone) : widget() constructor {
 		
 		with(_dia) {
 			setDefault(other.current_gradient.clone());
-			onModify     = other.onModify;
+			setApply(other.onModify);
+			
 			interactable = other.interactable;
 			drop_target  = other;
 			

@@ -23,7 +23,7 @@ function buttonPalette(_onModify, dialog = noone) : widget() constructor {
 		if(!_dia) return;
 		
 		with(_dia) {
-			setDefault(other.current_palette);
+			setDefault(array_clone(other.current_palette));
 			onModify     = other.onModify;
 			outputPreset = other.outputName;
 			interactable = other.interactable;

@@ -18,8 +18,6 @@ DIALOG_WINDOW_START
 
 #region hotkeys
 	if(sFOCUS) {
-		HOTKEY_BLOCK = true;
-		
 		if(key_press(vk_left)) {
 			var _kamo = array_length(palette);
 			index_selecting[0] = (index_selecting[0] - 1 + _kamo) % _kamo;
@@ -55,7 +53,7 @@ DIALOG_WINDOW_START
 	
 	draw_set_text(f_p1, fa_left, fa_top, COLORS._main_text);
 	draw_text(presets_x + ui(24), _dialog_y + ui(16), __txt("Presets"));
-	draw_text(content_x + (!interactable * ui(32)) + ui(24), _dialog_y + ui(16), name);
+	draw_text(content_x + (!interactable * ui(32)) + ui(24), _dialog_y + ui(16), name + (edited? "*" : ""));
 	if(!interactable)
 		draw_sprite_ui(THEME.lock, 0, content_x + ui(24 + 12), _dialog_y + ui(16 + 12),,,, COLORS._main_icon);
 	draw_text(palette_x + ui(24), _dialog_y + ui(16), __txt("Sub-Palettes"));
@@ -243,6 +241,7 @@ DIALOG_WINDOW_START
 			array_copy(pal, 0, palette, index_selecting[0], index_selecting[1]);
 			index_selecting = [0,0];
 			
+			array_push(undo_event_frame, { type: "palette", select: array_clone(index_selecting), value: array_clone(palette) });
 			palette = pal;
 			refreshPaletteObject();
 			applyPalette(palette);
@@ -479,6 +478,7 @@ DIALOG_WINDOW_START
 	
 	if(array_length(palette) > 1) {
 		if(buttonInstant(THEME.button_hide_fill, bx, by, bs, bs, mm, sHOVER, _foc, "", THEME.minus_16) == 2) {
+			array_push(undo_event_frame, { type: "palette", select: array_clone(index_selecting), value: array_clone(palette) });
 			array_delete(palette, index_selecting[0], index_selecting[1]);
 			if(array_empty(palette)) palette = [ ca_black ];
 			index_selecting = [ 0, 0 ];
@@ -491,6 +491,7 @@ DIALOG_WINDOW_START
 	
 	bx -= ui(32);
 	if(buttonInstant(THEME.button_hide_fill, bx, by, bs, bs, mm, sHOVER, _foc, "", THEME.add_16) == 2) {
+		array_push(undo_event_frame, { type: "palette", select: array_clone(index_selecting), value: array_clone(palette) });
 		index_selecting = [ array_length(palette), 1 ];
 		palette[array_length(palette)] = selector.current_color;
 		
@@ -542,6 +543,15 @@ DIALOG_WINDOW_START
 	b_cancel.register();
 	b_cancel.setFocusHover(sFOCUS, sHOVER);
 	b_cancel.draw(bx - ui(18), by - ui(18), ui(36), ui(36), mouse_ui, THEME.button_hide_fill);
+#endregion
+
+#region undo event
+	if(mouse_lrelease()) undo_holding = false;
+	if(!array_empty(undo_event_frame)) {
+		ds_stack_push(undoStack, undo_event_frame);
+		ds_stack_clear(redoStack);
+		undo_event_frame = [];
+	}
 #endregion
 
 DIALOG_WINDOW_END

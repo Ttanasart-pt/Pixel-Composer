@@ -1,6 +1,7 @@
 /// @description init
 event_inherited();
 if !ready exit;
+if(edited) UNDO_HOLDING = true;
 
 #region destroy
 	selector.interactable = interactable;
@@ -14,12 +15,12 @@ if !ready exit;
 	
 	if(sFOCUS && WIDGET_CURRENT_PREV == undefined) {
 		if(KEYBOARD_ENTER) { 
-			onModify(selector.current_color); 
+			apply(selector.current_color); 
 			instance_destroy();
 		}
 		
 		if(keyboard_check_pressed(vk_escape)) { 
-			onModify(previous_color); 
+			apply(previous_color); 
 			instance_destroy(); 
 		}
 	}

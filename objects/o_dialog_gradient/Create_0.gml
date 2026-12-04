@@ -26,19 +26,35 @@ GRADIENTS_FOLDER.forEach(function(f) /*=>*/ { if(f.content == undefined) f.conte
 	key_drag_mx   = 0;
 	key_drag_my   = 0;
 	
+	onModify = noone;
+	edited   = false;
+	
+	setApply = function(a) /*=>*/ { onModify = a; return self; }
+	
 	destroy_on_click_out = true;
 	
 	sl_position = slider(0, 100, 0.1, function(val) /*=>*/ { if(!interactable || key_selecting == noone) return; setKeyPosition(key_selecting, val / 100); }, 
 		function() /*=>*/ {return removeKeyOverlap(key_selecting)}).setLabel(__txt("Position"));
 	
-	setColor = function(color) {
+	setColor = function(color, _record = true) {
 		if(key_selecting == noone) return;
+		if(_record && !undo_holding) {
+			array_push(undo_event_frame, { type: "color", select: key_selecting, value: key_selecting.value });
+			if(mouse_lclick()) undo_holding = true;
+		}
+		
 		key_selecting.value = int64(color);
 		
-		onModify(gradient);
+		var edt = onModify(gradient);
+		edited  = edited || edt;
 	}
 	
-	function setGradient(grad) { 
+	setGradient = function(grad, _record = true) { 
+		if(_record && gradient != noone && !undo_holding) {
+			array_push(undo_event_frame, { type: "gradient", select: key_selecting, value: variable_clone(gradient) });
+			if(mouse_lclick()) undo_holding = true;
+		}
+		
 		gradient = grad;
 		if(array_empty(grad.keys)) return;
 		
@@ -58,8 +74,7 @@ GRADIENTS_FOLDER.forEach(function(f) /*=>*/ { if(f.content == undefined) f.conte
 	}
 	
 	b_cancel = button(function() /*=>*/ { onModify(previous_gradient); instance_destroy(); })
-		.setIcon(THEME.undo, 0, COLORS._main_icon)
-		.setTooltip(__txt("dialog_revert_and_exit", "Revert and exit"));
+		.setIcon(THEME.undo, 0, COLORS._main_icon).setTooltip(__txt("dialog_revert_and_exit", "Revert and exit"));
 	
 	b_apply = button(function() /*=>*/ { onModify(gradient); instance_destroy(); })
 		.setIcon(THEME.accept, 0, COLORS._main_icon_dark);
@@ -252,13 +267,7 @@ GRADIENTS_FOLDER.forEach(function(f) /*=>*/ { if(f.content == undefined) f.conte
 		}
 		
 		if(app != undefined) {
-			gradient.keys = [];
-			for( var i = 0, n = array_length(app.keys); i < n; i++ ) {
-				var k = app.keys[i].clone();
-				gradient.keys[i] = k;
-				if(is_real(k.value)) k.value = cola(k.value);
-			}
-			
+			setGradient(app);
 			onModify(gradient);
 		}
 		
@@ -645,4 +654,68 @@ GRADIENTS_FOLDER.forEach(function(f) /*=>*/ { if(f.content == undefined) f.conte
 		new MenuItem_Sort(__txt("Sat Average"), [ sortPreset_sat_a,  sortPreset_sat_d ]),
 		new MenuItem_Sort(__txt("Val Average"), [ sortPreset_val_a,  sortPreset_val_d ]),
 	];
+#endregion
+
+#region undo
+	undo_event_frame = [];
+	
+	function undo() {
+		if(ds_stack_empty(undoStack)) return;
+		var events = ds_stack_pop(undoStack);
+		var redos  = [];
+		
+		for( var i = array_length(events) - 1; i >= 0; i-- ) {
+			var _event = events[i];
+			key_selecting = _event.select;
+			
+			if(_event.type == "gradient") {
+				array_push(redos, { type: "gradient", select: key_selecting, value: variable_clone(gradient) });
+				setGradient(_event.value, false);
+				
+			} else if(_event.type == "color") {
+				array_push(redos, { type: "color", select: key_selecting, value: key_selecting.value });
+				setColor(_event.value, false);
+				selector.setColor(_event.value);
+				
+			} else if(_event.type == "key") {
+				array_push(redos, { type: "key", select: key_selecting, key: _event.key, value: _event.key.time });
+				_event.key.time  = _event.value;
+				
+			}
+		}
+		
+		onModify(gradient);
+		ds_stack_push(redoStack, redos);
+		undo_event_frame = [];
+	}
+	
+	function redo() {
+		if(ds_stack_empty(redoStack)) return;
+		var events = ds_stack_pop(redoStack);
+		var undos  = [];
+		
+		for( var i = array_length(events) - 1; i >= 0; i-- ) {
+			var _event = events[i];
+			key_selecting = _event.select;
+			
+			if(_event.type == "gradient") {
+				array_push(undos, { type: "gradient", select: key_selecting, value: variable_clone(gradient) });
+				setGradient(_event.value, false);
+				
+			} else if(_event.type == "color") {
+				array_push(undos, { type: "color", select: key_selecting, value: key_selecting.value });
+				setColor(_event.value, false);
+				selector.setColor(_event.value);
+				
+			} else if(_event.type == "key") {
+				array_push(undos, { type: "key", select: key_selecting, key: _event.key, value: _event.key.time });
+				_event.key.time  = _event.value;
+				
+			}
+		}
+		
+		onModify(gradient);
+		ds_stack_push(undoStack, undos);
+		undo_event_frame = [];
+	}
 #endregion

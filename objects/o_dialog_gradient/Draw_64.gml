@@ -17,8 +17,6 @@ DIALOG_WINDOW_START
 
 #region hotkeys
 	if(sFOCUS) {
-		HOTKEY_BLOCK = true;
-		
 		if(key_press(vk_left)) {
 			if(key_selecting == noone) key_selecting = gradient.keys[0];
 			else {
@@ -60,7 +58,7 @@ DIALOG_WINDOW_START
 	
 	draw_set_text(f_p1, fa_left, fa_top, COLORS._main_text);
 	draw_text(presets_x + ui(24), _dialog_y + ui(16), __txt("Presets"));
-	draw_text(content_x + (!interactable * ui(32)) + ui(24), _dialog_y + ui(16), name);
+	draw_text(content_x + (!interactable * ui(32)) + ui(24), _dialog_y + ui(16), name + (edited? "*" : ""));
 	if(!interactable)
 		draw_sprite_ui(THEME.lock, 0, content_x + ui(24 + 12), _dialog_y + ui(16 + 12),,,, COLORS._main_icon);
 	draw_text(palette_x + ui(24), _dialog_y + ui(16), __txt("Palettes"));
@@ -286,8 +284,11 @@ DIALOG_WINDOW_START
 	}
 	
 	if(key_dragging) {
-		if(abs(mouse_mx - key_drag_mx) > 4)
+		if(key_drag_dead && abs(mouse_mx - key_drag_mx) > 4) {
+			array_push(undo_event_frame, { type: "key", select: key_selecting, key: key_dragging, value: key_dragging.time });
 			key_drag_dead = false;
+		}
+		
 		key_deleting = abs(mouse_my - key_drag_my) > ui(32) && array_length(gradient.keys) > 1;
 		
 		if(!key_drag_dead && !key_deleting) {
@@ -296,8 +297,10 @@ DIALOG_WINDOW_START
 		}
 		
 		if(mouse_lrelease()) {
-			if(key_deleting) array_remove(gradient.keys, key_dragging);
-			else             removeKeyOverlap(key_dragging);
+			if(key_deleting) {
+				array_push(undo_event_frame, { type: "gradient", select: key_selecting, value: variable_clone(gradient) });
+				array_remove(gradient.keys, key_dragging);
+			} else removeKeyOverlap(key_dragging);
 			
 			key_dragging = noone;
 		}
@@ -327,6 +330,7 @@ DIALOG_WINDOW_START
 				selector.setColor(hover.value);
 				
 			} else if(interactable) {
+				array_push(undo_event_frame, { type: "gradient", select: key_selecting, value: variable_clone(gradient) });
 				key_selecting = noone;
 				
 				var tt = clamp((mouse_mx - gr_x) / gr_w, 0, 1);
@@ -350,6 +354,7 @@ DIALOG_WINDOW_START
 		}
 			
 		if(mouse_rpress(interactable && sFOCUS) && hover && array_length(gradient.keys) > 1) {
+			array_push(undo_event_frame, { type: "gradient", select: key_selecting, value: variable_clone(gradient) });
 			array_remove(gradient.keys, hover);
 			onModify(gradient);
 		}
@@ -385,6 +390,15 @@ DIALOG_WINDOW_START
 	b_cancel.register();
 	b_cancel.setFocusHover(sFOCUS, sHOVER);
 	b_cancel.draw(bx - ui(18), by - ui(18), ui(36), ui(36), mouse_ui, THEME.button_hide_fill);
+#endregion
+
+#region undo event
+	if(mouse_lrelease()) undo_holding = false;
+	if(!array_empty(undo_event_frame)) {
+		ds_stack_push(undoStack, undo_event_frame);
+		ds_stack_clear(redoStack);
+		undo_event_frame = [];
+	}
 #endregion
 
 DIALOG_WINDOW_END

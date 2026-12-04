@@ -15,10 +15,6 @@ draggable = true;
 
 DIALOG_WINDOW_START
 
-#region hotkeys
-	if(sFOCUS) HOTKEY_BLOCK = true;
-#endregion
-
 #region base UI
 	var presets_x = _dialog_x;
 	var content_x = _dialog_x + presets_w;
@@ -35,7 +31,7 @@ DIALOG_WINDOW_START
 	
 	draw_set_text(f_p1, fa_left, fa_top, COLORS._main_text);
 	draw_text(presets_x + ui(24), _dialog_y + ui(16), __txt("Palettes"));
-	draw_text(content_x + (!interactable * ui(32)) + ui(24), _dialog_y + ui(16), name);
+	draw_text(content_x + (!interactable * ui(32)) + ui(24), _dialog_y + ui(16), name + (edited? "*" : ""));
 	if(!interactable) draw_sprite_ui(THEME.lock, 0, content_x + ui(24 + 12), _dialog_y + ui(16 + 12),,,, COLORS._main_icon);
 #endregion
 
@@ -91,7 +87,10 @@ DIALOG_WINDOW_START
 	var col_y = _dialog_y + ui(52);
 	
 	if(preset_selecting != undefined) selector.palette = preset_selecting;
+	color = selector.current_color;
 	selector.draw(col_x, col_y, [mouse_mx, mouse_my], sFOCUS, sHOVER);
+	
+	if(mouse_lpress()) undo_holding = false;
 #endregion
 
 #region controls

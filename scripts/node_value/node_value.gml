@@ -1510,7 +1510,6 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 					case VALUE_DISPLAY.palette :
 						editWidget   = new buttonPalette(function(_color) /*=>*/ {return setValueInspector(_color)});
 						_ext         = "Node_Palette";
-						updateOnSet  = true;
 						break;
 				}
 				break;
@@ -2309,9 +2308,8 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 			_upd = animator.setValue(_val, _rec, time) || _upd;
 		}
 		
-		if(mouse_check_button_released(mb_any)) 
-			_upd = true;
-			
+		if(mouse_check_button_released(mb_any)) _upd = true; // huh??
+		
 		if(!_upd) return false;
 		
 		edited = true;

@@ -39,7 +39,7 @@ function __PaletteColor(_color = c_black) constructor {
 	index_drag_w = 0; index_drag_w_to = 0;
 	index_drag_h = 0; index_drag_h_to = 0;
 	
-	applyPalette = function(p,_close = false) /*=>*/ {
+	applyPalette = function(p, _close = false, _record = true) /*=>*/ {
 		if(!onModify) {
 			if(_close) instance_destroy();
 			return undefined;
@@ -50,19 +50,28 @@ function __PaletteColor(_color = c_black) constructor {
 			preset: preset_name, 
 		} : p;
 			
-		onModify(outp);
+		var edt = onModify(outp);
+		edited  = edited || edt;
 		if(_close) instance_destroy();
+		
 		return undefined;
 	}
 	
 	onModify = noone;
+	edited   = false;
 	
 	setApply = function(a) /*=>*/ { onModify = a; selector.onModify = a; return self; }
 	setDrop  = function(d) /*=>*/ { drop_target = d;                     return self; }
-	setColor = function(c) /*=>*/ {
+	setColor = function(c, _record = true) /*=>*/ {
 		if(index_selecting[1] != 1 || palette == 0) return self;
 		
 		var _ind = index_selecting[0];
+		
+		if(_record && !undo_holding) {
+			array_push(undo_event_frame, { type: "color", select: array_clone(index_selecting), value: palette[_ind] });
+			if(mouse_lclick()) undo_holding = true;
+		}
+		
 		palette[_ind] = c;
 		paletteObject[_ind].color = c;
 		
@@ -485,7 +494,10 @@ function __PaletteColor(_color = c_black) constructor {
 	
 	function setDefault(pal) { setPalette(pal); previous_palette = array_clone(pal); return self; }
 	
-	function setPalette(pal, _reset_select = true, _reset_sub = true) {
+	function setPalette(pal, _reset_select = true, _reset_sub = true, _record = true) {
+		if(_record && is_array(palette))
+			array_push(undo_event_frame, { type: "palette", select: array_clone(index_selecting), value: array_clone(palette) });
+		
 		palette = pal;	
 		refreshPaletteObject();
 		
@@ -529,4 +541,61 @@ function __PaletteColor(_color = c_black) constructor {
 		new MenuItem_Sort(__txt("palette_editor_sort_val", "Value"),         
 			[ function() /*=>*/ {return sortPalette(function(a,b) /*=>*/ {return __sortVal(a.color, b.color)})}, function() /*=>*/ {return sortPalette(function(a,b) /*=>*/ {return __sortVal(b.color, a.color)})} ] ),
 	];
+#endregion
+
+#region undo
+	undo_event_frame = [];
+	
+	function undo() {
+		if(ds_stack_empty(undoStack)) return;
+		var events = ds_stack_pop(undoStack);
+		var redos  = [];
+		
+		for( var i = array_length(events) - 1; i >= 0; i-- ) {
+			var _event = events[i];
+			index_selecting = _event.select;
+			
+			if(_event.type == "palette") {
+				array_push(redos, { type: "palette", select: array_clone(index_selecting), value: array_clone(palette) });
+				setPalette(_event.value, true, true, false);
+				
+			} else if(_event.type == "color") {
+				var _ind = index_selecting[0];
+				
+				array_push(redos, { type: "color", select: array_clone(index_selecting), value: palette[_ind] });
+				setColor(_event.value, false);
+				selector.setColor(_event.value);
+			}
+			
+		}
+		
+		ds_stack_push(redoStack, redos);
+		undo_event_frame = [];
+	}
+	
+	function redo() {
+		if(ds_stack_empty(redoStack)) return;
+		var events = ds_stack_pop(redoStack);
+		var undos  = [];
+		
+		for( var i = array_length(events) - 1; i >= 0; i-- ) {
+			var _event = events[i];
+			index_selecting = _event.select;
+			
+			if(_event.type == "palette") {
+				array_push(undos, { type: "palette", select: array_clone(index_selecting), value: array_clone(palette) });
+				setPalette(_event.value, true, true, false);
+				
+			} else if(_event.type == "color") {
+				var _ind = index_selecting[0];
+				
+				array_push(undos, { type: "color", select: array_clone(index_selecting), value: palette[_ind] });
+				setColor(_event.value, false);
+				selector.setColor(_event.value);
+			}
+		}
+		
+		ds_stack_push(undoStack, undos);
+		undo_event_frame = [];
+	}
 #endregion

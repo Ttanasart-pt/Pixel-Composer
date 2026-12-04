@@ -1,5 +1,6 @@
 /// @description init
 event_inherited();
+if(edited) UNDO_HOLDING = true;
 if !ready exit;
 
 #region destroy

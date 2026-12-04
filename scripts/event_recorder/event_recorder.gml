@@ -337,8 +337,9 @@ function mergeAction(act) {
 
 function UNDO() {
 	CALL("undo");
-	if(ds_stack_empty(UNDO_STACK))				return;
-	if(instance_exists(_p_dialog_undo_block))	return;
+	
+	if(instance_exists(_p_dialog_undo_block)) { with(_p_dialog_undo_block) undo(); return; }
+	if(ds_stack_empty(UNDO_STACK)) return;
 	
 	IS_UNDOING = true;
 	var actions = ds_stack_pop(UNDO_STACK);
@@ -353,8 +354,9 @@ function UNDO() {
 
 function REDO() {
 	CALL("redo");
-	if(ds_stack_empty(REDO_STACK))				return;
-	if(instance_exists(_p_dialog_undo_block))	return;
+	
+	if(instance_exists(_p_dialog_undo_block)) { with(_p_dialog_undo_block) redo(); return; }
+	if(ds_stack_empty(REDO_STACK)) return;
 	
 	IS_UNDOING = true;
 	var actions = ds_stack_pop(REDO_STACK);

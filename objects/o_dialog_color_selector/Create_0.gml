@@ -17,20 +17,42 @@ if(!variable_global_exists("COLOR_SELECTOR_PALETTE_COLLAPSED")) globalvar COLOR_
 	name = __txt("color_selector_title", "Color selector");
 	
 	previous_color = c_black;
+	color          = c_black;
 	selector       = new colorSelector();
 	drop_target    = noone;
 	
 	onClose    = undefined;
-	onModify   = undefined;
 	
 	function setDrop(d)    { drop_target = d;                          return self; }
 	function setClose(c)   { onClose = c;                              return self; }
 	function setDefault(c) { selector.setColor(c); previous_color = c; return self; }
-	function setApply(a)   { selector.onModify = a; onModify = a;      return self; }
 	
-	b_cancel = button(function() /*=>*/ { onModify(previous_color); instance_destroy(); }).setIcon(THEME.undo, 0, COLORS._main_icon)
-	                                                                         .setTooltip(__txt("dialog_revert_and_exit", "Revert and exit"));
-	b_apply  = button(function() /*=>*/ { onModify(selector.current_color); instance_destroy(); }).setIcon(THEME.accept, 0, COLORS._main_icon_dark);
+	b_cancel = button(function() /*=>*/ { applyColor(previous_color); instance_destroy(); })
+		.setIcon(THEME.undo, 0, COLORS._main_icon).setTooltip(__txt("dialog_revert_and_exit", "Revert and exit"));
+		
+	b_apply  = button(function() /*=>*/ { applyColor(selector.current_color); instance_destroy(); }).setIcon(THEME.accept, 0, COLORS._main_icon_dark);
+#endregion
+
+#region apply
+	onModify = undefined; function setApply(a) { onModify = a; return self; }
+	edited   = false;
+	
+	function applyColor(c, _record = true) { 
+		if(!is_callable(onModify)) return self;
+		
+		var edt = onModify(c); 
+		edited  = edited || edt;
+		
+		if(_record && !undo_holding) {
+			ds_stack_push(undoStack, color);
+			ds_stack_clear(redoStack);
+			if(mouse_lclick()) undo_holding = true;
+		}
+		
+		return self; 
+	}
+	
+	selector.onModify = function(c) /*=>*/ {return applyColor(c)};
 #endregion
 
 #region presets
@@ -285,5 +307,23 @@ if(!variable_global_exists("COLOR_SELECTOR_PALETTE_COLLAPSED")) globalvar COLOR_
 		selector.dropper_active = true;
 		selector.dropper_close  = true;
 		return self;
+	}
+	
+	function undo() {
+		if(ds_stack_empty(undoStack)) return;
+		
+		ds_stack_push(redoStack, color);
+		var val = ds_stack_pop(undoStack);
+		applyColor(val, false);
+		selector.setColor(val);
+	}
+	
+	function redo() {
+		if(ds_stack_empty(redoStack)) return;
+		
+		ds_stack_push(undoStack, color);
+		var val = ds_stack_pop(redoStack);
+		applyColor(val, false);
+		selector.setColor(val);
 	}
 #endregion
