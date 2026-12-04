@@ -127,58 +127,64 @@ function Panel_Presets(_node) : PanelContent() constructor {
 		var amo  = array_length(presetKeys);
 		var _hh  = line_get_height() + ui(10);
 		    _h  += amo * (_hh + ui(4)) + ui(32);
+		var _yy  = _y;
 		
-		var _yy = _y;
-		
-		var dh = ui(24);
-		if(defPres != noone) {
-			var preset = defPres;
-			draw_sprite_stretched_ext(THEME.box_r2, 0, 0, _yy, _ww, dh, COLORS._main_icon_dark, 1);
-			
-			if(pHOVER && sc_presets.hover && point_in_rectangle(_m[0], _m[1], 0, _yy, _ww, _yy + dh)) {
-				draw_sprite_stretched_ext(THEME.box_r2, 1, 0, _yy, _ww, dh, COLORS._main_icon, 1);
-				sc_presets.hover_content = true;
+		#region default 
+			var aa = 1;
+			if(defPres != noone) {
+				var preset = defPres;
+				draw_sprite_stretched_ext(THEME.box_r2, 0, 0, _yy, _ww, _hh, COLORS._main_icon_dark, 1);
 				
-				if(mouse_lpress(pFOCUS)) {
-					LOADING_VERSION = SAVE_VERSION;
-					node.setPreset(preset.name);
+				if(pHOVER && sc_presets.hover && point_in_rectangle(_m[0], _m[1], 0, _yy, _ww, _yy + _hh)) {
+					draw_sprite_stretched_ext(THEME.box_r2, 1, 0, _yy, _ww, _hh, COLORS._main_icon, 1);
+					sc_presets.hover_content = true;
+					
+					if(mouse_lpress(pFOCUS)) {
+						LOADING_VERSION = SAVE_VERSION;
+						node.setPreset(preset.name);
+					}
+					
+					if(mouse_rpress(pFOCUS)) {
+						selecting_preset = preset;
+						menu_removeHotkey.setActive(false);
+						menuCall("preset_window_menu", context_menu);
+					}
 				}
 				
-				if(mouse_rpress(pFOCUS)) {
-					selecting_preset = preset;
-					menu_removeHotkey.setActive(false);
-					menuCall("preset_window_menu", context_menu);
+			} else {
+				var aa = .5;
+				draw_sprite_stretched_ext(THEME.box_r2, 0, 0, _yy, _ww, _hh, COLORS._main_icon_dark, 1);
+				
+				if(pHOVER && sc_presets.hover && point_in_rectangle(_m[0], _m[1], 0, _yy, _ww, _yy + _hh)) {
+					draw_sprite_stretched_ext(THEME.box_r2, 1, 0, _yy, _ww, _hh, COLORS._main_icon, .5);
+					aa = .75;
+					sc_presets.hover_content = true;
+					
+					if(mouse_lpress(pFOCUS)) {
+						node.resetDefault();
+					}
+					
+					if(mouse_rpress(pFOCUS))
+						menuCall("preset_window_menu", context_def);
 				}
+				
 			}
 			
-			draw_set_text(f_p2, fa_center, fa_center, COLORS._main_text);
-			draw_text_add(_ww / 2, _yy + dh / 2, "default");
+			var tx = _ww / 2;
+			var ty = _yy + _hh / 2;
 			
-		} else {
-			var aa = .5;
-			draw_sprite_stretched_ext(THEME.box_r2, 0, 0, _yy, _ww, dh, COLORS._main_icon_dark, 1);
-			
-			if(pHOVER && sc_presets.hover && point_in_rectangle(_m[0], _m[1], 0, _yy, _ww, _yy + dh)) {
-				draw_sprite_stretched_ext(THEME.box_r2, 1, 0, _yy, _ww, dh, COLORS._main_icon, .5);
-				aa = .75;
-				sc_presets.hover_content = true;
-				
-				if(mouse_lpress(pFOCUS)) {
-					node.resetDefault();
-				}
-				
-				if(mouse_rpress(pFOCUS))
-					menuCall("preset_window_menu", context_def);
-			}
+			var txt = "default";
+			if(file_exists_empty(valPath)) txt += $" + {array_length(defKeys)} value(s)"
 			
 			draw_set_text(f_p2, fa_center, fa_center, COLORS._main_text, aa);
-			draw_text_add(_ww / 2, _yy + dh / 2, "default");
+			draw_text_add(tx, ty, txt);
 			draw_set_alpha(1);
-		}
+			
+		#endregion
 		
 		_ww -= (_hh + ui(4)) * (1 + TESTING);
-		_yy += dh + ui(4);
-		_h  += dh + ui(4);
+		_yy += _hh + ui(4);
+		_h  += _hh + ui(4);
 		
 		var _sz = _hh - ui(8);
 		thumbnail_mask = surface_create(_sz, _sz);
@@ -354,20 +360,19 @@ function Panel_Presets(_node) : PanelContent() constructor {
 			
 		} else {
 			var  bs = ui(32);
-			var _bx = w - sp - bs;
 			
-			var hov = pHOVER && point_in_rectangle(mx, my, bx, by, bx + bs, by + ah);
+			var _bx = w - sp - bs;
+			var hov = pHOVER && point_in_rectangle(mx, my, _bx, by, _bx + bs, by + ah);
 			var cc  = hov? CDEF.cyan : COLORS._main_icon;
-			draw_sprite_stretched_ext(THEME.box_r5_clr, 0, bx, by, bs, ah, cc, .40 + hov * .10);
-			draw_sprite_stretched_ext(THEME.box_r5_clr, 1, bx, by, bs, ah, cc, .75 + hov * .25);
-			draw_sprite_ui(THEME.path_open, 0, bx + bs/2, by + ah/2, .75, .75, 0, cc);
+			draw_sprite_stretched_ext(THEME.box_r5_clr, 0, _bx, by, bs, ah, cc, .40 + hov * .10);
+			draw_sprite_stretched_ext(THEME.box_r5_clr, 1, _bx, by, bs, ah, cc, .75 + hov * .25);
+			draw_sprite_ui(THEME.path_open, 0, _bx + bs/2, by + ah/2, .75, .75, 0, cc);
 			
 			if(hov) {
 				setTOOLTIP(__txt("Open in file explorer"));
 				if(mouse_lpress(pFOCUS)) shellOpenExplorer(dirPath);
 			}
 			
-			bx += bs + ui(4);
 			ww -= bs + ui(4);
 			
 			var hov = pHOVER && point_in_rectangle(mx, my, bx, by, bx + ww, by + ah);
@@ -381,9 +386,9 @@ function Panel_Presets(_node) : PanelContent() constructor {
 		}
 		
 		if(hk_editing != noone) {
-			if(KEYBOARD_ENTER)  hk_editing = noone;
+			if(KEYBOARD_ENTER) hk_editing = noone;
 			else hotkey_editing(hk_editing);
-				
+			
 			if(keyboard_check_pressed(vk_escape)) hk_editing = noone;
 				
 		}

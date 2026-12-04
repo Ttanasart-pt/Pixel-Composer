@@ -2,6 +2,7 @@
 	globalvar PRESETS_MAP; PRESETS_MAP = {};
 	
 	function __initPresets() {
+		NODE_SEARCH_INDEXED = 0;
 		PRESETS_MAP = {};
 		
 		var path = $"{working_directory}pack/preset.zip";
