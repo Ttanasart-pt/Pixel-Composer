@@ -9,7 +9,11 @@
 	}
 	
 	function panel_preset_reset()       { CHECK_PANEL_PRESETS CALL("panel_preset_reset");       FOCUS_CONTENT.newPresetFromNode("_default"); }
-	function panel_preset_delete()      { CHECK_PANEL_PRESETS CALL("panel_preset_delete");      file_delete(FOCUS_CONTENT.selecting_preset.path); __initPresets(); }
+	function panel_preset_delete()      { CHECK_PANEL_PRESETS CALL("panel_preset_delete");      
+		file_delete(FOCUS_CONTENT.selecting_preset.path); 
+		FOCUS_CONTENT.refreshPreset(); 
+		__initPresets(); 
+	}
 	
 	function __fnInit_Presets() {
 		registerFunction("Presets", "Replace",          "", MOD_KEY.none, panel_preset_replace           ).setMenu( "preset_replace"           ).hidePalette();
@@ -27,10 +31,10 @@ function Panel_Presets(_node) : PanelContent() constructor {
 	h        = ui(400);
 	anchor   = ANCHOR.left | ANCHOR.top;
 	
-	defPres  = noone;
-	node     = _node;
-	nodeType = instanceof(node);
-	dirPath  = $"{DIRECTORY}Presets/{nodeType}/";
+	defPres   = noone;
+	node      = _node;
+	nodeType  = instanceof(node);
+	dirPath   = $"{DIRECTORY}Presets/{nodeType}/";
 	
 	adding   = false;
 	add_txt  = "";
@@ -39,6 +43,7 @@ function Panel_Presets(_node) : PanelContent() constructor {
 		add_txt = txt; 
 		if(txt == "") return;
 		newPresetFromNode(txt); 
+		refreshPreset();
 	});
 	
 	selecting_preset = noone; 
@@ -48,6 +53,7 @@ function Panel_Presets(_node) : PanelContent() constructor {
 	
 	directory_verify(dirPath);
 	__initPresets();
+	refreshPreset();
 	
 	#region ++++ menu ++++
 		menu_removeHotkey = menuItem(__txt("Remove Hotkey"), function() /*=>*/ { 
@@ -73,6 +79,14 @@ function Panel_Presets(_node) : PanelContent() constructor {
 		context_def = [
 			MENU_ITEMS.preset_replace_def,
 			MENU_ITEMS.preset_reset,
+			-1,
+			menuItem(__txt("Clear Default Value(s)"), function() /*=>*/ {
+				file_delete_safe(valPath);
+				refreshPreset();
+				
+				if(has(PRESETS_MAP, nodeType))
+					variable_struct_remove(PRESETS_MAP[$ nodeType], "_values");
+			}),
 		];
 	#endregion
 	
@@ -93,6 +107,12 @@ function Panel_Presets(_node) : PanelContent() constructor {
 	function replacePresetThumbnail(path) { if(node != noone) node.savePresetThumbnail(filename_name_only(path)); }
 	function newPresetFromNode(name)      { if(node != noone) node.savePreset(name); adding = false;              }
 	
+	function refreshPreset() {
+		presets    = PRESETS_MAP[$ nodeType] ?? {};
+		presetKeys = struct_get_names(presets);
+		array_sort(presetKeys, true);
+	}
+	
 	sc_presets = new scrollPane(0, 0, function(_y, _m) {
 		draw_clear_alpha(COLORS.panel_bg_clear_inner, 1);
 		
@@ -104,9 +124,7 @@ function Panel_Presets(_node) : PanelContent() constructor {
 		
 		draw_set_text(f_p1, fa_left, fa_center, COLORS._main_text);
 		
-		var pres = PRESETS_MAP[$ nodeType];
-		var keys = struct_get_names(pres);
-		var amo  = array_length(keys);
+		var amo  = array_length(presetKeys);
 		var _hh  = line_get_height() + ui(10);
 		    _h  += amo * (_hh + ui(4)) + ui(32);
 		
@@ -167,7 +185,7 @@ function Panel_Presets(_node) : PanelContent() constructor {
 		defPres = noone;
 		
 		for( var i = 0; i < amo; i++ ) {
-			var preset = pres[$ keys[i]];
+			var preset = presets[$ presetKeys[i]];
 			var _name  = preset.name;
 			var fName  = $"{nodeType}>{_name}";
 			
@@ -214,6 +232,7 @@ function Panel_Presets(_node) : PanelContent() constructor {
 						if(mouse_lpress(pFOCUS)) {
 							if(isDef) {
 								file_delete(defPth);
+								refreshPreset();
 								
 							} else {
 								directory_verify(dir);
@@ -349,27 +368,6 @@ function Panel_Presets(_node) : PanelContent() constructor {
 			}
 			
 			bx += bs + ui(4);
-			ww -= bs + ui(4);
-			
-			if(file_exists_empty(valPath)) {
-				var hov = pHOVER && point_in_rectangle(mx, my, _bx, by, _bx + bs, by + ah);
-				draw_sprite_stretched_ext(THEME.box_r5_clr, 0, _bx, by, bs, ah, COLORS._main_value_negative, .40 + hov * .10);
-				draw_sprite_stretched_ext(THEME.box_r5_clr, 1, _bx, by, bs, ah, COLORS._main_value_negative, .75 + hov * .25);
-				draw_set_text(f_p2, fa_center, fa_center, hov? COLORS._main_value_positive : COLORS._main_icon);
-				draw_sprite_ui(THEME.icon_delete, 0, _bx + bs/2, by + ah/2, 1, 1, 0, COLORS._main_value_negative);
-				
-				if(hov) {
-					setTOOLTIP(__txta("Clear {1} Default Value(s)", array_length(defKeys)));
-					if(mouse_lpress(pFOCUS))
-						file_delete_safe(valPath);
-				}
-				
-			} else {
-				draw_sprite_stretched_ext(THEME.box_r5_clr, 0, _bx, by, bs, ah, COLORS._main_icon, .40);
-				draw_set_text(f_p2, fa_center, fa_center, COLORS._main_icon);
-				draw_sprite_ui(THEME.icon_delete, 0, _bx + bs/2, by + ah/2, 1, 1, 0, COLORS._main_icon);
-			}
-			
 			ww -= bs + ui(4);
 			
 			var hov = pHOVER && point_in_rectangle(mx, my, bx, by, bx + ww, by + ah);
