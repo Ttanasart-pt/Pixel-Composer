@@ -11,8 +11,8 @@
 	function panel_preset_reset()       { CHECK_PANEL_PRESETS CALL("panel_preset_reset");       FOCUS_CONTENT.newPresetFromNode("_default"); }
 	function panel_preset_delete()      { CHECK_PANEL_PRESETS CALL("panel_preset_delete");      
 		file_delete(FOCUS_CONTENT.selecting_preset.path); 
-		FOCUS_CONTENT.refreshPreset(); 
 		__initPresets(); 
+		FOCUS_CONTENT.refreshPreset(); 
 	}
 	
 	function __fnInit_Presets() {
@@ -38,10 +38,13 @@ function Panel_Presets(_node) : PanelContent() constructor {
 	
 	adding   = false;
 	add_txt  = "";
+	
 	tb_add   = textBox_Text(function(txt) /*=>*/ { 
 		adding  = false; 
-		add_txt = txt; 
 		if(txt == "") return;
+		
+		add_txt = txt; 
+		
 		newPresetFromNode(txt); 
 		refreshPreset();
 	});
@@ -64,7 +67,11 @@ function Panel_Presets(_node) : PanelContent() constructor {
 		context_menu = [
 			MENU_ITEMS.preset_replace,
 			MENU_ITEMS.preset_replace_thumbnail,
-			MENU_ITEMS.preset_delete,
+			menuItem(__txt("Delete"),  function() /*=>*/ { 
+				file_delete(selecting_preset.path); 
+				__initPresets();
+				refreshPreset();
+			}, THEME.cross),
 			
 			-1,
 			menuItem(__txt("Edit Hotkey"),  function() /*=>*/ { 
@@ -358,6 +365,12 @@ function Panel_Presets(_node) : PanelContent() constructor {
 			tb_add.setFont(f_p2);
 			tb_add.draw(bx, by, ww, ah, add_txt);
 			
+			if(has(presets, tb_add._input_text)) {
+				draw_sprite_ui_uniform(THEME.noti_icon_warning, 1, bx + ww - ah / 2, by + ah / 2, .8);
+				if(pHOVER && point_in_circle(mx, my, bx + ww - ah / 2, by + ah / 2, ah / 2))
+					setTOOLTIP($"Preset \"{tb_add._input_text}\" already existed.")
+			}
+			
 		} else {
 			var  bs = ui(32);
 			
@@ -381,7 +394,10 @@ function Panel_Presets(_node) : PanelContent() constructor {
 			draw_set_text(f_p2, fa_center, fa_center, hov? COLORS._main_value_positive : COLORS._main_icon_light);
 			draw_text_add(bx + ww / 2, by + ah / 2, __txt("New preset"));
 			
-			if(mouse_lpress(pFOCUS && hov)) { if(!adding) tb_add.activate(); adding = true; }
+			if(mouse_lpress(pFOCUS && hov)) { 
+				tb_add.activate(); 
+				adding   = true; 
+			}
 			
 		}
 		
