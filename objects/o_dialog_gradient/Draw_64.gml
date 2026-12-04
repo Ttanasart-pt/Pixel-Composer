@@ -220,6 +220,7 @@ DIALOG_WINDOW_START
 	draggable = draggable && !b;
 	
 	if(b == 2) {
+		array_push(undo_event_frame, { type: "gradient", select: key_selecting, value: variable_clone(gradient) });
 		for( var i = 0, n = array_length(gradient.keys); i < n; i++ )
 			gradient.keys[i].time = 1 - gradient.keys[i].time;
 		gradient.keys = array_reverse(gradient.keys);
@@ -232,6 +233,7 @@ DIALOG_WINDOW_START
 	draggable = draggable && !b;
 	
 	if(b == 2) {
+		array_push(undo_event_frame, { type: "gradient", select: key_selecting, value: variable_clone(gradient) });
 		var _stp = 1 / (array_length(gradient.keys) - (gradient.type != 1));
 		
 		for( var i = 0, n = array_length(gradient.keys); i < n; i++ )

@@ -360,10 +360,8 @@ function Panel_Presets(_node) : PanelContent() constructor {
 				
 				if(hov) {
 					setTOOLTIP(__txta("Clear {1} Default Value(s)", array_length(defKeys)));
-					if(mouse_lpress(pFOCUS)) {
+					if(mouse_lpress(pFOCUS))
 						file_delete_safe(valPath);
-						PRESETS_MAP[$ nodeType] = {}
-					}
 				}
 				
 			} else {

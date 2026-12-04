@@ -222,7 +222,10 @@ function Panel_Nodes() : PanelContent() constructor {
 			}
 			
 		} else {
-			if(_item.parent != noone && _item.parent.hovering)
+			if(_node_hovering != noone && _node_hovering.instanceBase == node)
+				draw_sprite_stretched_add(THEME.box_r5_clr, 0, _x0, _y, _w, hg, COLORS.section_hover, .2);
+			
+			else if(_item.parent != noone && _item.parent.hovering)
 				draw_sprite_stretched_add(THEME.box_r5_clr, 0, _x0, _y, _w, hg, COLORS.section_hover, .2);
 				
 			else if(_node_hovering != noone && _node_hovering == node)
