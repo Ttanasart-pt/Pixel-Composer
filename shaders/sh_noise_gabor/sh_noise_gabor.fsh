@@ -42,24 +42,21 @@ uniform int   pattern;
 uniform vec2      alignment;
 uniform int       alignmentUseSurf;
 uniform sampler2D alignmentSurf;
-        float     align;
 
 uniform vec2      sharpness;
 uniform int       sharpnessUseSurf;
 uniform sampler2D sharpnessSurf;
-        float     sharp;
 
 uniform vec2      rotation;
 uniform int       rotationUseSurf;
 uniform sampler2D rotationSurf;
-        float     rot;
 
-uniform vec2      scale;
-uniform int       scaleUseSurf;
-uniform sampler2D scaleSurf;
+uniform vec2      pScale;
+uniform int       pScaleUseSurf;
+uniform sampler2D pScaleSurf;
 
 uniform vec2  dimension;
-uniform vec2  position;
+uniform vec2  pPosition;
 uniform float trRotation;
 
 uniform float randomCell;
@@ -73,16 +70,16 @@ vec2 hash(vec2 p) { return fract(sin(vec2(
 	dot(p, vec2(269.8355, 183.3961)) * (437.5453123 + mod(seed, 10000.) / 100.)
 )) * 43758.5453); }
 
-vec3 gabor_wave(in vec2 p) {
+float gabor_wave(in vec2 p, in float _align, in float _sharp, in float _rot) {
     vec2  ip = floor(p);
     vec2  fp = fract(p);
     
-    float fa = sharp;
-	float fr = align * 6.283185;
-    float rt = rot;
+    float fa = _sharp;
+	float fr = _align * 6.283185;
+    float rt = _rot;
 	
-    vec3 av = vec3(0.0, 0.0, 0.0);
-    vec3 at = vec3(0.0, 0.0, 0.0);
+    float av = 0.;
+    float at = 0.;
 	
 	for( int j = -2; j <= 2; j++ )
     for( int i = -2; i <= 2; i++ ) {		
@@ -99,45 +96,44 @@ vec3 gabor_wave(in vec2 p) {
         
 		if(pattern == 0) {
 	        float rr = fr * l + rt;
-	        vec2  cs = vec2( cos(rr), sin(rr) );
 	        
-	        av += w * vec3(cs.x, -2.0 * fa * r * cs.x - cs.y * fr * k );
-	        at += w * vec3(1.0,  -2.0 * fa * r);
+	        av += w * cos(rr);
+	        at += w;
 	        
 		} else if(pattern == 1) {
 			float ds = length(r);
 			float sn = sin(ds * fr + rt + k.x * 6.283185);
 			
-			av += w * vec3(sn);
+			av += w * sn;
 			at += w;
 		}
 	}
   
-    return vec3( av.x, av.yz - av.x * at.yz / at.x  ) / at.x;
+    return av / max(.001, at);
 }
 
 void main() {
 	#region params
-		vec2 sca = scale;
-		if(scaleUseSurf == 1) {
-			vec4 _vMap = texture2D( scaleSurf, v_vTexcoord );
-			sca = vec2(mix(scale.x, scale.y, (_vMap.r + _vMap.g + _vMap.b) / 3.));
+		vec2 sca = pScale;
+		if(pScaleUseSurf == 1) {
+			vec4 _vMap = texture2D( pScaleSurf, v_vTexcoord );
+			sca = vec2(mix(pScale.x, pScale.y, (_vMap.r + _vMap.g + _vMap.b) / 3.));
 		}
 		
-		rot = rotation.x;
+		float rot = rotation.x;
 		if(rotationUseSurf == 1) {
 			vec4 _vMap = texture2D( rotationSurf, v_vTexcoord );
 			rot = mix(rotation.x, rotation.y, (_vMap.r + _vMap.g + _vMap.b) / 3.);
 		}
 		rot = radians(rot);
 		
-		align = alignment.x;
+		float align = alignment.x;
 		if(alignmentUseSurf == 1) {
 			vec4 _vMap = texture2D( alignmentSurf, v_vTexcoord );
 			align = mix(alignment.x, alignment.y, (_vMap.r + _vMap.g + _vMap.b) / 3.);
 		}
 		
-		sharp = sharpness.x;
+		float sharp = sharpness.x;
 		if(sharpnessUseSurf == 1) {
 			vec4 _vMap = texture2D( sharpnessSurf, v_vTexcoord );
 			sharp = mix(sharpness.x, sharpness.y, (_vMap.r + _vMap.g + _vMap.b) / 3.);
@@ -149,12 +145,11 @@ void main() {
 	vec2  vtx    = getUVA(v_vTexcoord, uva);
 	vec2  pos    = vtx;
 	      pos.x *= (dimension.x / dimension.y);
-          pos    = (pos - position / dimension) * mat2(cos(r), -sin(r), sin(r), cos(r)) * scale;
+          pos    = (pos - pPosition / dimension) * mat2(cos(r), -sin(r), sin(r), cos(r)) * sca;
     
-    vec3 gab = gabor_wave(pos);
-	float f  = gab.x;
-	      f  = applyLevel(.5 + .5 * f);
+	float f = gabor_wave(pos, align, sharp, rot);
+	      f = applyLevel(.5 + .5 * f);
 	
-    gl_FragColor = vec4( f,f,f, 1.0 ) * v_vColour;
+    gl_FragColor = vec4( f,f,f, 1. ) * v_vColour;
     gl_FragColor.a *= uva;
 }

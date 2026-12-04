@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.104",
+    "changes": [
+      {
+        "date": "2026-12-04T03:20:55.238Z",
+        "node": "Linux",
+        "commit": "**Linux**: Fix shader processor with mappable parameter render incorrectly on Linux."
+      }
+    ]
+  },
+  {
     "version": "1.22.3.108",
     "changes": [
       {

@@ -21,7 +21,7 @@ function Node_Shader(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 			var _ind = _inp.index;
 			var _val = _data[_ind];
 			
-			if(_inp.attributes[$ "mapped"]) {
+			if(_inp.parameters[$ "mapped"]) {
 				shader_set_f_map(_key, _val, _data[_inp.parameters.map_index.index], _inp);
 				continue;
 			}

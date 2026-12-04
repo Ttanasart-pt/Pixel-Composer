@@ -20,9 +20,9 @@ function Node_Gabor_Noise(_x, _y, _group = noone) : Node_Shader_Generator(_x, _y
 	newInput(19, nodeValue_Slider(   "Patt Random", 1                 )).setShaderProp("randomAng");
 	
 	////- =Transform
-	newInput( 1, nodeValue_Vec2(     "Position",  [0,0] )).setHotkey("G").setShaderProp("position").setUnitSimple().setPieMenu();
+	newInput( 1, nodeValue_Vec2(     "Position",  [0,0] )).setHotkey("G").setShaderProp("pPosition").setUnitSimple().setPieMenu();
 	newInput(12, nodeValue_Rotation( "Rotation",   0    )).setHotkey("R").setShaderProp("trRotation").setPieMenu();
-	newInput( 2, nodeValue_Vec2(     "Scale",     [4,4] )).setHotkey("S").setShaderProp("scale").setMappable(8).setPieMenu();
+	newInput( 2, nodeValue_Vec2(     "Scale",     [4,4] )).setHotkey("S").setShaderProp("pScale").setMappable(8).setPieMenu();
 	
 	////- =Rendering
 	newInput(16, nodeValue_SliRange( "Level In",   [0,1] )).setShaderProp("levelIn");
