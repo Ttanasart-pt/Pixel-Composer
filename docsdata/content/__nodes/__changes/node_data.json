@@ -11,6 +11,11 @@
         "date": "2026-12-04T01:51:43.253Z",
         "node": "Pack Sprite] Now accept multiple inputs. - [Pack Sprite",
         "commit": "**Pack Sprite] Now accept multiple inputs. - [Pack Sprite**: Fix rendered output multiplied alpha to RGB values."
+      },
+      {
+        "date": "2026-12-04T08:40:40.091Z",
+        "node": "",
+        "commit": "Resetting node to default now also reset the name."
       }
     ]
   },

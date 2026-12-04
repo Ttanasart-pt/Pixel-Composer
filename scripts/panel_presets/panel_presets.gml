@@ -89,10 +89,10 @@ function Panel_Presets(_node) : PanelContent() constructor {
 			-1,
 			menuItem(__txt("Clear Default Value(s)"), function() /*=>*/ {
 				file_delete_safe(valPath);
-				refreshPreset();
-				
 				if(has(PRESETS_MAP, nodeType))
 					variable_struct_remove(PRESETS_MAP[$ nodeType], "_values");
+				
+				refreshPreset();
 			}),
 		];
 	#endregion
@@ -138,8 +138,8 @@ function Panel_Presets(_node) : PanelContent() constructor {
 		
 		#region default 
 			var aa = 1;
+			
 			if(defPres != noone) {
-				var preset = defPres;
 				draw_sprite_stretched_ext(THEME.box_r2, 0, 0, _yy, _ww, _hh, COLORS._main_icon_dark, 1);
 				
 				if(pHOVER && sc_presets.hover && point_in_rectangle(_m[0], _m[1], 0, _yy, _ww, _yy + _hh)) {
@@ -148,11 +148,11 @@ function Panel_Presets(_node) : PanelContent() constructor {
 					
 					if(mouse_lpress(pFOCUS)) {
 						LOADING_VERSION = SAVE_VERSION;
-						node.setPreset(preset.name);
+						node.setPreset(defPres.name);
 					}
 					
 					if(mouse_rpress(pFOCUS)) {
-						selecting_preset = preset;
+						selecting_preset = defPres;
 						menu_removeHotkey.setActive(false);
 						menuCall("preset_window_menu", context_menu);
 					}
@@ -167,9 +167,8 @@ function Panel_Presets(_node) : PanelContent() constructor {
 					aa = .75;
 					sc_presets.hover_content = true;
 					
-					if(mouse_lpress(pFOCUS)) {
+					if(mouse_lpress(pFOCUS))
 						node.resetDefault();
-					}
 					
 					if(mouse_rpress(pFOCUS))
 						menuCall("preset_window_menu", context_def);

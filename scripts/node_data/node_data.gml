@@ -1198,6 +1198,9 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 	static skipDefault = function() /*=>*/ { set_default = false; return self; }
 	
 	static resetDefault = function() {
+		display_name   = "";
+		renamed        = false;
+		
 		var _defPreset = setPreset("_default");
 		if(_defPreset) return;
 		
