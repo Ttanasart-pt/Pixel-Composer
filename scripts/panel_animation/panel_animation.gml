@@ -185,6 +185,7 @@ function Panel_Animation() : PanelContent() constructor {
     Panel_Animation_Dopesheet();
     
     #region ---- Timeline ----
+    	timeline_display    = 0;
     	timeline_surface    = noone;
 	    
         timeline_scubbing   = false;
@@ -659,8 +660,8 @@ function Panel_Animation() : PanelContent() constructor {
     		var _fst = _reg.frameStart;
     		var _fed = _reg.frameEnd;
     		
-    		var bx0 = _fst * timeline_scale + timeline_shift - timeline_scale / 2;
-    		var bx1 = _fed * timeline_scale + timeline_shift + timeline_scale / 2;
+    		var bx0 = _fst * timeline_scale + timeline_shift;
+    		var bx1 = _fed * timeline_scale + timeline_shift;
     		
     		draw_rectangle_color(bx0, 0, bx1, bar_h, _col, c_black, c_black, _col, false);
         }
@@ -699,8 +700,8 @@ function Panel_Animation() : PanelContent() constructor {
 	        		var _fst = _reg.frameStart;
 	        		var _fed = _reg.frameEnd;
 	        		
-	        		var bx0 = _fst * timeline_scale + timeline_shift - timeline_scale / 2 + ui(2);
-	        		var bx1 = _fed * timeline_scale + timeline_shift + timeline_scale / 2 - ui(2);
+	        		var bx0 = _fst * timeline_scale + timeline_shift + ui(2);
+	        		var bx1 = _fed * timeline_scale + timeline_shift - ui(2);
 	        		
 	        		var sel = PROJECT.animator.region_selecting == _reg;
 	        		
@@ -1127,8 +1128,12 @@ function Panel_Animation() : PanelContent() constructor {
         setDimension();
         getTimelineContent();
         
+        timeline_display = true;
+        
         if(w >= ui(348)) {
-            if(!timeline_frame || timeline_scale < ui(24)) drawTimeline();
+        	timeline_display = !timeline_frame || timeline_scale < ui(24);
+        	
+            if(timeline_display) drawTimeline();
             else drawFrames();
             timelineScrub();
             

@@ -684,7 +684,7 @@ function Project() constructor {
 				var r = _reg[i];
 				if(_coll[i] == 1) continue;
 				
-				if(r.frameStart > _cur) {
+				if(r.frameStart > _cur - 1) {
 					_coll[i] = 1;
 					_total++;
 					

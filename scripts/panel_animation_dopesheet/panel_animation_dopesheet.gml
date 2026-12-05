@@ -4403,8 +4403,8 @@ function Panel_Animation_Dopesheet() {
     		var _fst = _reg.frameStart;
     		var _fed = _reg.frameEnd;
     		
-    		var bx0 = _fst * timeline_scale + timeline_shift - timeline_scale / 2;
-    		var bx1 = _fed * timeline_scale + timeline_shift + timeline_scale / 2;
+    		var bx0 = _fst * timeline_scale + timeline_shift;
+    		var bx1 = _fed * timeline_scale + timeline_shift;
     		
     		draw_rectangle_color(bx0, 0, bx1, dopesheet_h, _col, c_black, c_black, _col, false);
         }
@@ -4441,8 +4441,8 @@ function Panel_Animation_Dopesheet() {
         		var _fst = _reg.frameStart;
         		var _fed = _reg.frameEnd;
         		
-        		var bx0 = _fst * timeline_scale + timeline_shift - timeline_scale / 2;
-        		var bx1 = _fed * timeline_scale + timeline_shift + timeline_scale / 2;
+        		var bx0 = _fst * timeline_scale + timeline_shift;
+        		var bx1 = _fed * timeline_scale + timeline_shift;
         		
         		var hany = _dsFrame? (by0 + by1) / 2 : by1;
         		
