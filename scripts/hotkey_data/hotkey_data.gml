@@ -114,7 +114,7 @@ function Hotkey(_context, _name, _key = "", _mod = MOD_KEY.none, _action = noone
 		
 		if(keys != undefined) {
 			var ind = array_find_index(keys, function(k,i) /*=>*/ {return k.isPressing(__h)});
-			if(ind) {
+			if(ind != -1) {
 				_press = true;
 				_prkey = keys[ind];
 			}

@@ -3907,7 +3907,7 @@ function Panel_Animation_Dopesheet() {
 	                }
 	                
 	                if(edited) UNDO_HOLDING = true;
-	                setTOOLTIP($"{__txt("Frame")} {floor(tt)}");
+	                setTOOLTIP($"{__txt("Frame")} {floor(tt)+1}");
 	                
 	                if(mouse_lrelease()) {
 	                    keyframe_dragging = noone;
