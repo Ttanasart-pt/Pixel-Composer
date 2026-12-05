@@ -3907,8 +3907,8 @@ function Panel_Animation_Dopesheet() {
 	                }
 	                
 	                if(edited) UNDO_HOLDING = true;
-	                timeline_show_time = floor(tt);
-	                            
+	                setTOOLTIP($"{__txt("Frame")} {floor(tt)}");
+	                
 	                if(mouse_lrelease()) {
 	                    keyframe_dragging = noone;
 	                    

@@ -423,7 +423,7 @@ function Panel_Preference() : PanelContent() constructor {
     	
     		ds_list_add(pref_global, new Setting_Item_Pref_Lib( "ImageMagick", "magick"  ));
     		ds_list_add(pref_global, new Setting_Item_Pref_Lib( "Webp",        "webpmux" ));
-    		ds_list_add(pref_global, new Setting_Item_Pref_Lib( "Gifski" ));
+    		// ds_list_add(pref_global, new Setting_Item_Pref_Lib( "Gifski" ));
     		ds_list_add(pref_global, new Setting_Item_Pref_Lib( "FFmpeg" ));
     		
     	}

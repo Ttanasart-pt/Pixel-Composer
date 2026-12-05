@@ -2918,6 +2918,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 	static drawNodeBG     = undefined; // static drawNodeBG     = function(_x, _y, _mx, _my, _s) {}
 	static drawNodeFG     = undefined; // static drawNodeFG     = function(_x, _y, _mx, _my, _s, _panel = noone) {}
 	
+	////- =Draw Node
 	static drawNode    = function(_draw, _x, _y, _mx, _my, _s, _panel = noone) { 
 		var xx = x * _s + _x + 1;
 		var yy = y * _s + _y + 1;

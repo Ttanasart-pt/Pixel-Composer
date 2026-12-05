@@ -1235,7 +1235,8 @@ function Panel_Animation() : PanelContent() constructor {
 
 
 function tooltipFrameScrub() constructor {
-	frame = 0;
+	frame    = 0;
+	showKeys = true;
 	
 	static drawTooltip = function() {
 		var lh = line_get_height(f_p2);

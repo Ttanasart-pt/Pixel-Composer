@@ -1594,8 +1594,15 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
     	if(pFOCUS) ds_stack_push(FOCUS_STACK, "GraphNode");
     
     	if(node_focus_context != undefined) {
-    		setFocusString(node_focus_context);
-    		if(mouse_lpress()) node_focus_context = undefined;
+    		var _escap = mouse_lpress() || key_press(vk_space) || key_press(vk_escape);
+    		
+    		if(_escap) {
+    			node_focus_context = undefined;
+    			refreshDraw();
+    			
+    		} else
+    			setFocusString(node_focus_context);
+    		
     	}
     
         var gr_x = graph_x * graph_s;
@@ -5858,7 +5865,12 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
     	var _pInp = node_hovering.pie_junctions;
     	if(array_empty(_pInp)) return;
     	
-    	if(_context) node_focus_context = instanceof(node_hovering);
+    	if(_context) {
+    		node_focus_context = instanceof(node_hovering);
+    		node_hovering.drawActive(1); 
+    		refreshDraw(2);
+    	}
+    	
     	var _pmenu = [];
     	for( var i = 0, n = array_length(_pInp); i < n; i++ ) {
     		var _inp = _pInp[i];

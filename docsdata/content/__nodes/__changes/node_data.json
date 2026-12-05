@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.106",
+    "changes": [
+      {
+        "date": "2026-12-05T00:05:38.827Z",
+        "node": "Graph Panel",
+        "commit": "**Graph Panel**: Add Enter and Escape key to cancel node chord."
+      }
+    ]
+  },
+  {
     "version": "1.22.4.104",
     "changes": [
       {
