@@ -279,12 +279,6 @@ function Panel_Animation_Dopesheet() {
         
         show_value = false;
         
-        region_hovering = noone;
-        region_resize   = undefined;
-        region_resize_s = 0;
-        region_resize_v = 0;
-        region_resize_x = 0;
-        
         anim_toggle_key       = 0;
         anim_toggle_key_hover = undefined;
     #endregion
@@ -3404,8 +3398,7 @@ function Panel_Animation_Dopesheet() {
         mouse_on_timeline = pHOVER && point_in_rectangle(mx, my, bar_x,         pad + topbar_height, 
                                                                  bar_x + bar_w, pad + dopesheet_h );
         
-        var _regions = PROJECT.animationRegionDisplay;
-        var _regLine = array_length(_regions);
+        var _regLine = array_length(PROJECT.animationRegionDisplay);
         topbar_height = top_frame_height + _regLine * region_height + ui(1) * _regLine + bool(_regLine) * ui(1);
         
         var menuCallable = true;
@@ -3553,20 +3546,8 @@ function Panel_Animation_Dopesheet() {
             
             dopesheet_y_max = max(0, dopesheet_y_max - dopesheet_h + ui(48));
             
-    		BLEND_ADD draw_set_alpha(.05);
-            for( var i = 0, n = array_length(PROJECT.animationRegions); i < n; i++ ) {
-            	var _reg = PROJECT.animationRegions[i]; 
-            	var _col = _reg.color;
-        		var _fst = _reg.frameStart;
-        		var _fed = _reg.frameEnd;
-        		
-        		var bx0 = _fst * timeline_scale + timeline_shift - timeline_scale / 2;
-        		var bx1 = _fed * timeline_scale + timeline_shift + timeline_scale / 2;
-        		
-        		draw_rectangle_color(bx0, 0, bx1, dopesheet_h, _col, c_black, c_black, _col, false);
-            }
-    		BLEND_NORMAL draw_set_alpha(1);
-            
+            region_draw_bg();
+    		
             draw_set_color_alpha(COLORS.panel_animation_frame_divider, .3);
             BLEND_ADD
             var _stW = 1 * timeline_scale;
@@ -4033,129 +4014,7 @@ function Panel_Animation_Dopesheet() {
             
 	        draw_sprite_stretched_ext( THEME.ui_panel_bg_header, 0, 0, 0, bar_w, topbar_height, CDEF.main_mdwhite );
 	        
-	        #region Regions
-	        	var regHover = undefined;
-	        	var hanHover = false;
-	        	var _dsFrame = THEME_VALUE.panel_separation_type == "frame";
-	        	
-	        	var region_resize_hovering  = false;
-	        	var region_resize_hover_col = c_white;
-	        	var region_resize_hover_x   = 0;
-	        	var region_resize_hover_y   = 0;
-	        	
-	        	draw_set_circle_precision(16);
-	        	gpu_set_tex_filter(true);
-	        	for( var i = 0, n = array_length(_regions); i < n; i++ ) {
-	        		var _line = _regions[i];
-	        		var  by0  = top_frame_height + i * (region_height + ui(1));
-	        		var  by1  = by0 + region_height;
-	        		
-	        		for( var j = 0, m = array_length(_line); j < m; j++ ) {
-		        		var _reg = _line[j];
-		        		var _lab = _reg.label;
-		        		var _col = _reg.color;
-		        		var _fst = _reg.frameStart;
-		        		var _fed = _reg.frameEnd;
-		        		
-		        		var bx0 = _fst * timeline_scale + timeline_shift - timeline_scale / 2;
-		        		var bx1 = _fed * timeline_scale + timeline_shift + timeline_scale / 2;
-		        		
-		        		var hany = _dsFrame? (by0 + by1) / 2 : by1;
-		        		
-		        		var _hov = anim_region_hovering == _reg;
-	        			var _sel = PROJECT.animator.region_selecting == _reg;
-	        		
-		        		var _hoving = pHOVER && point_in_rectangle(msx, msy, bx0, by0, bx1, by1 + ui(1));
-		        		if(_hoving) regHover = _reg;
-		        		
-		        		bx0 += ui(1);
-		        		bx1 -= ui(1);
-		        		
-		        		var tc = _col;
-		        		
-		        		if(_dsFrame) {
-			        		draw_sprite_stretched_ext(THEME.box_r2, 0, bx0, by0 + 1, bx1 - bx0, region_height - 1, _col, .3 + _sel * .7);
-			        		if(_hov) draw_sprite_stretched_add(THEME.box_r2, 1, bx0, by0 + 1, bx1 - bx0, region_height - 1, _col, .5);
-			        		
-			        		tc = _sel? (_color_get_light(_col) > .4? CDEF.main_dkblack : CDEF.main_white) : _col;
-		        			
-		        		} else {
-			        		draw_set_color(_col);
-			        		draw_set_alpha(.5 + .25 * _hov + .5 * _sel);
-			        		draw_line_width(bx0, by1, bx1, by1, ui(1.5 + .5 * _hov));
-			        		draw_set_alpha(1);
-			        		
-		        		}
-		        		
-		        		draw_set_text(f_p4, fa_left, fa_bottom, tc);
-		        		draw_text_add(bx0 + ui(4), by1, _lab);
-		        		
-		        		if(_sel) {
-		        			var h0 = pHOVER && point_in_circle(msx, msy, bx0, hany, ui(5));
-		        			var h1 = pHOVER && point_in_circle(msx, msy, bx1, hany, ui(5));
-		        			
-		        			h0 |= region_resize == _reg && region_resize_s == 0;
-		        			h1 |= region_resize == _reg && region_resize_s == 1;
-		        			
-		        			if(h0) { 
-		        				region_resize_hover_col = _col;
-								region_resize_hover_x   = bx0;
-								region_resize_hover_y   = hany;
-		        			}
-		        			
-			        		if(h1) { 
-		        				region_resize_hover_col = _col;
-								region_resize_hover_x   = bx1;
-								region_resize_hover_y   = hany;
-			        		}
-			        		
-			        		if(h0 || h1) {
-			        			hanHover = true;
-			        			if(mouse_lpress(pFOCUS)) {
-				        			region_resize   = _reg;
-							        region_resize_s = h0? 0 : 1;
-							        region_resize_v = h0? _fst : _fed;
-							        region_resize_x = msx;
-			        			}
-			        		}
-		        		}
-	        		}
-	        	}
-	        	gpu_set_tex_filter(false);
-	        	
-	        	if(hanHover) {
-    				draw_set_color(CDEF.main_dkblack);       draw_circle(region_resize_hover_x, region_resize_hover_y, ui(7), false); 
-    				draw_set_color(region_resize_hover_col); draw_circle(region_resize_hover_x, region_resize_hover_y, ui(4), false); 
-    				
-	        		keyframe_boxable = false;
-	        		regHover = undefined;
-	        	}
-	        	
-	        	anim_region_hovering = regHover;
-	        	
-	        	if(anim_region_hovering != undefined) {
-	        		if(mouse_lpress(pFOCUS)) {
-	        			PROJECT.animator.region_selecting = PROJECT.animator.region_selecting == anim_region_hovering? undefined : 
-	        				anim_region_hovering;
-	        		}
-	        	}
-	        	
-	        	if(region_resize != undefined) {
-	        		var dx = round((msx - region_resize_x) / timeline_scale);
-	        		var vv = region_resize_v + dx;
-	        		
-	        		if(region_resize_s == 0) region_resize.frameStart = vv;
-	        		if(region_resize_s == 1) region_resize.frameEnd   = vv;
-	        		
-	        		if(mouse_lrelease()) {
-	        			if(region_resize.frameStart - region_resize.frameEnd == 0)
-	        				array_remove(_regions, region_resize);
-	        				
-	        			PROJECT.regionUpdate();
-	        			region_resize = undefined;
-	        		}
-	        	}
-	        #endregion
+        	region_draw(msx, msy);
 	        
 			#region Frame number
 	            var _stW = timeline_separate * timeline_scale;
@@ -4409,24 +4268,11 @@ function Panel_Animation_Dopesheet() {
     	
     	if(__anim_hide_holding != undefined && mouse_lrelease()) __anim_hide_holding = undefined;
     	
-        if(menuCallable && keyframe_boxable && mouse_rpress(pFOCUS)) { // context menu
+        if(menuCallable && mouse_rpress(pFOCUS)) { // context menu
         	__selecting_frame = clamp(round((mx - bar_x - timeline_shift) / timeline_scale), 0, GLOBAL_TOTAL_FRAMES - 1);
         	
             if(point_in_rectangle(mx, my, bar_x, pd, bar_x + dopesheet_w, pd + dopesheet_h)) {
-            	if(anim_region_hovering != undefined)    menuCall("animation_region", [
-            		menuItem(__txt("Edit Region"),   function(r) /*=>*/ { 
-            			dialogPanelCall(new Panel_Animation_Region_Settings(r), mouse_mx + ui(8), mouse_my + ui(8)) 
-            		}).setParam(anim_region_hovering),
-            			
-            		menuItem(__txt("Remove Region"), function(r) /*=>*/ { 
-            			array_remove(PROJECT.animationRegions, r);
-            			if(r == PROJECT.animator.region_selecting) PROJECT.animator.region_selecting = undefined;
-            			PROJECT.regionUpdate();
-        			}, THEME.cross).setParam(anim_region_hovering),
-        				
-            		menuItem(__txt("Remove All Regions"), function() /*=>*/ {return region_clear()}, THEME.cross).setParam(),
-        			
-    	     	]);
+            	if(anim_region_hovering != undefined)    region_context_menu();
                 else if(array_empty(keyframe_selecting)) menuCallGen("animation_keyframe_empty");
                 else                                     menuCallGen("animation_keyframe");
                 
@@ -4534,7 +4380,167 @@ function Panel_Animation_Dopesheet() {
     function range_set_end_selected()   { range_set_end(__selecting_frame);   }
     
     ////- Regions
+
+    region_hovering = noone;
+    region_resize   = undefined;
+    region_resize_s = 0;
+    region_resize_v = 0;
+    region_resize_x = 0;
+    
+    region_drag    = undefined;
+    region_draging = 0;
+    region_drag_x  = 0;
+    region_drag_m  = 0;
+        
+    function region_draw_bg() {
+    	BLEND_ADD 
+    	draw_set_alpha(.05);
     	
+        for( var i = 0, n = array_length(PROJECT.animationRegions); i < n; i++ ) {
+        	var _reg = PROJECT.animationRegions[i]; 
+        	var _col = _reg.color;
+    		var _fst = _reg.frameStart;
+    		var _fed = _reg.frameEnd;
+    		
+    		var bx0 = _fst * timeline_scale + timeline_shift - timeline_scale / 2;
+    		var bx1 = _fed * timeline_scale + timeline_shift + timeline_scale / 2;
+    		
+    		draw_rectangle_color(bx0, 0, bx1, dopesheet_h, _col, c_black, c_black, _col, false);
+        }
+		
+		draw_set_alpha(1);
+		BLEND_NORMAL 
+    }
+    
+    function region_draw(msx, msy) {
+    	var _regions = PROJECT.animationRegionDisplay;
+    	
+    	var regHover = undefined;
+    	var hanHover = false;
+    	var _dsFrame = THEME_VALUE.panel_separation_type == "frame";
+    	
+    	var region_resize_hovering  = false;
+    	var region_resize_hover_col = c_white;
+    	var region_resize_hover_x   = 0;
+    	var region_resize_hover_y   = 0;
+    	
+    	var hanW = ui(6);
+    	
+    	draw_set_circle_precision(16);
+    	gpu_set_tex_filter(true);
+    	for( var i = 0, n = array_length(_regions); i < n; i++ ) {
+    		var _line = _regions[i];
+    		var  by0  = top_frame_height + i * (region_height + ui(1));
+    		var  by1  = by0 + region_height;
+    		
+    		for( var j = 0, m = array_length(_line); j < m; j++ ) {
+        		var _reg = _line[j];
+        		var _lab = _reg.label;
+        		var _col = _reg.color;
+        		var _fst = _reg.frameStart;
+        		var _fed = _reg.frameEnd;
+        		
+        		var bx0 = _fst * timeline_scale + timeline_shift - timeline_scale / 2;
+        		var bx1 = _fed * timeline_scale + timeline_shift + timeline_scale / 2;
+        		
+        		var hany = _dsFrame? (by0 + by1) / 2 : by1;
+        		
+        		var _hov = anim_region_hovering == _reg;
+    			var _sel = PROJECT.animator.region_selecting == _reg;
+    		
+        		var _hoving = pHOVER && point_in_rectangle(msx, msy, bx0, by0, bx1, by1 + ui(1));
+        		if(_hoving) regHover = _reg;
+        		
+        		bx0 += ui(1);
+        		bx1 -= ui(1);
+        		
+        		var tc = _col;
+        		
+        		if(_dsFrame) {
+	        		draw_sprite_stretched_ext(THEME.box_r2, 0, bx0, by0 + 1, bx1 - bx0, region_height - 1, _col, .3 + _sel * .7);
+	        		if(_hov) draw_sprite_stretched_add(THEME.box_r2, 1, bx0, by0 + 1, bx1 - bx0, region_height - 1, _col, .5);
+	        		
+	        		tc = _sel? (_color_get_light(_col) > .4? CDEF.main_dkblack : CDEF.main_white) : _col;
+        			
+        		} else {
+	        		draw_set_color(_col);
+	        		draw_set_alpha(.5 + .25 * _hov + .5 * _sel);
+	        		draw_line_width(bx0, by1, bx1, by1, ui(1.5 + .5 * _hov));
+	        		draw_set_alpha(1);
+	        		
+        		}
+        		
+        		draw_set_text(f_p4, fa_left, fa_bottom, tc);
+        		draw_text_add(bx0 + ui(4), by1, _lab);
+        		
+        		if(_sel) {
+        			var h0 = pHOVER && point_in_rectangle(msx, msy, bx0 - hanW, by0, bx0 + hanW, by1);
+        			var h1 = pHOVER && point_in_rectangle(msx, msy, bx1 - hanW, by0, bx1 + hanW, by1);
+        			
+        			h0 |= region_resize == _reg && region_resize_s == 0;
+        			h1 |= region_resize == _reg && region_resize_s == 1;
+        			
+        			if(h0) { 
+        				region_resize_hover_col = _col;
+						region_resize_hover_x   = bx0;
+						region_resize_hover_y   = hany;
+        			}
+        			
+	        		if(h1) { 
+        				region_resize_hover_col = _col;
+						region_resize_hover_x   = bx1;
+						region_resize_hover_y   = hany;
+	        		}
+	        		
+	        		if(h0 || h1) {
+	        			hanHover = true;
+	        			if(mouse_lpress(pFOCUS)) {
+		        			region_resize   = _reg;
+					        region_resize_s = h0? 0 : 1;
+					        region_resize_v = h0? _fst : _fed;
+					        region_resize_x = msx;
+	        			}
+	        		}
+        		}
+    		}
+    	}
+    	gpu_set_tex_filter(false);
+    	
+    	if(hanHover) {
+    		var xx = region_resize_hover_x;
+    		draw_sprite_stretched_ext(THEME.box_r2, 0, xx - hanW, by0 + 1, hanW * 2, region_height - 1, c_white);
+    		draw_sprite_stretched_ext(THEME.box_r2, 2, xx - hanW, by0 + 1, hanW * 2, region_height - 1, c_black);
+    		
+    		keyframe_boxable = false;
+    		regHover = undefined;
+    	}
+    	
+    	anim_region_hovering = regHover;
+    	
+    	if(anim_region_hovering != undefined) {
+    		if(mouse_lpress(pFOCUS)) {
+    			PROJECT.animator.region_selecting = PROJECT.animator.region_selecting == anim_region_hovering? undefined : 
+    				anim_region_hovering;
+    		}
+    	}
+    	
+    	if(region_resize != undefined) {
+    		var dx = round((msx - region_resize_x) / timeline_scale);
+    		var vv = region_resize_v + dx;
+    		
+    		if(region_resize_s == 0) region_resize.frameStart = vv;
+    		if(region_resize_s == 1) region_resize.frameEnd   = vv;
+    		
+    		if(mouse_lrelease()) {
+    			if(region_resize.frameStart - region_resize.frameEnd == 0)
+    				array_remove(_regions, region_resize);
+    				
+    			PROJECT.regionUpdate();
+    			region_resize = undefined;
+    		}
+    	}
+    }
+    
     function region_create() {
     	var _region  = new animationRegion();
     	
@@ -4546,11 +4552,27 @@ function Panel_Animation_Dopesheet() {
 		dialogPanelCall(new Panel_Animation_Region_Settings(_region));
     	PROJECT.addRegion(_region);
     }
-    	
+    
     function region_clear() {
 		PROJECT.animationRegions = [];
 		PROJECT.animator.region_selecting = undefined;
 		PROJECT.regionUpdate();
+    }
+    
+    function region_context_menu() {
+    	menuCall("animation_region", [
+    		menuItem(__txt("Edit Region"),   function(r) /*=>*/ {return dialogPanelCall(new Panel_Animation_Region_Settings(r), mouse_mx + ui(8), mouse_my + ui(8))})
+    			.setParam(anim_region_hovering),
+    			
+    		menuItem(__txt("Remove Region"), function(r) /*=>*/ { 
+    			array_remove(PROJECT.animationRegions, r);
+    			if(r == PROJECT.animator.region_selecting) PROJECT.animator.region_selecting = undefined;
+    			PROJECT.regionUpdate();
+			}, THEME.cross).setParam(anim_region_hovering),
+				
+    		menuItem(__txt("Remove All Regions"), function() /*=>*/ {return region_clear()}, THEME.cross).setParam(),
+			
+     	]);
     }
     	
     ////- Actions
