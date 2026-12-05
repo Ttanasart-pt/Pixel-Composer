@@ -4389,7 +4389,8 @@ function Panel_Animation_Dopesheet() {
     
     region_drag    = undefined;
     region_draging = 0;
-    region_drag_x  = 0;
+    region_drag_x0 = 0;
+    region_drag_x1 = 0;
     region_drag_m  = 0;
         
     function region_draw_bg() {
@@ -4473,7 +4474,8 @@ function Panel_Animation_Dopesheet() {
         		draw_set_text(f_p4, fa_left, fa_bottom, tc);
         		draw_text_add(bx0 + ui(4), by1, _lab);
         		
-        		if(_sel) {
+        		var _resize = _hoving || anim_region_hovering == undefined;
+        		if(_resize) {
         			var h0 = pHOVER && point_in_rectangle(msx, msy, bx0 - hanW, by0, bx0 + hanW, by1);
         			var h1 = pHOVER && point_in_rectangle(msx, msy, bx1 - hanW, by0, bx1 + hanW, by1);
         			
@@ -4483,13 +4485,13 @@ function Panel_Animation_Dopesheet() {
         			if(h0) { 
         				region_resize_hover_col = _col;
 						region_resize_hover_x   = bx0;
-						region_resize_hover_y   = hany;
+						region_resize_hover_y   = by0;
         			}
         			
 	        		if(h1) { 
         				region_resize_hover_col = _col;
 						region_resize_hover_x   = bx1;
-						region_resize_hover_y   = hany;
+						region_resize_hover_y   = by0;
 	        		}
 	        		
 	        		if(h0 || h1) {
@@ -4508,8 +4510,10 @@ function Panel_Animation_Dopesheet() {
     	
     	if(hanHover) {
     		var xx = region_resize_hover_x;
-    		draw_sprite_stretched_ext(THEME.box_r2, 0, xx - hanW, by0 + 1, hanW * 2, region_height - 1, c_white);
-    		draw_sprite_stretched_ext(THEME.box_r2, 2, xx - hanW, by0 + 1, hanW * 2, region_height - 1, c_black);
+    		var yy = region_resize_hover_y;
+    		var cc = region_resize_hover_col;
+    		draw_sprite_stretched_ext(THEME.box_r2, 0, xx - hanW, yy + 1, hanW * 2, region_height - 1, cc);
+    		draw_sprite_stretched_ext(THEME.box_r2, 2, xx - hanW, yy + 1, hanW * 2, region_height - 1, c_black);
     		
     		keyframe_boxable = false;
     		regHover = undefined;
@@ -4517,10 +4521,33 @@ function Panel_Animation_Dopesheet() {
     	
     	anim_region_hovering = regHover;
     	
-    	if(anim_region_hovering != undefined) {
-    		if(mouse_lpress(pFOCUS)) {
-    			PROJECT.animator.region_selecting = PROJECT.animator.region_selecting == anim_region_hovering? undefined : 
-    				anim_region_hovering;
+    	if(regHover && mouse_lpress(pFOCUS)) {
+			PROJECT.animator.region_selecting = PROJECT.animator.region_selecting == regHover? undefined : regHover;
+			
+			region_drag    = regHover;
+			region_draging = 1;
+			region_drag_m  = msx;
+			region_drag_x0 = regHover.frameStart;
+    		region_drag_x1 = regHover.frameEnd;
+    	}
+    	
+    	if(region_drag != undefined) {
+    		
+    		if(region_draging == 1) {
+    			var dx = msx - region_drag_m;
+    			if(abs(dx) > ui(8)) 
+    				region_draging = 2;
+    			
+    		} else if(region_draging == 2) {
+    			var dx = round((msx - region_drag_m) / timeline_scale);
+    			region_drag.frameStart = region_drag_x0 + dx;
+    			region_drag.frameEnd   = region_drag_x1 + dx;
+    		}
+    		
+    		if(mouse_lrelease()) {
+    			PROJECT.regionUpdate();
+    			region_drag    = undefined;
+    			region_draging = 0;
     		}
     	}
     	
