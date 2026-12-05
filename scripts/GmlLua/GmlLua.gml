@@ -278,10 +278,10 @@ function __initLua() {
 			[["surface", "surface", "Surface to get"]], "number"),
 		
 		"Project",
-		new function_syntax("Project.frame",		noone, "Project.frame",			"Get current frame index (start at 0).", [], "number"),
-		new function_syntax("Project.frameTotal",	noone, "Project.frameTotal",	"Get animation length.", [], "number"),
-		new function_syntax("Project.fps",			noone, "Project.fps",			"Get animation framerate.", [], "number"),
-	
+		new function_syntax("Project.frame",      noone, "Project.frame",      "Get current frame index (start at 0).", [], "number"),
+		new function_syntax("Project.frameTotal", noone, "Project.frameTotal", "Get animation length.",                 [], "number"),
+		new function_syntax("Project.fps",        noone, "Project.fps",        "Get animation framerate.",              [], "number"),
+		
 		"Debug",
 		new function_syntax("print",	 function(txt) /*=>*/ { noti_status(txt); }, 
 			"print(string)", "Display text on notification.", 

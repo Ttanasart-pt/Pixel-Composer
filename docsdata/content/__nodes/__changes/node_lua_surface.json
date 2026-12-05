@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.106",
+    "changes": [
+      {
+        "date": "2026-12-05T06:35:42.707Z",
+        "node": "any",
+        "commit": "Introduced"
+      }
+    ]
+  },
+  {
     "version": "1.22.3.103",
     "changes": [
       {

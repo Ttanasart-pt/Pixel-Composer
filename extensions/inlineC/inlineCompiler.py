@@ -271,7 +271,7 @@ def compileFile(srcPath, outDir, _):
         executeCmd(scp_cmd)
 
         compile_cmd = (
-            f"clang++ -dynamiclib -std=c++17 -target arm64-apple-macos "
+            f"xcrun --sdk macosx clang++ -dynamiclib -std=c++17 -target arm64-apple-macos "
             f"-L/opt/homebrew/lib "
             f"-I/opt/homebrew/include/freetype2 "
             f"-lfreetype "

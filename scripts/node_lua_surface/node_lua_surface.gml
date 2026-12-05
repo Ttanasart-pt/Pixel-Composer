@@ -103,11 +103,11 @@ function Node_Lua_Surface(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 		addCode();
 		
 		var _outSurf = outputs[1].getValue();
-		_outSurf = surface_verify(_outSurf, _dimm[0], _dimm[1], attrDepth());
+		    _outSurf = surface_verify(_outSurf, _dimm[0], _dimm[1], attrDepth());
 		
 		surface_set_target(_outSurf);
-			try      { lua_call_w(_stat, _func, argument_val); }
-			catch(e) { noti_warning(exception_print(e), noone, self);     }
+			try      { lua_call_w(_stat, _func, argument_val);        }
+			catch(e) { noti_warning(exception_print(e), noone, self); }
 			draw_set_alpha(1);
 		surface_reset_target();
 		

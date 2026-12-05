@@ -1,0 +1,12 @@
+{
+  "$GMShader":"",
+  "%Name":"sh_qr_code_render",
+  "name":"sh_qr_code_render",
+  "parent":{
+    "name":"pattern",
+    "path":"folders/nodes/data/generator/pattern.yy",
+  },
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}

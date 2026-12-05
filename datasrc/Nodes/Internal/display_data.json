@@ -1053,6 +1053,7 @@
             "Node_Hilbert",
             "Node_Fur",
             "Node_Crack_Pattern",
+            "Node_QR_Code",
             
             { "label": "Populate" },
             { "label": "/Repeat" },
