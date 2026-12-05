@@ -24,6 +24,7 @@ function Node_Line_2Points(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 	newInput(17, nodeValue_Vec2(    "Offset",      [0, 1] )).setUnitSimple();
 	newInput(18, nodeValue_Rotation("Direction",    0     ));
 	newInput(19, nodeValue_Float(   "Distance",    .5     )).setUnitSimple();
+	newInput(22, nodeValue_Range(   "Range",       [0, 1] ));
 	
 	////- =Line
 	newInput( 4, nodeValue_Bool(    "1px Mode", false       )).setTooltip("Render pixel perfect 1px line.");
@@ -42,13 +43,13 @@ function Node_Line_2Points(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 	newInput(13, nodeValue_Surface(  "Texture" ));
 	newInput(14, nodeValue_Vec2(     "UV Position", [0,0] ));
 	newInput(15, nodeValue_Vec2(     "UV Scale",    [1,1] ));
-	// 22
+	// 23
 	
 	newOutput(0, nodeValue_Output("Surface Out", VALUE_TYPE.surface, noone));
 	
 	input_display_list = [  1,
 		[ "Output",       false ],  0, 12, 
-		[ "Points",       false ], 16,  2,  3, 17, 18, 19, 
+		[ "Points",       false ], 16,  2,  3, 17, 18, 19, 22, 
 		[ "Line",         false ],  4,  5,  6,  9, 11, 
 		[ "Rendering",    false ], 10, 
 			[ "/Colors",  false ], [7, true], 20, -1, [8, true], 21, -1, 
@@ -78,6 +79,7 @@ function Node_Line_2Points(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 			var _off   = getInputData(17);
 			var _dirr  = getInputData(18);
 			var _diss  = getInputData(19);
+			var _rang  = getInputData(22);
 			
 			var _1px   = getInputData( 4);
 			var _wid   = getInputData( 5);
@@ -156,7 +158,21 @@ function Node_Line_2Points(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 				var p0 = _p0[i0];
 				var p1 = _p1[i1];
 				
-				var _len = point_distance(p0[0], p0[1], p1[0], p1[1]);
+				var p0x = p0[0];
+				var p0y = p0[1];
+				var p1x = p1[0];
+				var p1y = p1[1];
+				
+				var _dir = point_direction( p0x, p0y, p1x, p1y );
+				var _len = point_distance(  p0x, p0y, p1x, p1y );
+				
+				p0x = p0[0] + lengthdir_x(_rang[0] * _len, _dir);
+				p0y = p0[1] + lengthdir_y(_rang[0] * _len, _dir);
+				
+				p1x = p0[0] + lengthdir_x(_rang[1] * _len, _dir);
+				p1y = p0[1] + lengthdir_y(_rang[1] * _len, _dir);
+				
+				var _len = point_distance(  p0x, p0y, p1x, p1y );
 				
 				var baseColor = _cBase.evalFast(pfract(random(1) + _cBaseS));
 				var _thk = random_range(_wid[0], _wid[1]);
@@ -175,11 +191,11 @@ function Node_Line_2Points(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 					var j0 = _subSt *  j;
 					var j1 = _subSt * (j + 1);
 					
-					var p0x = lerp(p0[0], p1[0], j0);
-					var p0y = lerp(p0[1], p1[1], j0);
+					var p0x = lerp(p0x, p1x, j0);
+					var p0y = lerp(p0y, p1y, j0);
 					
-					var p1x = lerp(p0[0], p1[0], j1);
-					var p1y = lerp(p0[1], p1[1], j1);
+					var p1x = lerp(p0x, p1x, j1);
+					var p1y = lerp(p0y, p1y, j1);
 					
 					if(_1px) draw_line_color(p0x, p0y, p1x, p1y, c_white, c_white);
 					else     draw_line_width2_prim(p0x, p0y, p1x, p1y, _thk, _thk, _cap, c_white, c_white, j0, j1, 0, 1);

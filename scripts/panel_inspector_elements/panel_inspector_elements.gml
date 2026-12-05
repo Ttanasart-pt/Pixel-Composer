@@ -81,6 +81,11 @@ function Inspector_Label(_text = "", _font = f_p3, _color = COLORS._main_text_su
     boxColor = _boxColor;
     
     open = true;
+    
+    static setVisible  = function(v) /*=>*/ { visible  = v; return self; }
+    static setText     = function(v) /*=>*/ { text     = v; return self; }
+    static setColor    = function(v) /*=>*/ { color    = v; return self; }
+    static setBoxColor = function(v) /*=>*/ { boxColor = v; return self; }
 }
 
 function __inspc(_h = ui(6),  _line =  true, _coll = true, _shf = ui(2)) { return new Inspector_Spacer(_h, _line, _coll, _shf); }

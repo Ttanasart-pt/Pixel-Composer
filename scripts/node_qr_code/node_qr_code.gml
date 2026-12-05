@@ -17,8 +17,10 @@ function Node_QR_Code(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 	
 	newOutput(0, nodeValue_Output("Surface Out", VALUE_TYPE.surface, noone));
 	
+	label_stat = new Inspector_Label("").setBoxColor(COLORS._main_accent).setVisible(false);
+	
 	input_display_list = [ 
-		[ "Data",      false ],  0,  1,  6, 
+		[ "Data",      false ],  0,  1,  6, label_stat, 
 		[ "Output",    false ],  2,  3,
 		[ "Rendering", false ],  4,  5,
 	];
@@ -43,7 +45,8 @@ function Node_QR_Code(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 		
 		var _enc = QRGen_encode(_text, _ecc);
 		if(_enc == 0) {
-			noti_warning("QR Encoding error");
+			label_stat.setVisible(true);
+			label_stat.text = "QR Encoding error";
 			return _outSurf; 
 		}
 		
@@ -53,10 +56,12 @@ function Node_QR_Code(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 		
 		var _ren = QRGen_render(buffer_get_address(temp_buffer), _hole);
 		if(_ren < 0) {
-			noti_warning("Hole too large.");
+			label_stat.setVisible(true);
+			label_stat.text = "Hole too large. Try increase Error Correction level.";
 			return _outSurf; 
 		}
 		
+		label_stat.setVisible(false);
 		buffer_set_surface(temp_buffer, temp_surface[0], 0);
 		
 		var sw = (_siz + _pad[0] + _pad[2]) * _sca;
