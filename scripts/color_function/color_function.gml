@@ -288,12 +288,35 @@
 	
 	function make_color_oklch(ok, a = 1) {
 		INLINE
-		var L = ok[0];
-		var C = ok[1];
-		var h = ok[2];
-		var a_ = C * dcos(h);
-		var b_ = C * dsin(h);
-		return make_color_oklab([ L, a_, b_ ], a);
+		var rgb = oklch2rgb(ok);
+		
+		var _inrange = rgb[0] >= 0 && rgb[0] <= 1 &&
+		               rgb[1] >= 0 && rgb[1] <= 1 && 
+		               rgb[2] >= 0 && rgb[2] <= 1;
+		
+		if(_inrange) {
+			var col = make_color_rgba(
+				clamp(round(rgb[0] * 255), 0, 255),
+				clamp(round(rgb[1] * 255), 0, 255),
+				clamp(round(rgb[2] * 255), 0, 255),
+				clamp(      a      * 255,  0, 255),
+			);
+			
+		} else {
+			rgb = gamut_clip_preserve_chroma(rgb);
+			rgb[0] = is_nan(rgb[0])? 0 : rgb[0];
+			rgb[1] = is_nan(rgb[1])? 0 : rgb[1];
+			rgb[2] = is_nan(rgb[2])? 0 : rgb[2];
+			
+			var col = make_color_rgba(
+				clamp(round(rgb[0] * 255), 0, 255),
+				clamp(round(rgb[1] * 255), 0, 255),
+				clamp(round(rgb[2] * 255), 0, 255),
+				clamp(      a      * 255,  0, 255),
+			);
+		}
+		
+		return col;
 	}
 	
 	function color_oklab(col) {

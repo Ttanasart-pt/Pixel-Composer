@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.107",
+    "changes": [
+      {
+        "date": "2026-12-06T05:42:19.624Z",
+        "node": "Palette Sweep Channel] OKLCH value now scale to fix channel range. - [Palette Sweep Channel",
+        "commit": "**Palette Sweep Channel] OKLCH value now scale to fix channel range. - [Palette Sweep Channel**: Fix OKLCH preview incorrectly."
+      }
+    ]
+  },
+  {
     "version": "1.22.4.103",
     "changes": [
       {

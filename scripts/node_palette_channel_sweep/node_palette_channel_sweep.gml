@@ -8,13 +8,13 @@ function Node_Palette_Channel_Sweep(_x, _y, _group = noone) : Node_Processor(_x,
 	////- =Sweeping
 	newInput( 1, nodeValue_EButton( "Space", 0, ["RGB", "HSV", "OKLCH"] ));
 	newInput( 2, nodeValue_Range(   "A",    [0,1] )).setCurvable(3, CURVE_DEF_01);
-	newInput( 8, nodeValue_Slider(  "As",    0, [-1,1,.01] ));
+	newInput( 8, nodeValue_Slider(  "Shift", 0, [-1,1,.01] ));
 	
 	newInput( 4, nodeValue_Range(   "B",    [0,1] )).setCurvable(5, CURVE_DEF_01);
-	newInput( 9, nodeValue_Slider(  "As",    0, [-1,1,.01] ));
+	newInput( 9, nodeValue_Slider(  "Shift", 0, [-1,1,.01] ));
 	
 	newInput( 6, nodeValue_Range(   "C",    [0,1] )).setCurvable(7, CURVE_DEF_01);
-	newInput(10, nodeValue_Slider(  "As",    0, [-1,1,.01] ));
+	newInput(10, nodeValue_Slider(  "Shift", 0, [-1,1,.01] ));
 	// 11
 	
 	newOutput( 0, nodeValue_Output( "Palette", VALUE_TYPE.color, [] )).setDisplay(VALUE_DISPLAY.palette);
@@ -161,12 +161,12 @@ function Node_Palette_Channel_Sweep(_x, _y, _group = noone) : Node_Processor(_x,
 			
 			_va = _chan == 1? pfract(_va) : clamp(_va, 0, 1);
 			_vb =                           clamp(_vb, 0, 1);
-			_vc = _chan == 2? pfract(_va) : clamp(_vc, 0, 1);
+			_vc = _chan == 2? pfract(_vc) : clamp(_vc, 0, 1);
 			
 			switch(_chan) {
 				case 0 : _c = _make_color_rgba(_va, _vb, _vc, 1); break;
 				case 1 : _c = _make_color_hsva(_va, _vb, _vc, 1); break;
-				case 2 : _c = make_color_oklch([_va, _vb, _vc]);  break;
+				case 2 : _c = make_color_oklch([_va, _vb*.4, _vc*360]);  break;
 					
 			}
 			
