@@ -849,7 +849,7 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 		
 		draw_sprite_stretched_ext(THEME.textbox_code, 0, _x, _y, lw, hh, boxColor, 1);
 		
-		var _deco = display_data[$ "line_decorations"] ?? {};
+		var _deco = struct_try_get(display_data, "line_decorations", {});
 		
 		var lx = _x + lw - ui(8);
 		for( var i = 0, n = array_length(_input_text_line_index); i < n; i++ ) {

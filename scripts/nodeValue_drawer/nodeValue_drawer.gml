@@ -596,9 +596,14 @@ function drawWidget(xx, yy, ww, _m, _jun, global_var = true, _hover = false, _fo
 						bx  -= bs; b = buttonInstant(bb, bx, by, bs, bs, _m, hv, fc, t, THEME.text_popup, 0, cc, .8, ics); bx -= ui(4);
 						cHov = cHov || b;
 						if(b == 2) {
-							if(jun.expUse)	jun.popup_dialog = dialogPanelCall(new Panel_Text_Editor(jun.getExpresstionEditor(), function() /*=>*/ {return context.expression},  jun));
-							else			jun.popup_dialog = dialogPanelCall(new Panel_Text_Editor(wid, function() /*=>*/ {return context.showValue()}, jun));
-							if(jun.popup_dialog) jun.popup_dialog.content.title = $"{jun.node.name} - {_name}";
+							var _editor = undefined;
+							
+							if(jun.expUse)	_editor = new Panel_Text_Editor(jun.getExpresstionEditor(), function() /*=>*/ {return context.expression}, jun);
+							else			_editor = new Panel_Text_Editor(wid, function() /*=>*/ {return context.showValue()}, jun);
+							
+							_editor.editor.display_data = jun.display_data;
+							jun.popup_dialog = dialogPanelCall(_editor);
+							if(jun.popup_dialog) jun.popup_dialog.title = $"{jun.node.name} - {_name}";
 						}
 						
 						var cc = c_white;

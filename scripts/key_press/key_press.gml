@@ -111,6 +111,7 @@
 
 	KEY_STRING_MAP[$ 223] = "`" // actually ` but that needs to be escaped
 	
+	KEY_STRING_MAP[$ vk_enter]       = "Enter";
 	KEY_STRING_MAP[$ vk_space]       = "Space";
 	KEY_STRING_MAP[$ vk_left]        = "Left";
 	KEY_STRING_MAP[$ vk_right]       = "Right";

@@ -4,25 +4,34 @@ function Panel_Text_Editor(_textArea, _inputFunc, _context) : PanelContent() con
 	h     = ui(480);
 	auto_pin = true;
 	
-	editor = new textArea(_textArea.input, _textArea.onModify);
-	editor.color  = _textArea.color;
-	editor.font   = _textArea.font;
-	editor.format = _textArea.format;
-	editor.border_heightlight_color = COLORS._main_icon;
-	
-	editor.parser_server		  = _textArea.parser_server;
-	editor.autocomplete_server	  = _textArea.autocomplete_server;
-	editor.autocomplete_object	  = _textArea.autocomplete_object;
-	editor.function_guide_server  = _textArea.function_guide_server;
-	editor.select_on_click        = false;
-	
 	inputFunc = method(self, _inputFunc);
 	context   = _context;
 	
+	#region editor
+		editor = new textArea(_textArea.input, _textArea.onModify);
+		editor.color  = _textArea.color;
+		editor.font   = _textArea.font;
+		editor.format = _textArea.format;
+		editor.border_heightlight_color = COLORS._main_icon;
+		
+		editor.parser_server		  = _textArea.parser_server;
+		editor.autocomplete_server	  = _textArea.autocomplete_server;
+		editor.autocomplete_object	  = _textArea.autocomplete_object;
+		editor.function_guide_server  = _textArea.function_guide_server;
+		editor.select_on_click        = false;
+	#endregion
+	
 	shift_new_line  = false;
+	tooltip_apply   = new tooltipKey("Apply", key_get_name(vk_enter, MOD_KEY.ctrl));
 	
 	function drawContent(panel) {
 		draw_clear_alpha(COLORS.panel_bg_clear, 0);
+		
+		if(__keyboard_check_pressed(vk_enter) && HOTKEY_MOD == MOD_KEY.ctrl) {
+			editor.apply();
+			close();
+			return;
+		}
 		
 		var bx = ui(8);
 		var by = ui(8);
@@ -52,7 +61,7 @@ function Panel_Text_Editor(_textArea, _inputFunc, _context) : PanelContent() con
 		bx += bs + ui(4);
 		
 		var bx = w - ui(8) - bs;
-		var txt = "Apply";
+		var txt = tooltip_apply;
 		if(buttonInstant_Pad(bp, bx, by, bs, bs, m, pHOVER, pFOCUS, txt, THEME.accept_16, 0, COLORS._main_value_positive, 1, ui(8)) == 2) 
 			editor.apply();
 		bx -= bs + ui(4);
@@ -73,7 +82,6 @@ function Panel_Text_Editor(_textArea, _inputFunc, _context) : PanelContent() con
 		editor.boxColor = merge_color(CDEF.main_white, CDEF.main_ltgrey, .5);
 		
 		editor.drawParam(new widgetParam(tx, ty, tw, th, _text, [ mx, my ], x, y));
-		
 		editor.boxColor = _prevBox;
 	}
 	
