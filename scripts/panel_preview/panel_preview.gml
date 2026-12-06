@@ -1320,23 +1320,9 @@ function Panel_Preview() : PanelContent() constructor {
         ////- Toolbar Lock
         
         var bs = ui(16);
-        if(hori) {
-        	var bx = xx + ui(8);
-	        var by = yy - bs / 2;
-	        
-        } else {
-	        var bx = xx - bs / 2;
-	        var by = yy + ui(8);
-        }
-        
         var ts  = toolbar_size - ui(4);
         var ts2 = ts / 2;
         
-        var bi = PROJECT.previewSetting.tool_always_l;
-        var bc = bi? COLORS._main_accent : COLORS._main_icon;
-        if(buttonInstant_Pad(THEME.button_hide, bx, by, bs, bs, [mx, my], thov, pFOCUS, "", THEME.lock, !bi, bc) == 2)
-        	PROJECT.previewSetting.tool_always_l = !PROJECT.previewSetting.tool_always_l;
-        	
         if(hori) xx += bs + ui(10) + ts2;
         else     yy += bs + ui(10) + ts2;
         tool_y_max  += bs + ui(10) + ts2;
@@ -1700,19 +1686,6 @@ function Panel_Preview() : PanelContent() constructor {
         var ts2 = ts / 2;
         
         var bs = ui(16);
-        if(hori) {
-        	var bx = xx + ui(8);
-	        var by = yy - bs / 2;
-	        
-        } else {
-	        var bx = xx - bs / 2;
-	        var by = yy + ui(8);
-        }
-        
-        var bi = PROJECT.previewSetting.tool_always_r;
-        var bc = bi? COLORS._main_accent : COLORS._main_icon;
-        if(buttonInstant_Pad(THEME.button_hide, bx, by, bs, bs, [mx, my], thov, pFOCUS, "", THEME.lock, !bi, bc) == 2)
-        	PROJECT.previewSetting.tool_always_r = !PROJECT.previewSetting.tool_always_r;
         if(hori) xx += bs + ui(10) + ts2;
         else     yy += bs + ui(10) + ts2;
         tool_ry_max += bs + ui(10) + ts2;
@@ -1923,24 +1896,10 @@ function Panel_Preview() : PanelContent() constructor {
         
         ////- Toolbar Lock
         
-        var bs = ui(16);
-        if(hori) {
-        	var bx = xx + ui(8);
-	        var by = yy - bs / 2;
-	        
-        } else {
-	        var bx = xx - bs / 2;
-	        var by = yy + ui(8);
-        }
-        
+        var bs  = ui(16);
         var ts  = toolbar_size - ui(4);
         var ts2 = ts / 2;
         
-        var bi = PROJECT.previewSetting.tool_always_l;
-        var bc = bi? COLORS._main_accent : COLORS._main_icon;
-        if(buttonInstant_Pad(THEME.button_hide, bx, by, bs, bs, [mx, my], thov, pFOCUS, "", THEME.lock, !bi, bc) == 2)
-        	PROJECT.previewSetting.tool_always_l = !PROJECT.previewSetting.tool_always_l;
-        	
         if(hori) xx += bs + ui(10) + ts2;
         else     yy += bs + ui(10) + ts2;
         tool_y_max  += bs + ui(10) + ts2;
@@ -5594,6 +5553,64 @@ function Panel_Preview() : PanelContent() constructor {
 			        	if(point_in_rectangle(mx, my, txx, tyy, txx+tww, tyy+toolbar_content_r.value)) _mouse_on_preview = false;
 			        }
         		}
+        	}
+        	
+        	if(tool_side_draw_l || tool_side_draw_t) { 
+		        var bs  = ui(16);
+		        var pd  = THEME_VALUE.panel_toolbar_padding;
+		        var txx = pd;
+        		var tyy = pd + toolbar_size;
+		        
+		        if(tool_side_draw_t) {
+		        	var xx = txx + tool_y;
+		        	var yy = tyy + toolbar_size / 2;
+		        	
+		        	var bx = xx + ui(8);
+			        var by = yy - bs / 2;
+			        
+		        } else {
+		        	var xx = txx + toolbar_size / 2;
+			        var yy = tyy + tool_y + pd;	
+			        
+			        var bx = xx - bs / 2;
+			        var by = yy + ui(8);
+		        }
+		        
+		        var bi = PROJECT.previewSetting.tool_always_l;
+		        var bc = bi? COLORS._main_accent : COLORS._main_icon;
+		        if(buttonInstant_Pad(THEME.button_hide, bx, by, bs, bs, [mx, my], pHOVER, pFOCUS, "", THEME.pin, bi, bc) == 2)
+		        	PROJECT.previewSetting.tool_always_l = !PROJECT.previewSetting.tool_always_l;
+        	}
+        	
+        	if(tool_side_draw_r || tool_side_draw_b) { 
+        		var bs  = ui(16);
+		        var pd  = THEME_VALUE.panel_toolbar_padding;
+		        
+		        if(tool_side_draw_b) {
+		        	var txx = pd;
+			        var tyy = h - pd - toolbar_size - toolbar_size;
+			        
+		        	var xx = txx + tool_y;
+		        	var yy = tyy + toolbar_size / 2;
+		        	
+		        	var bx = xx + ui(8);
+			        var by = yy - bs / 2;
+			        
+		        } else {
+		        	var txx = w + 1 - toolbar_size - pd;
+			        var tyy = pd + toolbar_size + pd;
+			        
+		        	var xx = txx + toolbar_size / 2;
+			        var yy = tyy + tool_y + pd;	
+			        
+			        var bx = xx - bs / 2;
+			        var by = yy + ui(8);
+		        }
+		        
+		        var bi = PROJECT.previewSetting.tool_always_r;
+		        var bc = bi? COLORS._main_accent : COLORS._main_icon;
+		        if(buttonInstant_Pad(THEME.button_hide, bx, by, bs, bs, [mx, my], pHOVER, pFOCUS, "", THEME.pin, bi, bc) == 2)
+		        	PROJECT.previewSetting.tool_always_r = !PROJECT.previewSetting.tool_always_r;
         	}
         	
         	if(measure_mode) {

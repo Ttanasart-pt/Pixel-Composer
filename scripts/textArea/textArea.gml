@@ -967,10 +967,8 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 		cursor_tx = tx;
 		
 		var line_count = clamp(array_length(_input_text_line), min_lines, max_lines);
-		var content_h  = max(_h, padding_v * 2 + c_h * line_count);
-		
+		var content_h  = fix_height? fix_height : max(_h, padding_v * 2 + c_h * line_count);
 		hh = min(content_h, max_height);
-		if(fix_height) hh = fix_height;
 		
 		var _hw = _w;
 		if(fix_height && text_y_max) {
@@ -1243,7 +1241,7 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 			o_dialog_textbox_autocomplete.deactivate(self);
 		}
 		
-		////- Text height
+		////- Scrolling
 		
 		if(fix_height || content_h > hh) { 
 			var total_h = text_y_max;
@@ -1252,10 +1250,12 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 		
 			if(ihover && MOUSE_WHEEL != 0) text_y_to = clamp(text_y_to + ui(64) * MOUSE_WHEEL, -text_y_max, 0);
 			
-			var scr_w = ui(sprite_get_width(THEME.ui_scrollbar));
-			var scr_h = hh - (ui(12) - scr_w) * 2;
-			var scr_x = _x + _w - ui(12);
-			var scr_y = _y + ui(12) - scr_w;
+			var pd = ui(12);
+			
+			var scr_w = sprite_get_width(THEME.ui_scrollbar);
+			var scr_h = hh - (pd - scr_w) * 2;
+			var scr_x = _x + _w - pd;
+			var scr_y = _y + pd - scr_w;
 				
 			var bar_h = hh / total_h * scr_h;
 			var bar_y = scr_y + (scr_h - bar_h) * abs(text_y / text_y_max);
@@ -1270,6 +1270,12 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 			
 			if(text_y_max) {
 				var hov = ihover && point_in_rectangle(_m[0], _m[1], scr_x - 3, _y, _x + _w, _y + _h);
+				
+				scr_h = clamp(scr_h, 0, hh - pd * 2);
+				bar_h = clamp(bar_h, 0, hh - pd * 2);
+				
+				scr_y = clamp(scr_y, y, y + hh - pd - scr_h);
+				bar_y = clamp(bar_y, y, y + hh - pd - bar_h);
 				
 				draw_sprite_stretched_ext(THEME.ui_scrollbar, 0, scr_x, scr_y, scr_w, scr_h, COLORS.scrollbar_bg,   1);
 				draw_sprite_stretched_ext(THEME.ui_scrollbar, 0, scr_x, bar_y, scr_w, bar_h, hov || text_scrolling? COLORS.scrollbar_hover : COLORS.scrollbar_idle, 1);
