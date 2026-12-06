@@ -416,6 +416,65 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 		}
 	}
 	
+	static editKey = function() {
+		if(keyboard_check_pressed(vk_left))  onKey(vk_left);
+		if(keyboard_check_pressed(vk_right)) onKey(vk_right);
+		if(keyboard_check_pressed(vk_up))    onKey(vk_up);
+		if(keyboard_check_pressed(vk_down))  onKey(vk_down);
+		
+		if(keyboard_check_pressed(vk_home)) {
+			if(key_mod_press(SHIFT)) {
+				if(cursor_select == -1)
+					cursor_select = cursor;
+			} else 
+				cursor_select	= -1;
+			
+			if(cursor_line == 0 || key_mod_press(CTRL)) 
+				moveCursor(-cursor);
+			else {
+				var _str = array_safe_get_fast(_input_text_line, cursor_line, "");
+				while(string_char_at(_input_text, cursor) != "\n") {
+					if(cursor <= 0) break;
+					cursor--;
+				}
+			}
+			
+			typing = 100;
+			autocomplete_delay = 0;
+			o_dialog_textbox_autocomplete.deactivate(self);
+			o_dialog_textbox_function_guide.deactivate(self);
+			
+		} else if(keyboard_check_pressed(vk_end)) {
+			if(key_mod_press(SHIFT)) {
+				if(cursor_select == -1)
+					cursor_select = cursor;
+			} else 
+				cursor_select	= -1;
+			
+			if(key_mod_press(CTRL)) {
+				moveCursor(string_length(_input_text) - cursor);
+				
+			} else {
+				var _str = array_safe_get_fast(_input_text_line, cursor_line, "");
+				while(string_char_at(_input_text, cursor + 1) != "\n" && cursor < string_length(_input_text))
+					cursor++;
+			}
+			
+			typing = 100;
+			autocomplete_delay = 0;
+			o_dialog_textbox_autocomplete.deactivate(self);
+			o_dialog_textbox_function_guide.deactivate(self);
+			
+		} else if(keyboard_check_pressed(vk_escape) && o_dialog_textbox_autocomplete.textbox != self) {
+			_input_text = _last_value;
+			cut_line();
+			deactivate();
+			
+		} else if(keyboardEnter() == 1) {
+			deactivate();
+		}
+	}
+	
 	static editText = function() {
 		if(KEYBOARD_BLOCK) return;
 		
@@ -619,58 +678,7 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 		if(auto_update && (keyboard_check_pressed(vk_anykey) || modified))
 			apply();
 			
-		if(keyboard_check_pressed(vk_left))  onKey(vk_left);
-		if(keyboard_check_pressed(vk_right)) onKey(vk_right);
-		if(keyboard_check_pressed(vk_up))    onKey(vk_up);
-		if(keyboard_check_pressed(vk_down))  onKey(vk_down);
-		
-		if(keyboard_check_pressed(vk_home)) {
-			if(key_mod_press(SHIFT)) {
-				if(cursor_select == -1)
-					cursor_select = cursor;
-			} else 
-				cursor_select	= -1;
-			
-			if(cursor_line == 0) 
-				moveCursor(-cursor);
-			else {
-				var _str = array_safe_get_fast(_input_text_line, cursor_line, "");
-				while(string_char_at(_input_text, cursor) != "\n") {
-					if(cursor <= 0) break;
-					cursor--;
-				}
-			}
-			
-			typing = 100;
-			autocomplete_delay = 0;
-			o_dialog_textbox_autocomplete.deactivate(self);
-			o_dialog_textbox_function_guide.deactivate(self);
-			
-		} else if(keyboard_check_pressed(vk_end)) {
-			if(key_mod_press(SHIFT)) {
-				if(cursor_select == -1)
-					cursor_select = cursor;
-			} else 
-				cursor_select	= -1;
-			
-			var _str = array_safe_get_fast(_input_text_line, cursor_line, "");
-			while(string_char_at(_input_text, cursor + 1) != "\n" && cursor < string_length(_input_text)) {
-				cursor++;
-			}
-			
-			typing = 100;
-			autocomplete_delay = 0;
-			o_dialog_textbox_autocomplete.deactivate(self);
-			o_dialog_textbox_function_guide.deactivate(self);
-			
-		} else if(keyboard_check_pressed(vk_escape) && o_dialog_textbox_autocomplete.textbox != self) {
-			_input_text = _last_value;
-			cut_line();
-			deactivate();
-			
-		} else if(keyboardEnter() == 1) {
-			deactivate();
-		}
+		editKey();
 	}
 	
 	////- Draw
