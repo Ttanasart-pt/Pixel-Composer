@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.107",
+    "changes": [
+      {
+        "date": "2026-12-06T05:45:28.144Z",
+        "node": "",
+        "commit": "**Palette Sweep Channel**: Fix constant mode still show 2 handles."
+      }
+    ]
+  },
+  {
     "version": "1.22.4.103",
     "changes": [
       {

@@ -41,6 +41,8 @@ function Node_Palette_Channel_Sweep(_x, _y, _group = noone) : Node_Processor(_x,
 			var _min  = _rng[0];
 			var _max  = _rng[1];
 			
+			var _const = node.inputs[ind];
+			
 			bar_surface = surface_verify(bar_surface, ww, hh);
 			surface_set_shader(bar_surface);
 				draw_sprite_stretched_ext(THEME.box_r2, 0, 0, 0, ww, hh, c_white, 1);
@@ -61,25 +63,27 @@ function Node_Palette_Channel_Sweep(_x, _y, _group = noone) : Node_Processor(_x,
 			
 			var _MinX = xx + ww * _min;
 			var _hov  = _hover && point_in_rectangle(_m[0], _m[1], _MinX - ui(8), _y - ui(2), _MinX + ui(8), _y + hh + ui(2));
-			var _col  = COLORS._main_icon_dark;
+			var _col  = _const? COLORS._main_icon_light : COLORS._main_icon_dark;
 			var _spn  = ui(4 + _hov * 4);
 			draw_sprite_stretched_ext(THEME.box_r2, 0, _MinX - _spn,   _y - ui(2),   _spn*2,   hh + ui(4),   _col);
 			draw_sprite_stretched_add(THEME.box_r2, 1, _MinX - _spn+1, _y - ui(2)+1, _spn*2-2, hh + ui(4)-2, c_white, .4);
 			draw_sprite_stretched_ext(THEME.box_r2, 1, _MinX - _spn,   _y - ui(2),   _spn*2,   hh + ui(4),   _hov? COLORS._main_accent : CDEF.main_mdblack);
 			
 			if(_hov && mouse_lpress(_focus)) dragging_index = 1;
-			if(dragging_index == 1) { node.inputs[ind].setValue([_mval,_max]); if(mouse_lrelease()) dragging_index = noone; }
+			if(dragging_index == 1) { node.inputs[ind].setValue(_const? [_mval,_mval] : [_mval,_max]); if(mouse_lrelease()) dragging_index = noone; }
 			
-			var _MaxX = xx + ww * _max;
-			var _hov  = _hover && point_in_rectangle(_m[0], _m[1], _MaxX - ui(8), _y - ui(2), _MaxX + ui(8), _y + hh + ui(2));
-			var _col  = COLORS._main_icon_light;
-			var _spn  = ui(4 + _hov * 4);
-			draw_sprite_stretched_ext(THEME.box_r2, 0, _MaxX - _spn,   _y - ui(2),   _spn*2,   hh + ui(4),   _col);
-			draw_sprite_stretched_add(THEME.box_r2, 1, _MaxX - _spn+1, _y - ui(2)+1, _spn*2-2, hh + ui(4)-2, c_white, .4);
-			draw_sprite_stretched_ext(THEME.box_r2, 1, _MaxX - _spn,   _y - ui(2),   _spn*2,   hh + ui(4),   _hov? COLORS._main_accent : CDEF.main_mdblack);
-			
-			if(_hov && mouse_lpress(_focus)) dragging_index = 2;
-			if(dragging_index == 2) { node.inputs[ind].setValue([_min,_mval]); if(mouse_lrelease()) dragging_index = noone; }
+			if(!_const) {
+				var _MaxX = xx + ww * _max;
+				var _hov  = _hover && point_in_rectangle(_m[0], _m[1], _MaxX - ui(8), _y - ui(2), _MaxX + ui(8), _y + hh + ui(2));
+				var _col  = COLORS._main_icon_light;
+				var _spn  = ui(4 + _hov * 4);
+				draw_sprite_stretched_ext(THEME.box_r2, 0, _MaxX - _spn,   _y - ui(2),   _spn*2,   hh + ui(4),   _col);
+				draw_sprite_stretched_add(THEME.box_r2, 1, _MaxX - _spn+1, _y - ui(2)+1, _spn*2-2, hh + ui(4)-2, c_white, .4);
+				draw_sprite_stretched_ext(THEME.box_r2, 1, _MaxX - _spn,   _y - ui(2),   _spn*2,   hh + ui(4),   _hov? COLORS._main_accent : CDEF.main_mdblack);
+				
+				if(_hov && mouse_lpress(_focus)) dragging_index = 2;
+				if(dragging_index == 2) { node.inputs[ind].setValue([_min,_mval]); if(mouse_lrelease()) dragging_index = noone; }
+			}
 			
 			return hh + ui(4);
 		}
