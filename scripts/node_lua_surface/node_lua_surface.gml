@@ -59,19 +59,32 @@ function Node_Lua_Surface(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 	static getState = function() /*=>*/ {return lua_state_current};
 	
 	static update = function(frame = CURRENT_FRAME) {
-		#region 
-			var _stat = getInputData(3);
-			var _exec = getInputData(4);
+		#region data 
+			var _stat = getInputData( 3);
+			var _exec = getInputData( 4);
 			
-			var _func = getInputData(0);
-			var _dimm = getInputData(1);
+			var _func = getInputData( 0);
+			var _dimm = getInputData( 1);
+			
+			var _code = getInputData( 2);
+			
+			update_on_frame = _exec;
 		#endregion
 		
 		#region inputs
+			argument_name = [];
+			argument_val  = [];
+			
 			for( var i = input_fix_len, n = array_length(inputs); i < n; i += data_length ) {
 				var name = getInputData(i + 0);
 				var type = getInputData(i + 1);
-			
+				var val  = getInputData(i + 2);
+				
+				if(name != "") {
+					array_push( argument_name, name );
+					array_push( argument_val,  val  );
+				}
+				
 				switch(type) {
 					case 0 : inputs[i + 2].setType(VALUE_TYPE.float);	break;
 					case 1 : inputs[i + 2].setType(VALUE_TYPE.text);	break;
@@ -84,58 +97,49 @@ function Node_Lua_Surface(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 			}
 		#endregion
 		
-		update_on_frame   = _exec;
-		
-		if(!lua_state_exists(_stat)) 
-			_stat = lua_state;
-		lua_state_current = _stat;
+		#region Lua state
+			if(!lua_state_exists(_stat)) 
+				_stat = lua_state;
+			lua_state_current = _stat;
+				
+			if(!lua_state_exists(_stat)) {
+				noti_warning("Lua state error");
+				return;
+			}
 			
-		if(!lua_state_exists(_stat)) {
-			noti_warning("Lua state error");
-			return;
-		}
+			lua_projectData(_stat);
+			lua_add_code(_stat,  "Surface        = {};");
+			lua_add_code(_stat, $"Surface.width	 = {_dimm[0]};");
+			lua_add_code(_stat, $"Surface.height = {_dimm[1]};");
+			lua_add_code(_stat, $"Surface.format = {attrDepth()};");
+			
+			var lua_code = $"function {_func}(";
+			for( var i = 0, n = array_length(argument_name); i < n; i++ ) 
+				lua_code += (i? ", " : "") + argument_name[i];
+			
+			lb_pre.text = lua_code + ")";
+			lb_pos.text = "end";
+			lua_code   += $")\n{_code}\nend";
+			
+			lua_add_code(getState(), lua_code);
+		#endregion
 		
-		argument_val  = [];
-		for( var i = input_fix_len, n = array_length(inputs); i < n; i += data_length )
-			array_push(argument_val, getInputData(i + 2));
-		
-		lua_projectData(_stat);
-		addCode();
-		
-		var _outSurf = outputs[1].getValue();
-		    _outSurf = surface_verify(_outSurf, _dimm[0], _dimm[1], attrDepth());
-		
-		surface_set_target(_outSurf);
-			try      { lua_call_w(_stat, _func, argument_val);        }
-			catch(e) { noti_warning(exception_print(e), noone, self); }
-			draw_set_alpha(1);
-		surface_reset_target();
+		#region Render
+			var _outSurf = outputs[1].getValue();
+			    _outSurf = surface_verify(_outSurf, _dimm[0], _dimm[1], attrDepth());
+			
+			surface_set_target(_outSurf);
+				try      { lua_call_w(_stat, _func, argument_val);        }
+				catch(e) { noti_warning(exception_print(e), noone, self); }
+				draw_set_alpha(1);
+			surface_reset_target();
+		#endregion
 		
 		outputs[0].setValue(_stat);
 		outputs[1].setValue(_outSurf);
 	}
 	
-	static addCode = function() {
-		var _func = getInputData(0);
-		var _code = getInputData(2);
-		argument_name = [];
-		
-		for( var i = input_fix_len, n = array_length(inputs); i < n; i += data_length )
-			if(getInputData(i) != "") array_push(argument_name, getInputData(i));
-		
-		var lua_code = $"function {_func}(";
-		for( var i = 0, n = array_length(argument_name); i < n; i++ ) {
-			if(i) lua_code += ", "
-			lua_code += argument_name[i];
-		}
-		
-		lb_pre.text = lua_code + ")";
-		lb_pos.text = "end";
-		
-		lua_code   += $")\n{_code}\nend";
-		
-		lua_add_code(getState(), lua_code);
-	}
+	////- Serialize
 	
 	static postApplyDeserialize = function() {
 		refreshDynamicInput();
@@ -157,6 +161,8 @@ function Node_Lua_Surface(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 		}
 		
 	}
+	
+	////- Action
 	
 	static onDestroy = function() /*=>*/ { lua_state_destroy(lua_state); }
 	static onRestore = function() /*=>*/ { lua_state = lua_create(); inputs[3].setValue(lua_state); }

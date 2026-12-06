@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.107",
+    "changes": [
+      {
+        "date": "2026-12-06T00:30:31.920Z",
+        "node": "Lua Surface",
+        "commit": "**Lua Surface**: Add Surface struct in Lua containing surface data (Surface.width, Surface.height, Surface.format)."
+      }
+    ]
+  },
+  {
     "version": "1.21.8.003",
     "changes": [
       {
