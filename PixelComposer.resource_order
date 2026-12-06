@@ -2185,6 +2185,7 @@
     {"name":"node_fur","order":55,"path":"scripts/node_fur/node_fur.yy",},
     {"name":"node_FXAA","order":36,"path":"scripts/node_FXAA/node_FXAA.yy",},
     {"name":"node_gabor_noise","order":36,"path":"scripts/node_gabor_noise/node_gabor_noise.yy",},
+    {"name":"node_gamepad_input","order":9,"path":"scripts/node_gamepad_input/node_gamepad_input.yy",},
     {"name":"node_gamma_map","order":50,"path":"scripts/node_gamma_map/node_gamma_map.yy",},
     {"name":"node_gap_contract","order":6,"path":"scripts/node_gap_contract/node_gap_contract.yy",},
     {"name":"node_global","order":11,"path":"scripts/node_global/node_global.yy",},
