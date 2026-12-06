@@ -22,13 +22,18 @@ function Node_Lua_Surface(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 	attribute_surface_depth();
 	argumentRenderer(global.lua_arguments);
 	
-	lb_pre = new Inspector_Label("", f_code);
-	lb_pos = new Inspector_Label("", f_code);
+	lb_pre     = new Inspector_Label("", f_code);
+	lb_pos     = new Inspector_Label("", f_code);
+	lb_warning = new Inspector_Label("Warning", f_code)
+		.setColor(COLORS._main_text)
+		.setBoxColor(COLORS._main_value_negative)
+		.setBorder(COLORS._main_value_negative)
+		.setVisible(false);
 	
 	input_display_list = [ 3, 4, 
 		[ "Function",  false ], 0, 1,
 		[ "Arguments", false, noone, b_argAdd ], argument_renderer,
-		[ "Script",    false ], lb_pre, 2, lb_pos,
+		[ "Script",    false ], lb_pre, 2, lb_pos, lb_warning, 
 		[ "Inputs",     true ], 
 	];
 	
@@ -55,6 +60,11 @@ function Node_Lua_Surface(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 	////- Nodes
 	
 	lua_state_current = lua_state;
+	
+	function setWarning(state, msg) {
+		lb_warning.setVisible(true);
+		lb_warning.setText(msg);
+	}
 	
 	static getState = function() /*=>*/ {return lua_state_current};
 	
@@ -128,11 +138,16 @@ function Node_Lua_Surface(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 			var _outSurf = outputs[1].getValue();
 			    _outSurf = surface_verify(_outSurf, _dimm[0], _dimm[1], attrDepth());
 			
+			lb_warning.setVisible(false);
+			lua_error_handler = setWarning;
+			
 			surface_set_target(_outSurf);
-				try      { lua_call_w(_stat, _func, argument_val);        }
+				try      { lua_call_w(_stat, _func, argument_val); }
 				catch(e) { noti_warning(exception_print(e), noone, self); }
+				
 				draw_set_alpha(1);
 			surface_reset_target();
+			
 		#endregion
 		
 		outputs[0].setValue(_stat);

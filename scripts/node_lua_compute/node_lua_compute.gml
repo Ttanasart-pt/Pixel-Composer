@@ -22,11 +22,16 @@ function Node_Lua_Compute(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 	
 	lb_pre = new Inspector_Label("", f_code);
 	lb_pos = new Inspector_Label("", f_code);
+	lb_warning = new Inspector_Label("Warning", f_code)
+		.setColor(COLORS._main_text)
+		.setBoxColor(COLORS._main_value_negative)
+		.setBorder(COLORS._main_value_negative)
+		.setVisible(false);
 	
 	input_display_list = [ 3, 4, 
 		[ "Function",  false ], 0, 1,
 		[ "Arguments", false, noone, b_argAdd ], argument_renderer,
-		[ "Script",    false ], lb_pre, 2, lb_pos,
+		[ "Script",    false ], lb_pre, 2, lb_pos, lb_warning, 
 		[ "Inputs",     true ], 
 	];
 	
@@ -52,6 +57,11 @@ function Node_Lua_Compute(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 	lua_state_current = lua_state;
 	argument_name = [];
 	argument_val  = [];
+	
+	function setWarning(state, msg) {
+		lb_warning.setVisible(true);
+		lb_warning.setText(msg);
+	}
 	
 	static getState = function() /*=>*/ {return lua_state_current};
 	
@@ -104,6 +114,9 @@ function Node_Lua_Compute(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 		
 		lua_projectData(_stat);
 		addCode();
+	
+		lb_warning.setVisible(false);
+		lua_error_handler = setWarning;
 		
 		var res = 0;
 		try	     { res = lua_call_w(_stat, _func, argument_val);   } 

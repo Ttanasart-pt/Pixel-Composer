@@ -1098,6 +1098,9 @@ function Panel_Inspector() : PanelContent() constructor {
                 
                 draw_text_ext_add(lbx + ui(8), yy + ui(8), _txt, -1, lbw - ui(16));
                 
+                if(jun.border != undefined)
+                	draw_sprite_stretched_ext(THEME.ui_panel, 1, lbx, yy, lbw, _sh, jun.border);
+                
                 hh += _sh + padd;
                 continue;
                 

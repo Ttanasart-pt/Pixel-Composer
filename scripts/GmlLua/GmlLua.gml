@@ -27,22 +27,7 @@ function __initLua() {
 			"drawGeneral(surface, x, y, xs = 1, ys = 1, rot = 0, color = white, alpha = 1)", "Draw surface with all the controls.", 
 			[["surface", "surface", "Surface to draw"], ["x", "number", "x position"], ["y", "number", "y position"], ["xs", "number", "x scale"], ["ys", "number", "y scale"], ["rot", "number", "Rotation"], ["color", "color", "Blend color"], ["alpha", "number", "Alpha (tranparency)"]]),
 		
-		"Draw Functions",
-		new function_syntax("clear",		    function(c=0,a=0) /*=>*/ { draw_clear_alpha(c,a); }, 
-			"clear()", "Clear surface, need to be call every frame to refresh the surface. "),
-	
-		new function_syntax("setColor",		function(c=c_white) /*=>*/ { draw_set_color(c); }, 
-		"setColor(color = white)", "Set current drawing color.", 
-			[["color", "color", "Draw color"]]),
-			
-		new function_syntax("setAlpha",		function(a=1) /*=>*/ { draw_set_alpha(a); }, 
-		"setAlpha(alpha = 1)", "Set current drawing alpha.", 
-			[["alpha", "number", "Draw alpha"]]),
-			
-		new function_syntax("setColorAlpha",	function(c=c_white,a=1) /*=>*/ { draw_set_color(c); draw_set_alpha(a); }, 
-		"setColorAlpha(color = white, alpha = 1)", "Set current drawing color and alpha.", 
-			[["color", "color", "Draw color"], ["alpha", "number", "Draw alpha"]]),
-		
+		"Draw Shapes",
 		new function_syntax("drawRect",		function(x0,y0,x1,y1) /*=>*/ { draw_rectangle(x0,y0,x1,y1,0); }, 
 			"drawRect(x0, y0, x1, y1)", "Draw filled rectangle.", 
 			[["x0", "number", "Left position"], ["y0", "number", "Top position"], ["x1", "number", "Right position"], ["y1", "number", "Bottom position"]]),
@@ -71,13 +56,64 @@ function __initLua() {
 			"drawLine(x0, y0, x1, y1, thick = 1)", "Draw line.", 
 			[["x0", "number", "x position of the first point"], ["y0", "number", "y position of the first point"], ["x1", "number", "x position of the second point"], ["y1", "number", "y position of the second point"], ["thick", "number", "Line thickness"]]),
 			
-		new function_syntax("drawLineRound",	   function(x0,y0,x1,y1,th=1) /*=>*/ { draw_line_round(x0,y0,x1,y1,th); }, 
+		new function_syntax("drawLineRound",    function(x0,y0,x1,y1,th=1) /*=>*/ { draw_line_round(x0,y0,x1,y1,th); }, 
 			"drawLineRound(x0, y0, x1, y1, thick = 1)", "Draw line with rounded cap.", 
 			[["x0", "number", "x position of the first point"], ["y0", "number", "y position of the first point"], ["x1", "number", "x position of the second point"], ["y1", "number", "y position of the second point"], ["thick", "number", "Line thickness"]]),
 			
-		new function_syntax("drawPixel",		   function(x0,y0) /*=>*/ { draw_point(x0,y0); }, 
+		new function_syntax("drawPixel",        function(x0,y0) /*=>*/ { draw_point(x0,y0); }, 
 			"drawPixel(x, y)", "Draw a single pixel.", 
 			[["x", "number", "x position"], ["y", "number", "y position"]]),
+		
+		new function_syntax("drawPixelColor",   function(x0,y0,cc) /*=>*/ { draw_point_color(x0,y0,cc); }, 
+			"drawPixelColor(x, y, color)", "Draw a single pixel with set color.", 
+			[["x", "number", "x position"], ["y", "number", "y position"], ["color", "color", "Pixel color"]]),
+		
+		new function_syntax("drawPixelArray",   function(x0,y0,arr) /*=>*/ { for( var i=0, n=array_length(arr); i<n; i++ ) draw_point_color(x0+i,y0,arr[i]); }, 
+			"drawPixelArray(x, y, array)", "Draw array of pixel starts at x,y continue to the right (+x).", 
+			[["x", "number", "Starting x position"], ["y", "number", "Starting y position"], ["array", "color[]", "Pixel array"]]),
+		
+		"Draw General",
+		new function_syntax("clear",		    function(c=0,a=0) /*=>*/ { draw_clear_alpha(c,a); }, 
+			"clear()", "Clear surface, need to be call every frame to refresh the surface."),
+	
+		new function_syntax("setColor",		function(c=c_white) /*=>*/ { draw_set_color(c); }, 
+		"setColor(color = white)", "Set current drawing color.", 
+			[["color", "color", "Draw color"]]),
+			
+		new function_syntax("setAlpha",		function(a=1) /*=>*/ { draw_set_alpha(a); }, 
+		"setAlpha(alpha = 1)", "Set current drawing alpha.", 
+			[["alpha", "number", "Draw alpha"]]),
+			
+		new function_syntax("setColorAlpha",	function(c=c_white,a=1) /*=>*/ { draw_set_color(c); draw_set_alpha(a); }, 
+		"setColorAlpha(color = white, alpha = 1)", "Set current drawing color and alpha.", 
+			[["color", "color", "Draw color"], ["alpha", "number", "Draw alpha"]]),
+		
+		"Shader",
+		new function_syntax("shaderSet",		function(sh="") /*=>*/ { var si = asset_get_index(sh); if(si > -1) shader_set(si); }, 
+		"shaderSet(shader = \"\")", "Set current shader.", 
+			[["shader", "text", "Shader to use"]]),
+		
+		new function_syntax("shaderReset",      function() /*=>*/ { shader_reset(); }, 
+		"shaderReset()", "Reset current shader. need to be call after each shaderSet."),
+		
+		new function_syntax("shaderSetFloat",   function(uni="",val=0) /*=>*/ { shader_set_f(uni,val); }, 
+		"shaderSetFloat(uniform = \"\", value = 0)", "Set float uniform to the current shader.", 
+			[["uniform", "text", "Shader uniform name"], ["value", "number", "Float"]]),
+		
+		new function_syntax("shaderSetInt",     function(uni="",val=0) /*=>*/ { shader_set_i(uni,val); }, 
+		"shaderSetInt(uniform = \"\", value = 0)", "Set integer uniform to the current shader.", 
+			[["uniform", "text", "Shader uniform name"], ["value", "number", "Integer"]]),
+		
+		new function_syntax("shaderSetColor",   function(uni="",col=0) /*=>*/ { shader_set_c(uni,val); }, 
+		"shaderSetColor(uniform = \"\", color = 0)", "Set color (vec4) uniform to the current shader.", 
+			[["uniform", "text", "Shader uniform name"], ["value", "color", "Color"]]),
+		
+		new function_syntax("shaderSetSurface", function(uni="",srf=0) /*=>*/ { shader_set_s(uni,srf); }, 
+		"shaderSetSurface(uniform = \"\", surface = 0)", "Set surface texture (sampler2D) to the current shader.", 
+			[["uniform", "text", "Shader uniform name"], ["surface", "surface", "Surface"]]),
+		
+		new function_syntax("drawEmpty",		function() /*=>*/ { draw_empty(); }, 
+		"drawEmpty()", "Draw white pixel the size of the current surface. Useful with generation shader."),
 		
 		"Colors",
 		new function_syntax("getColor",		function(_x,_y) /*=>*/ { var s = surface_get_target(); return is_surface(s)? surface_get_pixel_ext(s,_x,_y) : 0; }, 
@@ -281,6 +317,11 @@ function __initLua() {
 		new function_syntax("Project.frame",      noone, "Project.frame",      "Get current frame index (start at 0).", [], "number"),
 		new function_syntax("Project.frameTotal", noone, "Project.frameTotal", "Get animation length.",                 [], "number"),
 		new function_syntax("Project.fps",        noone, "Project.fps",        "Get animation framerate.",              [], "number"),
+		
+		"[Lua Surface] Surface",
+		new function_syntax("Surface.width",  noone, "Surface.width",  "Get current surface width.", [], "number"),
+		new function_syntax("Surface.height", noone, "Surface.height", "Get current surface height", [], "number"),
+		new function_syntax("Surface.format", noone, "Surface.format", "Get current surface format", [], "number"),
 		
 		"Debug",
 		new function_syntax("print",	 function(txt) /*=>*/ { noti_status(txt); }, 

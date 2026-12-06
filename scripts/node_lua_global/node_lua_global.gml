@@ -12,14 +12,26 @@ function Node_Lua_Global(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 	
 	newOutput(0, nodeValue_Output("Execution Thread", VALUE_TYPE.node, lua_state ));
 	
+	lb_warning = new Inspector_Label("Warning", f_code)
+		.setColor(COLORS._main_text)
+		.setBoxColor(COLORS._main_value_negative)
+		.setBorder(COLORS._main_value_negative)
+		.setVisible(false);
+	
 	input_display_list = [ 
-		["Main", false], 2, 1, 0,
+		[ "Main",   false ],  2,  1, 
+		[ "Script", false ],  0, lb_warning, 
 	];
 	
 	////- Nodes
 	
 	lua_state_current = lua_state;
 	is_beginning = false;
+	
+	function setWarning(state, msg) {
+		lb_warning.setVisible(true);
+		lb_warning.setText(msg);
+	}
 	
 	static getState = function() /*=>*/ {return lua_state_current};
 	
@@ -42,6 +54,9 @@ function Node_Lua_Global(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 		
 		lua_projectData(_stat);
 		outputs[0].setValue(_stat);
+		
+		lb_warning.setVisible(false);
+		lua_error_handler = setWarning;
 		
 		try		 { lua_add_code(_stat, _code);         }
 		catch(e) { noti_warning(exception_print(e), noone, self); }

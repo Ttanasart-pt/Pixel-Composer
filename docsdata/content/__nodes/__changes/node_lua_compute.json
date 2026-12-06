@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.107",
+    "changes": [
+      {
+        "date": "2026-12-06T01:39:36.837Z",
+        "node": "Lua Node",
+        "commit": "**Lua Node**: Move lua error to the node that called it instead of global warning."
+      }
+    ]
+  },
+  {
     "version": "1.22.3.103",
     "changes": [
       {

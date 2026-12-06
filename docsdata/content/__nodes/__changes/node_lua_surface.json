@@ -6,6 +6,11 @@
         "date": "2026-12-06T00:30:31.921Z",
         "node": "",
         "commit": "**Lua Surface**: Add Surface struct in Lua containing surface data (Surface.width, Surface.height, Surface.format)."
+      },
+      {
+        "date": "2026-12-06T01:39:36.838Z",
+        "node": "",
+        "commit": "**Lua Node**: Move lua error to the node that called it instead of global warning."
       }
     ]
   },
