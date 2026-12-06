@@ -25,8 +25,6 @@ void main() {
 	float angular_sample = resolution * TAU * 2.;
 	
 	for(float i = 1.; i <= distance_sample; i++) {
-		float base = 1.;
-		float top  = 0.;
 		float minDist = 9999.;
 		
 		for(float j = 0.; j <= angular_sample; j++) {

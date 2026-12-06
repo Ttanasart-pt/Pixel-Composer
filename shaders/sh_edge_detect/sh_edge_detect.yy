@@ -3,8 +3,8 @@
   "%Name":"sh_edge_detect",
   "name":"sh_edge_detect",
   "parent":{
-    "name":"effects",
-    "path":"folders/nodes/data/filter/effects.yy",
+    "name":"edge detect",
+    "path":"folders/nodes/data/filter/effects/edge detect.yy",
   },
   "resourceType":"GMShader",
   "resourceVersion":"2.0",
