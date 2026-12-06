@@ -62,6 +62,7 @@ function Node_Lua_Surface(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 	lua_state_current = lua_state;
 	
 	function setWarning(state, msg) {
+		value_validation[VALIDATION.error] = 1;
 		lb_warning.setVisible(true);
 		lb_warning.setText(msg);
 		
@@ -74,9 +75,9 @@ function Node_Lua_Surface(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 		var _wrn = array_safe_get_fast(_cont, 2, "");
 		if(_lin == "") return;
 		
+		_lin = toNumber(_lin) - 1;
 		inputs[2].getEditWidget();
 		inputs[2].display_data.line_decorations[$ _lin] = { type: "warning", text: _wrn };
-		
 	}
 	
 	static getState = function() /*=>*/ {return lua_state_current};
@@ -151,6 +152,8 @@ function Node_Lua_Surface(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 			var _outSurf = outputs[1].getValue();
 			    _outSurf = surface_verify(_outSurf, _dimm[0], _dimm[1], attrDepth());
 			
+			inputs[2].display_data.line_decorations = {};
+			value_validation[VALIDATION.error] = 0;
 			lb_warning.setVisible(false);
 			lua_error_handler = setWarning;
 			

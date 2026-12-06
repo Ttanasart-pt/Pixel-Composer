@@ -11,6 +11,11 @@
         "date": "2026-12-06T02:42:43.182Z",
         "node": "Lua Node",
         "commit": "**Lua Node**: Add line-based warning to code editor."
+      },
+      {
+        "date": "2026-12-06T03:26:28.732Z",
+        "node": "",
+        "commit": "**Graph Panel**: Parameter view now hide the widget when graph scale is lower than `\"Simplify Scale\"` preference value (where junction name turns to solid rectangle)."
       }
     ]
   },

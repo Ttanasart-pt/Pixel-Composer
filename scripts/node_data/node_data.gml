@@ -2335,7 +2335,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 				draw_rectangle(lx, jun.y - 1 * _s, lx + wt, jun.y + 4 * _s, false);
 			}
 			
-			if(jun.value_from || !is(wd, widget)) {
+			if(!drwT || jun.value_from || !is(wd, widget)) {
 				extY += junction_draw_hei_y;
 				jy   += wh;
 				continue;
@@ -2356,6 +2356,9 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 			_param.s    = wh;
 			_param.font = _fnt;
 			_param.color = getColor();
+			
+			wd.max_lines  = 2;
+			wd.max_height = 64 * _s;
 			
 			wd.setInteract(wh > line_get_height(_fnt));
 			wd.setFocusHover(_focus, _hover);

@@ -42,6 +42,7 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 		_stretch_width   = false;
 		
 		min_lines        = 0;
+		max_lines        = infinity;
 		line_width       = 1000;
 		max_height       = 1000;
 		
@@ -833,10 +834,13 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 	static fetchHeight = function(params) { 
 		if(fix_height) return fix_height;
 		
-		var _h = params.h;
-		var _l = max(min_lines, array_length(_input_text_line));
+		var lh = line_get_height();
+		var pd = padding_v * 2;
 		
-		_h = max(_h, padding_v * 2 + line_get_height() * _l);
+		var _h = params.h;
+		var _l = clamp(array_length(_input_text_line), min_lines, max_lines);
+		
+		_h = max(_h, pd + lh * _l);
 		_h = min(_h, max_height);
 		
 		return _h; 
@@ -962,7 +966,7 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 		if(_stretch_width) line_width = 9999999;
 		cursor_tx = tx;
 		
-		var line_count = max(min_lines, array_length(_input_text_line));
+		var line_count = clamp(array_length(_input_text_line), min_lines, max_lines);
 		var content_h  = max(_h, padding_v * 2 + c_h * line_count);
 		
 		hh = min(content_h, max_height);

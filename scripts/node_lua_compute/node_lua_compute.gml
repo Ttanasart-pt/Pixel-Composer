@@ -59,6 +59,7 @@ function Node_Lua_Compute(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 	argument_val  = [];
 	
 	function setWarning(state, msg) {
+		value_validation[VALIDATION.error] = 1;
 		lb_warning.setVisible(true);
 		lb_warning.setText(msg);
 		
@@ -71,6 +72,7 @@ function Node_Lua_Compute(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 		var _wrn = array_safe_get_fast(_cont, 2, "");
 		if(_lin == "") return;
 		
+		_lin = toNumber(_lin) - 1;
 		inputs[2].getEditWidget();
 		inputs[2].display_data.line_decorations[$ _lin] = { type: "warning", text: _wrn };
 		
@@ -127,7 +129,9 @@ function Node_Lua_Compute(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 		
 		lua_projectData(_stat);
 		addCode();
-	
+		
+		inputs[2].display_data.line_decorations = {};
+		value_validation[VALIDATION.error] = 0;
 		lb_warning.setVisible(false);
 		lua_error_handler = setWarning;
 		
@@ -156,7 +160,6 @@ function Node_Lua_Compute(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 		
 		lb_pre.text = lua_code + ")";
 		lb_pos.text = "end";
-		
 		lua_code   += $")\n{_code}\nend";
 		
 		lua_add_code(getState(), lua_code);

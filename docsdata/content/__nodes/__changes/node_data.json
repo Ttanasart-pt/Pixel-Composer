@@ -1,5 +1,20 @@
 [
   {
+    "version": "1.22.4.107",
+    "changes": [
+      {
+        "date": "2026-12-06T03:26:28.731Z",
+        "node": "Graph Panel",
+        "commit": "**Graph Panel**: Parameter view now hide the widget when graph scale is lower than `\"Simplify Scale\"` preference value (where junction name turns to solid rectangle)."
+      },
+      {
+        "date": "2026-12-06T03:27:32.462Z",
+        "node": "Graph Panel",
+        "commit": "**Graph Panel**: Widget max height in parameter view now clamped."
+      }
+    ]
+  },
+  {
     "version": "1.22.4.106",
     "changes": [
       {
