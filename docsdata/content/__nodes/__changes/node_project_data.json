@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.107",
+    "changes": [
+      {
+        "date": "2026-12-06T04:27:13.021Z",
+        "node": "Project Data",
+        "commit": "**Project Data**: Add Total Frames, Framerate outputs."
+      }
+    ]
+  },
+  {
     "version": "1.21.3.008",
     "changes": [
       {

@@ -3,18 +3,28 @@ function Node_Project_Data(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 	always_pad = true;
 	setDimension(96, 48);
 	
-	newOutput(0, nodeValue_Output( "Name",        VALUE_TYPE.text, "" )).setVisible(false);
-	newOutput(1, nodeValue_Output( "Description", VALUE_TYPE.text, "" )).setVisible(false);
-	newOutput(2, nodeValue_Output( "Author",      VALUE_TYPE.text, "" )).setVisible(false);
-	newOutput(3, nodeValue_Output( "Contact",     VALUE_TYPE.text, "" )).setVisible(false);
-	newOutput(4, nodeValue_Output( "Path",        VALUE_TYPE.path, "" )).setVisible(false);
+	newOutput( 0, nodeValue_Output( "Name",         VALUE_TYPE.text, "" )).setVisible(false);
+	newOutput( 1, nodeValue_Output( "Description",  VALUE_TYPE.text, "" )).setVisible(false);
+	newOutput( 2, nodeValue_Output( "Author",       VALUE_TYPE.text, "" )).setVisible(false);
+	newOutput( 3, nodeValue_Output( "Contact",      VALUE_TYPE.text, "" )).setVisible(false);
+	newOutput( 4, nodeValue_Output( "Path",         VALUE_TYPE.path, "" )).setVisible(false);
+	
+	newOutput( 5, nodeValue_Output( "Total Frames", VALUE_TYPE.float,   0 )).setVisible(false);
+	newOutput( 6, nodeValue_Output( "Framerate",    VALUE_TYPE.float,   0 )).setVisible(false);
+	
+	////- Node
 	
 	static update = function() { 
-		outputs[0].setValue(filename_name_only(PROJECT.path));
-		outputs[1].setValue(PROJECT.meta.description);
-		outputs[2].setValue(PROJECT.meta.author);
-		outputs[3].setValue(PROJECT.meta.contact);
-		outputs[4].setValue(PROJECT.path);
+		var _anim = project.animator;
+		
+		outputs[ 0].setValue(filename_name_only(project.path));
+		outputs[ 1].setValue(project.meta.description);
+		outputs[ 2].setValue(project.meta.author);
+		outputs[ 3].setValue(project.meta.contact);
+		outputs[ 4].setValue(project.path);
+		
+		outputs[ 5].setValue(_anim.frames_total);
+		outputs[ 6].setValue(_anim.framerate);
 	}
 	
 	static onDrawNode = function(xx, yy, _mx, _my, _s, _hover, _focus) {
