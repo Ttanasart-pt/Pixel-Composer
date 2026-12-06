@@ -29,6 +29,8 @@
 	globalvar __PANEL_DRAW_X1; __PANEL_DRAW_X1     = noone;
 	globalvar __PANEL_DRAW_Y1; __PANEL_DRAW_Y1     = noone;
 	globalvar __PANEL_DRAW_SPLIT; __PANEL_DRAW_SPLIT  = 0;
+	
+	#macro HOTKEY_HEIGHT (PREFERENCES.panel_show_hotkey * ui(28))
 
 	enum PANEL_CONTENT {
 		empty,
@@ -58,7 +60,10 @@ function __initPanel(_force = false) {
 	} catch(e) { if(!_force) __initPanel(true); }
 }
 
-function panelObjectInit(_w = WIN_SW, _h = WIN_SH) {
+function panelObjectInit() {
+	var _w = WIN_SW;
+	var _h = WIN_SH - HOTKEY_HEIGHT;
+	
 	if(PANEL_MAIN)       delete PANEL_MAIN;
 	if(PANEL_MENU)       delete PANEL_MENU;
 	if(PANEL_INSPECTOR)  delete PANEL_INSPECTOR;
@@ -69,7 +74,7 @@ function panelObjectInit(_w = WIN_SW, _h = WIN_SH) {
 	if(PANEL_FILE)       delete PANEL_FILE;
 	if(PANEL_NODES)      delete PANEL_NODES;
 	
-	PANEL_MAIN       = new Panel(noone, ui(2), ui(2), _w - ui(4), _h - ui(4));
+	PANEL_MAIN       = new Panel(noone, ui(2), ui(2), _w - ui(4), _h);
 	PANEL_MENU       = new Panel_Menu();
 	PANEL_INSPECTOR  = new Panel_Inspector();
 	PANEL_ANIMATION  = new Panel_Animation();
@@ -210,7 +215,7 @@ function PANEL_DRAW() {
 		PANEL_DRAW_DRAG();
 	
 	if(PANEL_DRAGGING) {
-		setTOOLTIP(__txt("Ctrl to create new pop-up"));
+		addCurrentHotkey("Panel", [[key_get_name(0, MOD_KEY.ctrl), "Pop-up Panel"]]);
 		
 		if(key_mod_press(KCONTROL)) {
 			var w = WIN_W;
@@ -341,9 +346,10 @@ function PANEL_DRAW_GUI() {
 	////- Serialize
 
 function   loadPanelStruct(_str, _initPanel = true) { 
-	if(_initPanel) PANEL_MAIN = new Panel(noone, ui(2), ui(2), WIN_SW - ui(4), WIN_SH - ui(4));
+	if(_initPanel) PANEL_MAIN = new Panel(noone, ui(2), ui(2), WIN_SW - ui(4), WIN_SH - HOTKEY_HEIGHT);
 	__loadPanelStruct(PANEL_MAIN, _str); 
 }
+
 function __loadPanelStruct(panel, str) {
 	var focPanel = undefined;
 	var cont = str.content;

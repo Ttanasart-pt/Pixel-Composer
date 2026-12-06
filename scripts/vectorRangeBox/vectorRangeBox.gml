@@ -180,6 +180,8 @@ function vectorRangeBox(_size, _type, _onModify, _unit = noone) : widget() const
 			var _sc = power(2, _dt);
 			var _ed = false;
 			
+			addCurrentHotkey("Vector", [[key_get_name(0, MOD_KEY.ctrl), "Round Value"]]);
+			
 			if(attributes.ranged) {
 				for( var i = 0; i < dim; i++ ) {
 					var ind = i * 2 + rangeDrag - 1;

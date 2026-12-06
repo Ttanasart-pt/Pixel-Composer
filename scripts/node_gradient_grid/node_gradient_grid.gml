@@ -537,6 +537,7 @@ function Node_Gradient_Grid(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 			var _mmx = _mx;
 			var _mmy = _my;
 			
+			addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.ctrl), "Round Position"]]);
 			if(key_mod_check(MOD_KEY.ctrl)) {
 				_mmx = round(_mx);
 				_mmy = round(_my);
@@ -601,6 +602,7 @@ function Node_Gradient_Grid(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 				
 				var anchor_select_map = array_length(inputs);
 				
+				addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Select Multiple"]]);
 				if(key_mod_press(SHIFT)) 
 				for( var i = 0, n = array_length(anchor_select); i < n; i++ ) 
 					anchor_select_map[anchor_select[i]] = 1;

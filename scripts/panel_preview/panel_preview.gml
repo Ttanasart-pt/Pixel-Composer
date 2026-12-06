@@ -1305,7 +1305,12 @@ function Panel_Preview() : PanelContent() constructor {
         	if(mouse_rpress(pFOCUS)) menuCall("", [ MENU_ITEMS.preview_toggle_left_tool ]);
         }
         
-        if(pFOCUS && key_mod_double(ALT)) tool_show_key = !tool_show_key;
+        if(pFOCUS) {
+        	addCurrentHotkey("Tools", [[key_get_name(0, MOD_KEY.alt), "Show Hotkeys"], [ "Double " + key_get_name(0, MOD_KEY.alt), "Toggle Hotkey Display" ]]);
+        	if(key_mod_double(ALT))
+        		tool_show_key = !tool_show_key;
+        }
+        
         var __tool_show_key = tool_show_key || hk_editing != noone || key_mod_press(ALT);
         
         if(hori) {
@@ -1466,9 +1471,11 @@ function Panel_Preview() : PanelContent() constructor {
             _draw_sep = false;
         }
         
+        var _keys   = [];
         var inpList = _node.input_display_list;
         var useList = inpList != -1;
-        var amo = useList? array_length(inpList) : array_length(_node.inputs);
+        var amo     = useList? array_length(inpList) : array_length(_node.inputs);
+        
         for( var i = 0; i < amo; i++ ) {
         	var ind = useList? inpList[i] : i;
         	if(!is_real(ind)) continue;
@@ -1516,6 +1523,8 @@ function Panel_Preview() : PanelContent() constructor {
         	var _act = _in.value_from == noone;
         	var _hov = _act && thov && point_in_rectangle(mx, my, _x0, _y0, _x1, _y1);
         	
+        	if(pFOCUS) array_push(_keys, [_key.toString(), _in.name]);
+        	
         	if(_hov) {
         		setTOOLTIP(new tooltipKey($"Set {_in.name}", _key.toString()));
         		if(_in.drawOverlayToggle != noone) {
@@ -1552,8 +1561,9 @@ function Panel_Preview() : PanelContent() constructor {
         
         for( var i = 0, n = array_length(_node.hotkey_displays); i < n; i++ ) {
         	var _hk  = _node.hotkey_displays[i];
-        	var _spr = _hk[0];
-        	var _str = _hk[1];
+        	var _nam = _hk[0];
+        	var _spr = _hk[1];
+        	var _str = _hk[2];
         	
             var _x0  = xx - ts2;
             var _y0  = yy - ts2;
@@ -1578,6 +1588,7 @@ function Panel_Preview() : PanelContent() constructor {
 	            tool_y_max  += ui(8);
             }
             
+            if(pFOCUS) array_push(_keys, [_str, _nam]);
         	draw_sprite_colored(_spr, 0, xx, yy);
         	
         	draw_set_text(f_p4, fa_right, fa_bottom, COLORS._main_text);
@@ -1618,6 +1629,8 @@ function Panel_Preview() : PanelContent() constructor {
 	        tool_y_max  += _h;
         }
         
+		addCurrentHotkey(_node.name, _keys);
+		
         var pd = THEME_VALUE.panel_toolbar_padding;
         var ltool_h = clamp(tool_y_max - ui(8), 0, h - toolbar_size * 2 - pd * 4 - array_display_offset * (array_preview_size + pd));
         toolbar_content_l.goto(ltool_h);
@@ -2376,6 +2389,7 @@ function Panel_Preview() : PanelContent() constructor {
         	var _sampleable  = !is(_node, Node) || _node.preview_surface_sample;
         	    _sampleable &= !measure_mode;
         
+            if(_sampleable && mouse_on_preview) addCurrentHotkey("Preview", [[ key_get_name(0, MOD_KEY.ctrl), "Sample Color" ]]);
             if(_sampleable && mouse_on_preview && (mouse_rpress() || key_mod_press(KCONTROL))) {
                 var _sx = sample_x;
                 var _sy = sample_y;
@@ -3579,7 +3593,7 @@ function Panel_Preview() : PanelContent() constructor {
         mouse_on_gizmo    = false;
         
         if(!gizmo_show) return;
-    
+    	
     	switch(_node.is_3D) {
     		case NODE_3D.polygon :
     		case NODE_3D.sdf : 
@@ -3685,8 +3699,8 @@ function Panel_Preview() : PanelContent() constructor {
     static drawNodeHotkey = function(_node) {
         if(_node.preview_hotkeys == undefined) return;
     	__hotkeyMap = HOTKEYS_CUSTOM[$ instanceof(_node)];
+    	if(__hotkeyMap == undefined) return;
     	
-    	if(__hotkeyMap != undefined)
     	array_foreach(_node.preview_hotkeys, function(h, i) /*=>*/ {
     		var _hname = h[0];
     		var _hact  = h[1];
@@ -3696,6 +3710,8 @@ function Panel_Preview() : PanelContent() constructor {
 				setActionTooltip(_hname);
 				_hact(); 
 			}
+			
+			return false;
 		});
     }
     
@@ -4321,6 +4337,8 @@ function Panel_Preview() : PanelContent() constructor {
         } // clear selection
         
         if(selection_selecting) {
+        	addCurrentHotkey("Preview", [[ key_get_name(0, MOD_KEY.ctrl), "Toggle Snap" ]]);
+        	
         	selection_mx = mmx;
     		selection_my = mmy;
     		
@@ -4504,6 +4522,7 @@ function Panel_Preview() : PanelContent() constructor {
         		if(abs(v -  0) < 8 / canvas_s) v =  0;
         		if(abs(v - sh) < 8 / canvas_s) v = sh;
         		
+        		addCurrentHotkey("Ruler", [[ key_get_name(0, MOD_KEY.ctrl), "Round Position" ]]);
         		if(_snap) v = value_snap(v, _size[1]);
         		if(key_mod_press(KCONTROL)) v = round(v);
         		
@@ -4521,6 +4540,7 @@ function Panel_Preview() : PanelContent() constructor {
         		if(abs(v -  0) < 8 / canvas_s) v =  0;
         		if(abs(v - sw) < 8 / canvas_s) v = sw;
         		
+        		addCurrentHotkey("Ruler", [[ key_get_name(0, MOD_KEY.ctrl), "Round Position" ]]);
         		if(_snap) v = value_snap(v, _size[0]);
         		if(key_mod_press(KCONTROL)) v = round(v);
         		
@@ -4599,6 +4619,7 @@ function Panel_Preview() : PanelContent() constructor {
 			    	measure_x0   = canvas_mx;
 			    	measure_y0   = canvas_my;
 			    	
+			    	addCurrentHotkey("Measure", [[ key_get_name(0, MOD_KEY.ctrl), "Round Position" ]]);
 			    	if(key_mod_press(KCONTROL)) {
 			    		measure_x0 = round(measure_x0);
 						measure_y0 = round(measure_y0);
@@ -4616,6 +4637,7 @@ function Panel_Preview() : PanelContent() constructor {
 		    	var _dirr = point_direction(measure_x0, measure_y0, measure_x1, measure_y1);
 		    	var _diss = point_distance(measure_x0, measure_y0, measure_x1, measure_y1);
 		    	
+		    	addCurrentHotkey("Measure", [[ key_get_name(0, MOD_KEY.ctrl), "Round Position" ], [ key_get_name(0, MOD_KEY.shift), "Snap Angle" ]]);
 		    	if(key_mod_press(SHIFT)) _dirr = value_snap(_dirr, 45);
 		    	
 		    	measure_x1   = measure_x0 + lengthdir_x(_diss, _dirr);
@@ -4729,6 +4751,8 @@ function Panel_Preview() : PanelContent() constructor {
 				if(measure_drag == 0) {
 					var _dirr = point_direction(measure_x1, measure_y1, vx, vy);
 			    	var _diss = point_distance(measure_x1, measure_y1, vx, vy);
+			    	
+			    	addCurrentHotkey("Measure", [[ key_get_name(0, MOD_KEY.ctrl), "Round Position" ], [ key_get_name(0, MOD_KEY.shift), "Snap Angle" ]]);
 			    	if(key_mod_press(SHIFT)) _dirr = value_snap(_dirr, 45);
 			    	
 					measure_x0 = measure_x1 + lengthdir_x(_diss, _dirr);
@@ -4742,6 +4766,8 @@ function Panel_Preview() : PanelContent() constructor {
 				} else {
 					var _dirr = point_direction(measure_x0, measure_y0, vx, vy);
 			    	var _diss = point_distance(measure_x0, measure_y0, vx, vy);
+			    	
+			    	addCurrentHotkey("Measure", [[ key_get_name(0, MOD_KEY.ctrl), "Round Position" ], [ key_get_name(0, MOD_KEY.shift), "Snap Angle" ]]);
 			    	if(key_mod_press(SHIFT)) _dirr = value_snap(_dirr, 45);
 			    	
 					measure_x1 = measure_x0 + lengthdir_x(_diss, _dirr);
@@ -4762,6 +4788,8 @@ function Panel_Preview() : PanelContent() constructor {
 				
 				var _dirr = point_direction(0, 0, dx, dy);
 		    	var _diss = point_distance(0, 0, dx, dy);
+		    	
+			    addCurrentHotkey("Measure", [[ key_get_name(0, MOD_KEY.ctrl), "Round Position" ], [ key_get_name(0, MOD_KEY.shift), "Snap Angle" ]]);
 		    	if(key_mod_press(SHIFT)) _dirr = value_snap(_dirr, 45);
 		    	
 				dx = lengthdir_x(_diss, _dirr);
@@ -4795,6 +4823,7 @@ function Panel_Preview() : PanelContent() constructor {
 			    	measure_x0   = canvas_mx;
 			    	measure_y0   = canvas_my;
 			    	
+			    	addCurrentHotkey("Measure", [[ key_get_name(0, MOD_KEY.ctrl), "Round Position" ]]);
 			    	if(key_mod_press(KCONTROL)) {
 			    		measure_x0 = round(measure_x0);
 						measure_y0 = round(measure_y0);
@@ -4812,6 +4841,7 @@ function Panel_Preview() : PanelContent() constructor {
 		    	var _dirr = point_direction(measure_x0, measure_y0, measure_x1, measure_y1);
 		    	var _diss = point_distance(measure_x0, measure_y0, measure_x1, measure_y1);
 		    	
+		    	addCurrentHotkey("Measure", [[ key_get_name(0, MOD_KEY.ctrl), "Round Position" ], [ key_get_name(0, MOD_KEY.shift), "Snap Angle" ]]);
 		    	if(key_mod_press(SHIFT)) _dirr = value_snap(_dirr, 45);
 		    	
 		    	measure_x1   = measure_x0 + lengthdir_x(_diss, _dirr);
@@ -4830,6 +4860,7 @@ function Panel_Preview() : PanelContent() constructor {
 				measure_x2   = canvas_mx;
 		    	measure_y2   = canvas_my;
 		    	
+		    	addCurrentHotkey("Measure", [[ key_get_name(0, MOD_KEY.ctrl), "Round Position" ]]);
 		    	if(key_mod_press(KCONTROL)) {
 		    		measure_x2 = round(measure_x2);
 					measure_y2 = round(measure_y2);
@@ -4953,6 +4984,8 @@ function Panel_Preview() : PanelContent() constructor {
 				if(measure_drag == 1) {
 					var _dirr = point_direction(measure_x0, measure_y0, vx, vy);
 			    	var _diss = point_distance(measure_x0, measure_y0, vx, vy);
+			    	
+			    	addCurrentHotkey("Measure", [[ key_get_name(0, MOD_KEY.ctrl), "Round Position" ], [ key_get_name(0, MOD_KEY.shift), "Snap Angle" ]]);
 			    	if(key_mod_press(SHIFT)) _dirr = value_snap(_dirr, 45);
 			    	
 					measure_x1 = measure_x0 + lengthdir_x(_diss, _dirr);
@@ -4966,6 +4999,8 @@ function Panel_Preview() : PanelContent() constructor {
 				} else if(measure_drag == 2) {
 					var _dirr = point_direction(measure_x0, measure_y0, vx, vy);
 			    	var _diss = point_distance(measure_x0, measure_y0, vx, vy);
+			    	
+			    	addCurrentHotkey("Measure", [[ key_get_name(0, MOD_KEY.ctrl), "Round Position" ], [ key_get_name(0, MOD_KEY.shift), "Snap Angle" ]]);
 			    	if(key_mod_press(SHIFT)) _dirr = value_snap(_dirr, 45);
 			    	
 					measure_x2 = measure_x0 + lengthdir_x(_diss, _dirr);
@@ -4980,6 +5015,7 @@ function Panel_Preview() : PanelContent() constructor {
 					measure_x0 = vx;
 					measure_y0 = vy;
 					
+					addCurrentHotkey("Measure", [[ key_get_name(0, MOD_KEY.ctrl), "Round Position" ]]);
 			    	if(key_mod_press(KCONTROL)) {
 			    		measure_x0 = round(measure_x0);
 						measure_y0 = round(measure_y0);
@@ -5004,6 +5040,7 @@ function Panel_Preview() : PanelContent() constructor {
 			    	measure_x0   = canvas_mx;
 			    	measure_y0   = canvas_my;
 			    	
+			    	addCurrentHotkey("Measure", [[ key_get_name(0, MOD_KEY.ctrl), "Round Position" ]]);
 			    	if(key_mod_press(KCONTROL)) {
 			    		measure_x0 = round(measure_x0);
 						measure_y0 = round(measure_y0);
@@ -5021,6 +5058,7 @@ function Panel_Preview() : PanelContent() constructor {
 		    	var _dirr = point_direction(measure_x0, measure_y0, measure_x1, measure_y1);
 		    	var _diss = point_distance(measure_x0, measure_y0, measure_x1, measure_y1);
 		    	
+		    	addCurrentHotkey("Measure", [[ key_get_name(0, MOD_KEY.ctrl), "Round Position" ], [ key_get_name(0, MOD_KEY.shift), "Snap Angle" ]]);
 		    	if(key_mod_press(SHIFT)) _dirr = value_snap(_dirr, 45);
 		    	
 		    	measure_x1   = measure_x0 + lengthdir_x(_diss, _dirr);
@@ -5170,6 +5208,7 @@ function Panel_Preview() : PanelContent() constructor {
 				measure_x0 = measure_drag_sx + (mx - measure_drag_mx) / canvas_s;
 				measure_y0 = measure_drag_sy + (my - measure_drag_my) / canvas_s;
 				
+				addCurrentHotkey("Measure", [[ key_get_name(0, MOD_KEY.ctrl), "Round Position" ]]);
 		    	if(key_mod_press(KCONTROL)) {
 		    		measure_x0 = round(measure_x0);
 					measure_y0 = round(measure_y0);
@@ -5181,6 +5220,7 @@ function Panel_Preview() : PanelContent() constructor {
 				measure_x1 = measure_drag_sx + (mx - measure_drag_mx) / canvas_s;
 				measure_y0 = measure_drag_sy + (my - measure_drag_my) / canvas_s;
 				
+				addCurrentHotkey("Measure", [[ key_get_name(0, MOD_KEY.ctrl), "Round Position" ]]);
 		    	if(key_mod_press(KCONTROL)) {
 		    		measure_x1 = round(measure_x1);
 					measure_y0 = round(measure_y0);
@@ -5192,6 +5232,7 @@ function Panel_Preview() : PanelContent() constructor {
 				measure_x0 = measure_drag_sx + (mx - measure_drag_mx) / canvas_s;
 				measure_y1 = measure_drag_sy + (my - measure_drag_my) / canvas_s;
 				
+				addCurrentHotkey("Measure", [[ key_get_name(0, MOD_KEY.ctrl), "Round Position" ]]);
 		    	if(key_mod_press(KCONTROL)) {
 		    		measure_x0 = round(measure_x0);
 					measure_y1 = round(measure_y1);
@@ -5203,6 +5244,7 @@ function Panel_Preview() : PanelContent() constructor {
 				measure_x1 = measure_drag_sx + (mx - measure_drag_mx) / canvas_s;
 				measure_y1 = measure_drag_sy + (my - measure_drag_my) / canvas_s;
 				
+				addCurrentHotkey("Measure", [[ key_get_name(0, MOD_KEY.ctrl), "Round Position" ]]);
 		    	if(key_mod_press(KCONTROL)) {
 		    		measure_x1 = round(measure_x1);
 					measure_y1 = round(measure_y1);
@@ -5225,6 +5267,7 @@ function Panel_Preview() : PanelContent() constructor {
     	var _mx = canvas_mx;
 		var _my = canvas_my;
 		
+		addCurrentHotkey("Measure", [[ key_get_name(0, MOD_KEY.ctrl), "Round Position" ]]);
 		if(key_mod_press(KCONTROL)) {
 			_mx = round(_mx);
 			_my = round(_my);
@@ -5298,8 +5341,10 @@ function Panel_Preview() : PanelContent() constructor {
     		if(keyboard_check_released(vk_alt))
     			graph_nav = false;
     			
-    	} else {
-    		if(pHOVER && (key_mod_press(ALT) && key_mod_press(SHIFT))) {
+    	} else if(pHOVER) {
+    		addCurrentHotkey("Preview", [[ key_get_name(0, MOD_KEY.shift | MOD_KEY.alt), "Graph Navigator" ]]);
+    		
+    		if(key_mod_press(ALT) && key_mod_press(SHIFT)) {
 	    		graph_nav   = true;
 	    		graph_nav_x = mouse_mx;
 	    		graph_nav_y = mouse_my;

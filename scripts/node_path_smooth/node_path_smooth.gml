@@ -281,6 +281,7 @@ function Node_Path_Smooth(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 			draw_set_color(COLORS._main_accent);
 			
 			var _ox = 0, _oy = 0, _nx = 0, _ny = 0, p = 0;
+			var _inst = true;
 			
 			for( var i = 0, n = array_length(segments); i < n; i++ ) { // draw path
 				var _seg = segments[i];
@@ -290,8 +291,11 @@ function Node_Path_Smooth(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 					_ny = _y + _seg[j + 1] * _s;
 						
 					if(i || j) {
-						if((key_mod_press(KCONTROL) || isUsingTool(0)) && distance_to_line(_mx, _my, _ox, _oy, _nx, _ny) < 4)
-							_line_hover = i;
+						if(distance_to_line(_mx, _my, _ox, _oy, _nx, _ny) < 4) {
+							if(key_mod_press(KCONTROL) || isUsingTool(0))
+								_line_hover = i;
+						}
+						
 						draw_line_width(_ox, _oy, _nx, _ny, ui(1) + ui(2) * (line_hover == i));
 					}
 					
@@ -313,6 +317,8 @@ function Node_Path_Smooth(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 				if(hv) _anchor_hover = i;
 			}
 		}
+		
+		if(hover) addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.ctrl), _anchor_hover == -1? "Insert Anchor" : "Delete Anchor"]]);
 		
 		line_hover = _line_hover;
 		

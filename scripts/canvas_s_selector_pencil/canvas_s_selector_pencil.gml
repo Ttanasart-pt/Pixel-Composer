@@ -104,11 +104,13 @@ function canvas_s_selector_pencil() : canvas_s_tool() constructor {
 				DRAW_CLEAR
 				
 				draw_set_color(c_white);
+				addCurrentHotkey("Brush Selector", [[ key_get_name(0, MOD_KEY.shift), "Line Mode" ]]);
 				
 				if(key_mod_press(SHIFT)) {
 					var lx = mpx;
 					var ly = mpy;
 						
+					addCurrentHotkey("Brush Selector", [[ key_get_name(0, MOD_KEY.ctrl), "Snap Angle" ]]);
 					if(key_mod_press(KCONTROL)) {
 						var _dx = lx - draw_last_x;
 						var _dy = ly - draw_last_y;
@@ -132,25 +134,29 @@ function canvas_s_selector_pencil() : canvas_s_tool() constructor {
 				
 			surface_reset_target();
 				
-			if(hover && mouse_lpress(focus)) {
-				if(key_mod_press(SHIFT)) {
-					canvas.createSelection(selection_mask);
-					draw_last_x = mpx;
-					draw_last_y = mpy;
+			if(hover) {
+				addCurrentHotkey("Brush Selector", [[ key_get_name(0, MOD_KEY.shift), "Line Mode" ]]);
 				
-				} else {
-					mouse_drawing = true;
-					has_selection = false;
+				if(mouse_lpress(focus)) {
+					if(key_mod_press(SHIFT)) {
+						canvas.createSelection(selection_mask);
+						draw_last_x = mpx;
+						draw_last_y = mpy;
 					
-					draw_px0 = mpx; draw_py0 = mpy;
-					draw_px1 = mpx; draw_py1 = mpy;
-					
-					selection_mask = surface_verify(selection_mask, dim[0], dim[1]);
-					surface_set_target(selection_mask);
-						DRAW_CLEAR
-						draw_set_color(c_white);
-						brush.drawPixel(mpx, mpy);
-					surface_reset_target();
+					} else {
+						mouse_drawing = true;
+						has_selection = false;
+						
+						draw_px0 = mpx; draw_py0 = mpy;
+						draw_px1 = mpx; draw_py1 = mpy;
+						
+						selection_mask = surface_verify(selection_mask, dim[0], dim[1]);
+						surface_set_target(selection_mask);
+							DRAW_CLEAR
+							draw_set_color(c_white);
+							brush.drawPixel(mpx, mpy);
+						surface_reset_target();
+					}
 				}
 			}
 		}

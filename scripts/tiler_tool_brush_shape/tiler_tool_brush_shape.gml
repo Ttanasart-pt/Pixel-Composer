@@ -17,16 +17,17 @@ function tiler_tool_shape(_node, _brush, _shape) : tiler_tool(_node) constructor
 		
 		var _auto = brush.autoterrain;
 		
-		if(mouse_holding && key_mod_press(SHIFT)) {
-			var ww = mouse_cur_x - mouse_pre_x;
-			var hh = mouse_cur_y - mouse_pre_y;
-			var ss = max(abs(ww), abs(hh));
-				
-			mouse_cur_x = mouse_pre_x + ss * sign(ww);
-			mouse_cur_y = mouse_pre_y + ss * sign(hh);
-		}
-			
 		if(mouse_holding) {
+			addCurrentHotkey("Tile Shape", [[key_get_name(0, MOD_KEY.shift), "Square Ratio"]]);
+			
+			if(key_mod_press(SHIFT)) {
+				var ww = mouse_cur_x - mouse_pre_x;
+				var hh = mouse_cur_y - mouse_pre_y;
+				var ss = max(abs(ww), abs(hh));
+					
+				mouse_cur_x = mouse_pre_x + ss * sign(ww);
+				mouse_cur_y = mouse_pre_y + ss * sign(hh);
+			}
 			
 			node.reset_surface(drawing_surface);
 			surface_set_target(drawing_surface);

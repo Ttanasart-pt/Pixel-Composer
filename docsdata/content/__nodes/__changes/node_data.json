@@ -11,6 +11,11 @@
         "date": "2026-12-06T03:27:32.462Z",
         "node": "Graph Panel",
         "commit": "**Graph Panel**: Widget max height in parameter view now clamped."
+      },
+      {
+        "date": "2026-12-06T12:28:46.712Z",
+        "node": "",
+        "commit": "Add Blender-like global hotkey display."
       }
     ]
   },

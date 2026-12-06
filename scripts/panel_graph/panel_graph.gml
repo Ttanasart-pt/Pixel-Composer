@@ -494,18 +494,8 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
         connection_param  = new connectionParameter();
         bg_color          = c_black;
         slider_width      = 0;
-        tooltip_overlay   = {};
         toolbar_height    = ui(32);
         toolbar_left      = 0;
-        
-        function addKeyOverlay(_title, _keys) {
-        	if(struct_has(tooltip_overlay, _title)) {
-        		array_append(tooltip_overlay[$ _title], _keys);
-        		return;
-        	}
-        	
-        	tooltip_overlay[$ _title] = _keys;
-        }
         
         tb_zoom_level = textBox_Number(function(z) /*=>*/ { setZoom(z); }).setColor(c_white)
         	.setAlign(fa_right).setHide(3).setFont(f_p2);
@@ -1853,7 +1843,7 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
         if(node_dragging)
     	switch(node_drag_type) {
     		case 0 : // DRAG
-	            addKeyOverlay("Dragging node(s)", [[ "Ctrl", "Disable snapping" ]]);
+	            addCurrentHotkey("Dragging node(s)", [[ key_get_name(0, MOD_KEY.ctrl), "Disable snapping" ]]);
 	            refreshDraw(2);
         		
                 var dx = _mgx - node_drag_mx;
@@ -1984,7 +1974,7 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
     			break;
     		
     		case 1 : // RESIZE
-	            addKeyOverlay("Resizing node(s)", [[ "Ctrl", "Disable snapping" ]]);
+	            addCurrentHotkey("Resizing node(s)", [[ key_get_name(0, MOD_KEY.ctrl), "Disable snapping" ]]);
 	            refreshDraw(2);
         		
 	            var  nw  = node_drag_sw + (_mgx - node_drag_mx);
@@ -2374,6 +2364,9 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
 	        });
 	        
 	        if(node_hovering != noone) {
+	        	if(node_dragging == noone)
+	        		addCurrentHotkey("Node", [[key_get_name(0, MOD_KEY.alt), "Display Node Resize"]]);
+	        	
 	            _HOVERING_ELEMENT = node_hovering;
 	            
 	            if(_focus && node_hovering.onDoubleClick != -1) {
@@ -2395,8 +2388,8 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
         	
 	        if(mouse_on_graph && pHOVER) {
 	        	if(node_dragging == noone && value_dragging == noone) {
-	    			     if(value_focus)   addKeyOverlay("Select junction(s)", [[ "Shift", "Peek content"     ]]);
-	        		else if(node_hovering) addKeyOverlay("Select node(s)",     [[ "Shift", "Toggle selection" ]]);
+	    			     if(value_focus)   addCurrentHotkey("Select junction(s)", [[ key_get_name(0, MOD_KEY.shift), "Peek content"     ]]);
+	        		else if(node_hovering) addCurrentHotkey("Select node(s)",     [[ key_get_name(0, MOD_KEY.shift), "Select Multiple" ]]);
 	        	}
             	
 	            // Select
@@ -3016,7 +3009,7 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
                 var inCtx = value_dragging.node.inline_context;
                 
                 if(inCtx && inCtx.junctionIsInside(value_dragging)) {
-                	addKeyOverlay("Connecting (inline)", [[ "Alt", "Connect to outside" ]]);
+                	addCurrentHotkey("Connecting (inline)", [[ key_get_name(0, MOD_KEY.alt), "Connect to outside" ]]);
                 	
 					if(!key_mod_press(ALT)) ctx = inCtx;
                 }
@@ -3059,7 +3052,7 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
             return; 
         }
         
-        addKeyOverlay("Connecting", [[ "Ctrl", "Disable auto connect" ], [ "Shift", "Select multiple" ], [ "Double Shift", "Select all of same type" ]]);
+        addCurrentHotkey("Connecting", [[ key_get_name(0, MOD_KEY.ctrl), "Disable auto connect" ], [ key_get_name(0, MOD_KEY.shift), "Select multiple" ], [ "Double Shift", "Select all of same type" ]]);
 								
         if(key_mod_double(SHIFT)) {
             var _n    = value_dragging.node;
@@ -3964,115 +3957,23 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
     function slideShow_next() { if(!project.useSlideShow) return; setSlideShow((project.slideShow_index + 1) % project.slideShow_amount);                            }
     function slideShow_prev() { if(!project.useSlideShow) return; setSlideShow((project.slideShow_index - 1 + project.slideShow_amount) % project.slideShow_amount); }
     
-    function drawTooltipHints() {
-    	if(!project.graphDisplay.show_tooltip) { tooltip_overlay = {}; return; }
+    function setTooltipHints() {
+    	if(getFocusNode() == noone) return;
+    	
+		var _list = HOTKEYS[$ FOCUS_STR];
+		var _node = ALL_NODES[$ FOCUS_STR];
 		
-    	var pd  = THEME_VALUE.panel_toolbar_padding;
-    	var mrg = THEME_VALUE.panel_toolbar_merge;
-    	
-        var _over = variable_struct_get_names(tooltip_overlay);
-    	var _tx   = ui(16);
-    	var _ty   = h - toolbar_height - ui(10) - pd * 2;
-    	
-    	var pd = ui(2);
-    	
-    	for( var j = 0, m = array_length(_over); j < m; j++ ) {
-    		var _title = _over[j];
-        	var _keys  = tooltip_overlay[$ _title];
-        	
-        	draw_set_text(f_p3, fa_left, fa_bottom, COLORS._main_text, .75);
-			var _tw = 0;
-			
-			for( var i = 0, n = array_length(_keys); i < n; i++ ) 
-				_tw = max(_tw, string_width(_keys[i][0]));
-				
-			var _ttx = _tx + _tw + ui(16);
-			
-			for( var i = array_length(_keys) - 1; i >= 0; i-- ) {
-				var _key = _keys[i][0];
-				var keyw = string_width(_key);
-				var keyh = string_height(_key);
-				
-				// draw_sprite_stretched_ext(THEME.box_r2, 0, _tx - pd, _ty - keyh, keyw + pd*2, keyh, COLORS._main_icon_dark);
-				
-				draw_set_font(f_p3);
-				draw_set_color(COLORS._main_text_inner);
-				draw_text_add(_tx, _ty, _key);
-				
-				draw_set_font(f_p3);
-				draw_set_color(COLORS._main_text);
-				draw_text_add(_ttx, _ty, _keys[i][1]);
-				
-				_ty -= line_get_height();
-			}
-			
-			_ty -= ui(4);
-			draw_set_text(f_p2b, fa_left, fa_bottom, COLORS._main_text, .75);
-			draw_text_add(_tx, _ty, _title);
-			
-			_ty -= line_get_height() + ui(8);
-    	}
-    	
-    	if(getFocusNode() != noone) {
-    		var _list = HOTKEYS[$ FOCUS_STR];
-    		var _node = ALL_NODES[$ FOCUS_STR];
-    		
-    		draw_set_text(f_p3, fa_left, fa_bottom, COLORS._main_text, .75);
-			var _tw = 0;
-			for( var i = 0, n = array_length(_list); i < n; i++ ) 
-				_tw = max(_tw, string_width(_list[i].getKeyName()));
-    		
-			var _ttx = _tx + _tw + ui(16);
-			
-    		for(var i = array_length(_list) - 1; i >= 0; i--) {
-				var hotkey = _list[i];
-				var _title = hotkey.name;
-				var _key   = hotkey.getKeyName();
-				
-				var keyw = string_width(_key);
-				var keyh = string_height(_key);
-				
-				draw_set_font(f_p3);
-				draw_set_color(COLORS._main_text_inner);
-				draw_text_add(_tx, _ty, _key);
-				
-				draw_set_font(f_p3);
-				var _ttxx = _ttx;
-				if(string_pos(">", _title)) {
-    				var _sp = string_split(_title, ">");
-    				
-	    			draw_set_color(COLORS._main_text);
-	    			draw_text_add(_ttxx, _ty, _sp[1]);
-	    			_ttxx += string_width(_sp[1]) + ui(4);
-	    			
-	    			draw_set_color(COLORS._main_text_inner);
-    				draw_text_add(_ttxx, _ty, _sp[0]);
-    				_ttxx += string_width(_sp[0]) + ui(4);
-    				
-    			} else {
-	    			draw_set_color(COLORS._main_text);
-	    			draw_text_add(_ttxx, _ty, _title);
-	    			_ttxx += string_width(_title) + ui(4);
-    			}
-    			
-				_ty -= line_get_height();
-			}
-			
-			_ty -= ui(4);
-			draw_set_text(f_p2b, fa_left, fa_bottom, COLORS._main_text, .75);
-			draw_text_add(_tx, _ty, _node? _node.name : string_replace_all(FOCUS_STR, "_", " "));
-			
-			_ty -= line_get_height() + ui(8);
-			
-			if(pHOVER) {
-				if(key_press(vk_space) || key_press(vk_enter) || key_press(vk_escape)) 
-					setFocus(panel);
-			}
-    	}
+		var _keys = [];
+		for( var i = 0, n = array_length(_list); i < n; i++ )
+			array_push(_keys, [_list[i].getKeyName(), _list[i].name]);
 		
-		draw_set_alpha(1);
-        
-        tooltip_overlay = {};
+		addCurrentHotkey(_node.name, _keys);
+		
+		if(pHOVER) {
+			if(key_press(vk_space) || key_press(vk_enter) || key_press(vk_escape)) 
+				setFocus(panel);
+		}
+    	
     }
     
     function setActionTooltip(txt, time = 1) { tooltip_action = txt; tooltip_action_time = time; return self; }
@@ -4491,7 +4392,7 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
         
         drawSlideShow();
         drawActionTooltip();
-        drawTooltipHints();
+        setTooltipHints();
         
         if(project.safeMode) {
 			var tx = w - ui(8);
@@ -4529,7 +4430,7 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
                 draw_sprite_stretched_ext(THEME.ui_panel_selection, 0, 8, 8, w - 16, h - 16, COLORS._main_value_positive, 1);
             
             if(FILE_IS_DROPPING)
-            	addKeyOverlay("Droping file(s)", [[ "Shift", "Options..." ]]);
+            	addCurrentHotkey("Droping file(s)", [[ key_get_name(0, MOD_KEY.shift), "Options..." ]]);
                 
             if(DRAGGING) { // file dropping
             	refreshDraw();

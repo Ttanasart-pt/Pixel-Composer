@@ -173,19 +173,6 @@ DIALOG_WINDOW_START
 	draggable = draggable && !b;
 	bx -= bs + ui(2);
 	
-	// tooltips
-	var _ttx = palette_x;
-	var _tty = _dialog_y + dialog_h + ui(8);
-	var _ttw = presets_w;
-	var _tth = ui(32);
-	draw_sprite_stretched(THEME.ui_panel_bg,  1, _ttx, _tty, _ttw, _tth);
-	draw_sprite_stretched_add(THEME.ui_panel, 1, _ttx, _tty, _ttw, _tth, COLORS._main_icon, .6);
-	
-	draw_set_text(f_p3, fa_left, fa_center, COLORS._main_text);
-	draw_text(_ttx + ui(8), _tty + _tth / 2, __txt("Ctrl+Drag"));
-	
-	draw_set_text(f_p3, fa_left, fa_center, COLORS._main_text_sub);
-	draw_text(_ttx + ui(8 + 64), _tty + _tth / 2, __txt("Gradient Sweep"));
 #endregion
 
 #region gradient tools

@@ -175,13 +175,15 @@ function curveBox(_onModify) : widget() constructor {
 			show_coord = true;
 			_data = array_clone(_data);
 			
+			addCurrentHotkey("Curve Box", [[key_get_name(0, MOD_KEY.ctrl), "Snap Point" ]]);
+			
 			if(node_drag_typ == 0) { //anchor
 				var _mx = (_m[0] - _x) / cw;
 					_mx = clamp(_mx * (maxx - minx) + minx, 0, 1);
 						
 				var _my = 1 - (_m[1] - _y) / ch;
 					_my = clamp(_my * (edit_maxy - edit_miny) + edit_miny, 0, 1);
-					
+				
 				var node_point = (node_dragging - CURVE_PADD - 2) / 6;
 				if(node_point > 0 && node_point < points - 1) {
 					
@@ -440,6 +442,7 @@ function curveBox(_onModify) : widget() constructor {
 				
 				if(dragging == 1 || dragging == 3) {
 					miny = clamp(drag_s[0] + _mdy, zminy, min(maxy - 0.1, zmaxy));
+					addCurrentHotkey("Curve Box", [[key_get_name(0, MOD_KEY.ctrl), "Scale Both" ]]);
 					
 					if(dragging == 1 && key_mod_press(KCONTROL))
 						maxy = clamp(drag_s[1] - _mdy, max(miny + 0.1, zminy), zmaxy);
@@ -447,6 +450,7 @@ function curveBox(_onModify) : widget() constructor {
 				
 				if(dragging == 2 || dragging == 3) {
 					maxy = clamp(drag_s[1] + _mdy, max(miny + 0.1, zminy), zmaxy);
+					addCurrentHotkey("Curve Box", [[key_get_name(0, MOD_KEY.ctrl), "Scale Both" ]]);
 					
 					if(dragging == 2 && key_mod_press(KCONTROL))
 						miny = clamp(drag_s[0] - _mdy, zminy, min(maxy - 0.1, zmaxy));
@@ -484,6 +488,7 @@ function curveBox(_onModify) : widget() constructor {
 				
 				if(dragging == 4 || dragging == 6) {
 					minx = clamp(drag_s[2] + _mdx, zminx, min(maxx - 0.1, zmaxx));
+					addCurrentHotkey("Curve Box", [[key_get_name(0, MOD_KEY.ctrl), "Scale Both" ]]);
 					
 					if(dragging == 4 && key_mod_press(KCONTROL))
 						maxx = clamp(drag_s[3] - _mdx, max(minx + 0.1, zminx), zmaxx);
@@ -491,6 +496,7 @@ function curveBox(_onModify) : widget() constructor {
 				
 				if(dragging == 5 || dragging == 6) {
 					maxx = clamp(drag_s[3] + _mdx, max(minx + 0.1, zminx), zmaxx);
+					addCurrentHotkey("Curve Box", [[key_get_name(0, MOD_KEY.ctrl), "Scale Both" ]]);
 					
 					if(dragging == 5 && key_mod_press(KCONTROL))
 						minx = clamp(drag_s[2] - _mdx, zminx, min(maxx - 0.1, zmaxx));
@@ -600,10 +606,8 @@ function curveBox(_onModify) : widget() constructor {
 				CURSOR_SPRITE = THEME.cursor_move;
 				
 				if(node_hover_typ != 0) {
-					if(key_mod_press(SHIFT)) 
-						CURSOR_SPRITE = THEME.cursor_path_anchor_detach;
-					else
-						CURSOR_SPRITE = THEME.cursor_path_anchor_unmirror;
+					addCurrentHotkey("Curve Box", [[key_get_name(0, MOD_KEY.shift), "Break Control Points" ]]);
+					CURSOR_SPRITE = key_mod_press(SHIFT)? THEME.cursor_path_anchor_detach : THEME.cursor_path_anchor_unmirror;
 				}
 			}
 			

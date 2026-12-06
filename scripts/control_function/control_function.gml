@@ -133,7 +133,7 @@
 		if(CTRL  == KEY_STAT.pressing) HOTKEY_MOD |= MOD_KEY.ctrl;
 		if(SHIFT == KEY_STAT.pressing) HOTKEY_MOD |= MOD_KEY.shift;
 		if(ALT   == KEY_STAT.pressing) HOTKEY_MOD |= MOD_KEY.alt;
-		if(COMM  == KEY_STAT.pressing) HOTKEY_MOD |= MOD_KEY.comm;
+		if(COMM  == KEY_STAT.pressing) HOTKEY_MOD |= MOD_KEY.ctrl;
 		
 		if(ENTER && !keyboard_check_direct(vk_enter)) keyboard_lastchar = "";
 		

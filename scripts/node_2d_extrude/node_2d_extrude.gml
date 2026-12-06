@@ -97,6 +97,7 @@ function Node_2D_Extrude(_x, _y, _group = noone) : Node_Processor(_x, _y, _group
 			var _dir = point_direction( _px, _py, _mx, _my);
 			var _dis = point_distance(  _px, _py, _mx, _my) / _s;
 			
+			addCurrentHotkey("2D Extrude", [[key_get_name(0, MOD_KEY.shift), "Snap Angle" ]]);
 			if(key_mod_press(SHIFT)) { _dir = value_snap(_dir, 15); _dis = round(_dis); }
 			
 			var h1 = inputs[1].setValue(_dir);

@@ -101,16 +101,6 @@ function Panel_Graph_View_Setting(_graphPanel, _display) : Panel_Linear_Setting(
 			"project_graphDisplay.show_view_control",
 		),
 		
-		new Setting_Item(
-			__txt("graph_visibility_tooltip", "Show Tooltip"),
-			new checkBox(function() /*=>*/ { dparam.show_tooltip = !dparam.show_tooltip; GraphRefresh(); }),
-			function()    /*=>*/   {return dparam.show_tooltip},
-			function(val) /*=>*/ { dparam.show_tooltip = val; },
-			PREFERENCES.project_graphDisplay.show_tooltip,
-			[ "Graph", "Toggle Tooltip" ],
-			"project_graphDisplay.show_tooltip",
-		),
-		
 		-1, 
 		
 		new Setting_Item(

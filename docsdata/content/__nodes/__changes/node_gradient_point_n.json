@@ -1,0 +1,12 @@
+[
+  {
+    "version": "1.22.4.107",
+    "changes": [
+      {
+        "date": "2026-12-06T12:28:46.714Z",
+        "node": "",
+        "commit": "Add Blender-like global hotkey display."
+      }
+    ]
+  }
+]

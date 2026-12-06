@@ -3422,6 +3422,7 @@
     {"id":{"name":"panel_group_io_edit","path":"scripts/panel_group_io_edit/panel_group_io_edit.yy",},},
     {"id":{"name":"panel_history","path":"scripts/panel_history/panel_history.yy",},},
     {"id":{"name":"panel_hlsl_libraries","path":"scripts/panel_hlsl_libraries/panel_hlsl_libraries.yy",},},
+    {"id":{"name":"panel_hotkey_bar","path":"scripts/panel_hotkey_bar/panel_hotkey_bar.yy",},},
     {"id":{"name":"panel_image_array_editor","path":"scripts/panel_image_array_editor/panel_image_array_editor.yy",},},
     {"id":{"name":"panel_inspector_elements","path":"scripts/panel_inspector_elements/panel_inspector_elements.yy",},},
     {"id":{"name":"panel_inspector_view_settigns","path":"scripts/panel_inspector_view_settigns/panel_inspector_view_settigns.yy",},},

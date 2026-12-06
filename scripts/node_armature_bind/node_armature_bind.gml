@@ -219,6 +219,8 @@
 			if(drag_pmx == undefined) drag_pmx = _mx;
 			if(drag_pmy == undefined) drag_pmy = _my;
 			
+			addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Uniform Scale" ]]);
+			
 		    var _ss = point_distance(_mx, _my, _px, _py) / point_distance(drag_pmx, drag_pmy, _px, _py);
 			var _sx = KEYBOARD_NUMBER ?? (key_mod_press(SHIFT)? (_mx - _px) / (drag_pmx - _px) : _ss);
 			var _sy = KEYBOARD_NUMBER ?? (key_mod_press(SHIFT)? (_my - _py) / (drag_pmy - _py) : _ss);
@@ -859,6 +861,7 @@ function Node_Armature_Bind(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 				var sa;
 				
 				sa = dragging_sx - da;
+				addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Snap Angle" ]]);
 				if(key_mod_press(SHIFT)) sa = value_snap(sa, 15);
 				
 				_tran[TRANSFORM.rot] = sa;
@@ -871,6 +874,7 @@ function Node_Armature_Bind(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 				var sca_x = (dragging_sx + _p[0]) / _sw;
 				var sca_y = (dragging_sy + _p[1]) / _sh;
 				
+				addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Uniform Scale" ]]);
 				if(key_mod_press(SHIFT)) {
 					sca_x = min(sca_x, sca_y);
 					sca_y = sca_x;
@@ -894,6 +898,7 @@ function Node_Armature_Bind(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 				var _mmx = _mx;
 				var _mmy = _my;
 				
+				addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Uniform Scale" ]]);
 				if(key_mod_press(SHIFT)) {
 					var _aax = dragging_ax;
 					var _aay = dragging_ay;

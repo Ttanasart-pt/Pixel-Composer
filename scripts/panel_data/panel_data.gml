@@ -778,7 +778,6 @@ function Panel(_parent, _x, _y, _w, _h) constructor {
 		
 		if(self == PANEL_MAIN && PANEL_DRAGGING != noone && key_mod_press(KCONTROL))
 			checkHover();
-		
 	}
 	
 	function drawTabH() {

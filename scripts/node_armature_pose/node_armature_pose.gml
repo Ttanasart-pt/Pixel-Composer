@@ -605,6 +605,7 @@ function Node_Armature_Pose(_x, _y, _group = noone) : Node(_x, _y, _group) const
 			var dx = mx - posing_mx;
 			var dy = my - posing_my;
 				
+			addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Snap Axis" ]]);
 			if(key_mod_press(SHIFT)) {
 				draw_set_color(COLORS._main_accent);
 				var dmsx = _x + posing_mx * _s;
@@ -717,6 +718,7 @@ function Node_Armature_Pose(_x, _y, _group = noone) : Node(_x, _y, _group) const
 			
 			if(_bne.control) _typ = 0;
 			
+			addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.alt), "Lock Children" ]]);
 			gpu_set_texfilter(true);
 			
 			if(_typ == 0) { // Free move

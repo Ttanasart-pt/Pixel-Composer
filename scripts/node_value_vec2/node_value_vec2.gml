@@ -264,6 +264,8 @@ function __NodeValue_Vec2(_name, _node, _value, _data = {}) : NodeValue(_name, _
 			var _dx = KEYBOARD_NUMBER == undefined? (_mmx - preview_hotkey_mx) / _s / _sca[0] : KEYBOARD_NUMBER;
 			var _dy = KEYBOARD_NUMBER == undefined? (_mmy - preview_hotkey_my) / _s / _sca[1] : KEYBOARD_NUMBER;
 			
+			addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Link Axis"]]);
+			
 			if(key_mod_press(SHIFT)) {
 				_dx = min(_dx, _dy);
 				_dy = _dx;

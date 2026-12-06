@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"panel_hotkey_bar",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"panel_hotkey_bar",
+  "parent":{
+    "name":"panels",
+    "path":"folders/panels.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

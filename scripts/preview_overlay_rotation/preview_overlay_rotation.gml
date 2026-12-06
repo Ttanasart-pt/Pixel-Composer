@@ -17,8 +17,10 @@ function preview_overlay_rotation(interact, active, _x, _y, _s, _mx, _my, _rad, 
 		var _vx = preview_hotkey_s + preview_hotkey_s1;
 		if(KEYBOARD_NUMBER != undefined) _vx = preview_hotkey_s + KEYBOARD_NUMBER;
 		else {
-			if(key_mod_press(KCONTROL))  _vx = round(_vx);
-			if(key_mod_press(SHIFT)) _vx = value_snap(_vx, 15);
+			addCurrentHotkey("Rotator", [[key_get_name(0, MOD_KEY.ctrl), "Round Angle"], [key_get_name(0, MOD_KEY.shift), "Snap Angle"]]);
+			
+			if(key_mod_press(KCONTROL)) _vx = round(_vx);
+			if(key_mod_press(SHIFT))    _vx = value_snap(_vx, 15);
 		}
 		
 		if(setValue(_vx)) UNDO_HOLDING = true;
@@ -55,6 +57,8 @@ function preview_overlay_rotation(interact, active, _x, _y, _s, _mx, _my, _rad, 
 		index = 1;
 		
 		var angle = point_direction(_x, _y, _mx, _my);
+		
+		addCurrentHotkey("Rotator", [[key_get_name(0, MOD_KEY.shift), "Snap Angle"]]);
 		if(key_mod_press(SHIFT)) angle = value_snap(angle, 15);
 								
 		if(setValueInspector( angle ))
@@ -115,6 +119,8 @@ function preview_overlay_rotation_range(interact, active, _x, _y, _s, _mx, _my, 
 		index = drag_type;
 		
 		var angle = point_direction(_x, _y, _mx, _my);
+		
+		addCurrentHotkey("Rotator", [[key_get_name(0, MOD_KEY.shift), "Snap Angle"]]);
 		if(key_mod_press(SHIFT)) angle = value_snap(angle, 15);
 		
 		_val = [ _val[0], _val[1] ];

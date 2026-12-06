@@ -1932,6 +1932,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 		var y1 = yy + hh * _s;
 		
 		var _hov = point_in_rectangle(_mx, _my, xx, yy, x1, y1);
+		
 		if(key_mod_press(ALT) && !_hov && point_in_rectangle(_mx, _my, x1 - 24, y1 - 24, x1 + 24, y1 + 24)) { 
 			_panel.node_hover_type = 1;
 			_hov = true;
@@ -2481,8 +2482,12 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 			var _gy1 = _gr[2] - 1 + _js/2;
 			
 			var _gh  = _gy1 - _gy0;
+			var _ghv = point_in_rectangle(_mx, _my, _gx0, _gy0, _gx1, _gy1);
 			
-			if(_active) _gr[3] = key_mod_press(SHIFT) && point_in_rectangle(_mx, _my, _gx0, _gy0, _gx1, _gy1);
+			if(_active) {
+				if(_ghv) addCurrentHotkey("Node", [[key_get_name(0, MOD_KEY.shift), "Select Junction Group"]]);
+				_gr[3] = key_mod_press(SHIFT) && _ghv;
+			}
 			
 			draw_sprite_stretched_ext(THEME.node_junction_group, 0, _gx0, _gy0,       _js, _js,           bc, _alpha);
 			draw_sprite_stretched_ext(THEME.node_junction_group, 1, _gx0, _gy0 + _js, _js, _gh - _js * 2, bc, _alpha);
@@ -2575,11 +2580,13 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 			outputDisplayList[i].drawJunction(_s, _mx, _my, aa);
 		
 		var a = key_mod_press(ALT);
+		
 		if(insp1show()) {
 			var _jh = inspectInput1.hover_in_graph;
 			var _jx = inspectInput1.x;
 			var _jy = inspectInput1.y;
 			var _js = a? THEME.node_junction_inspector_button : THEME.node_junction_inspector;
+			if(_jh) addCurrentHotkey("Node", [[key_get_name(0, MOD_KEY.alt), "Activate Action"]]);
 			
 			var  ss = _s / (2 * THEME_SCALE);
 			if(_jh && mouse_lclick() && a)
@@ -2595,6 +2602,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 			var _jx = inspectInput2.x;
 			var _jy = inspectInput2.y;
 			var _js = a? THEME.node_junction_inspector_button : THEME.node_junction_inspector;
+			if(_jh) addCurrentHotkey("Node", [[key_get_name(0, MOD_KEY.alt), "Activate Action"]]);
 			
 			var  ss = _s / (2 * THEME_SCALE);
 			if(_jh && mouse_lclick() && a)

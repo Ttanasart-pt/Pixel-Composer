@@ -243,8 +243,11 @@ function Node_Tile_Drawer(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 				surface_reset_target();
 				
 				if(_tool.brush_resizable) { 
-					if(hover && key_mod_press(KCONTROL) && MOUSE_WHEEL != 0)
-						tool_attribute.size = clamp(tool_attribute.size + sign(MOUSE_WHEEL), 1, 64);
+					if(hover) {
+						addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.ctrl)+"+Wheel", "Resize Brush"]]);
+						if(key_mod_press(KCONTROL) && MOUSE_WHEEL != 0)
+							tool_attribute.size = clamp(tool_attribute.size + sign(MOUSE_WHEEL), 1, 64);
+					}
 					
 					brush.sizing(hover, active, _x, _y, _s, _mx, _my);
 				} 
@@ -302,8 +305,12 @@ function Node_Tile_Drawer(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 					tool_tile_picker = false;
 			}
 			
-			if(hover && key_mod_press(ALT))
-				tool_tile_picker = true;
+			if(hover) {
+				addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.alt), "Tile Picker"]]);
+				
+				if(key_mod_press(ALT)) 
+					tool_tile_picker = true;
+			}
 		}
 	    
 	    array_foreach(hotkeys, function(h) /*=>*/ { if(HOTKEYS_CUSTOM[$ "Node_Tile_Drawer"][$ h[0]].isPressing()) h[1](); });

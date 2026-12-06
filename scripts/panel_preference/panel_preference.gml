@@ -656,6 +656,12 @@ function Panel_Preference() : PanelContent() constructor {
     		));
     		
     		ds_list_add(pref_appr, new Setting_Item_Pref(
+    			__txt("pref_menu_draw_bg", "Draw Background"),
+    			"panel_menu_draw_bg",
+    			new checkBox(function() /*=>*/ {return prefToggle("panel_menu_draw_bg")})
+    		));
+    		
+    		ds_list_add(pref_appr, new Setting_Item_Pref(
     			__txt("pref_menu_profile", "Show online account."),
     			"panel_menu_show_profile",
     			new checkBox(function() /*=>*/ {return prefToggle("panel_menu_show_profile")})

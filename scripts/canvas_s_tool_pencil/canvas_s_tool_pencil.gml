@@ -117,11 +117,13 @@ function canvas_s_tool_pencil() : canvas_s_tool() constructor {
 			DRAW_CLEAR
 			
 			draw_set_color(c_white);
+			addCurrentHotkey("Brush", [[ key_get_name(0, MOD_KEY.shift), "Line Mode" ]]);
 			
 			if(key_mod_press(SHIFT) && draw_last_x != undefined && draw_last_y != undefined) {
 				var lx = mpx;
 				var ly = mpy;
 				
+				addCurrentHotkey("Brush", [[ key_get_name(0, MOD_KEY.ctrl), "Snap Angle" ]]);
 				if(key_mod_press(KCONTROL)) {
 					var _dx = lx - draw_last_x;
 					var _dy = ly - draw_last_y;

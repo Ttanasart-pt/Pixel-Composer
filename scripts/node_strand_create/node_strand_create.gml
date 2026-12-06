@@ -393,6 +393,7 @@ function Node_Strand_Create(_x, _y, _group = noone) : Node(_x, _y, _group) const
 				var _py = _my;
 				
 				draw_set_color(tool_dir_force_fix? COLORS._main_value_positive : COLORS._main_accent);
+				addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Fix Angle"]]);
 				
 				if(tool_dmx != __mx || tool_dmy != __my) {
 					tool_dir_to = point_direction(tool_dmx, tool_dmy, __mx, __my);

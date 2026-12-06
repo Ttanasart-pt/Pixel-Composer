@@ -687,8 +687,11 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 					var vx = drags[GRID_ANCHOR.x] + (mx - dragging_mx);
 					var vy = drags[GRID_ANCHOR.y] + (my - dragging_my);
 					
-					if(key_mod_check(MOD_KEY.ctrl)) vx = round(vx); vx = PANEL_PREVIEW.snapX(vx);
-					if(key_mod_check(MOD_KEY.ctrl)) vy = round(vy); vy = PANEL_PREVIEW.snapY(vy);
+					addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.ctrl), "Snap Point"]]);
+					if(key_mod_check(MOD_KEY.ctrl)) {
+						vx = round(vx); vx = PANEL_PREVIEW.snapX(vx);
+						vy = round(vy); vy = PANEL_PREVIEW.snapY(vy);
+					}
 					
 					ov[@GRID_ANCHOR.x] = vx;
 					ov[@GRID_ANCHOR.y] = vy;
@@ -716,8 +719,11 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 					var vx = drags[GRID_ANCHOR.tx] + (mx - dragging_mx);
 					var vy = drags[GRID_ANCHOR.ty] + (my - dragging_my);
 					
-					if(key_mod_check(MOD_KEY.ctrl)) vx = round(vx); vx = PANEL_PREVIEW.snapX(vx);
-					if(key_mod_check(MOD_KEY.ctrl)) vy = round(vy); vy = PANEL_PREVIEW.snapY(vy);
+					addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.ctrl), "Snap Point"]]);
+					if(key_mod_check(MOD_KEY.ctrl)) {
+						vx = round(vx); vx = PANEL_PREVIEW.snapX(vx);
+						vy = round(vy); vy = PANEL_PREVIEW.snapY(vy);
+					}
 					
 					var dx = vx - drags[GRID_ANCHOR.tx];
 					var dy = vy - drags[GRID_ANCHOR.ty];
@@ -774,8 +780,11 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 					var vx = drags[GRID_ANCHOR.lx] + (mx - dragging_mx);
 					var vy = drags[GRID_ANCHOR.ly] + (my - dragging_my);
 					
-					if(key_mod_check(MOD_KEY.ctrl)) vx = round(vx); vx = PANEL_PREVIEW.snapX(vx);
-					if(key_mod_check(MOD_KEY.ctrl)) vy = round(vy); vy = PANEL_PREVIEW.snapY(vy);
+					addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.ctrl), "Snap Point"]]);
+					if(key_mod_check(MOD_KEY.ctrl)) {
+						vx = round(vx); vx = PANEL_PREVIEW.snapX(vx);
+						vy = round(vy); vy = PANEL_PREVIEW.snapY(vy);
+					}
 					
 					var dx = vx - drags[GRID_ANCHOR.lx];
 					var dy = vy - drags[GRID_ANCHOR.ly];
@@ -832,8 +841,11 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 					var vx = drags[GRID_ANCHOR.bx] + (mx - dragging_mx);
 					var vy = drags[GRID_ANCHOR.by] + (my - dragging_my);
 					
-					if(key_mod_check(MOD_KEY.ctrl)) vx = round(vx); vx = PANEL_PREVIEW.snapX(vx);
-					if(key_mod_check(MOD_KEY.ctrl)) vy = round(vy); vy = PANEL_PREVIEW.snapY(vy);
+					addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.ctrl), "Snap Point"]]);
+					if(key_mod_check(MOD_KEY.ctrl)) {
+						vx = round(vx); vx = PANEL_PREVIEW.snapX(vx);
+						vy = round(vy); vy = PANEL_PREVIEW.snapY(vy);
+					}
 					
 					var dx = vx - drags[GRID_ANCHOR.bx];
 					var dy = vy - drags[GRID_ANCHOR.by];
@@ -890,8 +902,11 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 					var vx = drags[GRID_ANCHOR.rx] + (mx - dragging_mx);
 					var vy = drags[GRID_ANCHOR.ry] + (my - dragging_my);
 					
-					if(key_mod_check(MOD_KEY.ctrl)) vx = round(vx); vx = PANEL_PREVIEW.snapX(vx);
-					if(key_mod_check(MOD_KEY.ctrl)) vy = round(vy); vy = PANEL_PREVIEW.snapY(vy);
+					addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.ctrl), "Snap Point"]]);
+					if(key_mod_check(MOD_KEY.ctrl)) {
+						vx = round(vx); vx = PANEL_PREVIEW.snapX(vx);
+						vy = round(vy); vy = PANEL_PREVIEW.snapY(vy);
+					}
 					
 					var dx = vx - drags[GRID_ANCHOR.rx];
 					var dy = vy - drags[GRID_ANCHOR.ry];
@@ -973,7 +988,6 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 		}
 		
 		if(_show_selecting) {
-			
 			if(anchor_freeze == 0 && panel.selection_selecting && !w_hovering) {
 				var sx0 = panel.selection_x0;
 				var sy0 = panel.selection_y0;
@@ -982,6 +996,8 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 				
 				var amo = array_length(inputs);
 				var anchor_select_map = array_create(amo);
+				
+				addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Select Multiple"]]);
 				
 				if(key_mod_press(SHIFT)) 
 				for( var i = 0, n = array_length(anchor_select); i < n; i++ ) 

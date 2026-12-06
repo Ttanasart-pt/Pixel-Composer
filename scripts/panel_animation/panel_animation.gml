@@ -207,7 +207,6 @@ function Panel_Animation() : PanelContent() constructor {
         timeline_drag_my    = 0;
         
         timeline_show_time      = undefined;
-        timeline_frame_tooltip  = new tooltipFrameScrub();
         timeline_preview        = noone;
         
         timeline_contents   = [];
@@ -1144,8 +1143,8 @@ function Panel_Animation() : PanelContent() constructor {
         drawAnimationControl();
         
         if(timeline_show_time != undefined) {
-            timeline_frame_tooltip.frame = timeline_show_time + 1;
-            setTOOLTIP(timeline_frame_tooltip);
+            setTOOLTIP($"{__txt("Frame")} {floor(timeline_show_time)+1}");
+            addCurrentHotkey("Timeline Scrubbing", [[ key_get_name(0, MOD_KEY.ctrl), "Unclamp" ], [ key_get_name(0, MOD_KEY.alt), "In-between" ]]);
             timeline_show_time = undefined;
         }
         
@@ -1236,55 +1235,4 @@ function Panel_Animation() : PanelContent() constructor {
     function toggleViewContext()      { PROJECT.animationDisplay.view_context    = (PROJECT.animationDisplay.view_context + 1) % 4;        }
     function toggleKeyframeOverride() { PREFERENCES.panel_animation_key_override = !PREFERENCES.panel_animation_key_override;              }
     function toggleOnionSkin()        { PROJECT.onion_skin.enabled               = !PROJECT.onion_skin.enabled;                            }
-}
-
-
-function tooltipFrameScrub() constructor {
-	frame    = 0;
-	showKeys = true;
-	
-	static drawTooltip = function() {
-		var lh = line_get_height(f_p2);
-		var _h = (lh + ui(4)) * (2 + !PREFERENCES.panel_animation_overflow) - ui(4);
-		var _w = ui(136);
-		var pd = ui(8);
-		var yy = ui(8);
-		
-		var tww = _w + pd * 2;
-		var thh = _h + pd * 2;
-		
-		TOOLTIP_SURFACE = surface_verify(TOOLTIP_SURFACE, tww, thh);
-		surface_set_shader(TOOLTIP_SURFACE);
-		draw_sprite_stretched(THEME.tooltip, 0, 0, 0, tww, thh);
-		
-		var frmt = $"{__txt("Frame")} {frame}/{GLOBAL_TOTAL_FRAMES}";
-		
-		yy = pd;
-		draw_set_text(f_p2, fa_left, fa_top, COLORS._main_text);
-		draw_text_add(pd, yy, frmt);          
-		yy += lh + ui(4);
-		
-		if(!PREFERENCES.panel_animation_overflow) {
-			draw_text_add(pd, yy, "Unclamp");
-			yy += lh + ui(4);
-		}
-		
-		draw_text_add(pd, yy, "In-between");  
-		yy += lh + ui(4);
-		
-		yy = pd + lh + ui(4);
-		draw_set_text(f_p2, fa_right, fa_top);
-		                                         
-		if(!PREFERENCES.panel_animation_overflow) {
-			draw_set_color(key_mod_press(KCONTROL)? COLORS._main_text_accent : COLORS._main_text_sub);
-			draw_text_add(tww - pd, yy, "Ctrl");  
-			yy += lh + ui(4);
-		}
-		
-		draw_set_color(key_mod_press(ALT)? COLORS._main_text_accent : COLORS._main_text_sub);
-		draw_text_add(tww - pd, yy, "Alt");   
-		yy += lh + ui(4);
-		
-		surface_reset_shader();
-	}
 }

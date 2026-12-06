@@ -214,6 +214,7 @@ function scrollBox(_data, _onModify, _update_hover = true) : widget() constructo
 			if(mouse_lpress(active))
 				trigger();
 				
+			addCurrentHotkey("Scroll Box", [[ key_get_name(0, MOD_KEY.shift) + "+Wheel", "Switch Content" ]]);
 			if(MOUSE_WHEEL != 0 && key_mod_press(SHIFT)) 
 				scroll(sign(MOUSE_WHEEL));
 		}

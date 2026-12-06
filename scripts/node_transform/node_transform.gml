@@ -220,6 +220,8 @@
 			
 			var val = [drag_sx, drag_sy];
 			var _ss = point_distance(_mx, _my, _px, _py) / point_distance(drag_pmx, drag_pmy, _px, _py);
+			
+			addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Unlink Axis"]]);
 			var _sx = key_mod_press(SHIFT)? (_mx - _px) / (drag_pmx - _px) : _ss;
 			var _sy = key_mod_press(SHIFT)? (_my - _py) / (drag_pmy - _py) : _ss;
 			
@@ -515,6 +517,8 @@ function Node_Transform(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 				var py = _my - dragging_my;
 				var pos_x, pos_y;
 				
+				addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Snap Angle"]]);
+				
 				if(key_mod_press(SHIFT)) {
 					var ang  = round(point_direction(dragging_mx, dragging_my, _mx, _my) / 45) * 45;
 					var dist = point_distance(dragging_mx, dragging_my, _mx, _my) / _s;
@@ -541,6 +545,7 @@ function Node_Transform(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 				var py = _my - dragging_my;
 				var pos_x, pos_y;
 				
+				addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Snap Angle"]]);
 				if(key_mod_press(SHIFT)) {
 					var ang  = round(point_direction(dragging_mx, dragging_my, _mx, _my) / 45) * 45;
 					var dist = point_distance(dragging_mx, dragging_my, _mx, _my) / _s;
@@ -560,6 +565,7 @@ function Node_Transform(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 				var nanx = PANEL_PREVIEW.snapX(pos_x) / ww;
 				var nany = PANEL_PREVIEW.snapY(pos_y) / hh;
 				
+				addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.alt), "Keep Position"]]);
 				if(key_mod_press(ALT)) {
 					var a0 = inputs[3].setValue([ nanx, nany ]);
 					var a1 = inputs[2].setValue([ dragging_px + pos_x, dragging_py + pos_y ]);
@@ -575,6 +581,7 @@ function Node_Transform(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 				var da = angle_difference(dragging_ma, aa);
 				var sa;
 				
+				addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Snap Angle"]]);
 				if(key_mod_press(SHIFT)) sa = value_snap(dragging_sa - da, 15);
 				else					 sa = dragging_sa - da;
 				
@@ -588,6 +595,7 @@ function Node_Transform(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 				var sca_x = (dragging_sx + _p[0] / (1 - _anc[0])) / _s / srw;
 		        var sca_y = (dragging_sy + _p[1] / (1 - _anc[1])) / _s / srh;
 		        
+		        addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Uniform Scale"]]);
 				if(key_mod_press(SHIFT)) {
 					sca_x = min(sca_x, sca_y);
 					sca_y = sca_x;
@@ -599,6 +607,8 @@ function Node_Transform(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 			} else if(drag_type == NODE_COMPOSE_DRAG.box) {
 				var _mmx = _mx;
 				var _mmy = _my;
+				
+				addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Uniform Scale"], [key_get_name(0, MOD_KEY.alt), "From Middle"]]);
 				
 				if(key_mod_press(SHIFT)) {
 					var _aax = key_mod_press(ALT)? bax : dragging_ax;

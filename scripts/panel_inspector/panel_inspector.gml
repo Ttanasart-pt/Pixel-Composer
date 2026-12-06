@@ -1341,6 +1341,8 @@ function Panel_Inspector() : PanelContent() constructor {
 		                    contentPane.hover_content = true;
 		                	
 		                	if(pFOCUS) {
+		                		addCurrentHotkey("Section", [[ "Double Click", "Expands/Collpase All" ]]);
+		                		
 								if(DOUBLE_CLICK && !subk) _cAll = jun[@ 1]? -1 : 1;
 								else if(mouse_lpress()) { 
 									if(key_mod_press(KCONTROL)) {

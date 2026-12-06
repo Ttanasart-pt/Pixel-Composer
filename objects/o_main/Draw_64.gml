@@ -47,6 +47,9 @@ draw_clear(COLORS.bg);
 	
 	var surf = surface_get_target();
 	try {
+		if(PREFERENCES.panel_show_hotkey)
+			drawGlobalHotkeys();
+			
 		PANEL_MAIN.draw();
 		if(THEME_VALUE.panel_separation_type == "line")
 			PANEL_MAIN.drawLine();

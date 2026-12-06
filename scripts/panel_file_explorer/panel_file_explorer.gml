@@ -396,7 +396,7 @@ function Panel_File_Explorer() : PanelContent() constructor {
 					}
 					
 					file_hovering = _fil;
-					
+						
 					if(pFOCUS && mouse_lpress() && key_mod_press(KCONTROL)) {
 						if(_sel) array_remove(file_selectings, _fil);
 						else     array_push(file_selectings, _fil);
@@ -525,6 +525,8 @@ function Panel_File_Explorer() : PanelContent() constructor {
 			
 			_h += ceil(_amo / _col) * (_grid_height + _title_heigh + _grid_spac);
 		}
+		
+		if(file_hovering) addCurrentHotkey("File Explorer", [[key_get_name(0, MOD_KEY.ctrl), "Select Multiple"]]);
 		
 		if(context_hovering == noone && pHOVER && point_in_rectangle(_m[0], _m[1], 0, _y, _w, _y + _h))
 			context_hovering = dirObject;

@@ -181,9 +181,11 @@ function rotatorRandom(_onModify) : widget() constructor {
 				if(rangeDrag) {
 					hover = false;
 					
+					addCurrentHotkey("Rotator", [[key_get_name(0, MOD_KEY.shift), "Snap Angle"]]);
+					
 					var _dt = (_m[0] - rangeDrag_mx) / w * 180;
-					var _vx = value_snap(rangeDrag_ss[1] + _dt, key_mod_press(KCONTROL)? 15 : 1);
-					var _vy = value_snap(rangeDrag_ss[2] + _dt, key_mod_press(KCONTROL)? 15 : 1);
+					var _vx = value_snap(rangeDrag_ss[1] + _dt, key_mod_press(SHIFT)? 15 : 1);
+					var _vy = value_snap(rangeDrag_ss[2] + _dt, key_mod_press(SHIFT)? 15 : 1);
 					
 					var u0 = onModify(_vx, 1); 
 					var u1 = onModify(_vy, 2); 
@@ -224,19 +226,20 @@ function rotatorRandom(_onModify) : widget() constructor {
 				if(_drawRot) {
 					if(dragging_index > -1) {
 						_kc = COLORS._main_icon_light;
-			
-						var val;
+						
 						var curr_val = [ drag_sv[0], drag_sv[1], drag_sv[2], drag_sv[3], drag_sv[4] ];
 						var modi     = false;
 						
 						curr_val[1] = round(dragging.delta_acc + drag_sv[1]);
 						curr_val[2] = round(dragging.delta_acc + drag_sv[2]);
 						
-						val   = key_mod_press(SHIFT)? value_snap(curr_val[1], 15) : curr_val[1];
-						modi = onModify(val, 1) || modi;
+						addCurrentHotkey("Rotator", [[key_get_name(0, MOD_KEY.shift), "Snap Angle"]]);
 						
-						val   = key_mod_press(SHIFT)? value_snap(curr_val[2], 15) : curr_val[2];
-						modi = onModify(val, 2) || modi;
+						var val1 = key_mod_press(SHIFT)? value_snap(curr_val[1], 15) : curr_val[1];
+						var val2 = key_mod_press(SHIFT)? value_snap(curr_val[2], 15) : curr_val[2];
+						
+						modi = onModify(val1, 1) || modi;
+						modi = onModify(val2, 2) || modi;
 				
 						if(modi) UNDO_HOLDING = true;
 					
@@ -303,7 +306,9 @@ function rotatorRandom(_onModify) : widget() constructor {
 				
 					if(dragging_index > -1) {
 						_kc = COLORS._main_icon_light;
-			
+						
+						addCurrentHotkey("Rotator", [[key_get_name(0, MOD_KEY.shift), "Snap Angle"]]);
+						
 						var val = point_direction(_kx, _ky, _m[0], _m[1]);
 						if(key_mod_press(SHIFT)) val = value_snap(val, 15);
 					
@@ -370,9 +375,11 @@ function rotatorRandom(_onModify) : widget() constructor {
 				if(rangeDrag) {
 					hover = false;
 					
+					addCurrentHotkey("Rotator", [[key_get_name(0, MOD_KEY.shift), "Snap Angle"]]);
+					
 					var _dt = (_m[0] - rangeDrag_mx) / w * 180;
-					var _vx = value_snap(rangeDrag_ss[(rangeDrag - 1) * 2 + 1] + _dt, key_mod_press(KCONTROL)? 15 : 1);
-					var _vy = value_snap(rangeDrag_ss[(rangeDrag - 1) * 2 + 2] + _dt, key_mod_press(KCONTROL)? 15 : 1);
+					var _vx = value_snap(rangeDrag_ss[(rangeDrag - 1) * 2 + 1] + _dt, key_mod_press(SHIFT)? 15 : 1);
+					var _vy = value_snap(rangeDrag_ss[(rangeDrag - 1) * 2 + 2] + _dt, key_mod_press(SHIFT)? 15 : 1);
 					
 					var u0 = onModify(_vx, (rangeDrag - 1) * 2 + 1); 
 					var u1 = onModify(_vy, (rangeDrag - 1) * 2 + 2); 
@@ -443,6 +450,8 @@ function rotatorRandom(_onModify) : widget() constructor {
 						if(dragging_index == 1) _kc0 = COLORS._main_icon_light;
 						else					_kc1 = COLORS._main_icon_light;
 					
+						addCurrentHotkey("Rotator", [[key_get_name(0, MOD_KEY.shift), "Snap Angle"]]);
+						
 						var val = point_direction(_kx, dragging_index == 1? _ky0 : _ky1, _m[0], _m[1]);
 						if(key_mod_press(SHIFT)) val = value_snap(val, 15);
 					
@@ -562,6 +571,8 @@ function rotatorRandom(_onModify) : widget() constructor {
 					var _a3 = _data[2] + _data[3];
 				
 					if(dragging_index > -1) {
+						addCurrentHotkey("Rotator", [[key_get_name(0, MOD_KEY.shift), "Snap Angle"]]);
+						
 						var val = point_direction(_kx, _ky, _m[0], _m[1]);
 						if(key_mod_press(SHIFT)) val = value_snap(val, 15);
 					

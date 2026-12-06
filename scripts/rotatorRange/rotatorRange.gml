@@ -68,7 +68,9 @@ function rotatorRange(_onModify) : widget() constructor {
 		
 			if(dragging_index) {
 				_kc = COLORS._main_icon_light;
-			
+				
+				addCurrentHotkey("Rotator", [[key_get_name(0, MOD_KEY.shift), "Snap Angle"]]);
+				
 				var val = point_direction(_kx, _ky, _m[0], _m[1]);
 				if(key_mod_press(SHIFT)) val = value_snap(val, 15);
 			
@@ -135,10 +137,11 @@ function rotatorRange(_onModify) : widget() constructor {
 		
 		if(rangeDrag) {
 			hover = false;
+			addCurrentHotkey("Rotator", [[key_get_name(0, MOD_KEY.shift), "Snap Angle"]]);
 			
 			var _dt = (_m[0] - rangeDrag_mx) / w * 180;
-			var _vx = value_snap(rangeDrag_ss[0] + _dt, key_mod_press(KCONTROL)? 15 : 1);
-			var _vy = value_snap(rangeDrag_ss[1] + _dt, key_mod_press(KCONTROL)? 15 : 1);
+			var _vx = value_snap(rangeDrag_ss[0] + _dt, key_mod_press(SHIFT)? 15 : 1);
+			var _vy = value_snap(rangeDrag_ss[1] + _dt, key_mod_press(SHIFT)? 15 : 1);
 			
 			var u0 = onModify(_vx, 0); 
 			var u1 = onModify(_vy, 1); 
