@@ -4387,11 +4387,24 @@ function Panel_Animation_Dopesheet() {
     region_resize_v = 0;
     region_resize_x = 0;
     
+    region_stretch       = undefined;
+    region_stretch_t     = 0;
+    region_stretch_s     = 0;
+    region_stretch_e     = 0;
+    region_stretch_dir   = 0;
+    region_stretch_m     = 0;
+    region_stretch_keys  = [];
+    region_stretch_anims = [];
+    
     region_drag    = undefined;
     region_draging = 0;
     region_drag_x0 = 0;
     region_drag_x1 = 0;
     region_drag_m  = 0;
+    
+    region_drag_mode  = false;
+    region_drag_keys  = [];
+    region_drag_anims = [];
         
     function region_draw_bg() {
     	BLEND_ADD 
@@ -4456,7 +4469,6 @@ function Panel_Animation_Dopesheet() {
         		bx1 -= ui(1);
         		
         		var tc = _col;
-        		
         		if(_dsFrame) {
 	        		draw_sprite_stretched_ext(THEME.box_r2, 0, bx0, by0 + 1, bx1 - bx0, region_height - 1, _col, .3 + _sel * .7);
 	        		if(_hov) draw_sprite_stretched_add(THEME.box_r2, 1, bx0, by0 + 1, bx1 - bx0, region_height - 1, _col, .5);
@@ -4475,35 +4487,47 @@ function Panel_Animation_Dopesheet() {
         		draw_text_add(bx0 + ui(4), by1, _lab);
         		
         		var _resize = _hoving || anim_region_hovering == undefined;
-        		if(_resize) {
-        			var h0 = pHOVER && point_in_rectangle(msx, msy, bx0 - hanW, by0, bx0 + hanW, by1);
-        			var h1 = pHOVER && point_in_rectangle(msx, msy, bx1 - hanW, by0, bx1 + hanW, by1);
-        			
-        			h0 |= region_resize == _reg && region_resize_s == 0;
-        			h1 |= region_resize == _reg && region_resize_s == 1;
-        			
-        			if(h0) { 
-        				region_resize_hover_col = _col;
-						region_resize_hover_x   = bx0;
-						region_resize_hover_y   = by0;
-        			}
-        			
-	        		if(h1) { 
-        				region_resize_hover_col = _col;
-						region_resize_hover_x   = bx1;
-						region_resize_hover_y   = by0;
-	        		}
-	        		
-	        		if(h0 || h1) {
-	        			hanHover = true;
-	        			if(mouse_lpress(pFOCUS)) {
-		        			region_resize   = _reg;
+        		if(!_resize) continue;
+        		
+    			var h0 = pHOVER && point_in_rectangle(msx, msy, bx0 - hanW, by0, bx0 + hanW, by1);
+    			var h1 = pHOVER && point_in_rectangle(msx, msy, bx1 - hanW, by0, bx1 + hanW, by1);
+    			
+    			h0 |= region_resize == _reg && region_resize_s == 0;
+    			h1 |= region_resize == _reg && region_resize_s == 1;
+    			
+    			if(h0) { 
+    				region_resize_hover_col = _col;
+					region_resize_hover_x   = bx0;
+					region_resize_hover_y   = by0;
+    			}
+    			
+        		if(h1) { 
+    				region_resize_hover_col = _col;
+					region_resize_hover_x   = bx1;
+					region_resize_hover_y   = by0;
+        		}
+        		
+        		if(h0 || h1) {
+        			hanHover = true;
+        			if(mouse_lpress(pFOCUS)) {
+				        if(key_mod_press(ALT)) {
+				        	region_stretch   = _reg;
+						    region_stretch_t = 0;
+						    region_stretch_s = _fst;
+						    region_stretch_e = _fed;
+						    region_stretch_m = msx;
+						    region_stretch_dir = h0? 0 : 1;
+						    
+				        } else {
+				        	region_resize   = _reg;
 					        region_resize_s = h0? 0 : 1;
 					        region_resize_v = h0? _fst : _fed;
 					        region_resize_x = msx;
-	        			}
-	        		}
+					        
+				        }
+        			}
         		}
+        		
     		}
     	}
     	gpu_set_tex_filter(false);
@@ -4524,11 +4548,62 @@ function Panel_Animation_Dopesheet() {
     	if(regHover && mouse_lpress(pFOCUS)) {
 			PROJECT.animator.region_selecting = PROJECT.animator.region_selecting == regHover? undefined : regHover;
 			
-			region_drag    = regHover;
-			region_draging = 1;
-			region_drag_m  = msx;
-			region_drag_x0 = regHover.frameStart;
-    		region_drag_x1 = regHover.frameEnd;
+			region_drag      = regHover;
+			region_draging   = 1;
+			region_drag_m    = msx;
+			region_drag_x0   = regHover.frameStart;
+    		region_drag_x1   = regHover.frameEnd;
+    		
+    		region_drag_mode  = key_mod_press(ALT);
+			
+			if(region_drag_mode) {
+				region_drag_keys  = [];
+				region_drag_anims = [];
+				
+				for (var m = 0, n = array_length(PROJECT.allNodes); m < n; m++) {
+                    var _node = PROJECT.allNodes[m];
+                    if(!_node || !_node.active) continue;
+                    
+                    for(var i = 0, o = array_length(_node.inputs); i < o; i++) {
+                        var in = _node.inputs[i];
+                        if(!in.is_anim) continue;
+                        
+                        var _include = false;
+                        for(var j = 0, p = array_length(in.animator.values); j < p; j++) {
+                            var t = in.animator.values[j];
+                            if(t.time+1 >= region_drag_x0 && t.time+1 <= region_drag_x1) {
+                            	array_push(region_drag_keys, t);
+                            	if(!_include) {
+	                            	array_push(region_drag_anims, in.animator);
+	                            	_include = true;
+                            	}
+                            }
+                        }
+                        
+                        if(!in.sep_axis) continue;
+                        
+                        var _anims = in.getAnimators();
+                        for(var k = 0, p = array_length(_anims); k < p; k++ ) {
+                        	var _include = false;
+	                        for(var j = 0, q = array_length(_anims[k].values); j < q; j++) {
+	                            var t = _anims[k].values[j];
+	                            if(t.time+1 >= region_drag_x0 && t.time+1 <= region_drag_x1) {
+	                            	array_push(region_drag_keys, t);
+	                            	if(!_include) {
+		                            	array_push(region_drag_anims, _anims[k]);
+		                            	_include = true;
+	                            	}
+	                            }
+	                        }
+                        }
+                    }
+                }
+				
+				for( var i = 0, n = array_length(region_drag_keys); i < n; i++ ) {
+					var _keys = region_drag_keys[i];
+					_keys.__ratio = _keys.time;
+				}
+			}
     	}
     	
     	if(region_drag != undefined) {
@@ -4542,6 +4617,24 @@ function Panel_Animation_Dopesheet() {
     			var dx = round((msx - region_drag_m) / timeline_scale);
     			region_drag.frameStart = region_drag_x0 + dx;
     			region_drag.frameEnd   = region_drag_x1 + dx;
+    			
+    			if(region_drag_mode) {
+					for( var i = 0, n = array_length(region_drag_keys); i < n; i++ ) {
+						var _keys = region_drag_keys[i];
+						_keys.time = _keys.__ratio + dx;
+					}
+		    		
+		    		if(mouse_lrelease()) {
+		    			for( var i = 0, n = array_length(region_drag_keys); i < n; i++ ) {
+							var _keys = region_drag_keys[i];
+							if(PREFERENCES.panel_animation_quan_scale)
+                            	_keys.time = round(_keys.time);
+						}
+						
+						for( var i = 0, n = array_length(region_drag_anims); i < n; i++ )
+							region_drag_anims[i].recalculateKeys();
+		    		}
+    			}
     		}
     		
     		if(mouse_lrelease()) {
@@ -4564,6 +4657,95 @@ function Panel_Animation_Dopesheet() {
     				
     			PROJECT.regionUpdate();
     			region_resize = undefined;
+    		}
+    	}
+    	
+    	if(region_stretch != undefined) {
+    		switch(region_stretch_t) {
+    			case 0 :
+    				var dx = abs(region_stretch_m - msx);
+    				if(dx < ui(4)) break;
+    				
+					region_stretch_keys  = [];
+					region_stretch_anims = [];
+					region_stretch_t     = 1;
+
+					for (var m = 0, n = array_length(PROJECT.allNodes); m < n; m++) {
+	                    var _node = PROJECT.allNodes[m];
+	                    if(!_node || !_node.active) continue;
+	                    
+	                    for(var i = 0, o = array_length(_node.inputs); i < o; i++) {
+	                        var in = _node.inputs[i];
+	                        if(!in.is_anim) continue;
+	                        
+	                        var _include = false;
+	                        for(var j = 0, p = array_length(in.animator.values); j < p; j++) {
+	                            var t = in.animator.values[j];
+	                            if(t.time+1 >= region_stretch_s && t.time+1 <= region_stretch_e) {
+	                            	array_push(region_stretch_keys, t);
+	                            	if(!_include) {
+		                            	array_push(region_stretch_anims, in.animator);
+		                            	_include = true;
+	                            	}
+	                            }
+	                        }
+	                        
+	                        if(!in.sep_axis) continue;
+	                        
+	                        var _anims = in.getAnimators();
+	                        for(var k = 0, p = array_length(_anims); k < p; k++ ) {
+	                        	var _include = false;
+		                        for(var j = 0, q = array_length(_anims[k].values); j < q; j++) {
+		                            var t = _anims[k].values[j];
+		                            if(t.time+1 >= region_stretch_s && t.time+1 <= region_stretch_e) {
+		                            	array_push(region_stretch_keys, t);
+		                            	if(!_include) {
+			                            	array_push(region_stretch_anims, _anims[k]);
+			                            	_include = true;
+		                            	}
+		                            }
+		                        }
+	                        }
+	                    }
+	                }
+					
+					for( var i = 0, n = array_length(region_stretch_keys); i < n; i++ ) {
+						var _keys = region_stretch_keys[i];
+						_keys.__ratio = (_keys.time+1 - region_stretch_s) / (region_stretch_e - region_stretch_s);
+					}
+    				break;
+    				
+    			case 1 : 
+    				var dx = round((msx - region_stretch_m) / timeline_scale);
+		    		
+		    		if(region_stretch_dir == 0) region_stretch.frameStart = region_stretch_s + dx;
+		    		if(region_stretch_dir == 1) region_stretch.frameEnd   = region_stretch_e + dx;
+		    		
+		    		if(abs(dx) > 0) {
+						for( var i = 0, n = array_length(region_stretch_keys); i < n; i++ ) {
+							var _keys = region_stretch_keys[i];
+							_keys.time = lerp(region_stretch.frameStart, region_stretch.frameEnd, _keys.__ratio)-1;
+						}
+		    		}
+		    		
+		    		if(mouse_lrelease()) {
+		    			for( var i = 0, n = array_length(region_stretch_keys); i < n; i++ ) {
+							var _keys = region_stretch_keys[i];
+							if(PREFERENCES.panel_animation_quan_scale)
+                            	_keys.time = round(_keys.time);
+						}
+						
+						for( var i = 0, n = array_length(region_stretch_anims); i < n; i++ )
+							region_stretch_anims[i].recalculateKeys();
+		    		}
+    				break;
+    				
+    		}
+    		
+    		if(mouse_lrelease()) {
+    			region_stretch = undefined;
+				region_stretch_keys  = [];
+				region_stretch_anims = [];
     		}
     	}
     }
