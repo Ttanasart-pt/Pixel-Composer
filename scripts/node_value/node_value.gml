@@ -1636,6 +1636,8 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 					case VALUE_DISPLAY.codeLUA :
 						editWidget   = new textArea(TEXTBOX_INPUT.text, function(str) /*=>*/ {return setValueInspector(str)});
 						
+						display_data.line_decorations = {};
+						
 						editWidget.font      = f_code;
 						editWidget.format    = TEXT_AREA_FORMAT.codeLUA;
 						editWidget.min_lines = 4;
@@ -1643,6 +1645,8 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 						
 					case VALUE_DISPLAY.codeHLSL:
 						editWidget = new textArea(TEXTBOX_INPUT.text, function(str) /*=>*/ {return setValueInspector(str)});
+						
+						display_data.line_decorations = {};
 						
 						editWidget.autocomplete_server	 = hlsl_autocomplete_server;
 						editWidget.function_guide_server = hlsl_function_guide_server;

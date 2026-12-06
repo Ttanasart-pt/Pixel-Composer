@@ -64,6 +64,19 @@ function Node_Lua_Surface(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 	function setWarning(state, msg) {
 		lb_warning.setVisible(true);
 		lb_warning.setText(msg);
+		
+		var _head = string_split(msg, "\n");
+		if(array_empty(_head)) return;
+		var _cont = string_split(_head[0], ":");
+		
+		var _scr = array_safe_get_fast(_cont, 0, "");
+		var _lin = array_safe_get_fast(_cont, 1, "");
+		var _wrn = array_safe_get_fast(_cont, 2, "");
+		if(_lin == "") return;
+		
+		inputs[2].getEditWidget();
+		inputs[2].display_data.line_decorations[$ _lin] = { type: "warning", text: _wrn };
+		
 	}
 	
 	static getState = function() /*=>*/ {return lua_state_current};

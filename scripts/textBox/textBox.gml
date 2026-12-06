@@ -148,6 +148,10 @@ function textBox(_input, _onModify) : textInput(_input, _onModify) constructor {
 		];
 	#endregion
 	
+	#region code editor
+		draw_decorations = [];
+	#endregion
+	
 	////- Setters
 	
 	static modifyValue  = function(value) {

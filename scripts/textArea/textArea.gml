@@ -13,75 +13,90 @@ function textArea_Text(_onModify)   { return new textArea(TEXTBOX_INPUT.text,   
 function textArea_Number(_onModify) { return new textArea(TEXTBOX_INPUT.number, _onModify); }
 
 function textArea(_input, _onModify) : textInput(_input, _onModify) constructor {
-	hide     = false;
-	color    = COLORS._main_text;
-	always_break_line  = true;
-	display_h = 0;
+	#region display
+		hide     = false;
+		color    = COLORS._main_text;
+		always_break_line  = true;
+		display_h = 0;
+		
+		pw = w;
+		ph = h;
+			
+		padding_v        = ui(7);
+		code_line_width  = 48;
+		
+		border_heightlight_color = COLORS._main_accent;
+	#endregion
 	
-	pw = w;
-	ph = h;
+	#region text
+		format           = TEXT_AREA_FORMAT._default;
+		
+		_input_text_line       = [];
+		_input_text_line_index = [];
+		
+		_current_text    = "";
+		_input_text      = "";
+		_prev_text       = "";
+		_last_value      = "";
+		_prev_width      = 0;
+		_stretch_width   = false;
+		
+		min_lines        = 0;
+		line_width       = 1000;
+		max_height       = 1000;
+		
+		fix_height       = -1;
+		
+		mouse_lhold  = false;
+		refresh_text = false;
+	#endregion
 	
-	_input_text_line       = [];
-	_input_text_line_index = [];
+	#region cursor
+		cursor           = 0;
+		cursor_tx        = 0;
+		cursor_pos_x     = 0;
+		cursor_pos_x_to  = 0;
+		cursor_pos_y     = 0;
+		cursor_pos_y_to  = 0;
+		cursor_line      = 0;
+		
+		cursor_select    = -1;
+		click_block      = 0;
+	#endregion
 	
-	_current_text    = "";
-	_input_text      = "";
-	_prev_text       = "";
-	_last_value      = "";
-	_prev_width      = 0;
-	_stretch_width   = false;
+	#region format
+		shift_new_line   = true;
+		show_line_number = true;
+		
+		syntax_highlight = true;
+	#endregion
 	
-	min_lines        = 0;
-	line_width       = 1000;
-	max_height       = 1000;
+	#region undo
+		undoable   = true;
+		undo_stack = ds_stack_create();
+		redo_stack = ds_stack_create();
+	#endregion
 	
-	fix_height       = -1;
+	#region surface
+		text_surface     = noone;
+		text_y           = 0;
+		text_y_to        = 0;
+		text_y_max       = 0;
+		text_scrolling   = false;
+		text_scroll_sy   = 0;
+		text_scroll_my   = 0;
+		text_scroll_vert = 0;
+	#endregion
 	
-	cursor           = 0;
-	cursor_tx        = 0;
-	cursor_pos_x     = 0;
-	cursor_pos_x_to  = 0;
-	cursor_pos_y     = 0;
-	cursor_pos_y_to  = 0;
-	cursor_line      = 0;
-	
-	format           = TEXT_AREA_FORMAT._default;
-	cursor_select    = -1;
-	click_block      = 0;
-	
-	padding_v        = ui(7);
-	code_line_width  = 48;
-	
-	shift_new_line   = true;
-	show_line_number = true;
-	
-	syntax_highlight = true;
-	
-	undoable   = true;
-	undo_stack = ds_stack_create();
-	redo_stack = ds_stack_create();
-	
-	text_surface     = noone;
-	text_y           = 0;
-	text_y_to        = 0;
-	text_y_max       = 0;
-	text_scrolling   = false;
-	text_scroll_sy   = 0;
-	text_scroll_my   = 0;
-	text_scroll_vert = 0;
-	
-	resizable   = true;
-	resizing    = false;
-	resize_sy   = 0;
-	resize_my   = 0;
-	
-	mouse_lhold  = false;
-	refresh_text = false;
-	
-	collapsible  = false;
-	collapsed    = false;
-	
-	border_heightlight_color = COLORS._main_accent;
+	#region resize
+		resizable   = true;
+		resizing    = false;
+		resize_sy   = 0;
+		resize_my   = 0;
+		
+		collapsible  = false;
+		collapsed    = false;
+	#endregion
 	
 	_cl = -1;
 	
@@ -827,6 +842,48 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 		return _h; 
 	}
 	
+	static drawCode = function(_x, _y, c_h, hh, _m) {
+		if(!show_line_number) return;
+		
+		var lw = ui(code_line_width);
+		
+		draw_sprite_stretched_ext(THEME.textbox_code, 0, _x, _y, lw, hh, boxColor, 1);
+		
+		var _deco = display_data[$ "line_decorations"] ?? {};
+		
+		var lx = _x + lw - ui(8);
+		for( var i = 0, n = array_length(_input_text_line_index); i < n; i++ ) {
+			var ly  = _y + text_y + padding_v + i * c_h;
+			var lin = _input_text_line_index[i];
+			
+			if(has(_deco, lin)) {
+				var _dec = _deco[$ lin];
+				
+				var _type = _dec.type;
+				var _text = _dec.text;
+				
+				var _lpos = ly;
+				var _cc   = COLORS._main_accent;
+				
+				switch(_type) {
+					case "warning" : _cc = COLORS._main_value_negative; break;
+				}
+				
+				var _hov = hover && point_in_rectangle(_m[0], _m[1], _x, _lpos, _x + lw, _lpos + c_h);
+				draw_set_color_alpha(_cc, .1);
+				draw_rectangle(_x, _lpos, _x + lw, _lpos + c_h, false);
+				draw_set_alpha(1);
+				draw_rectangle(_x + lw-ui(2), _lpos, _x + lw, _lpos + c_h, false);
+				
+				if(_hov) setTOOLTIP(_text);
+			}
+			
+			draw_set_text(f_code, fa_right, fa_top, COLORS._main_text_sub);
+			draw_text_add(lx, ly, lin);
+		}
+		
+	}
+	
 	static drawParam   = function(params) {
 		setParam(params);
 		
@@ -959,30 +1016,11 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 		}
 		
 		var hoverRect = point_in_rectangle(_m[0], _m[1], _x, _y, _x + _hw, _y + hh);
-		var _scis = gpu_get_scissor();
-		var tsw   = _w;
-		var tsh   = hh;
-		_update |= !surface_valid(text_surface, tsw, tsh);
-		
-		if(_update || selecting) {
-			text_surface = surface_verify(text_surface, tsw, tsh);
-			SURFACE_PREDRAW
-			surface_set_shader(text_surface, noone, true, BLEND.add);
-				if(isCodeFormat() && show_line_number) {
-					draw_sprite_stretched_ext(THEME.textbox_code, 0, 0, 0, ui(code_line_width), hh, boxColor, 1);
-					draw_set_text(f_code, fa_right, fa_top, COLORS._main_text_sub);
-				
-					var lx = ui(code_line_width - 8);
-					
-					for( var i = 0, n = array_length(_input_text_line_index); i < n; i++ ) {
-						var ly = text_y + padding_v + i * c_h;
-						draw_text_add(lx, ly, _input_text_line_index[i]);
-					}
-				}
-			surface_reset_shader();
-			SURFACE_POSTDRAW
-			gpu_set_scissor(_scis);
-		}
+		var _scis     = gpu_get_scissor();
+		var tsw       = _w;
+		var tsh       = hh;
+		_update      |= !surface_valid(text_surface, tsw, tsh);
+		text_surface  = surface_verify(text_surface, tsw, tsh);
 		
 		////- Resizing
 		
@@ -1038,9 +1076,9 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 			var msy = _m[1] - _y;
 			
 			SURFACE_PREDRAW
-			surface_set_shader(text_surface, noone, false, BLEND.add);
+			surface_set_shader(text_surface, noone, true, BLEND.add);
 				draw_set_text(font, fa_left, fa_top, COLORS._main_text);
-			
+				
 				#region draw cursor highlight
 					var _l, _str;
 				
@@ -1136,9 +1174,12 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 			SURFACE_POSTDRAW
 			gpu_set_scissor(_scis);
 		
+			gpu_set_scissor(_x, _y, tsw, tsh);
+			if(isCodeFormat()) drawCode(_x, _y, c_h, hh, _m);
 			BLEND_ALPHA
 				draw_surface(text_surface, _x, _y);
 			BLEND_NORMAL
+			gpu_set_scissor(_scis);
 		
 			if(typing) typing--;
 			
@@ -1167,16 +1208,19 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 		} else {
 			if(_update) {
 				SURFACE_PREDRAW
-				surface_set_shader(text_surface, noone, false, BLEND.add);
+				surface_set_shader(text_surface, noone, true, BLEND.add);
 					display_text(tx, text_y + padding_v, _text);
 				surface_reset_shader();
 				gpu_set_scissor(_scis);
 				SURFACE_POSTDRAW
 			}
 			
+			gpu_set_scissor(_x, _y, tsw, tsh);
+			if(isCodeFormat()) drawCode(_x, _y, c_h, hh, _m);
 			BLEND_ALPHA
 				draw_surface(text_surface, _x, _y);
 			BLEND_NORMAL
+			gpu_set_scissor(_scis);
 			
 			if(hover && hoverRect) {
 				hovering = true;

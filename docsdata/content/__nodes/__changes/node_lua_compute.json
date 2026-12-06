@@ -6,6 +6,11 @@
         "date": "2026-12-06T01:39:36.837Z",
         "node": "Lua Node",
         "commit": "**Lua Node**: Move lua error to the node that called it instead of global warning."
+      },
+      {
+        "date": "2026-12-06T02:42:43.182Z",
+        "node": "Lua Node",
+        "commit": "**Lua Node**: Add line-based warning to code editor."
       }
     ]
   },
