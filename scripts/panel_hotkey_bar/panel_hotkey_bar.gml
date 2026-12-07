@@ -1,19 +1,31 @@
 #region global
 	globalvar HOTKEY_CURRENT; HOTKEY_CURRENT      = {};
+	globalvar HOTKEY_CURRENT_CAT; HOTKEY_CURRENT_CAT  = [];
 	globalvar HOTKEY_BAR_POSITION; HOTKEY_BAR_POSITION = 0;
 	
-	function addCurrentHotkey(_title, _keys) {
-    	if(has(HOTKEY_CURRENT, _title)) {
-    		array_append(HOTKEY_CURRENT[$ _title], _keys);
-    		return;
+	function setHOTKEY(_title, _keys) {
+    	if(!has(HOTKEY_CURRENT, _title)) {
+    		array_push(HOTKEY_CURRENT_CAT, _title);
+    		HOTKEY_CURRENT[$ _title] = [];
     	}
-    	
-    	HOTKEY_CURRENT[$ _title] = _keys;
+		
+		for(var i = 1; i < argument_count; i++)
+			array_push(HOTKEY_CURRENT[$ _title], argument[i]);
     }
+    
+	function setHOTKEYS(_title, _keyArr) {
+    	if(!has(HOTKEY_CURRENT, _title)) {
+    		array_push(HOTKEY_CURRENT_CAT, _title);
+    		HOTKEY_CURRENT[$ _title] = [];
+    	}
+    		
+		array_append(HOTKEY_CURRENT[$ _title], _keyArr);
+    }
+    
 #endregion
 
 function drawGlobalHotkeys() {
-	var _over = variable_struct_get_names(HOTKEY_CURRENT);
+	var _over = HOTKEY_CURRENT_CAT;
 	var  pd   = ui(5);
 	var _tx   = pd + HOTKEY_BAR_POSITION;
 	var _ty   = WIN_SH - HOTKEY_HEIGHT / 2;
@@ -37,14 +49,27 @@ function drawGlobalHotkeys() {
 			var _key = _keys[i][0];
 			var _act = _keys[i][1];
 			
-			var w0 = string_width(_key);
+			var _kstr = _key;
+			var _pres = false;
+			
+			if(is(_key, KeyCombination)) {
+				_kstr = _key.getKeyName();
+				_pres = _key.isPressing(true);
+			}
+			
+			var w0 = string_width(_kstr);
 			var w1 = string_width(_act);
 			
-			draw_sprite_stretched_add(THEME.box_r2, 0, _tx, _ty - lh / 2, ui(6) + w0 + ui(8) + w1 + ui(6), lh, COLORS._main_icon_dark, .5);
+			var lx = _tx;
+			var ly = _ty - lh / 2;
+			var lw = ui(6) + w0 + ui(8) + w1 + ui(6);
+			
+			draw_sprite_stretched_add(           THEME.box_r2, 0, lx, ly, lw, lh, COLORS._main_icon_dark, .5);
+			// if(_pres) draw_sprite_stretched_ext( THEME.box_r2, 1, lx, ly, lw, lh, COLORS._main_accent,     1);
 			
 			_tx += ui(6);
-			draw_set_color(COLORS._main_text_sub);
-			draw_text_add(_tx, _ty, _key);
+			draw_set_color(_pres? COLORS._main_text_accent : COLORS._main_text_sub);
+			draw_text_add(_tx, _ty, _kstr);
 			_tx += w0 + ui(8);
 			
 			draw_set_color(COLORS._main_text);
@@ -69,5 +94,6 @@ function drawGlobalHotkeys() {
 	}
 	
 	draw_set_alpha(1);
-	HOTKEY_CURRENT = {};
+	HOTKEY_CURRENT     = {};
+	HOTKEY_CURRENT_CAT = [];
 }

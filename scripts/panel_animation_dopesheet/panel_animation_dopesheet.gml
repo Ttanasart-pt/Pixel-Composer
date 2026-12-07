@@ -634,7 +634,7 @@ function Panel_Animation_Dopesheet() {
         	var _hov = point_in_rectangle(mx, my, bar_x, pad, min(bar_x + bar_w, bar_int_x), pad + ui(16));
         	
             if(timeline_draggable && _hov) { // Top bar
-        		addCurrentHotkey("Timeline", [[ "Double Click", "Type Frame" ]]);
+        		setHOTKEY("Timeline", [ "Double Click", "Type Frame" ]);
         		
             	if(DOUBLE_CLICK) {
 					timeline_frame_typing = true;
@@ -756,11 +756,9 @@ function Panel_Animation_Dopesheet() {
         } 
         
         if(!GLOBAL_IS_PLAYING && pHOVER && point_in_circle(msx, msy, stx, sty, sty)) {
-        	addCurrentHotkey("Timeline Stretch", [[ key_get_name(0, MOD_KEY.ctrl), "Adjust Length" ], [ key_get_name(0, MOD_KEY.alt), "Stretch" ]]);
+        	setHOTKEY("Timeline Stretch", [ Key(,MOD_KEY.ctrl), "Adjust Length" ], [ Key(,MOD_KEY.alt), "Stretch" ]);
         	
         	if(key_mod_press(ALT)) {
-                setTOOLTIP(__txt("panel_animation_stretch", "Stretch animation"));
-        		
                 if(DOUBLE_CLICK) {
                 	timeline_stretch      = 2;
                     timeline_stretch_sx   = GLOBAL_TOTAL_FRAMES;
@@ -806,8 +804,6 @@ function Panel_Animation_Dopesheet() {
                 }
                 
             } else if(key_mod_press(KCONTROL)) {
-                setTOOLTIP(__txt("panel_animation_adjust_length", "Adjust animation length"));
-        		
                 if(DOUBLE_CLICK) {
                 	timeline_stretch      = 1;
                     timeline_stretch_sx   = GLOBAL_TOTAL_FRAMES;
@@ -2678,7 +2674,7 @@ function Panel_Animation_Dopesheet() {
                 if(!instance_exists(o_dialog_menubox))
                     setTOOLTIP([ keyframe, animator.prop.type ]);
                 
-            	addCurrentHotkey("Keyframe", [[ key_get_name(0, MOD_KEY.ctrl), "Edit Value" ], [key_get_name(0, MOD_KEY.shift), "Toggle Selection"], [key_get_name(0, MOD_KEY.alt), "Duplicate Key"]]);
+            	setHOTKEY("Keyframe", [ Key(,MOD_KEY.ctrl), "Edit Value" ], [Key(,MOD_KEY.shift), "Toggle Selection"], [Key(,MOD_KEY.alt), "Duplicate Key"]);
             	
                 if(pFOCUS && !key_mod_press(SHIFT)) {
                     if(DOUBLE_CLICK) {
@@ -2955,7 +2951,7 @@ function Panel_Animation_Dopesheet() {
 	            	_node.animation_range_update = true;
 	            }
 	            
-	            addCurrentHotkey("On-end", [[ key_get_name(0, MOD_KEY.shift) + " + Wheel", "Switch Type" ]]);
+	            setHOTKEY("On-end", [ Key(mk_wheel,MOD_KEY.shift), "Switch Type" ]);
 	    		if(key_mod_press(SHIFT) && MOUSE_WHEEL != 0) {
 	    			prop.on_end = (prop.on_end + sign(MOUSE_WHEEL) + sprite_get_number(THEME.prop_on_end)) % sprite_get_number(THEME.prop_on_end);
 	    			_node.animation_range_update = true;
@@ -3390,8 +3386,6 @@ function Panel_Animation_Dopesheet() {
             draw_set_alpha(1);
         #endregion
         
-        if(pFOCUS) addCurrentHotkey("Dopesheet", [[ "Double " + key_get_name(0, MOD_KEY.alt), "Toggle Value Display" ]]);
-        
         bar_total_w     = GLOBAL_TOTAL_FRAMES * timeline_scale;
         bar_total_shift = bar_total_w + timeline_shift;
         if(pFOCUS && key_mod_double(ALT)) show_value = !show_value;
@@ -3787,7 +3781,7 @@ function Panel_Animation_Dopesheet() {
 	                keyframe_selecting = [];
 	                
 	            var _ctrl = key_mod_press(KCONTROL);
-	            if(!key_hover) addCurrentHotkey("Timeline", [[ key_get_name(0, MOD_KEY.ctrl), "Add Keyframe" ]]);
+	            if(!key_hover) setHOTKEY("Timeline", [ Key(,MOD_KEY.ctrl), "Add Keyframe" ]);
 	            
 	            if(_ctrl) {
 	                var _fr = round((mx - bar_x - timeline_shift) / timeline_scale) - 1;
@@ -4217,16 +4211,20 @@ function Panel_Animation_Dopesheet() {
 	        var sty = ui(10);
 	        var drw = timeline_stretch > 0;
 	        var _cc = timeline_stretch == 1? COLORS._main_accent : COLORS._main_value_positive;
+	        var thk = timeline_stretch? 2 : 1;
 	        
 			if(!GLOBAL_IS_PLAYING && timeline_stretch == 0 && pHOVER && point_in_circle(msx, msy, stx, sty, sty)) { 
 				_cc = COLORS._main_icon_light;
 				drw = true;
+				
+				if(key_mod_press(KCONTROL)) { _cc = COLORS._main_accent; thk = 2; }
+				if(key_mod_press(ALT))      { _cc = COLORS._main_accent; thk = 2; }
 			}
 	        
             if(drw) {
 	        	draw_set_color(_cc);
 	        	var fx = GLOBAL_TOTAL_FRAMES * timeline_scale + timeline_shift; 
-	        	draw_line(fx, sty - ui(10), fx, sty + ui(10));
+	        	draw_line_width(fx, sty - ui(10), fx, sty + ui(10), thk);
             }
         #endregion
         
@@ -4510,7 +4508,7 @@ function Panel_Animation_Dopesheet() {
         		}
         		
         		if(h0 || h1) {
-        			addCurrentHotkey("Region", [[ key_get_name(0, MOD_KEY.alt), "Scale Keyframes" ]]);
+        			setHOTKEY("Region", [ Key(,MOD_KEY.alt), "Scale Keyframes" ]);
         			
         			hanHover = true;
         			if(mouse_lpress(pFOCUS)) {
@@ -4550,67 +4548,36 @@ function Panel_Animation_Dopesheet() {
     	anim_region_hovering = regHover;
     	
     	if(regHover) {
-    		addCurrentHotkey("Region", [[ key_get_name(0, MOD_KEY.alt), "Move Keyframes" ]]);
+    		setHOTKEY("Region", [ Key(,MOD_KEY.alt), "Move Keyframes" ], [ Key(,MOD_KEY.ctrl), "Select Keyframes" ]);
     		
     		if(mouse_lpress(pFOCUS)) {
-				PROJECT.animator.region_selecting = PROJECT.animator.region_selecting == regHover? undefined : regHover;
-				
-				region_drag      = regHover;
-				region_draging   = 1;
-				region_drag_m    = msx;
-				region_drag_x0   = regHover.frameStart;
-	    		region_drag_x1   = regHover.frameEnd;
-	    		
-	    		region_drag_mode  = key_mod_press(ALT);
-				
-				if(region_drag_mode) {
-					region_drag_keys  = [];
-					region_drag_anims = [];
+    			if(key_mod_press(KCONTROL)) {
+    				if(array_empty(keyframe_selecting)) {
+		    			var kData = PROJECT.regionGetKeyframe(regHover);
+		    			keyframe_selecting = kData.keys;
+    				} else 
+		    			keyframe_selecting = [];
+	    			
+	    		} else {
+					PROJECT.animator.region_selecting = PROJECT.animator.region_selecting == regHover? undefined : regHover;
 					
-					for (var m = 0, n = array_length(PROJECT.allNodes); m < n; m++) {
-	                    var _node = PROJECT.allNodes[m];
-	                    if(!_node || !_node.active) continue;
-	                    
-	                    for(var i = 0, o = array_length(_node.inputs); i < o; i++) {
-	                        var in = _node.inputs[i];
-	                        if(!in.is_anim) continue;
-	                        
-	                        var _include = false;
-	                        for(var j = 0, p = array_length(in.animator.values); j < p; j++) {
-	                            var t = in.animator.values[j];
-	                            if(t.time+1 >= region_drag_x0 && t.time+1 <= region_drag_x1) {
-	                            	array_push(region_drag_keys, t);
-	                            	if(!_include) {
-		                            	array_push(region_drag_anims, in.animator);
-		                            	_include = true;
-	                            	}
-	                            }
-	                        }
-	                        
-	                        if(!in.sep_axis) continue;
-	                        
-	                        var _anims = in.getAnimators();
-	                        for(var k = 0, p = array_length(_anims); k < p; k++ ) {
-	                        	var _include = false;
-		                        for(var j = 0, q = array_length(_anims[k].values); j < q; j++) {
-		                            var t = _anims[k].values[j];
-		                            if(t.time+1 >= region_drag_x0 && t.time+1 <= region_drag_x1) {
-		                            	array_push(region_drag_keys, t);
-		                            	if(!_include) {
-			                            	array_push(region_drag_anims, _anims[k]);
-			                            	_include = true;
-		                            	}
-		                            }
-		                        }
-	                        }
-	                    }
-	                }
+					region_drag      = regHover;
+					region_draging   = 1;
+					region_drag_m    = msx;
+					region_drag_x0   = regHover.frameStart;
+		    		region_drag_x1   = regHover.frameEnd;
+		    		
+		    		region_drag_mode  = key_mod_press(ALT);
 					
-					for( var i = 0, n = array_length(region_drag_keys); i < n; i++ ) {
-						var _keys = region_drag_keys[i];
-						_keys.__ratio = _keys.time;
+					if(region_drag_mode) {
+						var kData = PROJECT.regionGetKeyframe(regHover);
+						region_drag_keys  = kData.keys;
+						region_drag_anims = kData.anim;
+						
+						for( var i = 0, n = array_length(region_drag_keys); i < n; i++ )
+							region_drag_keys[i].__ratio = region_drag_keys[i].time;
 					}
-				}
+	    		}
     		}
     	}
     	
@@ -4674,48 +4641,10 @@ function Panel_Animation_Dopesheet() {
     				var dx = abs(region_stretch_m - msx);
     				if(dx < ui(4)) break;
     				
-					region_stretch_keys  = [];
-					region_stretch_anims = [];
+    				var kData = PROJECT.regionGetKeyframe(region_stretch);
+					region_stretch_keys  = kData.keys;
+					region_stretch_anims = kData.anim;
 					region_stretch_t     = 1;
-
-					for (var m = 0, n = array_length(PROJECT.allNodes); m < n; m++) {
-	                    var _node = PROJECT.allNodes[m];
-	                    if(!_node || !_node.active) continue;
-	                    
-	                    for(var i = 0, o = array_length(_node.inputs); i < o; i++) {
-	                        var in = _node.inputs[i];
-	                        if(!in.is_anim) continue;
-	                        
-	                        var _include = false;
-	                        for(var j = 0, p = array_length(in.animator.values); j < p; j++) {
-	                            var t = in.animator.values[j];
-	                            if(t.time+1 >= region_stretch_s && t.time+1 <= region_stretch_e) {
-	                            	array_push(region_stretch_keys, t);
-	                            	if(!_include) {
-		                            	array_push(region_stretch_anims, in.animator);
-		                            	_include = true;
-	                            	}
-	                            }
-	                        }
-	                        
-	                        if(!in.sep_axis) continue;
-	                        
-	                        var _anims = in.getAnimators();
-	                        for(var k = 0, p = array_length(_anims); k < p; k++ ) {
-	                        	var _include = false;
-		                        for(var j = 0, q = array_length(_anims[k].values); j < q; j++) {
-		                            var t = _anims[k].values[j];
-		                            if(t.time+1 >= region_stretch_s && t.time+1 <= region_stretch_e) {
-		                            	array_push(region_stretch_keys, t);
-		                            	if(!_include) {
-			                            	array_push(region_stretch_anims, _anims[k]);
-			                            	_include = true;
-		                            	}
-		                            }
-		                        }
-	                        }
-	                    }
-	                }
 					
 					for( var i = 0, n = array_length(region_stretch_keys); i < n; i++ ) {
 						var _keys = region_stretch_keys[i];

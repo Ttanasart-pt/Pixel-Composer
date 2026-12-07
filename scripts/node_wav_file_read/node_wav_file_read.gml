@@ -328,7 +328,7 @@ function Node_WAV_File_Read(_x, _y, _group = noone) : Node(_x, _y, _group) const
     		var _st   = _targ;
     		var _ed   = _targ + _lenf;
     		
-    		addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.ctrl), "Snap to Objects"]]);
+    		setHOTKEY(name, [Key(,MOD_KEY.ctrl), "Snap to Objects"]);
     		if(!key_mod_press(KCONTROL)) {
 	    		var _snaps = _panel.timeline_snap_points;
 	    		var _sntr  = undefined;

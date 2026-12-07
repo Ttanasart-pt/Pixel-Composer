@@ -258,7 +258,7 @@ function Node_Frame(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 			var _dx = (mouse_mx - size_dragging_mx) / _s;
 			var _dy = (mouse_my - size_dragging_my) / _s;
 			
-			addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.ctrl), "Unsnap"]]);
+			setHOTKEY(name, [Key(,MOD_KEY.ctrl), "Unsnap"]);
 			
 			if(!key_mod_press(KCONTROL)) { 
 				_dx = value_snap(_dx, 16);

@@ -480,7 +480,7 @@ GRADIENTS_FOLDER.forEach(function(f) /*=>*/ { if(f.content == undefined) f.conte
 		}
 		
 		if(!click_block && _focus) {
-			if(isHover || _hoverIndex != noone) addCurrentHotkey("Gradient", [[ "Ctrl", "Gradient Sweep" ]]);
+			if(isHover || _hoverIndex != noone) setHOTKEY("Gradient", [ Key(,MOD_KEY.ctrl), "Gradient Sweep" ]);
 			
 			if(mouse_lclick()) {
 				if(key_mod_press(KCONTROL)) {

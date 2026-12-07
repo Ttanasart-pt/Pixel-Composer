@@ -318,7 +318,7 @@ function Node_Path_Smooth(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 			}
 		}
 		
-		if(hover) addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.ctrl), _anchor_hover == -1? "Insert Anchor" : "Delete Anchor"]]);
+		if(hover) setHOTKEY(name, [Key(,MOD_KEY.ctrl), _anchor_hover == -1? "Insert Anchor" : "Delete Anchor"]);
 		
 		line_hover = _line_hover;
 		

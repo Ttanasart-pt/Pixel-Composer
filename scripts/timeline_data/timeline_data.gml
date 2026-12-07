@@ -152,7 +152,7 @@ function timelineItemNode(_node) : timelineItem() constructor {
 		var ntype   = PROJECT.animationDisplay.node_name_type;
 			
 		if(hover && point_in_rectangle(_msx, _msy, txx, _y, _x + _w, _y + h - 1)) {
-			addCurrentHotkey("Tileline", [[key_get_name(0, MOD_KEY.shift), "Select Multiple"]]);
+			setHOTKEY("Tileline", [Key(,MOD_KEY.shift), "Select Multiple"]);
 			
 			if(focus && DOUBLE_CLICK)
 				rename();

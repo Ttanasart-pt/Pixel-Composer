@@ -37,7 +37,7 @@ function canvas_s_tool_line() : canvas_s_tool() constructor {
 			var x1 = mpx;
 			var y1 = mpy;
 			
-			addCurrentHotkey("Line", [[ key_get_name(0, MOD_KEY.shift), "Snap Angle" ], [key_get_name(0, MOD_KEY.ctrl), "From Middle" ]]);
+			setHOTKEY("Line", [ Key(,MOD_KEY.shift), "Snap Angle" ], [Key(,MOD_KEY.ctrl), "From Middle" ]);
 			
 			if(key_mod_press(SHIFT)) {
 				var _dx = x1 - x0;

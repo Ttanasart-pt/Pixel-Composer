@@ -381,7 +381,7 @@ function preview_overlay_area_span(hover, active, _x, _y, _s, _mx, _my, _flag) {
 		case 1: // Move
 			var _xx = PANEL_PREVIEW.snapX(drag_sx + (_mx - drag_mx) / _s);
 			var _yy = PANEL_PREVIEW.snapY(drag_sy + (_my - drag_my) / _s);
-			addCurrentHotkey("Area", [[key_get_name(0, MOD_KEY.ctrl), "Round Position"]]);
+			setHOTKEY("Area", [Key(,MOD_KEY.ctrl), "Round Position"]);
 			
 			if(key_mod_press(KCONTROL)) {
 				_val[0] = round(_xx);
@@ -396,7 +396,7 @@ function preview_overlay_area_span(hover, active, _x, _y, _s, _mx, _my, _flag) {
 		case 2: // Scale
 			var _xx = PANEL_PREVIEW.snapX(drag_sx + (_mx - drag_mx) / _s);
 			var _yy = PANEL_PREVIEW.snapY(drag_sy + (_my - drag_my) / _s);
-			addCurrentHotkey("Area", [[key_get_name(0, MOD_KEY.ctrl), "Round Position"], [key_get_name(0, MOD_KEY.shift), "Uniform Scale"]]);
+			setHOTKEY("Area", [Key(,MOD_KEY.ctrl), "Round Position"], [Key(,MOD_KEY.shift), "Uniform Scale"]);
 			
 			if(key_mod_press(KCONTROL)) {
 				_val[2] = round(_xx);
@@ -416,7 +416,7 @@ function preview_overlay_area_span(hover, active, _x, _y, _s, _mx, _my, _flag) {
 		case 3 : // top-left
 			var _xx = PANEL_PREVIEW.snapX(drag_sx + (_mx - drag_mx) / _s);
 			var _yy = PANEL_PREVIEW.snapY(drag_sy + (_my - drag_my) / _s);
-			addCurrentHotkey("Area", [[key_get_name(0, MOD_KEY.ctrl), "Round Position"]]);
+			setHOTKEY("Area", [Key(,MOD_KEY.ctrl), "Round Position"]);
 			
 			if(key_mod_press(KCONTROL)) {
 				_xx = round(_xx);
@@ -432,7 +432,7 @@ function preview_overlay_area_span(hover, active, _x, _y, _s, _mx, _my, _flag) {
 		case 4 : // top-right
 			var _xx = PANEL_PREVIEW.snapX(drag_sx + (_mx - drag_mx) / _s);
 			var _yy = PANEL_PREVIEW.snapY(drag_sy + (_my - drag_my) / _s);
-			addCurrentHotkey("Area", [[key_get_name(0, MOD_KEY.ctrl), "Round Position"]]);
+			setHOTKEY("Area", [Key(,MOD_KEY.ctrl), "Round Position"]);
 			
 			if(key_mod_press(KCONTROL)) {
 				_xx = round(_xx);
@@ -448,7 +448,7 @@ function preview_overlay_area_span(hover, active, _x, _y, _s, _mx, _my, _flag) {
 		case 5 : // bottom-left
 			var _xx = PANEL_PREVIEW.snapX(drag_sx + (_mx - drag_mx) / _s);
 			var _yy = PANEL_PREVIEW.snapY(drag_sy + (_my - drag_my) / _s);
-			addCurrentHotkey("Area", [[key_get_name(0, MOD_KEY.ctrl), "Round Position"]]);
+			setHOTKEY("Area", [Key(,MOD_KEY.ctrl), "Round Position"]);
 			
 			if(key_mod_press(KCONTROL)) {
 				_xx = round(_xx);
@@ -464,7 +464,7 @@ function preview_overlay_area_span(hover, active, _x, _y, _s, _mx, _my, _flag) {
 		case 6 : // bottom-right
 			var _xx = PANEL_PREVIEW.snapX(drag_sx + (_mx - drag_mx) / _s);
 			var _yy = PANEL_PREVIEW.snapY(drag_sy + (_my - drag_my) / _s);
-			addCurrentHotkey("Area", [[key_get_name(0, MOD_KEY.ctrl), "Round Position"]]);
+			setHOTKEY("Area", [Key(,MOD_KEY.ctrl), "Round Position"]);
 			
 			if(key_mod_press(KCONTROL)) {
 				_xx = round(_xx);

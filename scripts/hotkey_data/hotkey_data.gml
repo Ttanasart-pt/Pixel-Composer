@@ -16,6 +16,7 @@ function __initHotKey() {
 
 	////- Classes
 
+function Key(_key = "", _modi = MOD_KEY.none) { return new KeyCombination(_key, _modi); }
 function KeyCombination(_key = "", _modi = MOD_KEY.none) constructor {
 	_K  = key_get_index(_key);
 	_M  = _modi;

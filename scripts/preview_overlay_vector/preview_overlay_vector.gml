@@ -34,7 +34,7 @@ function preview_overlay_vector(interact, active, _x, _y, _s, _mx, _my, _type = 
 		_nx = PANEL_PREVIEW.snapX(_nx);
 		_ny = PANEL_PREVIEW.snapY(_ny);
 		
-		addCurrentHotkey("Vector", [[key_get_name(0, MOD_KEY.ctrl), "Round Position"], [key_get_name(0, MOD_KEY.shift), "Snap Axis"]]);
+		setHOTKEY("Vector", [Key(,MOD_KEY.ctrl), "Round Position"], [Key(,MOD_KEY.shift), "Snap Axis"]);
 		
 		if(key_mod_press(SHIFT)) {
 			if(preview_edit_shift_uniform) {

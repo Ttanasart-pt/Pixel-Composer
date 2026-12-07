@@ -244,7 +244,7 @@ function Node_Tile_Drawer(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 				
 				if(_tool.brush_resizable) { 
 					if(hover) {
-						addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.ctrl)+"+Wheel", "Resize Brush"]]);
+						setHOTKEY(name, [Key(mk_wheel,MOD_KEY.ctrl), "Resize Brush"]);
 						if(key_mod_press(KCONTROL) && MOUSE_WHEEL != 0)
 							tool_attribute.size = clamp(tool_attribute.size + sign(MOUSE_WHEEL), 1, 64);
 					}
@@ -306,7 +306,7 @@ function Node_Tile_Drawer(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 			}
 			
 			if(hover) {
-				addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.alt), "Tile Picker"]]);
+				setHOTKEY(name, [Key(,MOD_KEY.alt), "Tile Picker"]);
 				
 				if(key_mod_press(ALT)) 
 					tool_tile_picker = true;

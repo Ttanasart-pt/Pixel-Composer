@@ -77,7 +77,7 @@ function canvas_s_tool_shape_iso(_type) : canvas_s_tool() constructor {
 				break;
 				
 			case 1 :
-				addCurrentHotkey("Iso Cube", [[ key_get_name(0, MOD_KEY.shift), "Uniform Ratio" ]]);
+				setHOTKEY("Iso Cube", [ Key(,MOD_KEY.shift), "Uniform Ratio" ]);
 				
 				if(key_mod_press(SHIFT)) {
 					var x0 = mouse_points[0][0];

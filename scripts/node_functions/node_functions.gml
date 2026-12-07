@@ -34,7 +34,7 @@
 				var _dx = (_mx - dragging_mx) / _s;
 				var _dy = (_my - dragging_my) / _s;
 				
-				addCurrentHotkey("Transform", [[key_get_name(0, MOD_KEY.shift), "Snap Axis"]]);
+				setHOTKEY("Transform", [Key(,MOD_KEY.shift), "Snap Axis"]);
 				
 				if(key_mod_press(SHIFT)) {
 					if(abs(_dx) > abs(_dy) + ui(16))
@@ -59,7 +59,7 @@
 				var aa = point_direction(rot_anc_x, rot_anc_y, _mx, _my);
 				var da = angle_difference(dragging_mx, aa);
 				
-				addCurrentHotkey("Transform", [[key_get_name(0, MOD_KEY.shift), "Snap Angle"], [key_get_name(0, MOD_KEY.ctrl), "Round Angle"]]);
+				setHOTKEY("Transform", [Key(,MOD_KEY.shift), "Snap Angle"], [Key(,MOD_KEY.ctrl), "Round Angle"]);
 				
 				_rot = dragging_sx - da;
 				if(key_mod_press(KCONTROL)) _rot = round(_rot);
@@ -78,7 +78,7 @@
 				nsca[0] = _p[0] / _s;
 				nsca[1] = _p[1] / _s;
 				
-				addCurrentHotkey("Transform", [[key_get_name(0, MOD_KEY.shift), "Uniform Scale"]]);
+				setHOTKEY("Transform", [Key(,MOD_KEY.shift), "Uniform Scale"]);
 				
 				if(key_mod_press(SHIFT)) {
 					nsca[0] = min(nsca[0], nsca[1]);

@@ -104,13 +104,13 @@ function canvas_s_selector_pencil() : canvas_s_tool() constructor {
 				DRAW_CLEAR
 				
 				draw_set_color(c_white);
-				addCurrentHotkey("Brush Selector", [[ key_get_name(0, MOD_KEY.shift), "Line Mode" ]]);
+				setHOTKEY("Brush Selector", [ Key(,MOD_KEY.shift), "Line Mode" ]);
 				
 				if(key_mod_press(SHIFT)) {
 					var lx = mpx;
 					var ly = mpy;
 						
-					addCurrentHotkey("Brush Selector", [[ key_get_name(0, MOD_KEY.ctrl), "Snap Angle" ]]);
+					setHOTKEY("Brush Selector", [ Key(,MOD_KEY.ctrl), "Snap Angle" ]);
 					if(key_mod_press(KCONTROL)) {
 						var _dx = lx - draw_last_x;
 						var _dy = ly - draw_last_y;
@@ -135,7 +135,7 @@ function canvas_s_selector_pencil() : canvas_s_tool() constructor {
 			surface_reset_target();
 				
 			if(hover) {
-				addCurrentHotkey("Brush Selector", [[ key_get_name(0, MOD_KEY.shift), "Line Mode" ]]);
+				setHOTKEY("Brush Selector", [ Key(,MOD_KEY.shift), "Line Mode" ]);
 				
 				if(mouse_lpress(focus)) {
 					if(key_mod_press(SHIFT)) {

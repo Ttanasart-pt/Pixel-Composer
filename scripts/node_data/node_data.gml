@@ -2485,7 +2485,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 			var _ghv = point_in_rectangle(_mx, _my, _gx0, _gy0, _gx1, _gy1);
 			
 			if(_active) {
-				if(_ghv) addCurrentHotkey("Node", [[key_get_name(0, MOD_KEY.shift), "Select Junction Group"]]);
+				if(_ghv) setHOTKEY("Node", [Key(,MOD_KEY.shift), "Select Junction Group"]);
 				_gr[3] = key_mod_press(SHIFT) && _ghv;
 			}
 			
@@ -2586,7 +2586,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 			var _jx = inspectInput1.x;
 			var _jy = inspectInput1.y;
 			var _js = a? THEME.node_junction_inspector_button : THEME.node_junction_inspector;
-			if(_jh) addCurrentHotkey("Node", [[key_get_name(0, MOD_KEY.alt), "Activate Action"]]);
+			if(_jh) setHOTKEY("Node", [Key(,MOD_KEY.alt), "Activate Action"]);
 			
 			var  ss = _s / (2 * THEME_SCALE);
 			if(_jh && mouse_lclick() && a)
@@ -2602,7 +2602,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 			var _jx = inspectInput2.x;
 			var _jy = inspectInput2.y;
 			var _js = a? THEME.node_junction_inspector_button : THEME.node_junction_inspector;
-			if(_jh) addCurrentHotkey("Node", [[key_get_name(0, MOD_KEY.alt), "Activate Action"]]);
+			if(_jh) setHOTKEY("Node", [Key(,MOD_KEY.alt), "Activate Action"]);
 			
 			var  ss = _s / (2 * THEME_SCALE);
 			if(_jh && mouse_lclick() && a)

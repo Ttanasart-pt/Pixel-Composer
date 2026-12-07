@@ -84,7 +84,7 @@ function rotator(_onModify, _step = -1) : widget() constructor {
 			if(hide == 0) draw_sprite_stretched_ext(THEME.textbox, 3, _x, _y, _r, _h, CDEF.main_mdwhite, 1);
 			if(dragging) {
 				_kc = COLORS._main_icon_light;
-				addCurrentHotkey("Rotator", [[key_get_name(0, MOD_KEY.shift), "Snap Angle"]]);
+				setHOTKEY("Rotator", [Key(,MOD_KEY.shift), "Snap Angle"]);
 			
 				var real_val = dragging.delta_acc + drag_sv;
 				var val      = key_mod_press(SHIFT)? value_snap(real_val, 15) : real_val;
@@ -117,9 +117,9 @@ function rotator(_onModify, _step = -1) : widget() constructor {
 					dragging = instance_create(0, 0, rotator_Rotator).init(_m, _kx, _ky);
 				}
 				
-				addCurrentHotkey("Rotator", [[key_get_name(0, MOD_KEY.shift)+"+Wheel",              "Scroll Value"     ]]);
-				addCurrentHotkey("Rotator", [[key_get_name(0, MOD_KEY.shift|MOD_KEY.ctrl)+"+Wheel", "Scroll Value * 10"]]);
-				addCurrentHotkey("Rotator", [[key_get_name(0, MOD_KEY.shift|MOD_KEY.alt)+"+Wheel",  "Scroll Value / 10"]]);
+				setHOTKEY("Rotator", [Key(mk_wheel,MOD_KEY.shift),              "Scroll Value"     ]);
+				setHOTKEY("Rotator", [Key(mk_wheel,MOD_KEY.shift|MOD_KEY.ctrl), "Scroll Value * 10"]);
+				setHOTKEY("Rotator", [Key(mk_wheel,MOD_KEY.shift|MOD_KEY.alt),  "Scroll Value / 10"]);
 				
 				if(key_mod_press(SHIFT)) {
 					var amo = 1;

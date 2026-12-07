@@ -26,7 +26,7 @@ function tiler_tool_brush(_node, _brush, eraser = false) : tiler_tool(_node) con
 		
 		var _auto = brush.autoterrain;
 		
-		addCurrentHotkey("Tile Brush", [[key_get_name(0, MOD_KEY.ctrl|MOD_KEY.shift), "Line Mode"]]);
+		setHOTKEY("Tile Brush", [Key(,MOD_KEY.ctrl|MOD_KEY.shift), "Line Mode"]);
 		
 		if(mouse_pre_draw_x != undefined && mouse_pre_draw_y != undefined && key_mod_presses(SHIFT, CTRL)) {
 			var _dx = mouse_cur_x - mouse_pre_draw_x;

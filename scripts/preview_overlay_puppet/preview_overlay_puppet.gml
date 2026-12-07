@@ -113,7 +113,7 @@ function preview_overlay_puppet(hover, active, _x, _y, _s, _mx, _my) {
 			break;
 	}
 		
-	if(drag_type) addCurrentHotkey("Puppet", [[key_get_name(0, MOD_KEY.ctrl), "Round Position"]]);
+	if(drag_type) setHOTKEY("Puppet", [Key(,MOD_KEY.ctrl), "Round Position"]);
 	var _rnd = key_mod_press(KCONTROL);
 	
 	switch(drag_type) {

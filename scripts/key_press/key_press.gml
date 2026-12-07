@@ -6,6 +6,16 @@
 	
 	#macro MOD_KEY_CTRL (OS == os_macosx? MOD_KEY.comm : MOD_KEY.ctrl)
 	
+	#macro mk_lclick  100000
+	#macro mk_rclick  100001
+	#macro mk_mclick  100002
+	
+	#macro mk_ldclick 100010
+	#macro mk_rdclick 100011
+	#macro mk_mdclick 100012
+	
+	#macro mk_wheel   100009
+
 	enum MOD_KEY {
 		none   = 0,
 		ctrl   = 1 << 0,
@@ -142,6 +152,16 @@
 	
 	KEY_STRING_MAP[$ KEY_GROUP.numeric] = "0-9"
 	
+	KEY_STRING_MAP[$ mk_lclick]      = "Click";
+	KEY_STRING_MAP[$ mk_rclick]      = "Right Click";
+	KEY_STRING_MAP[$ mk_mclick]      = "Middle Click";
+	
+	KEY_STRING_MAP[$ mk_ldclick]     = "Double Click";
+	KEY_STRING_MAP[$ mk_rdclick]     = "Double Right Click";
+	KEY_STRING_MAP[$ mk_mdclick]     = "Double Middle Click";
+	
+	KEY_STRING_MAP[$ mk_wheel]       = "Wheel";
+	
 	globalvar KEY_STRING_KEY, KEY_ID_MAP;
 	KEY_ID_MAP = {};
 	KEY_STRING_KEY = struct_get_names(KEY_STRING_MAP);
@@ -186,7 +206,7 @@
 			
 		else if(_key > 0) 
 			dk += ansi_char(_key);	
-		
+			
 		dk = string_trim_end(dk, ["+", " "]);
 		return dk;
 	}

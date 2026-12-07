@@ -344,7 +344,7 @@ function Node_Collection_Inline(_x, _y, _group = noone) : Node(_x, _y, _group) c
 		if(PANEL_GRAPH.node_dragging && PANEL_GRAPH.frame_hovering == self) {
 			var _list = PANEL_GRAPH.nodes_selecting;
 			
-			addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Add/Remove" ]]);
+			setHOTKEY(name, [Key(,MOD_KEY.shift), "Add/Remove" ]);
 			
 			if(!array_empty(_list) && key_mod_down(SHIFT)) {
 				var _remove = _list[0].inline_context == self;

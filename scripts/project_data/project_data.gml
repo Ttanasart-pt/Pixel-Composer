@@ -758,6 +758,57 @@ function Project() constructor {
 		modified = true;
 	}
 	
+	static regionGetKeyframe = function(_reg) {
+		var _keys  = [];
+		var _anims = [];
+		
+		var regS = _reg.frameStart - 1;
+		var regE = _reg.frameEnd   - 1;
+		
+		for (var i = 0, n = array_length(allNodes); i < n; i++) {
+            var _node = allNodes[i];
+            if(!_node || !_node.active) continue;
+            
+            for(var j = 0, m = array_length(_node.inputs); j < m; j++) {
+                var in = _node.inputs[j];
+                if(!in.is_anim) continue;
+                
+                var _include = false;
+                for(var k = 0, p = array_length(in.animator.values); k < p; k++) {
+                    var t = in.animator.values[k];
+                    if(t.time < regS || t.time > regE) continue;
+                    
+                	array_push(_keys, t);
+                	if(!_include) {
+                    	array_push(_anims, in.animator);
+                    	_include = true;
+                	}
+                }
+                
+                if(!in.sep_axis) continue;
+                
+                var _anims = in.getAnimators();
+                for(var l = 0, p = array_length(_anims); l < p; l++ ) {
+                	var _anim    = _anims[l];
+                	var _include = false;
+                	
+                    for(var k = 0, q = array_length(_anim.values); k < q; k++) {
+                        var t = _anim.values[k];
+                        if(t.time < regS || t.time > regE) continue;
+                        
+                    	array_push(_keys, t);
+                    	if(!_include) {
+                        	array_push(_anims, _anim);
+                        	_include = true;
+                    	}
+                    }
+                }
+            }
+        }
+		
+		return { keys: _keys, anim: _anims };
+	}
+	
 	////- Migration
 	
 	migrationError = [];

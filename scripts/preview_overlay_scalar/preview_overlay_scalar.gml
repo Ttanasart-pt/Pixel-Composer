@@ -58,7 +58,7 @@ function preview_overlay_scalar(interact, active, _x, _y, _s, _mx, _my, _angle, 
 	if(drag_type) {
 		index = 1;
 		
-		addCurrentHotkey("Value", [[key_get_name(0, MOD_KEY.ctrl), "Round Value"]]);
+		setHOTKEY("Value", [Key(,MOD_KEY.ctrl), "Round Value"]);
 		var _dist = point_project_distance_line_angle(_mx, _my, _x, _y, _angle) / (_s * _scale);
 		if(key_mod_press(KCONTROL)) _dist = round(_dist);
 		

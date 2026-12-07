@@ -894,7 +894,7 @@ function Node_Armature(_x, _y, _group = noone) : Node(_x, _y, _group) constructo
 			var dy = my - builder_my;
 			
 			if(builder_type == ARMATURE_DRAG_TYPE.move)
-				addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Snap Axis" ]]);
+				setHOTKEY(name, [Key(,MOD_KEY.shift), "Snap Axis" ]);
 				
 			if(builder_type == ARMATURE_DRAG_TYPE.move && key_mod_press(SHIFT)) {
 				draw_set_color(COLORS._main_accent);

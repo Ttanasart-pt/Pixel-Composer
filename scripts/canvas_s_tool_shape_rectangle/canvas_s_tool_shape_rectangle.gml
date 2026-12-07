@@ -39,7 +39,7 @@ function canvas_s_tool_shape_rectangle(_fill = false) : canvas_s_tool() construc
 			var x1 = mpx;
 			var y1 = mpy;
 			
-			addCurrentHotkey("Line", [[ key_get_name(0, MOD_KEY.shift), "Square Ratio" ], [key_get_name(0, MOD_KEY.ctrl), "From Middle" ]]);
+			setHOTKEY("Line", [ Key(,MOD_KEY.shift), "Square Ratio" ], [Key(,MOD_KEY.ctrl), "From Middle" ]);
 			
 			if(key_mod_press(SHIFT)) {
 				var dx = x1 - x0;

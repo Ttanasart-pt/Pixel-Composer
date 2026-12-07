@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.108",
+    "changes": [
+      {
+        "date": "2026-12-07T01:49:27.985Z",
+        "node": "",
+        "commit": "**Animation Panel**: Ctrl+Click to select all keyframes in region."
+      }
+    ]
+  },
+  {
     "version": "1.22.4.107",
     "changes": [
       {

@@ -313,7 +313,7 @@ function Node_Image_Animated(_x, _y, _group = noone) : Node(_x, _y, _group) cons
     		var _st   = _targ;
     		var _ed   = _targ + _plen;
     		
-    		addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.ctrl), "Snap to Objects"]]);
+    		setHOTKEY(name, [Key(,MOD_KEY.ctrl), "Snap to Objects"]);
     		
     		if(!key_mod_press(KCONTROL)) {
 	    		var _snaps = _panel.timeline_snap_points;

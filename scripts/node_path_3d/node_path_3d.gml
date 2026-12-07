@@ -1048,7 +1048,7 @@ function Node_Path_3D(_x, _y, _group = noone) : Node(_x, _y, _group) constructor
 				var inp = inputs[input_fix_len + drag_point];
 				var anc = array_clone(inp.getValue());
 				
-				addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Break Control Points"]]);
+				setHOTKEY(name, [Key(,MOD_KEY.shift), "Break Control Points"]);
 				if(drag_type != 0 && key_mod_down(SHIFT))
 					anc[_ANCHOR3.ind] = !anc[_ANCHOR3.ind];
 				
@@ -1057,7 +1057,7 @@ function Node_Path_3D(_x, _y, _group = noone) : Node(_x, _y, _group) constructor
 					anc[_ANCHOR3.y] = vy;
 					anc[_ANCHOR3.z] = vz;
 					
-					addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.ctrl), "Round Position"]]);
+					setHOTKEY(name, [Key(,MOD_KEY.ctrl), "Round Position"]);
 					if(key_mod_press(KCONTROL)) {
 						anc[_ANCHOR3.x] = round(anc[_ANCHOR3.x]);
 						anc[_ANCHOR3.y] = round(anc[_ANCHOR3.y]);
@@ -1079,7 +1079,7 @@ function Node_Path_3D(_x, _y, _group = noone) : Node(_x, _y, _group) constructor
 						anc[_ANCHOR3.c2z] = -anc[_ANCHOR3.c1z];
 					}
 					
-					addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.ctrl), "Round Position"]]);
+					setHOTKEY(name, [Key(,MOD_KEY.ctrl), "Round Position"]);
 					if(key_mod_press(KCONTROL)) {
 						anc[_ANCHOR3.c1x] = round(anc[_ANCHOR3.c1x]);
 						anc[_ANCHOR3.c1y] = round(anc[_ANCHOR3.c1y]);
@@ -1107,7 +1107,7 @@ function Node_Path_3D(_x, _y, _group = noone) : Node(_x, _y, _group) constructor
 						anc[_ANCHOR3.c1z] = -anc[_ANCHOR3.c2z];
 					}
 					
-					addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.ctrl), "Round Position"]]);
+					setHOTKEY(name, [Key(,MOD_KEY.ctrl), "Round Position"]);
 					if(key_mod_press(KCONTROL)) {
 						anc[_ANCHOR3.c2x] = round(anc[_ANCHOR3.c2x]);
 						anc[_ANCHOR3.c2y] = round(anc[_ANCHOR3.c2y]);
@@ -1192,7 +1192,7 @@ function Node_Path_3D(_x, _y, _group = noone) : Node(_x, _y, _group) constructor
 					if(j) {
 						if(distance_to_line(_mx, _my, _ox, _oy, _nx, _ny) < 4) {
 							if(!_inst) {
-								addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.ctrl), "Insert Anchor"]]);
+								setHOTKEY(name, [Key(,MOD_KEY.ctrl), "Insert Anchor"]);
 								_inst = true;
 								
 							}
@@ -1292,7 +1292,7 @@ function Node_Path_3D(_x, _y, _group = noone) : Node(_x, _y, _group) constructor
 		/////////////////////////////////////////////////////// TOOLS ///////////////////////////////////////////////////////
 		
 		if(!_inst && anchor_hover == -1) 
-			addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.ctrl), "Add Anchor"]]);
+			setHOTKEY(name, [Key(,MOD_KEY.ctrl), "Add Anchor"]);
 			
 		if(anchor_hover != -1) { // dragging existing point
 			var _a = getInputData(input_fix_len + anchor_hover);
@@ -1316,7 +1316,7 @@ function Node_Path_3D(_x, _y, _group = noone) : Node(_x, _y, _group) constructor
 			}
 			
 			if(!toolControl && hover_type == 0)
-				addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Remove Anchor"]]);
+				setHOTKEY(name, [Key(,MOD_KEY.shift), "Remove Anchor"]);
 			
 			if(toolControl && hover_type == 0) { // Edit Anchor
 				CURSOR_SPRITE = THEME.cursor_path_anchor;

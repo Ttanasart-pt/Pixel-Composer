@@ -18,7 +18,7 @@ function tiler_tool_shape(_node, _brush, _shape) : tiler_tool(_node) constructor
 		var _auto = brush.autoterrain;
 		
 		if(mouse_holding) {
-			addCurrentHotkey("Tile Shape", [[key_get_name(0, MOD_KEY.shift), "Square Ratio"]]);
+			setHOTKEY("Tile Shape", [Key(,MOD_KEY.shift), "Square Ratio"]);
 			
 			if(key_mod_press(SHIFT)) {
 				var ww = mouse_cur_x - mouse_pre_x;

@@ -1843,7 +1843,7 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
         if(node_dragging)
     	switch(node_drag_type) {
     		case 0 : // DRAG
-	            addCurrentHotkey("Dragging node(s)", [[ key_get_name(0, MOD_KEY.ctrl), "Disable snapping" ]]);
+	            setHOTKEY("Dragging node(s)", [ Key(,MOD_KEY.ctrl), "Disable Snapping" ], [ Key(,MOD_KEY.shift), "Snap Axis" ]);
 	            refreshDraw(2);
         		
                 var dx = _mgx - node_drag_mx;
@@ -1974,7 +1974,7 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
     			break;
     		
     		case 1 : // RESIZE
-	            addCurrentHotkey("Resizing node(s)", [[ key_get_name(0, MOD_KEY.ctrl), "Disable snapping" ]]);
+	            setHOTKEY("Resizing node(s)", [ Key(,MOD_KEY.ctrl), "Disable snapping" ]);
 	            refreshDraw(2);
         		
 	            var  nw  = node_drag_sw + (_mgx - node_drag_mx);
@@ -2365,7 +2365,7 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
 	        
 	        if(node_hovering != noone) {
 	        	if(node_dragging == noone)
-	        		addCurrentHotkey("Node", [[key_get_name(0, MOD_KEY.alt), "Display Node Resize"]]);
+	        		setHOTKEY("Node", [Key(,MOD_KEY.alt), "Display Node Resize"]);
 	        	
 	            _HOVERING_ELEMENT = node_hovering;
 	            
@@ -2388,8 +2388,8 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
         	
 	        if(mouse_on_graph && pHOVER) {
 	        	if(node_dragging == noone && value_dragging == noone) {
-	    			     if(value_focus)   addCurrentHotkey("Select junction(s)", [[ key_get_name(0, MOD_KEY.shift), "Peek content"     ]]);
-	        		else if(node_hovering) addCurrentHotkey("Select node(s)",     [[ key_get_name(0, MOD_KEY.shift), "Select Multiple" ]]);
+	    			     if(value_focus)   setHOTKEY("Junction", [ Key(,MOD_KEY.shift), "Peek Content"    ], [ Key(,MOD_KEY.ctrl), "Grab Connections" ]);
+	        		else if(node_hovering) setHOTKEY("Node(s)",  [ Key(,MOD_KEY.shift), "Select Multiple" ]);
 	        	}
             	
 	            // Select
@@ -3009,7 +3009,7 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
                 var inCtx = value_dragging.node.inline_context;
                 
                 if(inCtx && inCtx.junctionIsInside(value_dragging)) {
-                	addCurrentHotkey("Connecting (inline)", [[ key_get_name(0, MOD_KEY.alt), "Connect to outside" ]]);
+                	setHOTKEY("Connecting (inline)", [ Key(,MOD_KEY.alt), "Connect to Outside" ]);
                 	
 					if(!key_mod_press(ALT)) ctx = inCtx;
                 }
@@ -3052,7 +3052,7 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
             return; 
         }
         
-        addCurrentHotkey("Connecting", [[ key_get_name(0, MOD_KEY.ctrl), "Disable auto connect" ], [ key_get_name(0, MOD_KEY.shift), "Select multiple" ], [ "Double Shift", "Select all of same type" ]]);
+        setHOTKEY("Connecting", [ Key(,MOD_KEY.ctrl), "Disable Auto Connect" ], [ Key(,MOD_KEY.shift), "Select Multiple" ], [ "Double Shift", "Select All Same Type" ]);
 								
         if(key_mod_double(SHIFT)) {
             var _n    = value_dragging.node;
@@ -3965,9 +3965,9 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
 		
 		var _keys = [];
 		for( var i = 0, n = array_length(_list); i < n; i++ )
-			array_push(_keys, [_list[i].getKeyName(), _list[i].name]);
+			array_push(_keys, [_list[i].key, _list[i].name]);
 		
-		addCurrentHotkey(_node.name, _keys);
+		setHOTKEYS(_node.name, _keys);
 		
 		if(pHOVER) {
 			if(key_press(vk_space) || key_press(vk_enter) || key_press(vk_escape)) 
@@ -4430,7 +4430,7 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
                 draw_sprite_stretched_ext(THEME.ui_panel_selection, 0, 8, 8, w - 16, h - 16, COLORS._main_value_positive, 1);
             
             if(FILE_IS_DROPPING)
-            	addCurrentHotkey("Droping file(s)", [[ key_get_name(0, MOD_KEY.shift), "Options..." ]]);
+            	setHOTKEY("Droping file(s)", [ Key(,MOD_KEY.shift), "Options..." ]);
                 
             if(DRAGGING) { // file dropping
             	refreshDraw();

@@ -159,7 +159,7 @@ function canvas_s_tool_curve() : canvas_s_tool() constructor {
 				if(mouse_hovering[0] == noone && editing[0] == noone) draw_anchor(0, mx, my, ui(7));
 				
 				if(mouse_hovering[0] != noone) 
-					addCurrentHotkey("Curve", [[ key_get_name(0, MOD_KEY.shift), "Delete Anchor" ]]);
+					setHOTKEY("Curve", [ Key(,MOD_KEY.shift), "Delete Anchor" ]);
 			
 				if(mouse_lpress(focus)) {
 					if(mouse_hovering[0] == noone) {

@@ -414,7 +414,7 @@ function Node_Collection(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 		var aa = (.25 + .5 * renderActive) * (.25 + .75 * isHighlightingInGraph()) + hv * 0.1;
 		
 		if(PANEL_GRAPH.node_hovering == self && !PREFERENCES.panel_graph_group_require_shift) 
-			addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Enter Group"]]);
+			setHOTKEY(name, [Key(,MOD_KEY.shift), "Enter Group"]);
 		
 		draw_sprite_stretched_ext(bg_spr, 0, xx, yy, w * _s, hh * _s, cc, aa);
 	}

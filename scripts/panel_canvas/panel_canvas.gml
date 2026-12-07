@@ -821,7 +821,7 @@ function Panel_Canvas() : PanelContent() constructor {
 					
 					switch(select_edit) {
 						case 9 : // move
-							addCurrentHotkey("Canvas", [[key_get_name(0, MOD_KEY.shift), "Snap Axis"]]);
+							setHOTKEY("Canvas", [Key(,MOD_KEY.shift), "Snap Axis"]);
 							if(key_mod_press(SHIFT)) {
 								if(abs(dx) < abs(dy)) dx = 0;
 								if(abs(dx) > abs(dy)) dy = 0;
@@ -890,7 +890,7 @@ function Panel_Canvas() : PanelContent() constructor {
 							select_edit_rd += angle_difference(a1, a0);
 							selection_rot   = select_edit_rot + select_edit_rd;
 							
-							addCurrentHotkey("Canvas", [[key_get_name(0, MOD_KEY.ctrl), "Round Angle"], [key_get_name(0, MOD_KEY.shift), "Snap Angle"]]);
+							setHOTKEY("Canvas", [Key(,MOD_KEY.ctrl), "Round Angle"], [Key(,MOD_KEY.shift), "Snap Angle"]);
 							
 							if(key_mod_press(KCONTROL)) selection_rot = round(selection_rot);
 							if(key_mod_press(SHIFT))    selection_rot = value_snap(selection_rot, 15);
@@ -939,9 +939,9 @@ function Panel_Canvas() : PanelContent() constructor {
 					if(!tool_current.selecting) {
 						select_bool = 0;
 						
-						addCurrentHotkey("Canvas", [[key_get_name(0, MOD_KEY.shift),                "Add Selection"       ]]);
-						addCurrentHotkey("Canvas", [[key_get_name(0, MOD_KEY.shift | MOD_KEY.ctrl), "Remove Selection"    ]]);
-						addCurrentHotkey("Canvas", [[key_get_name(0, MOD_KEY.shift | MOD_KEY.alt),  "Intersect Selection" ]]);
+						setHOTKEY("Canvas", [Key(,MOD_KEY.shift),                "Add Selection"       ]);
+						setHOTKEY("Canvas", [Key(,MOD_KEY.shift | MOD_KEY.ctrl), "Remove Selection"    ]);
+						setHOTKEY("Canvas", [Key(,MOD_KEY.shift | MOD_KEY.alt),  "Intersect Selection" ]);
 						
 						if(key_mod_press(SHIFT)) {
 							select_bool = 1;
@@ -965,7 +965,7 @@ function Panel_Canvas() : PanelContent() constructor {
 		#endregion
 		
 		#region color selector
-			if(hover_content && pFOCUS) addCurrentHotkey("Canvas", [[key_get_name(0, MOD_KEY.alt), "Color Picker"]]);
+			if(hover_content && pFOCUS) setHOTKEY("Canvas", [Key(,MOD_KEY.alt), "Color Picker"]);
 			
 			if(tool_color_selecting) {
 				if(mpx > 0 && mpx <= surf_w && mpy > 0 && mpy <= surf_h) {

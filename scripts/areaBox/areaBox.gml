@@ -288,7 +288,7 @@ function areaBox(_onModify, _unit = noone) : widget() constructor {
 			var _by = _y + _h / 2 - _bs / 2;
 			var b = buttonInstant_Pad(THEME.button_hide_fill, _bx, _by, _bs, _bs, _m, hover, active, tooltip, THEME.inspector_area_type, mode);
 			if(b == 1) {
-				addCurrentHotkey("Area Box", [[ key_get_name(0, MOD_KEY.shift) + "+Wheel", "Switch Mode" ]]);
+				setHOTKEY("Area Box", [ Key(mk_wheel,MOD_KEY.shift), "Switch Mode" ]);
 				if(key_mod_press(SHIFT) && MOUSE_WHEEL > 0) mode = setMode(_data, (mode - 1 + 3) % 3);
 				if(key_mod_press(SHIFT) && MOUSE_WHEEL < 0) mode = setMode(_data, (mode + 1)     % 3);
 			}
@@ -403,7 +403,7 @@ function areaBox(_onModify, _unit = noone) : widget() constructor {
 				var _vx = scaleDrag_ss[2] * _sc;
 				var _vy = scaleDrag_ss[3] * _sc;
 				
-				addCurrentHotkey("Area Box", [[ key_get_name(0, MOD_KEY.ctrl), "Round Value" ]]);
+				setHOTKEY("Area Box", [ Key(,MOD_KEY.ctrl), "Round Value" ]);
 				if(key_mod_press(KCONTROL)) {
 					_vx = round(_vx);
 					_vy = round(_vy);

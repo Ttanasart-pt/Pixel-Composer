@@ -303,7 +303,7 @@
 			if(drag_pmx == undefined) drag_pmx = _mx;
 			if(drag_pmy == undefined) drag_pmy = _my;
 			
-			addCurrentHotkey("Composite", [[key_get_name(0, MOD_KEY.shift), "Uniform Scale"]]);
+			setHOTKEY("Composite", [Key(,MOD_KEY.shift), "Uniform Scale"]);
 			
 			var _ss = point_distance(_mx, _my, _px, _py) / point_distance(drag_pmx, drag_pmy, _px, _py);
 			var _sx = key_mod_press(SHIFT)? (_mx - _px) / (drag_pmx - _px) : _ss;
@@ -1202,7 +1202,7 @@ function Node_Composite(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 					var _dy = (_my - dragging_my) / _s;
 					if(_dx == 0 && _dy == 0) break;
 					
-					addCurrentHotkey("Composite", [[key_get_name(0, MOD_KEY.shift), "Snap Angle"]]);
+					setHOTKEY("Composite", [Key(,MOD_KEY.shift), "Snap Angle"]);
 					if(key_mod_press(SHIFT)) {
 						draw_set_color(COLORS._main_icon);
 						
@@ -1222,7 +1222,7 @@ function Node_Composite(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 						var pos_x = PANEL_PREVIEW.snapX(dragging_sx + _dx);
 						var pos_y = PANEL_PREVIEW.snapY(dragging_sy + _dy);
 						
-						addCurrentHotkey("Composite", [[key_get_name(0, MOD_KEY.alt), "Snap to Surfaces"]]);
+						setHOTKEY("Composite", [Key(,MOD_KEY.alt), "Snap to Surfaces"]);
 						
 						if(key_mod_press(ALT)) {
 							var _sind = surf_dragging;
@@ -1306,7 +1306,7 @@ function Node_Composite(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 				case NODE_COMPOSE_DRAG.rotate : 
 					var aa = point_direction(rot_anc_x, rot_anc_y, _mx, _my);
 					var da = angle_difference(aa, dragging_mx);
-					addCurrentHotkey("Composite", [[key_get_name(0, MOD_KEY.shift), "Snap Angle"]]);
+					setHOTKEY("Composite", [Key(,MOD_KEY.shift), "Snap Angle"]);
 					
 					if(surf_dragging > -1) {
 						var sa = dragging_sx + da;
@@ -1335,7 +1335,7 @@ function Node_Composite(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 					break;
 					
 				case NODE_COMPOSE_DRAG.scale : 
-					addCurrentHotkey("Composite", [[key_get_name(0, MOD_KEY.shift), "Uniform Scale"]]);
+					setHOTKEY("Composite", [Key(,MOD_KEY.shift), "Uniform Scale"]);
 					
 					if(surf_dragging > -1) {
 						var _surf = current_data[surf_dragging + 0];
@@ -1403,7 +1403,7 @@ function Node_Composite(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 					var _mmx = _mx;
 					var _mmy = _my;
 					
-					addCurrentHotkey("Composite", [[key_get_name(0, MOD_KEY.shift), "Uniform Scale"], [key_get_name(0, MOD_KEY.alt), "From Middle"]]);
+					setHOTKEY("Composite", [Key(,MOD_KEY.shift), "Uniform Scale"], [Key(,MOD_KEY.alt), "From Middle"]);
 					
 					if(key_mod_press(SHIFT)) {
 						var _aax = key_mod_press(ALT)? _x + pos_x * _s : dragging_ax;
@@ -1476,7 +1476,7 @@ function Node_Composite(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 					var _px = dragging_px;
 					var _py = dragging_py;
 					
-					addCurrentHotkey("Composite", [[key_get_name(0, MOD_KEY.ctrl), "Keep Position"]]);
+					setHOTKEY("Composite", [Key(,MOD_KEY.ctrl), "Keep Position"]);
 					if(key_mod_press(KCONTROL)) {
 						_px += _p[0] * _sw;
 						_py += _p[1] * _sh;
@@ -1875,7 +1875,7 @@ function Node_Composite(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 		
 		if(select_freeze == 0 && mouse_lpress(active)) { // Left Click
 			if(hovering != -1) {
-				addCurrentHotkey("Composite", [[key_get_name(0, MOD_KEY.shift), "Select Multiple"]]);
+				setHOTKEY("Composite", [Key(,MOD_KEY.shift), "Select Multiple"]);
 				
 				if(key_mod_press(SHIFT)) {
 					if(array_empty(surface_selecting) && dynamic_input_inspecting > -1)

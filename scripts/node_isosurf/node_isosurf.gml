@@ -98,7 +98,7 @@ function Node_IsoSurf(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 			var real_val = round(delta + drag_sv);
 			var val      = real_val;
 			
-			addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Snap Angle"]]);
+			setHOTKEY(name, [Key(,MOD_KEY.shift), "Snap Angle"]);
 			if(key_mod_press(SHIFT)) val = value_snap(real_val, 15);
 			
 			_angle[knob_dragging] = val;

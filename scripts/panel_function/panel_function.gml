@@ -215,7 +215,7 @@ function PANEL_DRAW() {
 		PANEL_DRAW_DRAG();
 	
 	if(PANEL_DRAGGING) {
-		addCurrentHotkey("Panel", [[key_get_name(0, MOD_KEY.ctrl), "Pop-up Panel"]]);
+		setHOTKEY("Panel", [Key(,MOD_KEY.ctrl), "Pop-up Panel"]);
 		
 		if(key_mod_press(KCONTROL)) {
 			var w = WIN_W;

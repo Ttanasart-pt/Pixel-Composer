@@ -1144,7 +1144,7 @@ function Panel_Animation() : PanelContent() constructor {
         
         if(timeline_show_time != undefined) {
             setTOOLTIP($"{__txt("Frame")} {floor(timeline_show_time)+1}");
-            addCurrentHotkey("Timeline Scrubbing", [[ key_get_name(0, MOD_KEY.ctrl), "Unclamp" ], [ key_get_name(0, MOD_KEY.alt), "In-between" ]]);
+            setHOTKEY("Timeline Scrubbing", [ Key(,MOD_KEY.ctrl), "Unclamp" ], [ Key(,MOD_KEY.alt), "In-between" ]);
             timeline_show_time = undefined;
         }
         

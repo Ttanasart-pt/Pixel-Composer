@@ -392,7 +392,7 @@ function Node_Mesh_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 		
 		if(isUsingTool("Edit control point")) {
 			if(hover) {
-				addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Remove Anchor"]]);
+				setHOTKEY(name, [Key(,MOD_KEY.shift), "Remove Anchor"]);
 				CURSOR_SPRITE = key_mod_press(SHIFT)? THEME.cursor_remove : THEME.cursor_add;
 			}
 			
@@ -422,7 +422,7 @@ function Node_Mesh_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 		} else if(isUsingTool("Pin mesh")) {
 			hovering = true;
 			if(hover) {
-				addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Unpin"]]);
+				setHOTKEY(name, [Key(,MOD_KEY.shift), "Unpin"]);
 				CURSOR_SPRITE = key_mod_press(SHIFT)? THEME.cursor_remove : THEME.cursor_add;
 			}
 			

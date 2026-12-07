@@ -167,7 +167,7 @@ function buttonGroup(_data, _onModify) : widget() constructor {
 				draw_sprite_stretched_ext(draw_sel[0], 3, draw_sel[1], _y, ww, _h, COLORS._main_accent, 1);	
 			
 			if(hover && point_in_rectangle(_m[0], _m[1], _x, _y, _x + w, _y + _h) && is_array(data)) {
-				addCurrentHotkey("Button Group", [[ key_get_name(0, MOD_KEY.shift) + "+Wheel", "Switch Values" ]]);
+				setHOTKEY("Button Group", [ Key(mk_wheel,MOD_KEY.shift), "Switch Values" ]);
 				
 				if(key_mod_press(SHIFT)) {
 					var len = array_length(data);

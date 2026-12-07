@@ -26,7 +26,7 @@ function canvas_s_selector_shape_ellipse() : canvas_s_tool() constructor {
 			var x1 = mpx;
 			var y1 = mpy;
 			
-			addCurrentHotkey("Circle Selector", [[ key_get_name(0, MOD_KEY.shift), "Square Ratio" ], [key_get_name(0, MOD_KEY.ctrl), "From Middle" ]]);
+			setHOTKEY("Circle Selector", [ Key(,MOD_KEY.shift), "Square Ratio" ], [Key(,MOD_KEY.ctrl), "From Middle" ]);
 			
 			if(key_mod_press(SHIFT)) {
 				var dx = x1 - x0;

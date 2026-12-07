@@ -1339,10 +1339,9 @@ function Panel_Inspector() : PanelContent() constructor {
 		            #region Interaction
 		                if(hov) {
 		                    contentPane.hover_content = true;
+		                    setHOTKEY("Section", [ Key(mk_ldclick), "Expands/Collpase All" ]);
 		                	
 		                	if(pFOCUS) {
-		                		addCurrentHotkey("Section", [[ "Double Click", "Expands/Collpase All" ]]);
-		                		
 								if(DOUBLE_CLICK && !subk) _cAll = jun[@ 1]? -1 : 1;
 								else if(mouse_lpress()) { 
 									if(key_mod_press(KCONTROL)) {

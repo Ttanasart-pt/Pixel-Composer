@@ -197,7 +197,7 @@ function Node_Gradient_Points_N(_x, _y, _group = noone) : Node_Processor(_x, _y,
 				
 				var anchor_select_map = array_length(inputs);
 				
-				addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Select Multiple"]]);
+				setHOTKEY(name, [Key(,MOD_KEY.shift), "Select Multiple"]);
 				if(key_mod_press(SHIFT)) 
 				for( var i = 0, n = array_length(anchor_select); i < n; i++ ) 
 					anchor_select_map[anchor_select[i]] = 1;

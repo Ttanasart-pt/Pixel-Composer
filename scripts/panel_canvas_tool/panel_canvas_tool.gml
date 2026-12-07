@@ -100,7 +100,7 @@ function Panel_Canvas_Tool() : PanelContent() constructor {
 		var _pressing = [];
 		var _spFrm = THEME_VALUE.panel_separation_type == "frame";
 		
-		if(pHOVER) addCurrentHotkey("Canvas", [[key_get_name(0, MOD_KEY.alt), "Show Hotkeys"]]);
+		if(pHOVER) setHOTKEY("Canvas", [Key(,MOD_KEY.alt), "Show Hotkeys"]);
 		var __tool_show_key = key_mod_press(ALT);
 		
 		for( var i = 0, n = array_length(tools); i < n; i++ ) {

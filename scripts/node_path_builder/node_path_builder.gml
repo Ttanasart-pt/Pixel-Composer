@@ -251,7 +251,7 @@ function Node_Path_Builder(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 			p[0] = point_editing_sx + dx;
 			p[1] = point_editing_sy + dy;
 			
-			addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.ctrl), "Round Position"]]);
+			setHOTKEY(name, [Key(,MOD_KEY.ctrl), "Round Position"]);
 			if(key_mod_press(KCONTROL)) {
 				p[0] = round(p[0]);
 				p[1] = round(p[1]);

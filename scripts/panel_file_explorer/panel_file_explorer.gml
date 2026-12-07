@@ -526,7 +526,7 @@ function Panel_File_Explorer() : PanelContent() constructor {
 			_h += ceil(_amo / _col) * (_grid_height + _title_heigh + _grid_spac);
 		}
 		
-		if(file_hovering) addCurrentHotkey("File Explorer", [[key_get_name(0, MOD_KEY.ctrl), "Select Multiple"]]);
+		if(file_hovering) setHOTKEY("File Explorer", [Key(,MOD_KEY.ctrl), "Select Multiple"]);
 		
 		if(context_hovering == noone && pHOVER && point_in_rectangle(_m[0], _m[1], 0, _y, _w, _y + _h))
 			context_hovering = dirObject;

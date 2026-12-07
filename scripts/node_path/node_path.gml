@@ -633,7 +633,7 @@ function Node_Path(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 			if(transform_type == 5) { // move
 				var mx = _mx, my = _my;
 				
-				addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Snap Angle"]]);
+				setHOTKEY(name, [Key(,MOD_KEY.shift), "Snap Angle"]);
 				if(key_mod_press(SHIFT)) {
 					var dirr = point_direction(transform_sx, transform_sy, _mx, _my) + 360;
 					var diss = point_distance( transform_sx, transform_sy, _mx, _my);
@@ -674,7 +674,7 @@ function Node_Path(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 				
 				switch(transform_type) {
 					case 1 :
-						addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Uniform Scale"], [key_get_name(0, MOD_KEY.alt), "From Middle"]]);
+						setHOTKEY(name, [Key(,MOD_KEY.shift), "Uniform Scale"], [Key(,MOD_KEY.alt), "From Middle"]);
 						if(key_mod_press(SHIFT)) {
 							var ss = max(abs(((ox1) - (ox0 + dx)) / orx), abs(((oy1) - (oy0 + dy)) / ory));
 							var sx = ox1 - orx * ss;
@@ -694,7 +694,7 @@ function Node_Path(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 						break;
 						
 					case 2 :
-						addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Uniform Scale"], [key_get_name(0, MOD_KEY.alt), "From Middle"]]);
+						setHOTKEY(name, [Key(,MOD_KEY.shift), "Uniform Scale"], [Key(,MOD_KEY.alt), "From Middle"]);
 						if(key_mod_press(SHIFT)) {
 							var ss = max(abs(((ox1 + dx) - (ox0)) / orx), abs(((oy1) - (oy0 + dy)) / ory));
 							var sx = ox0 + orx * ss;
@@ -714,7 +714,7 @@ function Node_Path(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 						break;
 						
 					case 3 :
-						addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Uniform Scale"], [key_get_name(0, MOD_KEY.alt), "From Middle"]]);
+						setHOTKEY(name, [Key(,MOD_KEY.shift), "Uniform Scale"], [Key(,MOD_KEY.alt), "From Middle"]);
 						if(key_mod_press(SHIFT)) {
 							var ss = max(abs(((ox1) - (ox0 + dx)) / orx), abs(((oy1 + dy) - (oy0)) / ory));
 							var sx = ox1 - orx * ss;
@@ -734,7 +734,7 @@ function Node_Path(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 						break;
 						
 					case 4 :
-						addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Uniform Scale"], [key_get_name(0, MOD_KEY.alt), "From Middle"]]);
+						setHOTKEY(name, [Key(,MOD_KEY.shift), "Uniform Scale"], [Key(,MOD_KEY.alt), "From Middle"]);
 						if(key_mod_press(SHIFT)) {
 							var ss = max(abs(((ox1 + dx) - (ox0)) / orx), abs(((oy1 + dy) - (oy0)) / ory));
 							var sx = ox0 + orx * ss;
@@ -817,7 +817,7 @@ function Node_Path(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 					
 				}
 				
-				addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.ctrl), "Round Position"], [key_get_name(0, MOD_KEY.shift), "Snap Axis"]]);
+				setHOTKEY(name, [Key(,MOD_KEY.ctrl), "Round Position"], [Key(,MOD_KEY.shift), "Snap Axis"]);
 				
 				var inp = inputs[input_fix_len + drag_point];
 				var rnd = key_mod_press(KCONTROL);
@@ -1033,7 +1033,7 @@ function Node_Path(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 			
 			var _wei = max(0, weight_drag_v + (_mx - weight_drag_mx) / _s);
 			
-			addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.ctrl), "Round Weight"]]);
+			setHOTKEY(name, [Key(,MOD_KEY.ctrl), "Round Weight"]);
 			if(key_mod_press(KCONTROL)) _wei = round(_wei);
 			
 			// var _wei = point_distance(weight_drag_sx, weight_drag_sy, _mmx, _mmy) / _s;
@@ -1133,7 +1133,7 @@ function Node_Path(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 					var miny = min(_my, drag_point_my);
 					var maxy = max(_my, drag_point_my);
 					
-					addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Square Ratio"], [key_get_name(0, MOD_KEY.alt), "From Middle"]]);
+					setHOTKEY(name, [Key(,MOD_KEY.shift), "Square Ratio"], [Key(,MOD_KEY.alt), "From Middle"]);
 					
 					if(key_mod_press(ALT)) {
 						var _ccx = drag_point_mx;
@@ -1553,7 +1553,7 @@ function Node_Path(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 						var _focusAnc = array_last(_pth.anchors);
 						anchor_focus  = array_length(_pth.anchors) - 1;
 						
-						addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Snap Angle"], [key_get_name(0, MOD_KEY.alt), "Add Before First"]]);
+						setHOTKEY(name, [Key(,MOD_KEY.shift), "Snap Angle"], [Key(,MOD_KEY.alt), "Add Before First"]);
 						
 						if(key_mod_check(MOD_KEY.alt)) {
 							_focusAnc    = array_first(_pth.anchors);
@@ -2006,7 +2006,7 @@ function Node_Path(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 					
 				if(_point_hover != noone) {
 					if(_weight_hover != -1) 
-						addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Remove Weight Anchor"]]);
+						setHOTKEY(name, [Key(,MOD_KEY.shift), "Remove Weight Anchor"]);
 						
 					if(_weight_hover == -1) {
 						draw_set_color(COLORS._main_accent);
@@ -2056,7 +2056,7 @@ function Node_Path(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 				if(anchor_hover != -1) {
 					var _a/*:_ANCHOR*/ = array_clone(getInputData(input_fix_len + anchor_hover));
 					
-					if(hover_type == 0) addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Remove Anchor"]]);
+					if(hover_type == 0) setHOTKEY(name, [Key(,MOD_KEY.shift), "Remove Anchor"]);
 					
 					if(hover_type == 0 && _tooln == "Edit Control point") { // add / remove anchor point
 						CURSOR_SPRITE = THEME.cursor_path_anchor;

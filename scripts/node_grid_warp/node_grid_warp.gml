@@ -687,7 +687,7 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 					var vx = drags[GRID_ANCHOR.x] + (mx - dragging_mx);
 					var vy = drags[GRID_ANCHOR.y] + (my - dragging_my);
 					
-					addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.ctrl), "Snap Point"]]);
+					setHOTKEY(name, [Key(,MOD_KEY.ctrl), "Snap Point"]);
 					if(key_mod_check(MOD_KEY.ctrl)) {
 						vx = round(vx); vx = PANEL_PREVIEW.snapX(vx);
 						vy = round(vy); vy = PANEL_PREVIEW.snapY(vy);
@@ -719,7 +719,7 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 					var vx = drags[GRID_ANCHOR.tx] + (mx - dragging_mx);
 					var vy = drags[GRID_ANCHOR.ty] + (my - dragging_my);
 					
-					addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.ctrl), "Snap Point"]]);
+					setHOTKEY(name, [Key(,MOD_KEY.ctrl), "Snap Point"]);
 					if(key_mod_check(MOD_KEY.ctrl)) {
 						vx = round(vx); vx = PANEL_PREVIEW.snapX(vx);
 						vy = round(vy); vy = PANEL_PREVIEW.snapY(vy);
@@ -780,7 +780,7 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 					var vx = drags[GRID_ANCHOR.lx] + (mx - dragging_mx);
 					var vy = drags[GRID_ANCHOR.ly] + (my - dragging_my);
 					
-					addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.ctrl), "Snap Point"]]);
+					setHOTKEY(name, [Key(,MOD_KEY.ctrl), "Snap Point"]);
 					if(key_mod_check(MOD_KEY.ctrl)) {
 						vx = round(vx); vx = PANEL_PREVIEW.snapX(vx);
 						vy = round(vy); vy = PANEL_PREVIEW.snapY(vy);
@@ -841,7 +841,7 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 					var vx = drags[GRID_ANCHOR.bx] + (mx - dragging_mx);
 					var vy = drags[GRID_ANCHOR.by] + (my - dragging_my);
 					
-					addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.ctrl), "Snap Point"]]);
+					setHOTKEY(name, [Key(,MOD_KEY.ctrl), "Snap Point"]);
 					if(key_mod_check(MOD_KEY.ctrl)) {
 						vx = round(vx); vx = PANEL_PREVIEW.snapX(vx);
 						vy = round(vy); vy = PANEL_PREVIEW.snapY(vy);
@@ -902,7 +902,7 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 					var vx = drags[GRID_ANCHOR.rx] + (mx - dragging_mx);
 					var vy = drags[GRID_ANCHOR.ry] + (my - dragging_my);
 					
-					addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.ctrl), "Snap Point"]]);
+					setHOTKEY(name, [Key(,MOD_KEY.ctrl), "Snap Point"]);
 					if(key_mod_check(MOD_KEY.ctrl)) {
 						vx = round(vx); vx = PANEL_PREVIEW.snapX(vx);
 						vy = round(vy); vy = PANEL_PREVIEW.snapY(vy);
@@ -997,7 +997,7 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 				var amo = array_length(inputs);
 				var anchor_select_map = array_create(amo);
 				
-				addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Select Multiple"]]);
+				setHOTKEY(name, [Key(,MOD_KEY.shift), "Select Multiple"]);
 				
 				if(key_mod_press(SHIFT)) 
 				for( var i = 0, n = array_length(anchor_select); i < n; i++ ) 

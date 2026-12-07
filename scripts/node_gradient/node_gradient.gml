@@ -109,7 +109,7 @@ function Node_Gradient(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 					var _sca = _dis / _ps;
 					if(typ == 0) _sca /= 2;
 					
-					addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Snap Angle"]]);
+					setHOTKEY(name, [Key(,MOD_KEY.shift), "Snap Angle"]);
 					if(key_mod_press(SHIFT)) _ang = value_snap(_ang, 15);
 					
 					var _cx = (_dpx + _mpx) / 2;
@@ -158,7 +158,7 @@ function Node_Gradient(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 					var _mpx = (_mx - _x) / _s;
 					var _mpy = (_my - _y) / _s;
 					
-					addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Uniform Scale"], [key_get_name(0, MOD_KEY.alt), "From Middle"]]);
+					setHOTKEY(name, [Key(,MOD_KEY.shift), "Uniform Scale"], [Key(,MOD_KEY.alt), "From Middle"]);
 					
 					if(key_mod_press(SHIFT)) {
 						var _dx = (_mpx - _dpx);

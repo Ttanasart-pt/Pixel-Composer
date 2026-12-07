@@ -240,7 +240,7 @@ function Node_Image_Sheet(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 			var dim = [_dx, _dy];
 			curr_dim = dim;
 			
-			addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Uniform Scale"]]);
+			setHOTKEY(name, [Key(,MOD_KEY.shift), "Uniform Scale"]);
 			
 			if(key_mod_press(SHIFT)) {
 				dim[0] = max(_dx, _dy);

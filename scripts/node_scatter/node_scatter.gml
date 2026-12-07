@@ -188,8 +188,8 @@ function Node_Scatter(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 		
 		point_sel_edit   = undefined;
 		
-		hk_rotate = [ "Rotate Points", THEME.tools_2d_rotate, "R" ];
-		hk_scale  = [ "Scale Points", THEME.tools_2d_scale,  "S" ];
+		hk_rotate = [ "Rotate Points", THEME.tools_2d_rotate, Key("R") ];
+		hk_scale  = [ "Scale Points",  THEME.tools_2d_scale,  Key("S") ];
 	#endregion
 	
 	static getDimension = function() { return getInputData(1, PROJ_SURF); }
@@ -307,7 +307,7 @@ function Node_Scatter(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 				p[0] = point_editing_sx + dx;
 				p[1] = point_editing_sy + dy;
 				
-				addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.ctrl), "Round Position"]]);
+				setHOTKEY(name, [Key(,MOD_KEY.ctrl), "Round Position"]);
 				if(key_mod_press(KCONTROL)) {
 					p[0] = round(p[0]);
 					p[1] = round(p[1]);
@@ -356,7 +356,7 @@ function Node_Scatter(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 						point_editing_mx = _mx;
 						point_editing_my = _my;
 						
-						addCurrentHotkey(name, [[key_get_name(0, MOD_KEY.shift), "Snap Angle"]]);
+						setHOTKEY(name, [Key(,MOD_KEY.shift), "Snap Angle"]);
 						
 						for( var i = 0, n = array_length(point_selecting); i < n; i++ ) {
 							var _a = point_selecting[i];
