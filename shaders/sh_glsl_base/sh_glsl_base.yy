@@ -1,0 +1,12 @@
+{
+  "$GMShader":"",
+  "%Name":"sh_glsl_base",
+  "name":"sh_glsl_base",
+  "parent":{
+    "name":"custom",
+    "path":"folders/nodes/data/misc/custom.yy",
+  },
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}

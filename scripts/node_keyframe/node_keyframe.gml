@@ -223,10 +223,6 @@ function valueAnimator(_val, _prop, _sep_axis = false) constructor {
 		else if(_time <  0)	          _keyIndex = array_safe_get_fast(key_map_neg, -_time);
 		else                          _keyIndex = array_safe_get_fast(key_map,      _time);
 		
-		// print("key_map_neg|", key_map_neg)
-		// print("key_map|", key_map)
-		// print("_time|", _time, _keyIndex)
-		
 		/////////////////////////////////////////////////// BEFORE FIRST /////////////////////////////////////////////////////
 		
 		if(_keyIndex < 0) {

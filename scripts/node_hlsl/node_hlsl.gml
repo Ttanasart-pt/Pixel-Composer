@@ -45,14 +45,18 @@ function Node_HLSL(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 	defHLSL = @"float4 surfaceColor = gm_BaseTextureObject.Sample(gm_BaseTexture, input.uv);
 output.color = surfaceColor;"
 	
-	newInput(2, nodeValue_Surface( "Base Texture" ));
-	newInput(3, nodeValue_Text( "Libraries"       ));
-	newInput(0, nodeValue_Text( "Vertex"          ));
-	newInput(4, nodeValue_Text( "Global"          ));
-	newInput(1, nodeValue_Text( "Main", defHLSL   ));
+	newInput( 2, nodeValue_Surface( "Base Texture" ));
+	
+	////- =Preprocess
+	newInput( 3, nodeValue_Text( "Libraries"       ));
+	
+	////- =Shader
+	newInput( 0, nodeValue_Text( "Vertex"          ));
+	newInput( 4, nodeValue_Text( "Global"          ));
+	newInput( 1, nodeValue_Text( "Main", defHLSL   ));
 	// 5
 	
-	newOutput(0, nodeValue_Output("Surface", VALUE_TYPE.surface, noone ));
+	newOutput(0, nodeValue_Output( "Surface", VALUE_TYPE.surface, noone ));
 	array_foreach(inputs, function(n) /*=>*/ { n.rejectArray(); if(n.type == VALUE_TYPE.text) n.setDisplay(VALUE_DISPLAY.codeHLSL); });
 	
 	function createNewInput(index = array_length(inputs)) {
@@ -124,10 +128,10 @@ struct PixelShaderOutput {
 	inspector_label_values = ["Values", true];
 	
 	input_display_list = [ 2, 
-		["Preprocessor",     true], 3, 
-		["Vertex Shader [read only]", true], new Inspector_Label(vs_string, _f_code_s),
-		["Fragment Shader", false], preMainLabel, 4, postMainLabel, 1, new Inspector_Label(fs_postString, _f_code_s), 
-		["Arguments",	    false], argument_renderer,
+		[ "Preprocessor",     true ], 3, 
+		[ "Vertex Shader",    true ], new Inspector_Label(vs_string, _f_code_s),
+		[ "Fragment Shader", false ], preMainLabel, 4, postMainLabel, 1, new Inspector_Label(fs_postString, _f_code_s), 
+		[ "Arguments",	     false ], argument_renderer,
 		inspector_label_values, 
 	];
 

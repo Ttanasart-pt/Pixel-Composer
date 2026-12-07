@@ -3052,7 +3052,7 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
             return; 
         }
         
-        setHOTKEY("Connecting", [ Key(,MOD_KEY.ctrl), "Disable Auto Connect" ], [ Key(,MOD_KEY.shift), "Select Multiple" ], [ "Double "+Key(,MOD_KEY.shift), "Select All Same Type" ]);
+        setHOTKEY("Connecting", [ Key(,MOD_KEY.ctrl), "Disable Auto Connect" ], [ Key(,MOD_KEY.shift), "Select Multiple" ]);
 								
         if(key_mod_double(SHIFT)) {
             var _n    = value_dragging.node;

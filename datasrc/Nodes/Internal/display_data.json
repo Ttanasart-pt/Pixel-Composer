@@ -1632,6 +1632,7 @@
             "Node_Lua_Compute",
             
             { "label": "Shader" },
+            "Node_GLSL",
             "Node_HLSL",
             
             { "label": "Organize" },

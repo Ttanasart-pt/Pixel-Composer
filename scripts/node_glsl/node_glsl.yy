@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"node_glsl",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"node_glsl",
+  "parent":{
+    "name":"custom",
+    "path":"folders/nodes/data/misc/custom.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
