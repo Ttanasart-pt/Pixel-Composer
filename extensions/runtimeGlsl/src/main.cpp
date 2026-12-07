@@ -323,6 +323,8 @@ public:
         previousContext = glXGetCurrentContext();
         previousDraw = glXGetCurrentDrawable();
         previousRead = glXGetCurrentReadDrawable();
+#elif defined(__APPLE__)
+        previousContext = [NSOpenGLContext currentContext];
 #endif
         current = MakeContextCurrent();
         if (!current) SetError("Failed to make extension OpenGL context current");
@@ -337,6 +339,15 @@ public:
         } else if (!glXMakeCurrent(g_state.glContext.display, None, nullptr)) {
             SetError("Failed to release extension OpenGL context");
         }
+#elif defined(__APPLE__)
+        if (!current) return;
+        if (previousContext) {
+            [previousContext makeCurrentContext];
+        } else {
+            [NSOpenGLContext clearCurrentContext];
+        }
+        if ([NSOpenGLContext currentContext] != previousContext)
+            SetError("Failed to restore previous OpenGL context");
 #endif
     }
 
@@ -349,6 +360,8 @@ private:
     GLXContext previousContext = nullptr;
     GLXDrawable previousDraw = None;
     GLXDrawable previousRead = None;
+#elif defined(__APPLE__)
+    NSOpenGLContext* previousContext = nil;
 #endif
 };
 
