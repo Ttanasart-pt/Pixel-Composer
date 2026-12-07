@@ -31,12 +31,13 @@ void main() {
 	
 	argumentRenderer();
 	
+	inspector_label_values = ["Values", true];
 	input_display_list = [ 
 		[ "Output",          false ],  0, 
-		[ "Uniforms",	     false, noone, b_argAdd ], argument_renderer,
 		[ "Vertex Shader",    true ],  1,  
 		[ "Fragment Shader", false ],  2,
-		[ "Uniform Values",   true ],
+		[ "Uniforms",	     false, noone, b_argAdd ], argument_renderer,
+		inspector_label_values,
 	];
 	
 	shader_vartype = [ "Float", "Int", "Vec2", "Vec3", "Vec4", "Sampler2D", "Color" ];
@@ -70,6 +71,8 @@ void main() {
 	
 	curr_vs = "";
 	curr_fs = "";
+	
+	static step = function() { argument_renderer.showValue = inspector_label_values[1]; }
 	
 	static update = function() {
 		#region data

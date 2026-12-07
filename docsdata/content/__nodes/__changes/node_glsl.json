@@ -6,6 +6,11 @@
         "date": "2026-12-07T08:28:14.182Z",
         "node": "any",
         "commit": "Introduced"
+      },
+      {
+        "date": "2026-12-07T09:02:55.392Z",
+        "node": "HLSL] Fix freeze when trying to render invalid shader. - [HLSL",
+        "commit": "**HLSL] Fix freeze when trying to render invalid shader. - [HLSL**: Reduce amount of repeated shader compilation."
       }
     ]
   }

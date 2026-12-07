@@ -126,12 +126,11 @@ struct PixelShaderOutput {
 	postMainLabel = new Inspector_Label(fs_postMain, _f_code_s);
 	
 	inspector_label_values = ["Values", true];
-	
 	input_display_list = [ 2, 
 		[ "Preprocessor",     true ], 3, 
 		[ "Vertex Shader",    true ], new Inspector_Label(vs_string, _f_code_s),
 		[ "Fragment Shader", false ], preMainLabel, 4, postMainLabel, 1, new Inspector_Label(fs_postString, _f_code_s), 
-		[ "Arguments",	     false ], argument_renderer,
+		[ "Arguments",	     false, noone, b_argAdd ], argument_renderer,
 		inspector_label_values, 
 	];
 
@@ -260,7 +259,7 @@ struct PixelShaderOutput {
 	
 	////- Node
 	
-	insp1button = button(function() /*=>*/ { refreshShader(); triggerRender(); }).setTooltip(__txt("Compile"))
+	insp1button = button(function() /*=>*/ { curr_fs = ""; curr_fs_full = ""; triggerRender(); }).setTooltip(__txt("Compile"))
 		.setIcon(THEME.sequence_control, 1, COLORS._main_value_positive).iconPad(ui(6)).setBaseSprite(THEME.button_hide_fill);
 	
 	insp2button = button(function() /*=>*/ { dialogPanelCall(new Panel_HLSL_Libraries()); }).setTooltip(__txt("Libraries"))
@@ -268,16 +267,10 @@ struct PixelShaderOutput {
 	
 	static step = function() { argument_renderer.showValue = inspector_label_values[1]; }
 	
-	static onValueUpdate = function(index) {
-		var _refresh = index == 0 || index == 1 || (index >= input_fix_len && (index - input_fix_len) % data_length != 2);
-		
-		if(_refresh) {
-			refreshShader();
-			refreshDynamicInput();
-		}
-	}
-	
 	////- Shader
+	
+	curr_fs      = "";
+	curr_fs_full = "";
 	
 	static refreshShader = function() {
 		if(OS != os_windows) return;
@@ -344,8 +337,8 @@ struct PixelShaderOutput {
 			
 			if(_ll == "") continue;
 			
-			if(!struct_has(project.data.hlsl, _ll)) {
-				if(!struct_has(HLSL_LIBRARIES, _ll)) { noti_warning($"HLSL error: library '{_ll}' not found.", noone, self); continue; }
+			if(!has(project.data.hlsl, _ll)) {
+				if(!has(HLSL_LIBRARIES, _ll)) { noti_warning($"HLSL error: library '{_ll}' not found.", noone, self); continue; }
 				project.data.hlsl[$ _ll] = file_read_all(HLSL_LIBRARIES[$ _ll])
 			}
 			
@@ -361,6 +354,7 @@ struct PixelShaderOutput {
 		file_text_write_all(_dir + "fout.shader", _fs);
 		
 		preMainLabel.text = _fs_preString;
+		var t = get_timer();
 		
 		shader.vs = d3d11_shader_compile_vs(_dir + "vout.shader", "main", "vs_4_0");
 		if (!d3d11_shader_exists(shader.vs)) 
@@ -369,29 +363,36 @@ struct PixelShaderOutput {
 		shader.fs = d3d11_shader_compile_ps(_dir + "fout.shader", "main", "ps_4_0");
 		if (!d3d11_shader_exists(shader.fs))
 			noti_warning(d3d11_get_error_string(), noone, self);
-	} if(!LOADING && !APPENDING) refreshShader();
-	
-	static onCodeEdited = function() {
-		var _global_edit = inputs[4].getEditWidget();
-		var _fsmain_edit = inputs[1].getEditWidget();
-		var _globalParams = array_clone(_global_edit.localParams);
-		array_append(_globalParams, libraryParams);
-		
-		_global_edit.globalParams = libraryParams;
-		_fsmain_edit.globalParams = _globalParams;
+			
+		print($"Compile HLSL completed in {(get_timer()-t)/1000}ms")
 	}
 	
 	static processData = function(_output, _data, _array_index = 0, _frame = CURRENT_FRAME) {
 		if(OS != os_windows) return;
-		onCodeEdited();
 		
-		var _surf = _data[2];
+		#region lib
+			var _global_edit = inputs[ 4].getEditWidget();
+			var _fsmain_edit = inputs[ 1].getEditWidget();
+			var _globalParams = array_clone(_global_edit.localParams);
+			array_append(_globalParams, libraryParams);
+			
+			_global_edit.globalParams = libraryParams;
+			_fsmain_edit.globalParams = _globalParams;
+		#endregion
+		
+		var _surf = _data[ 2];
+		var  fs   = _data[ 1];
+		if(fs != curr_fs) {
+			curr_fs = fs;
+			refreshShader();
+		}
+		
 		if(!is_surface(_surf)) return noone;
-		if(!d3d11_shader_exists(shader.vs)) return noone;
-		if(!d3d11_shader_exists(shader.fs)) return noone;
+		if(shader.vs < 0 || !d3d11_shader_exists(shader.vs)) return noone;
+		if(shader.fs < 0 || !d3d11_shader_exists(shader.fs)) return noone;
 		
 		_output = surface_verify(_output, surface_get_width_safe(_surf), surface_get_height_safe(_surf));
-			
+		
 		surface_set_target(_output);
 			DRAW_CLEAR
 			BLEND_OVERRIDE
@@ -457,10 +458,4 @@ struct PixelShaderOutput {
 		return _output;
 	}
 	
-	////- Serialize
-	
-	static postLoad = function() { 
-		refreshShader(); 
-		refreshDynamicInput();
-	}
 }
