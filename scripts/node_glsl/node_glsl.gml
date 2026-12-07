@@ -18,13 +18,13 @@ void main() {
     vec4 _pos = vec4(in_Position.x, in_Position.y, in_Position.z, 1.0);
     gl_Position = _pos;
     v_vTexcoord = in_TextureCoord;
-}"  )).setDisplay(VALUE_DISPLAY.codeHLSL);
+}"  )).setDisplay(VALUE_DISPLAY.codeGLSL);
 	
 	newInput( 2, nodeValue_Text( "Fragment Shader", @"varying vec2 v_vTexcoord;
 
 void main() {
     gl_FragColor = vec4(v_vTexcoord,0.,1.);
-}" )).setDisplay(VALUE_DISPLAY.codeHLSL);
+}" )).setDisplay(VALUE_DISPLAY.codeGLSL);
 	// 3
 	
 	newOutput(0, nodeValue_Output( "Output", VALUE_TYPE.surface, noone ));

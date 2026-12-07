@@ -1610,7 +1610,7 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 						break;
 						
 					default :
-						editWidget = new textBox(TEXTBOX_INPUT.text, function(str) /*=>*/ {return setValueInspector(str)});
+						editWidget = textBox_Text(function(str) /*=>*/ {return setValueInspector(str)});
 						break;
 				}
 				break;
@@ -1630,11 +1630,11 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 						break;
 						
 					case VALUE_DISPLAY.text_box :
-						editWidget   = new textBox(TEXTBOX_INPUT.text, function(str) /*=>*/ {return setValueInspector(str)});
+						editWidget   = textBox_Text(function(str) /*=>*/ {return setValueInspector(str)});
 						break;
 					
 					case VALUE_DISPLAY.codeLUA :
-						editWidget   = new textArea(TEXTBOX_INPUT.text, function(str) /*=>*/ {return setValueInspector(str)});
+						editWidget   = textArea_Text(function(str) /*=>*/ {return setValueInspector(str)});
 						
 						display_data.line_decorations = {};
 						
@@ -1644,7 +1644,7 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 						break;
 						
 					case VALUE_DISPLAY.codeHLSL:
-						editWidget = new textArea(TEXTBOX_INPUT.text, function(str) /*=>*/ {return setValueInspector(str)});
+						editWidget = textArea_Text(function(str) /*=>*/ {return setValueInspector(str)});
 						
 						display_data.line_decorations = {};
 						
@@ -1655,6 +1655,21 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 						
 						editWidget.font      = f_code;
 						editWidget.format    = TEXT_AREA_FORMAT.codeHLSL;
+						editWidget.min_lines = 4;
+						break;
+						
+					case VALUE_DISPLAY.codeGLSL:
+						editWidget = textArea_Text(function(str) /*=>*/ {return setValueInspector(str)});
+						
+						display_data.line_decorations = {};
+						
+						editWidget.autocomplete_server	 = glsl_autocomplete_server;
+						editWidget.function_guide_server = glsl_function_guide_server;
+						editWidget.parser_server		 = glsl_document_parser;
+						editWidget.autocomplete_object	 = node;
+						
+						editWidget.font      = f_code;
+						editWidget.format    = TEXT_AREA_FORMAT.codeGLSL;
 						editWidget.min_lines = 4;
 						break;
 						

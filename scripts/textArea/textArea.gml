@@ -2,6 +2,7 @@ enum TEXT_AREA_FORMAT {
 	_default,
 	codeLUA,
 	codeHLSL,
+	codeGLSL,
 	delimiter,
 	path_template,
 	node_title,
@@ -127,7 +128,11 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 	static setCollapsible = function(_h) /*=>*/ { collapsible = _h;    return self; }
 	static setEmpty       = function(  ) /*=>*/ { no_empty    = false; return self; }
 	
-	static isCodeFormat = function() { INLINE return format == TEXT_AREA_FORMAT.codeLUA || format == TEXT_AREA_FORMAT.codeHLSL; }
+	static isCodeFormat = function() { 
+		return format == TEXT_AREA_FORMAT.codeLUA  || 
+		       format == TEXT_AREA_FORMAT.codeHLSL ||
+		       format == TEXT_AREA_FORMAT.codeGLSL
+	}
 	
 	////- Edit
 	
@@ -377,12 +382,12 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 			var _txt  = _txtLines[i] + (i < array_length(_txtLines)? "\n" : "");
 			var words;
 			
-			if(format == TEXT_AREA_FORMAT.codeLUA)
-				words = lua_token_splice(_txt);
-			else if(format == TEXT_AREA_FORMAT.codeHLSL)
-				words = hlsl_token_splice(_txt);
-			else
-				words = string_splice(_txt, " ");
+			switch(format) {
+				case TEXT_AREA_FORMAT.codeLUA  : words = lua_token_splice(_txt);  break;
+				case TEXT_AREA_FORMAT.codeHLSL : words = hlsl_token_splice(_txt); break;
+				case TEXT_AREA_FORMAT.codeGLSL : words = glsl_token_splice(_txt); break;
+				default : words = string_splice(_txt, " ");
+			}
 			
 			var currW = 0;
 			var currL = "";
@@ -753,6 +758,11 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 					if(syntax_highlight) draw_code_hlsl(ch_x, ch_y, _str);
 					else                 draw_text_add(ch_x, ch_y, _str);
 					break;
+					
+				case TEXT_AREA_FORMAT.codeGLSL :
+					if(syntax_highlight) draw_code_glsl(ch_x, ch_y, _str);
+					else                 draw_text_add(ch_x, ch_y, _str);
+					break;
 			}
 			
 			ch_y       += line_get_height();
@@ -890,9 +900,7 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 	
 	static drawParam   = function(params) {
 		setParam(params);
-		
-		if(format == TEXT_AREA_FORMAT.codeHLSL || format == TEXT_AREA_FORMAT.codeLUA) 
-			font = f_code;
+		if(isCodeFormat()) font = f_code;
 		
 		return draw(params.x, params.y, params.w, params.h, params.data, params.m);
 	}

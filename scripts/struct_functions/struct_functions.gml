@@ -103,3 +103,8 @@ function struct_find_key(struct, value) {
 }
 
 function struct_remove_safe(struct, key) { if(has(struct, key)) struct_remove(struct, key) }
+
+function struct_populate(struct, arr) {
+	for( var i = 0, n = array_length(arr); i < n; i++ )
+		struct[$ arr[i]] = 1;
+}

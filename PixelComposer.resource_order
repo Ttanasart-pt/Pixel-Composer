@@ -1878,6 +1878,8 @@
     {"name":"gif_reader","order":5,"path":"scripts/gif_reader/gif_reader.yy",},
     {"name":"global_layer_data","order":21,"path":"scripts/global_layer_data/global_layer_data.yy",},
     {"name":"globals","order":3,"path":"scripts/globals/globals.yy",},
+    {"name":"glsl_draw","order":2,"path":"scripts/glsl_draw/glsl_draw.yy",},
+    {"name":"glsl_server","order":3,"path":"scripts/glsl_server/glsl_server.yy",},
     {"name":"gradients_function","order":1,"path":"scripts/gradients_function/gradients_function.yy",},
     {"name":"gridAnchorBox","order":6,"path":"scripts/gridAnchorBox/gridAnchorBox.yy",},
     {"name":"histogram_drawer","order":2,"path":"scripts/histogram_drawer/histogram_drawer.yy",},

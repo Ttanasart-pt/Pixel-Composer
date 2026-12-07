@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"glsl_server",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"glsl_server",
+  "parent":{
+    "name":"GLSL",
+    "path":"folders/functions/GLSL.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

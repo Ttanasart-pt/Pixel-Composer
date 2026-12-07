@@ -113,6 +113,7 @@
 		//Text
 		codeLUA,
 		codeHLSL,
+		codeGLSL,
 		text_array,
 		text_box,
 		
