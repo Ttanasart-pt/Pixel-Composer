@@ -1,3 +1,7 @@
+#region global
+	globalvar GLSL_INIT; GLSL_INIT = false;
+#endregion
+
 function Node_GLSL(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 	name = "GLSL";
 	
@@ -11,15 +15,15 @@ attribute vec2 in_TextureCoord; // (u, v)
 varying vec2 v_vTexcoord;
 
 void main() {
-	vec4 _pos = vec4(in_Position.x, in_Position.y, in_Position.z, 1.0);
-	gl_Position = _pos;
-	v_vTexcoord = in_TextureCoord;
+    vec4 _pos = vec4(in_Position.x, in_Position.y, in_Position.z, 1.0);
+    gl_Position = _pos;
+    v_vTexcoord = in_TextureCoord;
 }"  )).setDisplay(VALUE_DISPLAY.codeHLSL);
 	
 	newInput( 2, nodeValue_Text( "Fragment Shader", @"varying vec2 v_vTexcoord;
 
 void main() {
-	gl_FragColor = vec4(1.,1.,1.,1.);
+    gl_FragColor = vec4(v_vTexcoord,0.,1.);
 }" )).setDisplay(VALUE_DISPLAY.codeHLSL);
 	// 3
 	
@@ -40,9 +44,9 @@ void main() {
 	function createNewInput(index = array_length(inputs)) {
 		var inAmo = array_length(inputs);
 		
-		newInput(index + 0, nodeValue_Text(    "Uniform Name"  )).setDisplay(VALUE_DISPLAY.text_box);
-		newInput(index + 1, nodeValue_EScroll( "Uniform Type", 0, shader_vartype ));
-		newInput(index + 2, nodeValue_Any(     "Uniform Value" )).setVisible(true, true);
+		newInput(index + 0, nodeValue_Text(    "Uniform Name" )).setDisplay(VALUE_DISPLAY.text_box);
+		newInput(index + 1, nodeValue_EScroll( "Uniform Type",  0, shader_vartype ));
+		newInput(index + 2, nodeValue_Any(     "Uniform Value", 0 )).setVisible(true, true);
 		
 		array_push(input_display_list, inAmo, inAmo + 1, inAmo + 2);
 		postCreateNewInput(index);
@@ -51,9 +55,16 @@ void main() {
 	setDynamicInput(3, false, VALUE_TYPE.any, DYNA_INPUT_COND.all);
 	if(!LOADING && !APPENDING) createNewInput();
 	
+	insp1button = button(function() /*=>*/ { curr_vs = ""; curr_fs = ""; triggerRender(); }).setTooltip(__txt("Compile"))
+		.setIcon(THEME.refresh_icon, 1, COLORS._main_value_positive).iconPad(ui(6)).setBaseSprite(THEME.button_hide_fill);
+	
 	////- Nodes
 	
-	GLSL_init(window_handle());
+	if(!GLSL_INIT) {
+		GLSL_init(window_handle());
+		GLSL_INIT = true;
+	}
+	
 	obuff    = undefined;
 	shaderID = -1;
 	
@@ -138,9 +149,8 @@ void main() {
 		obuff = buffer_verify(obuff, _dim[0] * _dim[1] * 4, buffer_fixed, 1);
 		
 		if(curr_vs != _vs || curr_fs != _fs) {
-			curr_vs = _vs;
-			curr_fs = _fs;
-			
+			curr_vs  = _vs;
+			curr_fs  = _fs;
 			shaderID = GLSL_compile(shaderID, _vs, _fs);
 		}
 		

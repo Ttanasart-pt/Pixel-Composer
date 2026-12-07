@@ -209,16 +209,6 @@ void MakeContextCurrent() {
     }
 }
 
-bool InitializeGLEW() {
-    glewExperimental = GL_TRUE;
-    GLenum err = glewInit();
-    if (err != GLEW_OK) {
-        fprintf(stderr, "GLEW initialization failed: %s\n", glewGetErrorString(err));
-        return false;
-    }
-    return true;
-}
-
 #elif defined(__linux__)
 bool CreateGLContext(void* windowHandle) {
     Window xwindow = (Window)(uintptr_t)windowHandle;
@@ -319,6 +309,7 @@ void MakeContextCurrent() {
         [g_state.glContext.glctx makeCurrentContext];
     }
 }
+#endif
 
 bool InitializeGLEW() {
     glewExperimental = GL_TRUE;
@@ -329,7 +320,6 @@ bool InitializeGLEW() {
     }
     return true;
 }
-#endif
 
 // ============================================================================
 // GameMaker Interface
@@ -360,25 +350,13 @@ GLSL_EXPORT double initGLSL(void* hwnd) {
     return 1;
 }
 
-GLSL_EXPORT double setDimension(double w, double h) {
-    g_state.width = (int)w;
-    g_state.height = (int)h;
-    
-    if (g_state.width <= 0 || g_state.height <= 0) {
-        SetError("Invalid dimensions: %d x %d", g_state.width, g_state.height);
-        return -1;
-    }
-
-    return 1;
-}
-
 GLSL_EXPORT double compileGLSL(double index, void* vs, void* fs) {
     if (!g_state.initialized) {
         SetError("GLSL not initialized");
         return -1;
     }
 
-    const char* vertexSrc = static_cast<const char*>(vs);
+    const char* vertexSrc   = static_cast<const char*>(vs);
     const char* fragmentSrc = static_cast<const char*>(fs);
 
     MakeContextCurrent();
@@ -403,6 +381,12 @@ GLSL_EXPORT double compileGLSL(double index, void* vs, void* fs) {
     
     fprintf(stderr, "Shader compiled and stored with ID: %u (slot: %.0f)\n", programId, index);
     return index;
+}
+
+GLSL_EXPORT double setDimension(double w, double h) {
+    g_state.width  = (int)w;
+    g_state.height = (int)h;
+    return 1;
 }
 
 GLSL_EXPORT double renderGLSL(double shaderId, void* target) {
