@@ -2,7 +2,7 @@
 # Cross-platform OpenGL GLSL rendering to surfaces
 # Supports: Windows (DLL), Linux (SO), macOS (DYLIB)
 
-cmake_minimum_required(VERSION 3.10)
+cmake_minimum_required(VERSION 3.16)
 
 if(DEFINED ENV{VCPKG_ROOT})
     set(CMAKE_TOOLCHAIN_FILE "$ENV{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake")
@@ -17,6 +17,14 @@ project(runtimeGlsl
     DESCRIPTION "Cross-platform OpenGL GLSL rendering for GameMaker"
     LANGUAGES CXX
 )
+
+if(CMAKE_SYSTEM_NAME STREQUAL "Darwin")
+    enable_language(OBJCXX)
+    set(CMAKE_OBJCXX_STANDARD 17)
+    set(CMAKE_OBJCXX_STANDARD_REQUIRED ON)
+    set(CMAKE_OBJCXX_EXTENSIONS OFF)
+    set_source_files_properties(src/main.cpp PROPERTIES LANGUAGE OBJCXX)
+endif()
 
 # C++ Standard
 set(CMAKE_CXX_STANDARD 17)

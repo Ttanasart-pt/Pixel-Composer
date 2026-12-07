@@ -319,6 +319,16 @@ void MakeContextCurrent() {
         [g_state.glContext.glctx makeCurrentContext];
     }
 }
+
+bool InitializeGLEW() {
+    glewExperimental = GL_TRUE;
+    GLenum err = glewInit();
+    if (err != GLEW_OK) {
+        fprintf(stderr, "GLEW initialization failed: %s\n", glewGetErrorString(err));
+        return false;
+    }
+    return true;
+}
 #endif
 
 // ============================================================================
