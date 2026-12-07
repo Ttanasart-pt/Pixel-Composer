@@ -149,6 +149,7 @@ function valueAnimator(_val, _prop, _sep_axis = false) constructor {
 		h        = 0;
 		
 		key_map      = array_create(NODE_TOTAL_FRAMES);
+		key_map_neg  = [];
 		key_map_mode = KEYFRAME_END.hold;
 		
 		value_delta     = 0;
@@ -164,16 +165,13 @@ function valueAnimator(_val, _prop, _sep_axis = false) constructor {
 	static getName = function() { return prop.name + suffix; }
 	
 	static getValue = function(_time = NODE_CURRENT_FRAME) {
-		//if(!prop.is_anim) return staticValue;
 		length = array_length(values);
 		
 		/////////////////////////////////////////////////// TRIGGER TYPE ///////////////////////////////////////////////////
 		
 		if(prop.type == VALUE_TYPE.trigger) {
 			if(length == 0 || !prop.is_anim) return false;
-			
-			if(array_length(key_map) < NODE_TOTAL_FRAMES) 
-				updateKeyMap();
+			if(array_length(key_map) < NODE_TOTAL_FRAMES) updateKeyMap();
 			
 			return array_safe_get_fast(key_map, _time);
 		}
@@ -192,8 +190,11 @@ function valueAnimator(_val, _prop, _sep_axis = false) constructor {
 		
 		if(prop.type == VALUE_TYPE.path) return values[0].value;
 		if(!prop.is_anim)				 return values[0].value;
-		var _len = max(NODE_TOTAL_FRAMES, values[length - 1].time);
-		if(array_length(key_map) != _len) updateKeyMap();
+		
+		var _firstFrame = min(0, values[0].time);
+		var _lastFrame  = max(NODE_TOTAL_FRAMES, values[length - 1].time);
+		
+		if(array_length(key_map) != _lastFrame || array_length(key_map_neg) != -_firstFrame) updateKeyMap();
 		
 		var _time_first = prop.loop_range == -1? values[0].time : values[length - 1 - prop.loop_range].time;
 		var _time_last  = values[length - 1].time;
@@ -217,9 +218,14 @@ function valueAnimator(_val, _prop, _sep_axis = false) constructor {
 		}
 		
 		var _keyIndex;
-		     if(_time >= _len) _keyIndex = infinity;
-		else if(_time <= 0)	   _keyIndex = -1;
-		else                   _keyIndex = array_safe_get_fast(key_map, _time);
+		     if(_time <= _firstFrame) _keyIndex = -1;
+		else if(_time >= _lastFrame)  _keyIndex = infinity;
+		else if(_time <  0)	          _keyIndex = array_safe_get_fast(key_map_neg, -_time);
+		else                          _keyIndex = array_safe_get_fast(key_map,      _time);
+		
+		// print("key_map_neg|", key_map_neg)
+		// print("key_map|", key_map)
+		// print("_time|", _time, _keyIndex)
 		
 		/////////////////////////////////////////////////// BEFORE FIRST /////////////////////////////////////////////////////
 		
@@ -335,7 +341,6 @@ function valueAnimator(_val, _prop, _sep_axis = false) constructor {
 		node.triggerRender();
 		
 		var _prevTime = _key.time;
-		_time = max(_time, 0);
 		_key.setTime(_time);
 		array_remove(values, _key);
 		
@@ -506,43 +511,48 @@ function valueAnimator(_val, _prop, _sep_axis = false) constructor {
 		
 		checkFreeze();
 		
-		var _len = max(NODE_TOTAL_FRAMES, array_last(values).time);
+		var _len  = max(NODE_TOTAL_FRAMES, array_last(values).time);
+		var _nlen = max(0, -array_first(values).time);
+		
 		key_map_mode = prop.on_end;
-		key_map      = array_verify(key_map, _len);
+		key_map      = array_verify(key_map,     _len );
+		key_map_neg  = array_verify(key_map_neg, _nlen);
 		
 		if(prop.type == VALUE_TYPE.trigger) {
-			for( var i = 0; i < _len; i++ ) 
-				key_map[i] = 0;
+			for( var i = 0; i < _len;  i++ ) key_map[i]     = false;
+			for( var i = 0; i < _nlen; i++ ) key_map_neg[i] = false;
 				
 			for( var i = 0, n = length; i < n; i++ )
-				key_map[values[i].time] = true;
+				if(values[i].time >= 0) key_map[values[i].time]      = true;
+				else                    key_map_neg[-values[i].time] = true;
 			return;
 		} 
 		
 		if(length < 2) {
-			for( var i = 0; i < _len; i++ ) 
-				key_map[i] = 0;
+			for( var i = 0; i < _len;  i++ ) key_map[i]     = 0;
+			for( var i = 0; i < _nlen; i++ ) key_map_neg[i] = 0;
 			return;
 		}
 		
 		var _firstKey = values[0].time;
-		for( var i = 0; i < _firstKey; i++ ) 
-			key_map[i] = -1;
+		for( var i = 0; i < _len;  i++ ) key_map[i]     = -1;
+		for( var i = 0; i < _nlen; i++ ) key_map_neg[i] = -1;
 		
 		var _keyIndex = _firstKey;
 		
 		for( var i = 1, n = length; i < n; i++ ) {
 			var _k1 = values[i].time;
 			
-			for( var j = max(0, _keyIndex); j < _k1; j++ ) 
-				key_map[j] = i - 1;
-			
-			_keyIndex = _k1;
+			while(_keyIndex < _k1) {
+				if(_keyIndex >= 0) key_map[_keyIndex]      = i - 1;
+				else               key_map_neg[-_keyIndex] = i - 1;
+				_keyIndex++;
+			}
 		}
 		
 		for( var i = max(0, _keyIndex); i < _len; i++ ) 
 			key_map[i] = infinity;
-			
+		
 		node.animation_range_update = true;
 	}
 	

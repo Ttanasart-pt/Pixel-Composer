@@ -634,7 +634,7 @@ function Panel_Animation_Dopesheet() {
         	var _hov = point_in_rectangle(mx, my, bar_x, pad, min(bar_x + bar_w, bar_int_x), pad + ui(16));
         	
             if(timeline_draggable && _hov) { // Top bar
-        		setHOTKEY("Timeline", [ "Double Click", "Type Frame" ]);
+        		setHOTKEY("Timeline", [ Key(mk_ldclick), "Type Frame" ]);
         		
             	if(DOUBLE_CLICK) {
 					timeline_frame_typing = true;
@@ -913,7 +913,7 @@ function Panel_Animation_Dopesheet() {
     		var k = transform_keys[i];
     		array_push(transform_anim, k.anim)
     		transform_key_time[i] = k.time;
-    		transform_start_x += k.time;
+    		transform_start_x    += k.time;
     	}
     	
     	transform_start_x /= n;
@@ -1862,8 +1862,8 @@ function Panel_Animation_Dopesheet() {
             var ei  = key.ease_in;
             var eo  = key.ease_out;
             
-            var spBef = /*i > 0?        key.time - animator.values[i-1].time : */2;
-            var spAft = /*i < kamo - 1? animator.values[i+1].time - key.time : */2;
+            var spBef = 2;
+            var spAft = 2;
             
             ix  = px - ei[0] * timeline_scale * spBef;
             ox  = px + eo[0] * timeline_scale * spAft;
@@ -3870,8 +3870,6 @@ function Panel_Animation_Dopesheet() {
 	        if(keyframe_dragging) { // drag key
 	            if(keyframe_drag_type == KEYFRAME_DRAG_TYPE.move) {
 	                var tt = round((mx - bar_x - timeline_shift) / timeline_scale) - 1;
-	                tt = max(tt, 0);
-	                
 	                var sh = tt - keyframe_dragging.time;
 	                var edited = false;
 	                
@@ -3898,9 +3896,7 @@ function Panel_Animation_Dopesheet() {
 	                }
 	                
 	            } else if(keyframe_drag_type == KEYFRAME_DRAG_TYPE.scale) {
-	            	var tt = round((mx - bar_x - timeline_shift) / timeline_scale) - 1;
-	                tt = max(tt, 0);
-	                
+	            	var  tt = round((mx - bar_x - timeline_shift) / timeline_scale) - 1;
 	                var _sf = keyframe_drag_sv.time;
 	                var _st = keyframe_dragging.time;
 	                
