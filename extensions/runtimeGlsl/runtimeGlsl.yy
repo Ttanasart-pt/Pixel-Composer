@@ -32,16 +32,16 @@
         {"$GMExtensionFunction":"","%Name":"GLSL_setUniTexture","argCount":0,"args":[2,1,2,],"documentation":"","externalName":"setUniTexture","help":"","hidden":false,"kind":1,"name":"GLSL_setUniTexture","resourceType":"GMExtensionFunction","resourceVersion":"2.0","returnType":2,},
         {"$GMExtensionFunction":"","%Name":"GLSL_setUniSurface","argCount":0,"args":[1,2,2,],"documentation":"","externalName":"setUniSurface","help":"","hidden":false,"kind":1,"name":"GLSL_setUniSurface","resourceType":"GMExtensionFunction","resourceVersion":"2.0","returnType":2,},
       ],"init":"","kind":1,"name":"","origname":"","ProxyFiles":[
-        {"$GMProxyFile":"","%Name":"libruntimeGlsl.so","ConfigValues":{
-            "Itch":{
-              "TargetMask":"7",
-            },
-          },"name":"libruntimeGlsl.so","resourceType":"GMProxyFile","resourceVersion":"2.0","TargetMask":0,},
         {"$GMProxyFile":"","%Name":"libruntimeGlsl.dylib","ConfigValues":{
             "Itch":{
               "TargetMask":"1",
             },
           },"name":"libruntimeGlsl.dylib","resourceType":"GMProxyFile","resourceVersion":"2.0","TargetMask":0,},
+        {"$GMProxyFile":"","%Name":"libruntimeGlsl.so","ConfigValues":{
+            "Itch":{
+              "TargetMask":"7",
+            },
+          },"name":"libruntimeGlsl.so","resourceType":"GMProxyFile","resourceVersion":"2.0","TargetMask":0,},
       ],"resourceType":"GMExtensionFile","resourceVersion":"2.0","uncompress":false,"usesRunnerInterface":false,},
     {"$GMExtensionFile":"v1","%Name":"","constants":[],"copyToTargets":-1,"filename":"glew32.dll","final":"","functions":[],"init":"","kind":1,"name":"","origname":"","ProxyFiles":[],"resourceType":"GMExtensionFile","resourceVersion":"2.0","uncompress":false,"usesRunnerInterface":false,},
   ],

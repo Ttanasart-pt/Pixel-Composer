@@ -75,7 +75,7 @@ void SetError(const char* format, ...) {
 GLuint CompileShaderProgram(const char* vertexSrc, const char* fragmentSrc);
 bool CreateGLContext(void* windowHandle);
 void DestroyGLContext();
-void MakeContextCurrent();
+bool MakeContextCurrent();
 bool InitializeGLEW();
 
 // ============================================================================
@@ -203,10 +203,11 @@ void DestroyGLContext() {
     }
 }
 
-void MakeContextCurrent() {
+bool MakeContextCurrent() {
     if (g_state.glContext.hdc && g_state.glContext.hglrc) {
-        wglMakeCurrent(g_state.glContext.hdc, g_state.glContext.hglrc);
+        return wglMakeCurrent(g_state.glContext.hdc, g_state.glContext.hglrc) == TRUE;
     }
+    return false;
 }
 
 #elif defined(__linux__)
@@ -262,10 +263,11 @@ void DestroyGLContext() {
     }
 }
 
-void MakeContextCurrent() {
+bool MakeContextCurrent() {
     if (g_state.glContext.display && g_state.glContext.glxctx && g_state.glContext.window) {
-        glXMakeCurrent(g_state.glContext.display, g_state.glContext.window, g_state.glContext.glxctx);
+        return glXMakeCurrent(g_state.glContext.display, g_state.glContext.window, g_state.glContext.glxctx) == True;
     }
+    return false;
 }
 
 #elif defined(__APPLE__)
@@ -304,12 +306,51 @@ void DestroyGLContext() {
     }
 }
 
-void MakeContextCurrent() {
+bool MakeContextCurrent() {
     if (g_state.glContext.glctx) {
         [g_state.glContext.glctx makeCurrentContext];
+        return [NSOpenGLContext currentContext] == g_state.glContext.glctx;
     }
+    return false;
 }
 #endif
+
+class ScopedGLContext {
+public:
+    ScopedGLContext() {
+#ifdef __linux__
+        previousDisplay = glXGetCurrentDisplay();
+        previousContext = glXGetCurrentContext();
+        previousDraw = glXGetCurrentDrawable();
+        previousRead = glXGetCurrentReadDrawable();
+#endif
+        current = MakeContextCurrent();
+        if (!current) SetError("Failed to make extension OpenGL context current");
+    }
+
+    ~ScopedGLContext() {
+#ifdef __linux__
+        if (!current) return;
+        if (previousContext) {
+            if (!glXMakeContextCurrent(previousDisplay, previousDraw, previousRead, previousContext))
+                SetError("Failed to restore previous OpenGL context");
+        } else if (!glXMakeCurrent(g_state.glContext.display, None, nullptr)) {
+            SetError("Failed to release extension OpenGL context");
+        }
+#endif
+    }
+
+    bool isCurrent() const { return current; }
+
+private:
+    bool current = false;
+#ifdef __linux__
+    Display* previousDisplay = nullptr;
+    GLXContext previousContext = nullptr;
+    GLXDrawable previousDraw = None;
+    GLXDrawable previousRead = None;
+#endif
+};
 
 bool InitializeGLEW() {
     glewExperimental = GL_TRUE;
@@ -338,10 +379,15 @@ GLSL_EXPORT double initGLSL(void* hwnd) {
         return -1;
     }
 
-    MakeContextCurrent();
-    
-    if (!InitializeGLEW()) {
-        SetError("Failed to initialize GLEW");
+    bool initialized = false;
+    {
+        ScopedGLContext context;
+        if (context.isCurrent()) {
+            initialized = InitializeGLEW();
+            if (!initialized) SetError("Failed to initialize GLEW");
+        }
+    }
+    if (!initialized) {
         DestroyGLContext();
         return -1;
     }
@@ -359,7 +405,8 @@ GLSL_EXPORT double compileGLSL(double index, void* vs, void* fs) {
     const char* vertexSrc   = static_cast<const char*>(vs);
     const char* fragmentSrc = static_cast<const char*>(fs);
 
-    MakeContextCurrent();
+    ScopedGLContext context;
+    if (!context.isCurrent()) return -1;
     
     GLuint programId = CompileShaderProgram(vertexSrc, fragmentSrc);
     if (programId == 0) {
@@ -419,7 +466,8 @@ GLSL_EXPORT double renderGLSL(double shaderId, void* target) {
     }
 
     
-    MakeContextCurrent();
+    ScopedGLContext context;
+    if (!context.isCurrent()) return -1;
     
     if (g_state.fbo == 0) {
         glGenFramebuffers(1, &g_state.fbo);
@@ -532,7 +580,8 @@ GLSL_EXPORT double setUniF(double index, void* uname, double value) {
     GLuint programId = g_shaders[(size_t)index].programId;
     if (programId == 0) return -1;
 
-    MakeContextCurrent();
+    ScopedGLContext context;
+    if (!context.isCurrent()) return -1;
     
     // Clear any pending errors
     while (glGetError() != GL_NO_ERROR);
@@ -568,7 +617,8 @@ GLSL_EXPORT double setUniI(double index, void* uname, double value) {
         return -1;
     }
 
-    MakeContextCurrent();
+    ScopedGLContext context;
+    if (!context.isCurrent()) return -1;
     
     // Clear any pending errors
     while (glGetError() != GL_NO_ERROR);
@@ -621,7 +671,8 @@ GLSL_EXPORT double setUniFArray(double index, void* uname, void* values, double 
         floatArr[i] = (float)doubleValues[i];
     }
 
-    MakeContextCurrent();
+    ScopedGLContext context;
+    if (!context.isCurrent()) { delete[] floatArr; return -1; }
     
     // Clear any pending errors
     while (glGetError() != GL_NO_ERROR);
@@ -660,7 +711,8 @@ GLSL_EXPORT double setUniSurface(void* surfaceBuffer, double width, double heigh
     if (!g_state.initialized)
         return -1;
 
-    MakeContextCurrent();
+    ScopedGLContext context;
+    if (!context.isCurrent()) return -1;
 
     // Preserve the texture previously bound on the active unit.
     GLint previousTexture = 0;
@@ -698,7 +750,8 @@ GLSL_EXPORT double setUniTexture(double index, void* uname, double texIndx) {
 
     GLuint programId = g_shaders[(size_t)index].programId;
 
-    MakeContextCurrent();
+    ScopedGLContext context;
+    if (!context.isCurrent()) return -1;
     glUseProgram(programId);
     const char* uniformName = static_cast<const char*>(uname);
 
@@ -733,7 +786,8 @@ GLSL_EXPORT double deleteShader(double shaderId) {
     }
 
     if (g_shaders[shaderIndex].valid) {
-        MakeContextCurrent();
+        ScopedGLContext context;
+        if (!context.isCurrent()) return -1;
         glDeleteProgram(g_shaders[shaderIndex].programId);
         g_shaders[shaderIndex].valid = false;
         g_shaders[shaderIndex].programId = 0;
@@ -743,13 +797,17 @@ GLSL_EXPORT double deleteShader(double shaderId) {
 }
 
 GLSL_EXPORT double cleanupGLSL() {
-    if (g_state.fbo != 0) {
-        glDeleteFramebuffers(1, &g_state.fbo);
-        g_state.fbo = 0;
-    }
-    if (g_state.colorTexture != 0) {
-        glDeleteTextures(1, &g_state.colorTexture);
-        g_state.colorTexture = 0;
+    if (g_state.initialized) {
+        ScopedGLContext context;
+        if (!context.isCurrent()) return -1;
+        if (g_state.fbo != 0) {
+            glDeleteFramebuffers(1, &g_state.fbo);
+            g_state.fbo = 0;
+        }
+        if (g_state.colorTexture != 0) {
+            glDeleteTextures(1, &g_state.colorTexture);
+            g_state.colorTexture = 0;
+        }
     }
 
     DestroyGLContext();
