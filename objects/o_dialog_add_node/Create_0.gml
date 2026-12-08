@@ -802,7 +802,10 @@ event_inherited();
 						BLEND_NORMAL
 					}
 					
-					if(_hoverContent && point_in_rectangle(_m[0], _m[1], _nx, yy, _nx + grid_width, yy + grid_size)) {
+					var _hov = _hoverContent && point_in_rectangle(_m[0], _m[1], _nx, yy, _nx + grid_width, yy + grid_size);
+					if(is(_node, NodeAction_create) && array_empty(PANEL_GRAPH.nodes_selecting)) _hov = false;
+					
+					if(_hov) {
 						content_pane.hover_content = true;
 						draw_sprite_stretched_ext(THEME.node_bg, 2, _nx, yy, grid_width, grid_size, COLORS._main_accent, 1);
 						
@@ -834,13 +837,15 @@ event_inherited();
 					} else {
 						var spr_x = _boxx + grid_size / 2;
 						var spr_y = yy + grid_size / 2;
+						var spr_a = 1;
 						
+						if(is(_node, NodeAction_create) && array_empty(PANEL_GRAPH.nodes_selecting)) spr_a = .5;
 						if(variable_struct_exists(_node, "getSpr")) _node.getSpr();
 						
 						if(sprite_exists(spr)) {
 							if(is(_node, NodeAction))
-								 draw_sprite_fit(spr, 0, spr_x, spr_y, grid_size - ui(16), grid_size - ui(16));
-							else draw_sprite_ui_uniform(spr, 0, spr_x, spr_y, 0.5);
+								 draw_sprite_fit(spr, 0, spr_x, spr_y, grid_size - ui(16), grid_size - ui(16), c_white, spr_a);
+							else draw_sprite_ui_uniform(spr, 0, spr_x, spr_y, 0.5, c_white, spr_a);
 						}
 						
 						if(is(_node, NodeAction) && !struct_try_get(_node, "hide_bg", false))
@@ -1019,7 +1024,10 @@ event_inherited();
 				
 				if(++bg_ind % 2) draw_sprite_stretched_add(THEME.node_bg, 0, pd, yy, list_width - pd * 2, list_height, COLORS.node_base_bg, 0.1);
 				
-				if(_hoverContent && point_in_rectangle(_m[0], _m[1], pd + ui(16 * 2), yy, list_width, yy + list_height - 1)) {
+				var _hov = _hoverContent && point_in_rectangle(_m[0], _m[1], pd + ui(16 * 2), yy, list_width, yy + list_height - 1);
+				if(is(_node, NodeAction_create) && array_empty(PANEL_GRAPH.nodes_selecting)) _hov = false;
+				
+				if(_hov) {
 					content_pane.hover_content = true;
 					node_icon      = spr;
 					node_icon_x    = content_pane.x + pd + list_height / 2 + ui(32);
@@ -1063,11 +1071,14 @@ event_inherited();
 				} else {
 					var spr_x = pd + list_height / 2 + ui(32);
 					var spr_y = yy + list_height / 2;
+					var spr_a = 1;
+					
+					if(is(_node, NodeAction_create) && array_empty(PANEL_GRAPH.nodes_selecting)) spr_a = .5;
 					
 					if(variable_struct_exists(_node, "getSpr")) _node.getSpr();
 					if(sprite_exists(spr)) {
 						var ss = (list_height - ui(8)) / max(sprite_get_width(spr), sprite_get_height(spr));
-						draw_sprite_ext(spr, 0, spr_x, spr_y, ss, ss, 0, c_white, 1);
+						draw_sprite_ext(spr, 0, spr_x, spr_y, ss, ss, 0, c_white, spr_a);
 					}
 					
 					if(is(_node, NodeAction) && !struct_try_get(_node, "hide_bg", false))
@@ -1082,7 +1093,7 @@ event_inherited();
 					if(is(_node, NodeAction_create)) {
 						cc = array_empty(PANEL_GRAPH.nodes_selecting)? COLORS._main_text_sub : COLORS._main_value_positive;
 						if(array_empty(PANEL_GRAPH.nodes_selecting))
-							_name = __txt("Select node to create Action.")
+							_name = __txt("Select Node(s) to Create Action.")
 					}
 					
 					tx = pd + list_height + ui(32 + 4);

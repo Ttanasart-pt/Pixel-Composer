@@ -35,8 +35,8 @@ function NodeAction() constructor {
 		
 		for( var i = 0, n = array_length(nodes); i < n; i++ ) {
 			var __n = nodes[i];
-			var _nx = struct_has(__n, "x")? _x + __n.x : _x + 160 * i;
-			var _ny = struct_has(__n, "y")? _y + __n.y : _y;
+			var _nx = has(__n, "x")? _x + __n.x : _x + 160 * i;
+			var _ny = has(__n, "y")? _y + __n.y : _y;
 			
 			var _id   = struct_try_get(__n, "id", i);
 			var _node = nodeBuild(__n.node, _nx, _ny, _group);
@@ -44,7 +44,7 @@ function NodeAction() constructor {
 			array_push(_node_arr, _node)
 			_n[$ _id] = _node;
 			
-			if(struct_has(__n, "setValues")) {
+			if(has(__n, "setValues")) {
 				var _setVals = __n.setValues;
 				
 				if(is_array(_setVals)) {
@@ -54,9 +54,9 @@ function NodeAction() constructor {
 						if(_input == undefined) continue;
 						if(!value_type_direct_settable(_input.type)) continue;
 						
-						if(struct_has(_setVal, "value"))		_input.setValue(_setVal.value);
-						if(struct_has(_setVal, "unit"))			_input.unit.setMode(_setVal.unit);
-						if(struct_has(_setVal, "expression"))	_input.setExpression(_setVal.expression);
+						if(has(_setVal, "value"))		_input.setValue(_setVal.value);
+						if(has(_setVal, "unit"))			_input.unit.setMode(_setVal.unit);
+						if(has(_setVal, "expression"))	_input.setExpression(_setVal.expression);
 					}
 				} else if(is_struct(_setVals)) {
 					var _keys = struct_get_names(_setVals);
@@ -68,9 +68,9 @@ function NodeAction() constructor {
 						
 						var _setVal = _setVals[$ _key];
 						
-						if(struct_has(_setVal, "value"))		_input.setValue(_setVal.value);
-						if(struct_has(_setVal, "unit"))			_input.unit.setMode(_setVal.unit);
-						if(struct_has(_setVal, "expression"))	_input.setExpression(_setVal.expression);
+						if(has(_setVal, "value"))		_input.setValue(_setVal.value);
+						if(has(_setVal, "unit"))			_input.unit.setMode(_setVal.unit);
+						if(has(_setVal, "expression"))	_input.setExpression(_setVal.expression);
 					}
 				}
 			}
@@ -168,15 +168,23 @@ function NodeAction() constructor {
 }
 
 function NodeAction_create() : NodeAction() constructor {
-	name    = "Create Action...";
+	name        = "Create Action...";
+	displayName = name;
+	
 	spr     = THEME.node_action_create;
 	hide_bg = true;
 	
-	static build = function() { PANEL_GRAPH.createAction(); return noone; }
+	static build = function() { 
+		if(array_empty(PANEL_GRAPH.nodes_selecting)) return noone;
+		dialogPanelCall(new Panel_Action_Manager().newAction(PANEL_GRAPH.nodes_selecting));
+		return noone; 
+	}
 }
 
 function NodeAction_manager() : NodeAction() constructor {
-	name    = "Action Manager...";
+	name        = "Action Manager...";
+	displayName = name;
+	
 	spr     = THEME.node_action_manager;
 	hide_bg = true;
 	

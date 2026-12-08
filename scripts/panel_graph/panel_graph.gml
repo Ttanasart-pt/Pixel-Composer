@@ -5579,15 +5579,6 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
     	}
     }
     
-    function createAction() {
-        if(array_empty(nodes_selecting)) return;
-        
-        var pan = new Panel_Action_Manager();
-            pan.newAction(nodes_selecting);
-            
-        dialogPanelCall(pan);
-    }
-    
     function searchWiki() {
     	if(array_empty(nodes_selecting)) return;
     	

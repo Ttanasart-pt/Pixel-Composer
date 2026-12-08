@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.109",
+    "changes": [
+      {
+        "date": "2026-12-08T09:43:08.487Z",
+        "node": "Action Creator] Expression now add automatically. - [Action Creator",
+        "commit": "**Action Creator] Expression now add automatically. - [Action Creator**: Fix value store buttons too close to each other."
+      }
+    ]
+  },
+  {
     "version": "1.22.3.105",
     "changes": [
       {

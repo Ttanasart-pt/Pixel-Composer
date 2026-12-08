@@ -90,7 +90,7 @@ function Panel_Action_Manager() : PanelContent() constructor {
 			var cc = _hov? COLORS._main_text : COLORS._main_text_sub;
 			if(_sel) cc = COLORS._main_text_accent;
 			
-			if(_spr) draw_sprite_fit(_spr, 0, ui(4 + 16), yy + hg / 2, ui(16), ui(16));
+			if(_spr) draw_sprite_fit(_spr, 0, ui(4 + 16), yy + hg / 2, hg - ui(4), hg - ui(4));
 			
 			draw_set_text(f_p3, fa_left, fa_center, cc);
 			draw_text_add(ui(4 + 32 + 4), yy + hg / 2, _name);
@@ -164,16 +164,19 @@ function Panel_Action_Manager() : PanelContent() constructor {
 			var _n    = _r.node;
 			var _name = _n.getFullName();
 			var _nd   = action_selecting.nodes[i];
+			var _val  = _nd.setValues;
 			
 			var _bw = _w;
 			var _bh = _lh + ui(4);
 			
 			var _hv = pHOVER && point_in_rectangle(_m[0], _m[1], _bw - ui(24), yy, _bw, yy + _bh);
 			if(_hv) sc_action_creating.hover_content = true;
-			var _cc = _hv? COLORS.section_hover : COLORS.section_bg;
-			draw_sprite_stretched_ext(THEME.box_r5_clr, _hv, _bw - ui(24), yy, ui(24), _bh, _cc);
 			
-			var _bc = action_selecting.outputNode == i? COLORS._main_value_negative : COLORS._main_icon_dark;
+			        draw_sprite_stretched_ext(THEME.box_r5_clr, 0, _bw - ui(24), yy, ui(24), _bh, COLORS.section_bg);
+			if(_hv) draw_sprite_stretched_add(THEME.box_r5_clr, 1, _bw - ui(24), yy, ui(24), _bh, COLORS._main_icon, .5);
+			
+			////- =Buttons
+			var _bc = action_selecting.outputNode == i? COLORS._main_value_negative : COLORS._main_icon;
 			draw_sprite_ui(THEME.arrow, 1, _bw - ui(12), yy + _bh / 2, 1, 1, 0, _bc);
 			if(_hv) setTOOLTIP(__txt("Action Output"));
 			if(mouse_lpress(_hv)) action_selecting.outputNode = action_selecting.outputNode == i? noone : i;
@@ -181,92 +184,115 @@ function Panel_Action_Manager() : PanelContent() constructor {
 			
 			var _hv = pHOVER && point_in_rectangle(_m[0], _m[1], _bw - ui(24), yy, _bw, yy + _bh);
 			if(_hv) sc_action_creating.hover_content = true;
-			var _cc = _hv? COLORS.section_hover : COLORS.section_bg;
-			draw_sprite_stretched_ext(THEME.box_r5_clr, _hv, _bw - ui(24), yy, ui(24), _bh, _cc);
 			
-			var _bc = action_selecting.inputNode == i? COLORS._main_value_positive : COLORS._main_icon_dark;
+			        draw_sprite_stretched_ext(THEME.box_r5_clr, 0, _bw - ui(24), yy, ui(24), _bh, COLORS.section_bg);
+			if(_hv) draw_sprite_stretched_add(THEME.box_r5_clr, 1, _bw - ui(24), yy, ui(24), _bh, COLORS._main_icon, .5);
+			
+			var _bc = action_selecting.inputNode == i? COLORS._main_value_positive : COLORS._main_icon;
 			draw_sprite_ui(THEME.arrow, 3, _bw - ui(12), yy + _bh / 2, 1, 1, 0, _bc);
 			if(_hv) setTOOLTIP(__txt("Action Input"));
 			if(mouse_lpress(_hv)) action_selecting.inputNode = action_selecting.inputNode == i? noone : i;
 			_bw -= ui(28);
 			
+			////- =Labels
 			var _hv = pHOVER && point_in_rectangle(_m[0], _m[1], 0, yy, _bw, yy + _bh);
 			if(_hv) sc_action_creating.hover_content = true;
-			var _cc = _hv? COLORS.section_hover : COLORS.section_bg;
-			draw_sprite_stretched_ext(THEME.box_r5_clr, _hv, 0, yy, _bw, _bh, _cc);
 			
-			draw_set_text(f_p3, fa_left, fa_top, COLORS._main_text);
-			draw_text_add(ui(8), yy + ui(2), _name);
-			
+			        draw_sprite_stretched_ext(THEME.box_r5_clr, 0, 0, yy, _bw, _bh, COLORS.section_bg);
+			if(_hv) draw_sprite_stretched_add(THEME.box_r5_clr, 1, 0, yy, _bw, _bh, COLORS._main_icon, .5);
 			if(mouse_lpress(_hv)) _r.expanded = !_r.expanded;
+			
+			var _tx = ui(4);
+			draw_sprite_ui_uniform(THEME.arrow, _r.expanded * 3, _tx + _lh/2, yy + _bh/2, 1, COLORS._main_icon);
+			_tx += _lh + ui(4);
+			
+			var _setValues = 0;
+			var _setExpres = 0;
+			
+			for(var j = 0; j < array_length(_n.inputs); j++) {
+				var _in   = _n.inputs[j];
+				var _vali = _val[$ j];
+				
+				if(has(_vali, "value"))      _setValues++;
+				if(has(_vali, "expression")) _setExpres++;
+			}
+			
+			////- =Labels
+			draw_set_text(f_p3, fa_left, fa_top, COLORS._main_text);
+			draw_text_add(_tx, yy + ui(2), _name);
+			_tx += string_width(_name) + ui(4);
+			
+			if(_setValues) {
+				draw_set_color(COLORS._main_accent);
+				draw_text_add(_tx, yy + ui(2), $"[{_setValues}]");
+				_tx += string_width($"[{_setValues}]") + ui(4);
+			}
+			
+			if(_setExpres) {
+				draw_set_color(COLORS._main_value_positive);
+				draw_text_add(_tx, yy + ui(2), $"[{_setExpres}]");
+				_tx += string_width($"[{_setExpres}]") + ui(4);
+			}
+			
+			////- =Inputs
 			
 			yy += _bh;
 			_h += _bh;
 			
-			if(_r.expanded) {
-				var _val = _nd.setValues;
+			if(!_r.expanded) {
+				yy += ui(4);
+				_h += ui(4);
+				continue;
+			}
+			
+			for(var j = 0; j < array_length(_n.inputs); j++) {
+				var _in   = _n.inputs[j];
+				if(!value_type_direct_settable(_in.type)) continue;
 				
-				for(var j = 0; j < array_length(_n.inputs); j++) {
-					var _in   = _n.inputs[j];
-					if(!value_type_direct_settable(_in.type)) continue;
-					
-					var _vali = _val[$ j];
-					var _ttg  = false;
-					
-					var _bx = ui(8 + 12);
-					var _by = yy + _lh / 2;
-					var _tg = struct_has(_vali, "value"); _ttg = _ttg || _tg;
-					var _hv = pHOVER && point_in_circle(_m[0], _m[1], _bx, _by, ui(8));
+				var _vali = _val[$ j];
+				var _ttg  = false;
+				
+				var _bs = ui(8);
+				var _bx = ui(8) + _bs;
+				var _by = yy + _lh / 2;
+				var _tg = has(_vali, "value"); _ttg = _ttg || _tg;
+				var _hv = pHOVER && point_in_circle(_m[0], _m[1], _bx, _by, _bs);
+				if(_hv) {
+					setTOOLTIP("Save value");
+					sc_action_creating.hover_content = true;
+				}
+				
+				var cc = _tg? COLORS._main_accent : COLORS._main_icon;
+				draw_sprite_ui(THEME.circle_toggle_8, _tg, _bx, _by, 1, 1, 0, cc, .5+.5*(_hv||_tg));
+				if(mouse_lpress(_hv)) {
+					if(_tg) struct_remove(_vali, "value");
+					else    _vali[$ "value"] = _in.getValue();
+				}
+				_bx += _bs*2+1;
+				
+				if(_in.expUse) {
+					var _tg = has(_vali, "expression"); _ttg = _ttg || _tg;
+					var _hv = pHOVER && point_in_circle(_m[0], _m[1], _bx, _by, _bs);
 					if(_hv) {
-						setTOOLTIP("Save value");
+						setTOOLTIP("Save expression");
 						sc_action_creating.hover_content = true;
 					}
 					
-					draw_sprite_ui(THEME.circle_toggle_8, _tg, _bx, _by, 1, 1, 0, _tg? c_white : COLORS._main_icon, .5 + .5 * (_hv || _tg));
+					var cc = _tg? COLORS._main_value_positive : COLORS._main_icon;
+					draw_sprite_ui(THEME.circle_toggle_8, _tg, _bx, _by, 1, 1, 0, cc, .5+.5*(_hv||_tg));
 					if(mouse_lpress(_hv)) {
-						if(_tg) struct_remove(_vali, "value");
-						else    _vali[$ "value"] = _in.getValue();
+						if(_tg) struct_remove(_vali, "expression");
+						else    _vali[$ "expression"] = _in.expression;
 					}
-					_bx += ui(12);
-					
-					if(_in.expUse) {
-						var _tg = struct_has(_vali, "expression"); _ttg = _ttg || _tg;
-						var _hv = pHOVER && point_in_circle(_m[0], _m[1], _bx, _by, ui(8));
-						if(_hv) {
-							setTOOLTIP("Save expression");
-							sc_action_creating.hover_content = true;
-						}
-						
-						draw_sprite_ui(THEME.circle_toggle_8, _tg, _bx, _by, 1, 1, 0, _tg? c_white : COLORS._main_icon, .5 + .5 * (_hv || _tg));
-						if(mouse_lpress(_hv)) {
-							if(_tg) struct_remove(_vali, "expression");
-							else    _vali[$ "expression"] = _in.expression;
-						}
-					}
-					_bx += ui(12);
-					
-					if(_in.unit.reference != noone) {
-						var _tg = struct_has(_vali, "unit"); _ttg = _ttg || _tg;
-						var _hv = pHOVER && point_in_circle(_m[0], _m[1], _bx, _by, ui(8));
-						if(_hv) {
-							setTOOLTIP("Save unit");
-							sc_action_creating.hover_content = true;
-						}
-						
-						draw_sprite_ui(THEME.circle_toggle_8, _tg, _bx, _by, 1, 1, 0, _tg? c_white : COLORS._main_icon, .5 + .5 * (_hv || _tg));
-						if(mouse_lpress(_hv)) {
-							if(_tg) struct_remove(_vali, "unit");
-							else    _vali[$ "unit"] = _in.unit.mode;
-						}
-					}
-					_bx += ui(12);
-					
-					draw_set_text(f_p2, fa_left, fa_top, _ttg? c_white : COLORS._main_text_sub);
-					draw_text_add(_bx, yy, _in.name);
-					
-					yy += _lh;
-					_h += _lh;
 				}
+				_bx += _bs*2+1;
+				
+				_bx += ui(4);
+				draw_set_text(f_p3, fa_left, fa_top, _ttg? c_white : COLORS._main_text_sub);
+				draw_text_add(_bx, yy, _in.name);
+				
+				yy += _lh;
+				_h += _lh;
 			}
 			
 			yy += ui(4);
@@ -503,7 +529,7 @@ function Panel_Action_Manager() : PanelContent() constructor {
 		creating = true;
 		rawNodes = [];
 		
-		if(array_empty(_nodes)) { close(); return; }
+		if(array_empty(_nodes)) { close(); return self; }
 		
 		var _nmap = {};
 		var _minx = _nodes[0].x;
@@ -528,13 +554,19 @@ function Panel_Action_Manager() : PanelContent() constructor {
 				var _vf = _in.value_from;
 				_vals[$ j] = {};
 				
-				if(_vf != noone && !struct_has(_nmap, _vf.node.node_id))
+				if(_vf != noone && !has(_nmap, _vf.node.node_id))
 					action_selecting.inputNode = i;
 				
-				if(_vf == noone || !struct_has(_nmap, _vf.node.node_id)) {
+				if(_in.expUse) 
+					_vals[$ j].expression = _in.expression;
+				
+				if(_vf == noone || !has(_nmap, _vf.node.node_id)) {
 					var _vl = _in.getValue(, false);
-					if(!isEqual(_vl, _in.def_val))
+					if(!isEqual(_vl, _in.def_val)) {
 						_vals[$ j].value = _vl;
+						if(_in.unitUse) 
+							_vals[$ j].unit = _in.unit.mode;
+					}
 					continue;
 				}
 				
@@ -554,7 +586,7 @@ function Panel_Action_Manager() : PanelContent() constructor {
 				var _vt = _ou.getJunctionTo();
 				
 				for( var k = 0, m = array_length(_vt); k < m; k++ )
-					if(!struct_has(_nmap, _vt[k].node.node_id)) action_selecting.outputNode = i;
+					if(!has(_nmap, _vt[k].node.node_id)) action_selecting.outputNode = i;
 			}
 			
 			action_selecting.nodes[i] = {
@@ -566,7 +598,7 @@ function Panel_Action_Manager() : PanelContent() constructor {
 			
 		}
 		
-		
+		return self;
 	}
 	
 }
