@@ -652,6 +652,9 @@ function nodeValueUnit(__nodeValue) constructor {
 		var base = reference(index);
 		var inv  = unitTo == VALUE_UNIT.reference;
 		
+		var _d = array_get_depth(base);
+		if(_d > 1) base = base[index];
+		
 		if(is_numeric(base)) {
 			if(inv) base = base == 0? 0 : 1 / base;
 			

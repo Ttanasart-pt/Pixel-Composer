@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.109",
+    "changes": [
+      {
+        "date": "2026-12-08T03:08:17.093Z",
+        "node": "Array Processor",
+        "commit": "**Array Processor**: Fix error when setting array of dimension."
+      }
+    ]
+  },
+  {
     "version": "1.22.4.103",
     "changes": [
       {

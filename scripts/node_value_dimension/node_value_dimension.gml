@@ -88,22 +88,26 @@ function __NodeValue_Dimension(_node, value, _name = "Dimension") : __NodeValue_
 		var val = __curr_get_val[0];
 		var nod = __curr_get_val[1]; if(!is(nod, NodeValue)) return val;
 		
+		var _d = array_get_depth(val);
+		
 		if(applyUnit && nod == self) {
+			relw = 1;
+			relh = 1;
+			
 			switch(attributes.use_project_dimension) {
-				case 1 : 
-					return [
-						val[0] * NPROJ_SURF_W, 
-						val[1] * NPROJ_SURF_H
-					];
+				case 1 : relw = NPROJ_SURF_W; 
+					     relh = NPROJ_SURF_H; break;
 				
-				case 2 : 
-					var _msk = mask_input.getValue(_time);
-					return [
-						val[0] * surface_get_width_safe(_msk),
-						val[1] * surface_get_height_safe(_msk)
-					];
+				case 2 : var _msk = mask_input.getValue(_time);
+					     relw = surface_get_width_safe(_msk); 
+					     relh = surface_get_height_safe(_msk); break;
 			}
 			
+			if(_d == 0) return [ val, val ];
+			if(_d == 1) return [ val[0] * relw, val[1] * relh ];
+			if(_d == 2) return array_map(val, function(v, i) /*=>*/ {return [ v[0] * relw, v[1] * relh ]});
+			
+			return val;
 		}
 		
 		var typ = nod.type;
@@ -118,8 +122,6 @@ function __NodeValue_Dimension(_node, value, _name = "Dimension") : __NodeValue_
 		}
 		
 		if(typ != VALUE_TYPE.surface) {
-			var _d = array_get_depth(val);
-			
 			__nod       = nod;
 			__applyUnit = applyUnit;
 			__arrIndex  = arrIndex;
@@ -153,8 +155,8 @@ function __NodeValue_Dimension(_node, value, _name = "Dimension") : __NodeValue_
 			
 		} else if (is_surface(val)) 
 			return surface_get_dimension(val);
-			
-		return [ 1, 1 ];
+		
+		return [1,1];
 	}
 	
 	static __getAnimValue = function(_time = NODE_CURRENT_FRAME) {
