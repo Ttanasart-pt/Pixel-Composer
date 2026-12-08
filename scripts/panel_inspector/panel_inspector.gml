@@ -541,10 +541,8 @@ function Panel_Inspector() : PanelContent() constructor {
         
         if(wdgt) {
     		var _widget = jun.getEditWidget();
+    		
         	if(_widget && !array_empty(_widget.context_menu)) {
-        		for( var i = 0, n = array_length(_widget.context_menu); i < n; i++ )
-        			_widget.context_menu[i].setColor(COLORS._main_accent)
-        		
         		array_append(_menuItem, _widget.context_menu);
         		array_push(  _menuItem, -1);
         	}
@@ -1678,7 +1676,7 @@ function Panel_Inspector() : PanelContent() constructor {
                 }
                 
                 prop_hover = jun;
-                    
+                
                 if(mouse_lpress(pFOCUS))
                     prop_selecting = jun;
                         

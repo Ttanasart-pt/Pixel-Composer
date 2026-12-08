@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"panel_rendering",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"panel_rendering",
+  "parent":{
+    "name":"main",
+    "path":"folders/panels/main.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

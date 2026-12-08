@@ -64,6 +64,15 @@ draw_clear(COLORS.bg);
 		
 		noti_warning(exception_print(e));
 	}
+	
+	global.__rendering_popup_alpha = lerp_float(global.__rendering_popup_alpha, GLOBAL_IS_RENDERING? 1 : 0, 10);
+	if(global.__rendering_popup_alpha > 0) {
+		draw_set_color_alpha(c_black, global.__rendering_popup_alpha * .5);
+		draw_rectangle(0, 0, WIN_W, WIN_H, false);
+		draw_set_alpha(1);
+	}
+	if(GLOBAL_IS_RENDERING) panel_rendering_popup();
+	
 #endregion
 
 #region notes

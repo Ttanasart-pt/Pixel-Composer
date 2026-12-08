@@ -44,8 +44,11 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 		
 		min_lines        = 0;
 		max_lines        = infinity;
-		line_width       = 1000;
 		max_height       = 1000;
+		
+		line_wrap        = true;
+		line_width       = 1000;
+		wrap_width       = line_width;
 		
 		fix_height       = -1;
 		
@@ -107,19 +110,23 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 	
 	#region context menu
 		context_menu = [
-			menuItem("Copy",  function() /*=>*/ { clipboard_set_text(_current_text); }, THEME.copy),
-			menuItem("Paste", function() /*=>*/ { var _text = clipboard_get_text(); if(onModify) onModify(_text); }, THEME.paste),
-			menuItem("Text Area settings...", function() /*=>*/ {return prefOpenKey("Text Area")}),
+			menuItem(__txt("Copy"),  function() /*=>*/ { clipboard_set_text(_current_text); }, THEME.copy),
+			menuItem(__txt("Paste"), function() /*=>*/ { var _text = clipboard_get_text(); if(onModify) onModify(_text); }, THEME.paste),
+			-1, 
+			menuItem(__txt("Line Wrap"), function() /*=>*/ { line_wrap = !line_wrap; }).setToggle(function() /*=>*/ {return line_wrap}),
+			menuItem(__txt("Text Area settings..."), function() /*=>*/ {return prefOpenKey("Text Area")}),
 		];
 		
 		context_menu_selecting = [
-			menuItem("Copy",  function() /*=>*/ { 
+			menuItem(__txt("Copy"),  function() /*=>*/ { 
 				var minc = min(cursor, cursor_select);
 				var maxc = max(cursor, cursor_select);
 				clipboard_set_text(string_copy(_input_text, minc + 1, maxc - minc));
 			}, THEME.copy),
-			menuItem("Paste", function() /*=>*/ { var _text = clipboard_get_text(); if(onModify) onModify(_text); }, THEME.paste),
-			menuItem("Text Area settings...", function() /*=>*/ {return prefOpenKey("Text Area")}),
+			menuItem(__txt("Paste"), function() /*=>*/ { var _text = clipboard_get_text(); if(onModify) onModify(_text); }, THEME.paste),
+			-1, 
+			menuItem(__txt("Line Wrap"), function() /*=>*/ { line_wrap = !line_wrap; }).setToggle(function() /*=>*/ {return line_wrap}),
+			menuItem(__txt("Text Area settings..."), function() /*=>*/ {return prefOpenKey("Text Area")}),
 		];
 	#endregion
 	
@@ -398,15 +405,21 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 			var len = array_length(words);
 			var _iIndex = i + 1;
 			
+			if(!line_wrap) {
+				array_push(_input_text_line, _txt);
+				array_push(_input_text_line_index, _iIndex); 
+				continue;
+			}
+			
 			for( var j = 0; j < len; j++ ) {
 				var word = words[j];
 				if(!_code && j < len - 1) word = word + " ";
 				
-				if(string_width(word) > line_width) { //the entire word is longer than a line
+				if(string_width(word) > wrap_width) { //the entire word is longer than a line
 					for( var k = 1; k <= string_length(word); k++ ) {
 						var ch = string_char_at(word, k);
 						
-						if(currW + string_width(ch) > line_width) {
+						if(currW + string_width(ch) > wrap_width) {
 							array_push(_input_text_line, currL);
 							array_push(_input_text_line_index, _iIndex); _iIndex = "";
 								
@@ -420,14 +433,14 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 					continue;
 				} 
 				
-				if(currW + string_width(word) > line_width) {
+				if(currW + string_width(word) > wrap_width) {
 					array_push(_input_text_line, currL);
 					array_push(_input_text_line_index, _iIndex); _iIndex = "";
 								
 					currW = 0;
 					currL = "";
 				}
-				
+			
 				cut = true;
 				currW += string_width(word);
 				currL += word;
@@ -435,7 +448,8 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 			
 			if(cut) {
 				array_push(_input_text_line, currL);
-				array_push(_input_text_line_index, _iIndex); _iIndex = "";	
+				array_push(_input_text_line_index, _iIndex); 
+				_iIndex = "";
 			}
 		}
 	}
@@ -718,10 +732,6 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 	
 	static display_text = function(_x, _y, _text, _mx = -1, _my = -1, _hover = false) {
 		_text = string_real(_text);
-		if(line_width != _prev_width) {
-			_prev_width = line_width;
-			cutLine();
-		}
 		
 		draw_set_text(font, fa_left, fa_top, color);
 		draw_set_alpha(0.5 + 0.5 * interactable);
@@ -1034,17 +1044,22 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 	
 		var tx = ui(8);
 		var hh = _h;
-		var pl = line_width;
 		
-		if(format == TEXT_AREA_FORMAT._default) {
-			line_width = _w - ui(16);
-			
-		} else if(isCodeFormat()) {
-			line_width = _w - ui(16 + code_line_width * show_line_number);
+		wrap_width = line_wrap? line_width : infinity;
+		
+		if(isCodeFormat()) 
 			tx += ui(code_line_width * show_line_number);
-		}
 		
-		if(_stretch_width) line_width = 9999999;
+		if(line_wrap && !_stretch_width) {
+			if(format == TEXT_AREA_FORMAT._default)
+				wrap_width = _w - ui(16);
+				
+			else if(isCodeFormat())
+				wrap_width = _w - ui(16 + code_line_width * show_line_number);
+			
+		} else 
+			line_width = infinity;
+			
 		cursor_tx = tx;
 		
 		var line_count = clamp(array_length(_input_text_line), min_lines, max_lines);
@@ -1054,10 +1069,15 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 		var _hw = _w;
 		if(fix_height && text_y_max) {
 			_hw        -= 16;
-			line_width -= 16;
+			wrap_width -= 16;
 		}
 		
 		if(collapsible) hh += rh;
+		
+		if(wrap_width != _prev_width) {
+			_prev_width = wrap_width;
+			cutLine();
+		}
 		
 		draw_sprite_stretched_ext(THEME.textbox, 3, x, y, w, hh, boxColor, 1);
 		
@@ -1382,6 +1402,8 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 		resetFocus();
 		
 		display_h = hh;
+		h         = hh;
+		
 		return hh;
 	}
 	

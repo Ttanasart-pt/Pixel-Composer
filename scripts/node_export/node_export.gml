@@ -39,6 +39,16 @@ function exportAll() {
 	}
 }
 
+function exportStop() {
+	if(!GLOBAL_IS_RENDERING) return;
+	
+	for (var i = 0, n = array_length(PROJECT.allNodes); i < n; i++) {
+		var node = PROJECT.allNodes[i];
+		if(!is(node, Node_Export) || !node.active) continue;
+		node.exportStop();
+	}
+}
+
 enum NODE_EXPORT_FORMAT {
 	single,
 	sequence, 
@@ -1071,31 +1081,11 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 		if(IS_CMD) array_push(PROGRAM_ARGUMENTS._exporting, node_id);
 	}
 	
-	////- Nodes
-	
-	insp1button = button(function(fr) /*=>*/ { if(IS_RENDERING) return; if(fr) exportFrame(); else doExport(); }).setTooltip(__txt("Export"))
-		.setIcon(THEME.sequence_control, 1, COLORS._main_value_positive).iconPad(ui(6)).setBaseSprite(THEME.button_hide_fill);
-	
-	insp2button = button(function() /*=>*/ { if(IS_RENDERING) return; exportAll(); }).setTooltip(__txt("Export All"))
-		.setIcon(THEME.play_all, 0, COLORS._main_value_positive).iconPad(ui(6)).setBaseSprite(THEME.button_hide_fill);
-	
-	static step = function() {
-		insp1button.visible = !IS_RENDERING;
-		insp2button.visible = !IS_RENDERING;
-		
-		var expo = getInputData(16);
-		var anim = getInputData( 3); // single, sequence, animation
-		
-		if(expo && anim == NODE_EXPORT_FORMAT.single && IS_SAVING)
-			doExport();
-		
+	static exportStep = function() {
 		if(!array_empty(render_process_id)) GraphRefresh();
 		for( var i = array_length(render_process_id) - 1; i >= 0; i-- ) {
 			var pid = render_process_id[i];
-			if(pid == 0) {
-				array_delete(render_process_id, i, 1);
-				continue;
-			}
+			if(pid == 0) { array_delete(render_process_id, i, 1); continue; }
 			
 			var res = ProcIdExists(pid);
 			if(res == 0 || OS == os_macosx) {
@@ -1126,6 +1116,38 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 				render_process_batch = [];
 			}
 		}
+	}
+	
+	static exportStop = function() {
+		for( var i = 0, n = array_length(render_process_id); i < n; i++ )
+			ProcIdKill(render_process_id[i]);
+		
+		for( var i = 0, n = array_length(render_process_batch); i < n; i++ )
+			ProcIdKill(render_process_batch[i]);
+		
+		render_process_id    = [];
+		render_process_batch = [];
+	}
+	
+	////- Nodes
+	
+	insp1button = button(function(fr) /*=>*/ { if(IS_RENDERING) return; if(fr) exportFrame(); else doExport(); }).setTooltip(__txt("Export"))
+		.setIcon(THEME.sequence_control, 1, COLORS._main_value_positive).iconPad(ui(6)).setBaseSprite(THEME.button_hide_fill);
+	
+	insp2button = button(function() /*=>*/ { if(IS_RENDERING) return; exportAll(); }).setTooltip(__txt("Export All"))
+		.setIcon(THEME.play_all, 0, COLORS._main_value_positive).iconPad(ui(6)).setBaseSprite(THEME.button_hide_fill);
+	
+	static step = function() {
+		insp1button.visible = !IS_RENDERING;
+		insp2button.visible = !IS_RENDERING;
+		
+		var expo = getInputData(16);
+		var anim = getInputData( 3); // single, sequence, animation
+		
+		if(expo && anim == NODE_EXPORT_FORMAT.single && IS_SAVING)
+			doExport();
+		
+		exportStep();
 	}
 	
 	static update = function(frame = CURRENT_FRAME) {

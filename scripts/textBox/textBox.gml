@@ -133,18 +133,19 @@ function textBox(_input, _onModify) : textInput(_input, _onModify) constructor {
 		];
 		
 		context_menu_selecting = [
-			menuItem("Copy Text",  function() /*=>*/ { 
+			menuItem(__txt("Copy Text"),  function() /*=>*/ { 
 				var minc = min(cursor, cursor_select);
 				var maxc = max(cursor, cursor_select);
 				clipboard_set_text(string_copy(cursor_select, minc + 1, maxc - minc));
 			}, THEME.copy),
 			
-			menuItem("Paste Text", function() /*=>*/ { 
+			menuItem(__txt("Paste Text"), function() /*=>*/ { 
 				var _text = clipboard_get_text();
 				if(input == TEXTBOX_INPUT.number) _text = toNumber(_text);
 				modifyValue(_text);
 			}, THEME.paste),
-			menuItem("Text Box settings...", function() /*=>*/ {return prefOpenKey("Text Area")}),
+			
+			menuItem(__txt("Text Box settings..."), function() /*=>*/ {return prefOpenKey("Text Area")}),
 		];
 	#endregion
 	

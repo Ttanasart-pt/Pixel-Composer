@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"panel_menu",
   "parent":{
-    "name":"panels",
-    "path":"folders/panels.yy",
+    "name":"main",
+    "path":"folders/panels/main.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",
