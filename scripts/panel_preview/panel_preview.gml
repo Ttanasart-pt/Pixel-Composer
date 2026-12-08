@@ -434,9 +434,11 @@ function Panel_Preview() : PanelContent() constructor {
     		if(!is(_node, Node)) return;
     		
     		_node.preview_index = max(0, round(i));
+    		_node.refreshNodePreview();
+    		
             if(resetViewOnDoubleClick) 
             	do_fullView = true;
-            GraphRefresh();
+            GraphRefresh(1);
             
     	}).setFont(f_p3).setAlign(fa_left).setLabelAlign(fa_right)
     		.setBoxColor(CDEF.main_mdwhite).setColor(COLORS._main_accent).setLabelColor(COLORS._main_text)
@@ -3316,9 +3318,11 @@ function Panel_Preview() : PanelContent() constructor {
             
             if(hov && mouse_lpress(pFOCUS)) {
                 _node.preview_index = i;
+                _node.refreshNodePreview();
+                
                 if(resetViewOnDoubleClick) 
                 	do_fullView = true;
-                GraphRefresh();
+                GraphRefresh(1);
             }
         }
         
