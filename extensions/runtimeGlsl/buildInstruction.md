@@ -18,4 +18,9 @@ cmake --build build --parallel
 # MacOS 
 
 ```
+cmake -S . -B build-xcode \                                 
+  -DCMAKE_OSX_SYSROOT="$(xcode-select -p)/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk" \
+  -DGLEW_INCLUDE_DIR="$(brew --prefix glew)/include" \
+  -DGLEW_LIBRARY="$(brew --prefix glew)/lib/libGLEW.dylib"
+cmake --build build-xcode
 ```
