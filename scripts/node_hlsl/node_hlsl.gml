@@ -128,134 +128,14 @@ struct PixelShaderOutput {
 	inspector_label_values = ["Values", true];
 	input_display_list = [ 2, 
 		[ "Preprocessor",     true ], 3, 
+		[ "Arguments",	     false, noone, b_argAdd ], argument_renderer,
 		[ "Vertex Shader",    true ], new Inspector_Label(vs_string, _f_code_s),
 		[ "Fragment Shader", false ], preMainLabel, 4, postMainLabel, 1, new Inspector_Label(fs_postString, _f_code_s), 
-		[ "Arguments",	     false, noone, b_argAdd ], argument_renderer,
 		inspector_label_values, 
 	];
 
 	setDynamicInput(3, false);
-	
-	static refreshDynamicInput = function() {
-		var _in = [];
-		
-		for( var i = 0; i < input_fix_len; i++ )
-			array_push(_in, inputs[i]);
-		
-		array_resize(input_display_list, input_display_len);
-		
-		for( var i = input_fix_len; i < array_length(inputs); i += data_length ) {
-			var inp_name = inputs[i].getValue();
-			var inp_type = inputs[i + 1];
-			var inp_valu = inputs[i + 2];
-			var cur_valu = inputs[i + 2].getValue();
-			
-			if(inp_name == "") {
-				delete inputs[i + 0];
-				delete inputs[i + 1];
-				delete inputs[i + 2];
-				continue;
-			}
-			
-			array_push(_in, inputs[i + 0]);
-			array_push(_in, inp_type);
-			array_push(_in, inp_valu);
-				
-			inp_type.getEditWidget().interactable = true;
-			if(inp_valu.getEditWidget() != noone)
-				inp_valu.getEditWidget().interactable = true;
-			inp_valu.name = inp_name;
-				
-			var type = inp_type.getValue();
-			switch(type) {
-				
-				case 0 : // Float
-					if(is_array(cur_valu)) inp_valu.overrideValue(0);
-					
-					inp_valu.setType(VALUE_TYPE.float);
-					inp_valu.setDisplay(VALUE_DISPLAY._default);
-					break;
-					
-				case 1 : // Int
-					if(is_array(cur_valu)) inp_valu.overrideValue(0);
-					
-					inp_valu.setType(VALUE_TYPE.integer);	
-					inp_valu.setDisplay(VALUE_DISPLAY._default);
-					break;
-						
-				case 2 : //Vec2
-					if(!is_array(cur_valu) || array_length(cur_valu) != 2)
-						inp_valu.overrideValue([ 0, 0 ]);
-					
-					inp_valu.setType(VALUE_TYPE.float);	
-					inp_valu.setDisplay(VALUE_DISPLAY.vector);
-					break;
-					
-				case 3 : //Vec3
-					if(!is_array(cur_valu) || array_length(cur_valu) != 3)
-						inp_valu.overrideValue([ 0, 0, 0 ]);
-					
-					inp_valu.setType(VALUE_TYPE.float);	
-					inp_valu.setDisplay(VALUE_DISPLAY.vector);
-					break;
-					
-				case 4 : //Vec4
-					if(!is_array(cur_valu) || array_length(cur_valu) != 4)
-						inp_valu.overrideValue([ 0, 0, 0, 0 ]);
-					
-					inp_valu.setType(VALUE_TYPE.float);	
-					inp_valu.setDisplay(VALUE_DISPLAY.vector);
-					break;
-					
-				case 5 : //Mat3
-					if(!is_array(cur_valu) || array_length(cur_valu) != 9)
-						inp_valu.overrideValue(array_create(9));
-					
-					inp_valu.setType(VALUE_TYPE.float);	
-					inp_valu.setDisplay(VALUE_DISPLAY.matrix, { size: 3 });
-					break;
-					
-				case 6 : //Mat4
-					if(!is_array(cur_valu) || array_length(cur_valu) != 16)
-						inp_valu.overrideValue(array_create(16));
-					
-					inp_valu.setType(VALUE_TYPE.float);	
-					inp_valu.setDisplay(VALUE_DISPLAY.matrix, { size: 4 });
-					break;
-					
-				case 7 : //Sampler2D
-					if(is_array(cur_valu))
-						inp_valu.overrideValue(noone);
-						
-					inp_valu.setType(VALUE_TYPE.surface);	
-					inp_valu.setDisplay(VALUE_DISPLAY._default);
-					break;
-					
-				case 8 : //Color
-					if(is_array(cur_valu))
-						inp_valu.overrideValue(c_black);
-					
-					inp_valu.setType(VALUE_TYPE.color);	
-					inp_valu.setDisplay(VALUE_DISPLAY._default);
-					break;
-					
-			}
-				
-			array_push(input_display_list, i + 2);
-		}
-		
-		for( var i = 0; i < array_length(_in); i++ )
-			_in[i].index = i;
-		
-		inputs = _in;
-		createNewInput();
-		
-		//print("==========================");
-		//for( var i = 0, n = array_length(input_display_list); i < n; i++ )
-		//	print(input_display_list[i]);
-		//print("==========================");
-		
-	} if(!LOADING && !APPENDING) refreshDynamicInput();
+	if(!LOADING && !APPENDING) createNewInput();
 	
 	////- Node
 	
@@ -275,16 +155,12 @@ struct PixelShaderOutput {
 	static refreshShader = function() {
 		if(OS != os_windows) return;
 		
-		var  vs  = inputs[0].getValue();
 		var  fs  = inputs[1].getValue();
 		var _lib = inputs[3].getValue();
 		var _glo = inputs[4].getValue();
 		
 		var _dir = TEMPDIR;
 		directory_verify(_dir);
-		
-		var vs        = vs_string;
-		file_text_write_all(_dir + "vout.shader", vs);
 		
 		var fs_param  = "cbuffer Data : register(b10) {\n";
 		var fs_sample = "";
@@ -356,6 +232,7 @@ struct PixelShaderOutput {
 		preMainLabel.text = _fs_preString;
 		var t = get_timer();
 		
+		file_text_write_all(_dir + "vout.shader", vs_string);
 		shader.vs = d3d11_shader_compile_vs(_dir + "vout.shader", "main", "vs_4_0");
 		if (!d3d11_shader_exists(shader.vs)) 
 			noti_warning(d3d11_get_error_string(), noone, self);
@@ -448,7 +325,7 @@ struct PixelShaderOutput {
 			matrix_set(matrix_world, matrix_build(0, 0, 0, 0, 0, 0, surface_get_width_safe(_surf), surface_get_height_safe(_surf), 1));
 			vertex_submit(global.HLSL_VB_PLANE, pr_trianglestrip, surface_get_texture(_surf));
 			matrix_set(matrix_world, matrix_build_identity());
-		
+			
 			d3d11_shader_override_vs(-1);
 			d3d11_shader_override_ps(-1);
 			

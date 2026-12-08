@@ -58,11 +58,11 @@ struct State {
     GLuint colorTexture = 0;
 };
 
-char lastError[1024] = {0};
 State g_state;
 std::vector<ShaderProgram> g_shaders;
 
 // Error logging helper
+char lastError[1024] = {0};
 void SetError(const char* format, ...) {
     va_list args;
     va_start(args, format);
@@ -71,7 +71,15 @@ void SetError(const char* format, ...) {
     fprintf(stderr, "[GLSL ERROR] %s\n", lastError);
 }
 
-// Forward declarations
+char lastCompileError[1024] = {0};
+void SetCompileError(const char* format, ...) {
+    va_list args;
+    va_start(args, format);
+    vsnprintf(lastCompileError, sizeof(lastCompileError), format, args);
+    va_end(args);
+    fprintf(stderr, "[GLSL COMPILE ERROR] %s\n", lastCompileError);
+}
+
 GLuint CompileShaderProgram(const char* vertexSrc, const char* fragmentSrc);
 bool CreateGLContext(void* windowHandle);
 void DestroyGLContext();
@@ -99,7 +107,7 @@ GLuint CompileShaderProgram(const char* vertexSrc, const char* fragmentSrc) {
     if (!status) {
         char log[512];
         glGetShaderInfoLog(vs, 512, nullptr, log);
-        SetError("Vertex shader compilation failed: %s", log);
+        SetCompileError("Vertex shader compilation failed: %s", log);
         glDeleteShader(vs);
         return 0;
     }
@@ -114,7 +122,7 @@ GLuint CompileShaderProgram(const char* vertexSrc, const char* fragmentSrc) {
     if (!status) {
         char log[512];
         glGetShaderInfoLog(fs, 512, nullptr, log);
-        SetError("Fragment shader compilation failed: %s", log);
+        SetCompileError("Fragment shader compilation failed: %s", log);
         glDeleteShader(vs);
         glDeleteShader(fs);
         return 0;
@@ -669,8 +677,6 @@ GLSL_EXPORT double setUniI(double index, void* uname, double value) {
 GLSL_EXPORT double setUniFArray(double index, void* uname, void* values, double length) {
     if (!g_state.initialized) { SetError("GLSL not initialized"); return -1; }
     if (index < 0 || index >= (double)g_shaders.size()) { SetError("Invalid shader ID: %.0f", index); return -1; }
-    if (!values) { SetError("Values pointer is null"); return -1; }
-    if (length <= 0) { SetError("Array length must be > 0, got: %.0f", length); return -1; }
 
     GLuint programId = g_shaders[(size_t)index].programId;
     if (programId == 0) return -1;
@@ -777,19 +783,6 @@ GLSL_EXPORT double setUniTexture(double index, void* uname, double texIndx) {
 
 }
 
-/* =========  LOG  =========== */
-
-GLSL_EXPORT const char* getLastError() {
-    if (lastError[0] == '\0')
-        return "No error";
-    return lastError;
-}
-
-GLSL_EXPORT double clearError() {
-    lastError[0] = '\0';
-    return 1;
-}
-
 GLSL_EXPORT double deleteShader(double shaderId) {
     int shaderIndex = (int)shaderId;
     
@@ -825,5 +818,27 @@ GLSL_EXPORT double cleanupGLSL() {
 
     DestroyGLContext();
     g_state.initialized = false;
+    return 1;
+}
+
+/* =========  LOG  =========== */
+
+GLSL_EXPORT const char* getLastError() {
+    if (lastError[0] == '\0') return "";
+    return lastError;
+}
+
+GLSL_EXPORT double clearError() {
+    lastError[0] = '\0';
+    return 1;
+}
+
+GLSL_EXPORT const char* getLastCompileError() {
+    if (lastCompileError[0] == '\0') return "";
+    return lastCompileError;
+}
+
+GLSL_EXPORT double clearCompileError() {
+    lastCompileError[0] = '\0';
     return 1;
 }

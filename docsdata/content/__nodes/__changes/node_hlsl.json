@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.109",
+    "changes": [
+      {
+        "date": "2026-12-08T00:51:55.660Z",
+        "node": "",
+        "commit": "**TextArea**: Add Double Click to select whole text."
+      }
+    ]
+  },
+  {
     "version": "1.22.4.108",
     "changes": [
       {

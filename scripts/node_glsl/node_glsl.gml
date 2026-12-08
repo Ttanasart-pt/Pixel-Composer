@@ -31,12 +31,16 @@ void main() {
 	
 	argumentRenderer();
 	
+	var cc = COLORS._main_value_negative;
+	fs_warning = new Inspector_Label("Warning", f_code).setColor(COLORS._main_text).setBoxColor(cc).setBorder(cc).setVisible(false);
+	vs_warning = new Inspector_Label("Warning", f_code).setColor(COLORS._main_text).setBoxColor(cc).setBorder(cc).setVisible(false);
+	
 	inspector_label_values = ["Values", true];
 	input_display_list = [ 
 		[ "Output",          false ],  0, 
-		[ "Vertex Shader",    true ],  1,  
-		[ "Fragment Shader", false ],  2,
 		[ "Uniforms",	     false, noone, b_argAdd ], argument_renderer,
+		[ "Vertex Shader",    true ],  1, vs_warning, 
+		[ "Fragment Shader", false ],  2, fs_warning, 
 		inspector_label_values,
 	];
 	
@@ -73,6 +77,41 @@ void main() {
 	curr_fs = "";
 	
 	static step = function() { argument_renderer.showValue = inspector_label_values[1]; }
+	
+	function setWarning(msg) {
+		value_validation[VALIDATION.error] = 1;
+		
+		var _head = string_split(msg, "\n");
+		if(array_empty(_head)) return;
+		
+		var _cont = string_split(_head[0], ":");
+		
+		var _shader = array_safe_get_fast(_cont, 0, "");
+		var _line   = array_safe_get_fast(_cont, 1, "");
+		var _code   = array_safe_get_fast(_cont, 2, "");
+		var _warn   = array_safe_get_fast(_cont, 3, "");
+		if(_line == "") return;
+		
+		_line = toNumber(string_digits(string_split(_line, "(")[1]));
+		
+		var _msg = $"[{_code}] Line {_line}: {_warn}";
+		
+		if(string_starts_with(_shader, "Fragment")) {
+			fs_warning.setVisible(true);
+			fs_warning.setText(_msg);
+			
+			inputs[2].getEditWidget();
+			inputs[2].display_data.line_decorations[$ _line] = { type: "warning", text: _warn };
+				
+		} else if(string_starts_with(_shader, "Vertex")) {
+			vs_warning.setVisible(true);
+			vs_warning.setText(_msg);
+			
+			inputs[1].getEditWidget();
+			inputs[1].display_data.line_decorations[$ _line] = { type: "warning", text: _warn };
+		}
+		
+	}
 	
 	static update = function() {
 		#region data
@@ -155,6 +194,16 @@ void main() {
 			curr_vs  = _vs;
 			curr_fs  = _fs;
 			shaderID = GLSL_compile(shaderID, _vs, _fs);
+			
+			value_validation[VALIDATION.error] = 0;
+			inputs[1].display_data.line_decorations = {};
+			inputs[2].display_data.line_decorations = {};
+			fs_warning.setVisible(false);
+			vs_warning.setVisible(false);
+			
+			var _err = GLSL_getLastCompileError();
+			if(_err != "") setWarning(_err);
+			GLSL_clearCompileError();
 		}
 		
 		if(shaderID == -1) return;
@@ -243,12 +292,6 @@ void main() {
 		
 		GLSL_setDimension(_dim[0], _dim[1]);
 		GLSL_render(shaderID, buffer_get_address(obuff));
-		
-		var _err = GLSL_getLastError();
-		if(_err != "No error") {
-			noti_warning(_err);
-			GLSL_clearError();
-		}
 		
 		buffer_set_surface(obuff, _outSurf, 0);
 		outputs[0].setValue(_outSurf);

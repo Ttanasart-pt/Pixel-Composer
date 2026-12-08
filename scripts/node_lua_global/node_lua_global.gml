@@ -70,7 +70,7 @@ function Node_Lua_Global(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 		lua_projectData(_stat);
 		outputs[0].setValue(_stat);
 		
-		inputs[2].display_data.line_decorations = {};
+		inputs[0].display_data.line_decorations = {};
 		value_validation[VALIDATION.error] = 0;
 		lb_warning.setVisible(false);
 		lua_error_handler = setWarning;

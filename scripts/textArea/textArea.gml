@@ -64,6 +64,9 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 		
 		cursor_select    = -1;
 		click_block      = 0;
+		
+		cursor_drag_text = false;
+		cursor_drag_init = [0,0];
 	#endregion
 	
 	#region format
@@ -369,7 +372,7 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 		onModified();
 	}
 	
-	static cut_line = function() {
+	static cutLine = function() {
 		_input_text_line = [];
 		_input_text_line_index = [];
 		draw_set_font(font);
@@ -488,7 +491,7 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 			
 		} else if(keyboard_check_pressed(vk_escape) && o_dialog_textbox_autocomplete.textbox != self) {
 			_input_text = _last_value;
-			cut_line();
+			cutLine();
 			deactivate();
 			
 		} else if(keyboardEnter() == 1) {
@@ -526,7 +529,7 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 					_input_text   = _pop[0];
 					cursor        = _pop[1];
 					cursor_select = _pop[2];
-					cut_line();
+					cutLine();
 					
 					undoing  = true;
 					modified = true;
@@ -539,7 +542,7 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 					_input_text   = _pop[0];
 					cursor        = _pop[1];
 					cursor_select = _pop[2];
-					cut_line();
+					cutLine();
 					
 					undoing  = true;
 					modified = true;
@@ -567,7 +570,7 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 						var str_after	= string_copy(_input_text, cursor + 1, string_length(_input_text) - cursor);
 						
 						_input_text		= str_before + ch + str_after;
-						cut_line();
+						cutLine();
 						moveCursor(string_length(ch));
 						
 					} else {
@@ -578,7 +581,7 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 						var str_after	= string_copy(_input_text, maxc + 1, string_length(_input_text) - maxc);
 						
 						_input_text		= str_before + ch + str_after;
-						cut_line();
+						cutLine();
 						cursor = minc + string_length(ch);
 						typing = 100;
 					}
@@ -608,7 +611,7 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 						}
 						
 						_input_text = str_before + str_after;
-						cut_line();
+						cutLine();
 					} else {
 						var minc = min(cursor, cursor_select);
 						var maxc = max(cursor, cursor_select);
@@ -619,7 +622,7 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 						cursor = minc + 1;
 						typing = 100;
 						_input_text	= str_before + str_after;
-						cut_line();
+						cutLine();
 					}
 					
 					cursor_select = -1;
@@ -632,7 +635,7 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 						var str_after	= string_copy(_input_text, cursor + 2, string_length(_input_text) - cursor - 1);
 						
 						_input_text		= str_before + str_after;
-						cut_line();
+						cutLine();
 						
 					} else {
 						var minc = min(cursor, cursor_select);
@@ -644,7 +647,7 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 						cursor = minc;
 						typing = 100;
 						_input_text	= str_before + str_after;
-						cut_line();
+						cutLine();
 					}
 					
 					cursor_select = -1;
@@ -659,7 +662,7 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 						
 						_input_text		= str_before + ch + str_after;
 						
-						cut_line();
+						cutLine();
 						moveCursor(string_length(ch));
 						
 					} else {
@@ -670,7 +673,7 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 						var str_after	= string_copy(_input_text, maxc + 1, string_length(_input_text) - maxc);
 						
 						_input_text		= str_before + ch + str_after;
-						cut_line();
+						cutLine();
 						cursor = minc + string_length(ch);
 						typing = 100;
 					}
@@ -704,11 +707,20 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 	
 	////- Draw
 	
+	static string_is_word_break = function(ch) /*=>*/ {
+		switch(ch) {
+			case "_": 
+				return false;
+		}
+		
+		return string_lettersdigits(ch) == "";
+	}
+	
 	static display_text = function(_x, _y, _text, _mx = -1, _my = -1, _hover = false) {
 		_text = string_real(_text);
 		if(line_width != _prev_width) {
 			_prev_width = line_width;
-			cut_line();
+			cutLine();
 		}
 		
 		draw_set_text(font, fa_left, fa_top, color);
@@ -723,7 +735,7 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 		
 		if(_input_text != _text) {
 			_input_text = _text;
-			cut_line();
+			cutLine();
 		}
 		
 		__code_draw_comment = false;
@@ -771,7 +783,8 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 		
 		draw_set_alpha(1);
 		
-		var target = undefined;
+		var target     = undefined;
+		var targetLine = undefined;
 		
 		var char_run = 0, _l, _ch_w, _ch_h, _str, _chr;
 		var sx     = _x;
@@ -795,7 +808,8 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 					ch_cxn = ch_x + _ch_w / 2;
 					
 					if(_mx <= ch_cxn) {
-						target = char_run + j;
+						target      = char_run + j;
+						targetLine  = i;
 						_found_char = true;
 						break;
 					}
@@ -804,7 +818,11 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 					ch_cxo = ch_cxn;
 				}
 				
-				if(!_found_char) target = char_run + _l;
+				if(!_found_char) {
+					target     = char_run + _l;
+					targetLine = i;
+				}
+				
 				_found_char = true;
 				break;
 			}
@@ -819,7 +837,31 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 			menuCall("textbox_context", context_menu_selecting);
 		
 		if(target != undefined && !click_block) {
-			if(mouse_lpress(active) && HOVER != o_dialog_textbox_autocomplete.id) {
+			var _hovAuto = HOVER == o_dialog_textbox_autocomplete.id;
+			
+			if(DOUBLE_CLICK) {
+				var wordStart = target;
+				var wordEnd   = target;
+				
+				while(wordStart > 0) {
+					var _ch = string_char_at(_input_text, wordStart);
+					if(string_is_word_break(_ch)) break;
+					wordStart--;
+				}
+				
+				while(wordEnd < string_length(_input_text)) {
+					var _ch = string_char_at(_input_text, wordEnd+1);
+					if(string_is_word_break(_ch)) break;
+					wordEnd++;
+				}
+				
+				cursor_drag_text = true;
+				cursor_drag_init = [wordStart, wordEnd];
+				cursor_select    = wordStart;
+				cursor           = wordEnd;
+				typing = 100;
+				
+			} else if(mouse_lpress(active) && !_hovAuto) {
 				cursor_select = target;
 				cursor = target;
 				typing = 100;
@@ -827,13 +869,44 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 				o_dialog_textbox_autocomplete.deactivate(self);
 				
 			} else if(mouse_lclick(active)) {
-				cursor = target;
-				typing = 100;
+				if(cursor_drag_text) {
+					cursor_select    = cursor_drag_init[0];
+					cursor           = cursor_drag_init[1];
+				
+					if(target < cursor_drag_init[0]) {
+						var wordStart = target;
+						while(wordStart > 0) {
+							var _ch = string_char_at(_input_text, wordStart);
+							if(string_is_word_break(_ch)) break;
+							wordStart--;
+						}
+						
+						cursor_select = wordStart;
+						typing = 100;
+						
+					} else if(target > cursor_drag_init[1]) {
+						var wordEnd   = target;
+						while(wordEnd < string_length(_input_text)) {
+							var _ch = string_char_at(_input_text, wordEnd+1);
+							if(string_is_word_break(_ch)) break;
+							wordEnd++;
+						}
+						
+						cursor = wordEnd;
+						typing = 100;
+					}
+					
+				} else {
+					cursor = target;
+					typing = 100;
+				}
+				
 			}
 		}
 		
 		if(mouse_lrelease()) {
-			click_block	  = false;
+			cursor_drag_text = false;
+			click_block      = false;
 			
 			if(cursor_select == cursor)
 				cursor_select = -1;
@@ -1336,7 +1409,7 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 		KEYBOARD_RESET
 		KEYBOARD_LASTKEY = -1;
 		
-		cut_line();
+		cutLine();
 		
 		ds_stack_clear(undo_stack);
 		ds_stack_clear(redo_stack);
