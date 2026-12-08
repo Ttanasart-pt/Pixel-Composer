@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.109",
+    "changes": [
+      {
+        "date": "2026-12-08T08:32:37.197Z",
+        "node": "Globalvar Get",
+        "commit": "**Globalvar Get**: Node now auto update based on globalvar animation status instead of manual set."
+      }
+    ]
+  },
+  {
     "version": "1.22.4.104",
     "changes": [
       {

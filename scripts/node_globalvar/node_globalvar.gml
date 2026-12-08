@@ -4,23 +4,23 @@ function Node_Globalvar(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 	always_pad = true;
 	setDimension(96, 48);
 	
-	newInput( 0, nodeValue_Text( "Globalvar"       ));
-	newInput( 1, nodeValue_Bool( "Animated", false ));
-	// 2
+	newInput( 0, nodeValue_Text( "Globalvar" ));
+	// 1
 	
 	newOutput(0, nodeValue_Output("Value", VALUE_TYPE.any, noone));
 	
-	input_display_list = [ 0, 1 ];
+	input_display_list = [ 0 ];
 	
 	////- Nodes
 	
 	static update = function() {
 		var _key = inputs[0].getValue();
-		update_on_frame = inputs[1].getValue();
+		update_on_frame = false;
 		
 		var _globalInput = project.globalNode.getInputKey(_key);
 		if(_globalInput == noone) return;
 		
+		update_on_frame = _globalInput.is_anim;
 		outputs[0].setType(_globalInput.type);
 		outputs[0].setDisplay(_globalInput.display_type, _globalInput.display_data);
 		

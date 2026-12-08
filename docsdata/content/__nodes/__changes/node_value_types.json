@@ -6,6 +6,11 @@
         "date": "2026-12-08T03:08:17.094Z",
         "node": "",
         "commit": "**Array Processor**: Fix error when setting array of dimension."
+      },
+      {
+        "date": "2026-12-08T08:00:44.192Z",
+        "node": "",
+        "commit": "**Array Processor**: Fractional unit now work with array of different dimensions."
       }
     ]
   },
