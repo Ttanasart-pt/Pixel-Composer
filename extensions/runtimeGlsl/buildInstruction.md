@@ -11,6 +11,8 @@ cmake --build . --config Release
 # Linux
 
 ```
+cmake -S . -B build   -DGLEW_INCLUDE_DIR=/usr/include   -DGLEW_LIBRARY="/usr/lib/$(gcc -print-multiarch)/libGLEW.so"
+cmake --build build --parallel
 ```
 
 # MacOS 
