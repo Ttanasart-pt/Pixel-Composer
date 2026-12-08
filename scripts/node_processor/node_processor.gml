@@ -96,7 +96,7 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 				_update |= __dimUpdate;
 			
 			if(_update) {
-				raw = _in.getValue(__frame, false);
+				raw = _in.getValue(__frame, is(_in, __NodeValue_Dimension));
 				amo = _in.arrayLength(raw);
 				val = raw;
 				
@@ -191,7 +191,7 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 		
 		for( var i = 0; i < _inpLen; i++ ) {
 			var _inp = inputs[i];
-			if(!project.animator.is_playing || _inp.isDynamic()) inputs_data[i] = _inp.getValue(frame);
+			if(!project.animator.is_playing || _inp.isDynamic()) inputs_data[i] = _inp.getValue(frame, is(_inp, __NodeValue_Dimension));
 			if(_inp.bypass_use) _inp.getBypassJunc().setValue(inputs_data[i]);
 		}
 		

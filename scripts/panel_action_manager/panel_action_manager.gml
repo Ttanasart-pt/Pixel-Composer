@@ -467,6 +467,7 @@ function Panel_Action_Manager() : PanelContent() constructor {
 				if(is_surface(_surf))
 					action_selecting.saveSurface(_surf);
 					
+				NODE_SEARCH_INDEXED = 0;
 				__initNodeActions(true);
 				close();
 			}
@@ -566,6 +567,9 @@ function Panel_Action_Manager() : PanelContent() constructor {
 						_vals[$ j].value = _vl;
 						if(_in.unitUse) 
 							_vals[$ j].unit = _in.unit.mode;
+							
+						if(is(_in, __NodeValue_Dimension))
+							_vals[$ j].unit = _in.attributes.use_project_dimension;
 					}
 					continue;
 				}

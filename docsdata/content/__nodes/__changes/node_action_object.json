@@ -6,6 +6,11 @@
         "date": "2026-12-08T09:43:08.487Z",
         "node": "Action Creator] Expression now add automatically. - [Action Creator",
         "commit": "**Action Creator] Expression now add automatically. - [Action Creator**: Fix value store buttons too close to each other."
+      },
+      {
+        "date": "2026-12-08T10:03:58.066Z",
+        "node": "Action Creator",
+        "commit": "**Action Creator**: Fix dimension unit not save correctly."
       }
     ]
   },

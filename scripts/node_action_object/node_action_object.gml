@@ -54,10 +54,16 @@ function NodeAction() constructor {
 						if(_input == undefined) continue;
 						if(!value_type_direct_settable(_input.type)) continue;
 						
-						if(has(_setVal, "value"))		_input.setValue(_setVal.value);
-						if(has(_setVal, "unit"))			_input.unit.setMode(_setVal.unit);
-						if(has(_setVal, "expression"))	_input.setExpression(_setVal.expression);
+						if(has(_setVal, "unit")) {
+							if(is(_input, __NodeValue_Dimension))
+								 _input.attributes.use_project_dimension = _setVal.unit;
+							else _input.unit.setMode(_setVal.unit);
+						}
+						
+						if(has(_setVal, "value"))      _input.setValueDirect(_setVal.value);
+						if(has(_setVal, "expression")) _input.setExpression(_setVal.expression);
 					}
+					
 				} else if(is_struct(_setVals)) {
 					var _keys = struct_get_names(_setVals);
 					for (var j = 0, m = array_length(_keys); j < m; j++) {
@@ -68,9 +74,14 @@ function NodeAction() constructor {
 						
 						var _setVal = _setVals[$ _key];
 						
-						if(has(_setVal, "value"))		_input.setValue(_setVal.value);
-						if(has(_setVal, "unit"))			_input.unit.setMode(_setVal.unit);
-						if(has(_setVal, "expression"))	_input.setExpression(_setVal.expression);
+						if(has(_setVal, "unit")) {
+							if(is(_input, __NodeValue_Dimension))
+								 _input.attributes.use_project_dimension = _setVal.unit;
+							else _input.unit.setMode(_setVal.unit);
+						}
+						
+						if(has(_setVal, "value"))      _input.setValueDirect(_setVal.value);
+						if(has(_setVal, "expression")) _input.setExpression(_setVal.expression);
 					}
 				}
 			}

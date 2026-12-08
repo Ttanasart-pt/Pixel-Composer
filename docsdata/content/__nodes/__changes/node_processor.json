@@ -6,6 +6,11 @@
         "date": "2026-12-08T08:00:44.154Z",
         "node": "",
         "commit": "**Array Processor**: Fractional unit now work with array of different dimensions."
+      },
+      {
+        "date": "2026-12-08T10:03:58.066Z",
+        "node": "",
+        "commit": "**Action Creator**: Fix dimension unit not save correctly."
       }
     ]
   },
