@@ -14,7 +14,7 @@ function Node_Normal_Blend(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 	newInput( 0, nodeValue_Surface( "Normal 1" )).setRequired();
 	
 		////- =/Transform
-	newInput( 2, nodeValue_Vec2(    "Position 1", [0,0]   )).setUnitSimple();
+	newInput( 2, nodeValue_Vec2(    "Position 1", [0,0]   )).useUnit();
 	newInput( 3, nodeValue_Anchor(  "Anchor 1",   [.5,.5] ));
 	newInput( 4, nodeValue_Rot(     "Rotation 1",   0     ));
 	newInput( 5, nodeValue_Vec2(    "Scale 1",    [1,1]   ));
@@ -23,7 +23,7 @@ function Node_Normal_Blend(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 	newInput( 1, nodeValue_Surface( "Surface 2" ));
 	
 		////- =/Transform
-	newInput( 6, nodeValue_Vec2(    "Position 2", [0,0]   )).setUnitSimple();
+	newInput( 6, nodeValue_Vec2(    "Position 2", [0,0]   )).useUnit();
 	newInput( 7, nodeValue_Anchor(  "Anchor 2",   [.5,.5] ));
 	newInput( 8, nodeValue_Rot(     "Rotation 2",   0     ));
 	newInput( 9, nodeValue_Vec2(    "Scale 2",    [1,1]   ));
@@ -48,7 +48,7 @@ function Node_Normal_Blend(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 	attribute_surface_depth();
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
-		var _dim = getDimension();
+		var _dim = getDimension(preview_index);
 		var _pos = getInputData( 6);
 		var _anc = getInputData( 7);
 		
@@ -88,7 +88,7 @@ function Node_Normal_Blend(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 		var _useS2 = is_surface(_surf2);
 		
 		surface_set_shader(_outData, sh_blend_normal_map);
-			shader_set_2( "dimension",     getDimension() );
+			shader_set_2( "dimension",     getDimension(_array_index) );
 			
 			shader_set_i( "blendMode",     _mode  );
 			shader_set_f( "intensity",     _ints  );

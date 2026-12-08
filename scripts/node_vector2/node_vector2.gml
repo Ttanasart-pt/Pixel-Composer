@@ -161,7 +161,7 @@ function Node_Vector2(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 			gz_shape      = _data[ 8];
 			gz_sprite     = _data[ 9];
 			gz_size       = _data[10];
-			gz_factor     = _unt? getDimension() : [1,1];
+			gz_factor     = _unt? getDimension(_array_index) : [1,1];
 			
 			inputs[ 8].setVisible(gz_style == 1);
 			inputs[ 9].setVisible(gz_style == 2, gz_style == 2);
@@ -189,7 +189,7 @@ function Node_Vector2(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 	
 	static onDrawNode = function(xx, yy, _mx, _my, _s, _hover, _focus) { 
 		var disp = getInputData(3);
-		var vec  = getInputSingle(0,, true);
+		var vec  = getOutputData(0);
 		var bbox = draw_bbox;
 		
 		var v0 = array_safe_get_fast(vec, 0);

@@ -101,7 +101,7 @@ function Node_Condition(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 	////- Daraw
 	
 	static onDrawNode = function(xx, yy, _mx, _my, _s, _hover, _focus) {
-		var val = getInputSingle(1, preview_index, true);
+		var val = getOutputData(1);
 		var frm = val? inputs[3] : inputs[4];
 		var to  = outputs[0];
 		var c0  = value_color(frm.type);

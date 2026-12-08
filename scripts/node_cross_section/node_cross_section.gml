@@ -38,10 +38,10 @@ function Node_Cross_Section(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, params) {
 		PROCESSOR_OVERLAY_CHECK
 		
-		var _surf = getInputSingle(0);
-		var _iaxs = getInputSingle(1);
-		var _posi = getInputSingle(2);
-		var _dim  = getDimension();
+		var _surf = getInputData(0);
+		var _iaxs = getInputData(1);
+		var _posi = getInputData(2);
+		var _dim  = getDimension(preview_index);
 		
 		if(_iaxs == 0) {
 			var _x0 = _x;

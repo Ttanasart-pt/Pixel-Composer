@@ -29,7 +29,7 @@ function Node_Rigid_Fracture(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 	newInput(15, nodeValue_Float(  "Gravity Scale",        1 ));
 	
 	////- =Transform
-	newInput( 9, nodeValue_Vec2( "Position", [.5,.5] )).setUnitSimple();
+	newInput( 9, nodeValue_Vec2( "Position", [.5,.5] )).useUnit();
 	
 	////- =Joint
 	newInput(10, nodeValue_Bool(   "Use Joint",  false ));

@@ -12,7 +12,7 @@ function Node_9Slice(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 	
 	////- =Slices
 	newInput( 1, nodeValue_Dimension());
-	newInput( 2, nodeValue_IPadding( "Splice",       [.25,.25,.25,.25] )).setUnitSimple();
+	newInput( 2, nodeValue_IPadding( "Splice",       [.25,.25,.25,.25] )).useUnit();
 	newInput( 3, nodeValue_EScroll(  "Filling modes", 0, [ "Scale", "Repeat" ] ));
 	// 5
 	
@@ -50,7 +50,7 @@ function Node_9Slice(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
 		PROCESSOR_OVERLAY_CHECK
 		
-		var _dim    = isUsingTool(tool_orig)? surface_get_dimension(getInputSingle(0)) : current_data[1];
+		var _dim    = isUsingTool(tool_orig)? surface_get_dimension(getInputData(0)) : current_data[1];
 		var _splice	= array_create(array_length(current_data[2]));
 		
 		for( var i = 0, n = array_length(current_data[2]); i < n; i++ )

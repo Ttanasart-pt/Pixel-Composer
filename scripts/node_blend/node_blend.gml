@@ -68,7 +68,7 @@ function Node_Blend(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 	
 	////- =Transform
 	newInput( 5, nodeValue_EScroll( "Fill mode",         0, [ "None", "Stretch", "Tile" ] ));
-	newInput(14, nodeValue_Vec2(    "Position",        [.5,.5] )).setUnitSimple();
+	newInput(14, nodeValue_Vec2(    "Position",        [.5,.5] )).useUnit();
 	newInput(10, nodeValue_EButton( "Horizontal Align",  0, array_create(3, THEME.inspector_surface_halign) ));
 	newInput(11, nodeValue_EButton( "Vertical Align",    0, array_create(3, THEME.inspector_surface_valign) ));
 	// 17
@@ -126,9 +126,9 @@ function Node_Blend(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 		if(is_struct(_surf))       return false;
 		if(!surface_exists(_surf)) return false;
 		
-		var _fore = getInputSingle( 1);
-		var _fill = getInputSingle( 5);
-		var _posi = getInputSingle(14);
+		var _fore = getInputData( 1);
+		var _fill = getInputData( 5);
+		var _posi = getInputData(14);
 		if(_fill) return;
 		
 		var hovering = false;
@@ -185,13 +185,19 @@ function Node_Blend(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 	
 	////- Process
 	
-	static getDimension = function() {
-		var _swap    = getInputSingle(15);
-		var _back	 = _swap? getInputSingle(1) : getInputSingle(0);
-		var _fore	 = _swap? getInputSingle(0) : getInputSingle(1);
-		var _mask	 = getInputSingle(4);
-		var _outp	 = getInputSingle(6);
-		var _out_dim = getInputSingle(7);
+	static getDimension = function(_arr = 0) {
+		var _swap    = getInputData(15,, _arr);
+		var _back	 = getInputData( 0,, _arr);
+		var _fore	 = getInputData( 1,, _arr);
+		var _mask	 = getInputData( 4,, _arr);
+		var _outp	 = getInputData( 6,, _arr);
+		var _out_dim = getInputData( 7,, _arr);
+		
+		if(_swap) {
+			var _temp = _fore;
+			_fore = _back;
+			_back = _temp;
+		}
 		
 		var ww = 1;
 		var hh = 1;
@@ -227,10 +233,10 @@ function Node_Blend(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 	}
 	
 	static processData_prebatch  = function() {
-		var _back = getInputSingle(0);
-		var _fore = getInputSingle(1);
-		var _fill = getInputSingle(5);
-		var _outp = getInputSingle(6);
+		var _back = getInputData(0);
+		var _fore = getInputData(1);
+		var _fill = getInputData(5);
+		var _outp = getInputData(6);
 		
 		var _atlas  = is(_fore, SurfaceAtlas);
 		
@@ -262,12 +268,11 @@ function Node_Blend(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 			var _halign  = _data[10];
 			var _valign  = _data[11];
 			
-			var cDep    = attrDepth();
-			
-			var _atlas  = is(_fore, SurfaceAtlas);
+			var cDep     = attrDepth();
+			var _atlas   = is(_fore, SurfaceAtlas);
 		#endregion
 		
-		var _dim = getDimension();
+		var _dim = getDimension(_array_index);
 		var  ww  = _dim[0];
 		var  hh  = _dim[1];
 		

@@ -4,11 +4,10 @@ function Node_Wrap_Area(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 	newActiveInput(2);
 	
 	////- =Surfaces
-	newInput(0, nodeValue_Surface("Surface In")).setRequired();
+	newInput( 0, nodeValue_Surface("Surface In")).setRequired();
 
 	////- =Area
-	onSurfaceSize = function() /*=>*/ {return surface_get_dimension(getInputData(0))};
-	newInput(1, nodeValue_Area("Area", DEF_AREA_REF, { onSurfaceSize, useShape : false })).setHotkey("A").setUnitSimple();
+	newInput( 1, nodeValue_Area("Area", DEF_AREA_REF, { useShape : false })).setHotkey("A").useUnit();
 	// 3
 		
 	newOutput(0, nodeValue_Output("Surface Out", VALUE_TYPE.surface, noone));

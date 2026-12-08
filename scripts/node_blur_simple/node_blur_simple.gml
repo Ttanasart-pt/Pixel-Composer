@@ -20,7 +20,7 @@ function Node_Blur_Simple(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	__init_mask_modifier(6, 10); // inputs 10, 11, 
 	
 	////- =Blur
-	newInput( 1, nodeValue_Float(   "Size",   8 )).setHotkey("S").setValidator(VV_min(0)).setUnitSimple(false).setPieMenu();
+	newInput( 1, nodeValue_Float(   "Size",   8 )).setHotkey("S").setValidator(VV_min(0)).useUnit(false).setPieMenu();
 	newInput( 3, nodeValue_Surface( "Blur mask" ));
 	newInput( 4, nodeValue_Bool(    "Override color",   false, "Replace all color while keeping the alpha. Used to\nfix grey outline when bluring transparent pixel."));
 	newInput( 5, nodeValue_Color(   "Color",            ca_black ));
@@ -47,7 +47,7 @@ function Node_Blur_Simple(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
 		PROCESSOR_OVERLAY_CHECK
 		
-		var _dim = getDimension();
+		var _dim = getDimension(preview_index);
 		var _cx = _x + _dim[0] / 2 * _s;
 		var _cy = _y + _dim[1] / 2 * _s;
 		

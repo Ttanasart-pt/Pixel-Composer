@@ -24,7 +24,7 @@ function Node_PB_Box_Split(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 	]
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
-		var _pbase = getInputSingle(0);
+		var _pbase = getInputData(0);
 		var _hv = false;
 		
 		if(is(_pbase, __pbBox)) {
@@ -32,10 +32,10 @@ function Node_PB_Box_Split(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 			_pbase.drawOverlayBBOX(hover, active, _x, _y, _s, _mx, _my, self);
 		}
 		
-		var _pbres = getInputSingle(0,, true);
+		var _pbres = getOutputData(0);
 		if(is(_pbres, __pbBox)) _hv = _pbres.drawOverlay(hover, active, _x, _y, _s, _mx, _my, self) || _hv;
 		
-		var _pbres = getInputSingle(1,, true);
+		var _pbres = getOutputData(1);
 		if(is(_pbres, __pbBox)) _hv = _pbres.drawOverlay(hover, active, _x, _y, _s, _mx, _my, self) || _hv;
 		
 		return _hv;

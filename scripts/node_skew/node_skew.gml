@@ -14,7 +14,7 @@ function Node_Skew(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 	/**/ newInput( 5, nodeValue_EScroll( "Oversample mode", 0, [ "Empty", "Clamp", "Repeat" ]));
 	newInput( 1, nodeValue_EButton( "Axis",       0, ["X", "Y"]    )).setPieMenu();
 	newInput( 2, nodeValue_Slider(  "Strength",   0, [-1, 1, 0.01] )).setMappable(12).setCurvable(13).setPieMenu();
-	newInput( 4, nodeValue_Vec2(    "Center",   [.5,.5] )).setHotkey("G").setUnitSimple().setPieMenu();
+	newInput( 4, nodeValue_Vec2(    "Center",   [.5,.5] )).setHotkey("G").useUnit().setPieMenu();
 	/**/ newInput( 3, nodeValue_Bool(    "Wrap",      false  ));
 	// inputs 14
 	
@@ -42,12 +42,12 @@ function Node_Skew(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
 		PROCESSOR_OVERLAY_CHECK
 		
-		var _axis = getInputSingle(1);
-		var _cent = getInputSingle(4);
+		var _axis = getInputData(1);
+		var _cent = getInputData(4);
 		var _cx = _x + _cent[0] * _s;
 		var _cy = _y + _cent[1] * _s;
 		
-		var _dim = getDimension();
+		var _dim = getDimension(preview_index);
 		
 		drawOverlayInput(inputs[4].drawOverlay(w_hoverable, active,  _x,  _y, _s, _mx, _my));
 		drawOverlayInput(inputs[2].drawOverlay(w_hoverable, active, _cx, _cy, _s, _mx, _my, _axis * 90, _dim[0] / 2, 2));

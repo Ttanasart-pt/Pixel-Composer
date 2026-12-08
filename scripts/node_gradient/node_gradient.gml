@@ -41,7 +41,7 @@ function Node_Gradient(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 	newInput( 2, nodeValue_EScroll(  "Type",           0, __gradTypes )).setTopbar();
 	newInput( 3, nodeValue_Rotation( "Angle",          0      )).setHotkey("R").setMappable(10).hideLabel().setPieMenu();
 	newInput( 4, nodeValue_Float(    "Radius",        .5      )).setMappable(11);
-	newInput( 6, nodeValue_Vec2(     "Center",        [.5,.5] )).setHotkey("G").setUnitSimple().hideLabel();
+	newInput( 6, nodeValue_Vec2(     "Center",        [.5,.5] )).setHotkey("G").useUnit().hideLabel();
 	newInput(17, nodeValue_Vec2(     "Shape",         [1,1]   )).setPieMenu();
 	newInput(14, nodeValue_Bool(     "Uniform ratio",  true   ));
 	
@@ -78,10 +78,10 @@ function Node_Gradient(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
 		PROCESSOR_OVERLAY_CHECK
 		
-		var  dim = getInputSingle(0);
-		var  typ = getInputSingle(2);
-		var  rot = getInputSingle(3);
-		var  pos = getInputSingle(6);
+		var  dim = getInputData(0);
+		var  typ = getInputData(2);
+		var  rot = getInputData(3);
+		var  pos = getInputData(6);
 		
 		var _px = _x + pos[0] * _s;
 		var _py = _y + pos[1] * _s;

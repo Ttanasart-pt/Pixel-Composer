@@ -30,7 +30,7 @@ function Node_Shuffle(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
 		PROCESSOR_OVERLAY_CHECK
 		
-		var _dim = getDimension();
+		var _dim = getDimension(preview_index);
 		var _cx = _x + _dim[0] / 2 * _s;
 		var _cy = _y + _dim[1] / 2 * _s;
 		
@@ -40,7 +40,7 @@ function Node_Shuffle(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 	}
 	
 	static processData_prebatch  = function() { 
-	    var _type = getInputSingle(1);
+	    var _type = getInputData(1);
 	    
 	    inputs[3].setVisible(_type == 0);
 	    inputs[4].setVisible(_type == 1);

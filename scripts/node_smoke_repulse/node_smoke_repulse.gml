@@ -8,8 +8,8 @@ function Node_Smoke_Repulse(_x, _y, _group = noone) : Node_Smoke(_x, _y, _group)
 	newInput( 0, nodeValue_Sdomain());
 	
 	////- =Repulse
-	newInput( 1, nodeValue_Vec2(     "Position",  [.5,.5] )).setUnitSimple().setHotkey("G");
-	newInput( 2, nodeValue_Float(    "Radius",     .25    )).setUnitSimple().setHotkey("S");
+	newInput( 1, nodeValue_Vec2(     "Position",  [.5,.5] )).useUnit().setHotkey("G");
+	newInput( 2, nodeValue_Float(    "Radius",     .25    )).useUnit().setHotkey("S");
 	newInput( 3, nodeValue_Slider(   "Strength",   0.10, [-8, 8, 0.01] ));
 	
 	////- =Spokes

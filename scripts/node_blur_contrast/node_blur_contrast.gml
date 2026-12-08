@@ -19,7 +19,7 @@ function Node_Blur_Contrast(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 	__init_mask_modifier(3, 7); // inputs 7, 8
 	
 	////- =Blur
-	newInput( 1, nodeValue_Float(  "Size",        8 )).setMappable(12).setHotkey("S").setValidator(VV_min(0)).setUnitSimple(false).setPieMenu();
+	newInput( 1, nodeValue_Float(  "Size",        8 )).setMappable(12).setHotkey("S").setValidator(VV_min(0)).useUnit(false).setPieMenu();
 	newInput( 2, nodeValue_Slider( "Threshold",  .2 )).setMappable(13).setTooltip("Brightness different to be blur together.").setPieMenu();
 	newInput(14, nodeValue_Bool(   "Inverted", false));
 	newInput( 9, nodeValue_Bool(   "Gamma Correction", false ));
@@ -42,7 +42,7 @@ function Node_Blur_Contrast(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
 		PROCESSOR_OVERLAY_CHECK
 		
-		var _dim = getDimension();
+		var _dim = getDimension(preview_index);
 		var _cx = _x + _dim[0] / 2 * _s;
 		var _cy = _y + _dim[1] / 2 * _s;
 		

@@ -14,7 +14,7 @@ function Node_MK_Delay_Machine(_x, _y, _group = noone) : Node(_x, _y, _group) co
 	newInput( 9, nodeValue_Bool(    "Invert",           false ));
 	
 	////- =Transform
-	newInput(10, nodeValue_Vec2(    "Position", [0,0] )).setUnitSimple();
+	newInput(10, nodeValue_Vec2(    "Position", [0,0] )).useUnit();
 	newInput(11, nodeValue_Rotation("Rotation",  0    ));
 	newInput(12, nodeValue_Vec2(    "Scale",    [0,0] ));
 	

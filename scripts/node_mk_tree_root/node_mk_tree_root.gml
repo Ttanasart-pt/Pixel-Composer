@@ -7,19 +7,19 @@ function Node_MK_Tree_Root(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 	setDimension(96, 48);
 	
 	/* UNUSED */ newInput( 8, nodeValue_Vec2(  "Origin Ratio",  [.5,1]      ));
-	/* UNUSED */ newInput( 2, nodeValue_Vec4(  "Origin Wiggle", [0,0,0,0]   )).setUnitSimple();
+	/* UNUSED */ newInput( 2, nodeValue_Vec4(  "Origin Wiggle", [0,0,0,0]   )).useUnit();
 	/* UNUSED */ newInput(13, nodeValue_Curve( "Length Curve", CURVE_DEF_11 ));
 	
 	newInput(14, nodeValue_Seed());
 	newInput( 0, nodeValue_Struct( "Tree", noone)).setVisible(true, true).setCustomData(global.MKTREE_JUNC);
 	
 	////- =Spawning
-	newInput( 1, nodeValue_Vec2(    "Position", [.5,1] )).setUnitSimple();
+	newInput( 1, nodeValue_Vec2(    "Position", [.5,1] )).useUnit();
 	
 		////- =/Scatter
 	newInput(40, nodeValue_EScroll( "Distribution",     0, [ "Scatter", "Grid", "Direct Data" ] ));
 	newInput( 5, nodeValue_Range(   "Amount",          [1,1], true ));
-	newInput(30, nodeValue_Vec2(    "Scatter Area",    [0,0]       )).setUnitSimple();
+	newInput(30, nodeValue_Vec2(    "Scatter Area",    [0,0]       )).useUnit();
 	newInput(31, nodeValue_EButton( "Scatter Shape",    0, [ "Rectangle", "Ellipse" ] ));
 	newInput(41, nodeValue_IVec2(   "Grid",            [1,1]       ));
 	newInput(42, nodeValue_Vec2(    "Spawn Points",    [0,0]       )).setArrayDepth(1);

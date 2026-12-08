@@ -9,7 +9,7 @@ function Node_GrainSim_Domain(_x, _y, _group = noone) : Node(_x, _y, _group) con
 	update_on_frame    = true;
 	
 	////- =Domain
-	newInput( 0, nodeValue_Int(    "Size",     1  )).setUnitSimple();
+	newInput( 0, nodeValue_Int(    "Size",     1  )).useUnit();
 	newInput( 2, nodeValue_Float(  "Gravity",  10 ));
 	newInput( 9, nodeValue_Toggle( "Wall",  0b1111, [ "T", "B", "L", "R" ] ));
 	

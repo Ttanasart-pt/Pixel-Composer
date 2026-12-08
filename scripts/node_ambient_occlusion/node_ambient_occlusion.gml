@@ -5,7 +5,7 @@ function Node_Ambient_Occlusion(_x, _y, _group = noone) : Node_Processor(_x, _y,
 	newInput( 0, nodeValue_Surface("Height Map")).setRequired();
 	
 	////- =Effect
-	newInput( 3, nodeValue_Float(  "Height",     .25   )).setMappable(9).setUnitSimple().setPieMenu();
+	newInput( 3, nodeValue_Float(  "Height",     .25   )).setMappable(9).useUnit().setPieMenu();
 	newInput( 1, nodeValue_Slider( "Intensity",   4, [ 0, 8, 0.1 ] )).setMappable(8).setCurvable(10).setPieMenu();
 	newInput( 4, nodeValue_Bool(   "Pixel Sweep", true ));
 	
@@ -30,7 +30,7 @@ function Node_Ambient_Occlusion(_x, _y, _group = noone) : Node_Processor(_x, _y,
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
 		PROCESSOR_OVERLAY_CHECK
 		
-		var _dim = getDimension();
+		var _dim = getDimension(preview_index);
 		var _cx = _x + _dim[0] / 2 * _s;
 		var _cy = _y + _dim[1] / 2 * _s;
 		

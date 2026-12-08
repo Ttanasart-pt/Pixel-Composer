@@ -373,7 +373,7 @@ function Node_Gradient_Grid(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 		var index = array_length(inputs);
 		var i = (index - input_fix_len) / data_length;
 		
-		newInput(index+0, nodeValue_Vec2(  $"Anchor {i}", [ 0, 0 ])).setUnitSimple();
+		newInput(index+0, nodeValue_Vec2(  $"Anchor {i}", [ 0, 0 ])).useUnit();
 		newInput(index+1, nodeValue_Color( $"Color {i}",  ca_white));
 		
 		array_push(input_display_list, index+0, index+1);

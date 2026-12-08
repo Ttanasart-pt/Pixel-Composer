@@ -41,8 +41,8 @@ function Node_Displace(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
     - Gradient: Displace down the brightness value defined by the Displace map.").setPieMenu();
     
 	newInput(16, nodeValue_Bool( "Separate Axis", false   ));
-	newInput( 2, nodeValue_Vec2( "Position",      [1,0]   )).setTooltip("Vector to displace the pixel by.").setUnitSimple();
-	newInput(26, nodeValue_Vec2( "Mid Point",     [.5,.5] )).setUnitSimple();
+	newInput( 2, nodeValue_Vec2( "Position",      [1,0]   )).setTooltip("Vector to displace the pixel by.").useUnit();
+	newInput(26, nodeValue_Vec2( "Mid Point",     [.5,.5] )).useUnit();
 	newInput(28, nodeValue_Rot(  "Angle Offset",   0      ));
 	
 	////- =Iterate
@@ -75,9 +75,9 @@ function Node_Displace(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
 		PROCESSOR_OVERLAY_CHECK
-		var _mode = getInputSingle(5);
+		var _mode = getInputData(5);
 		
-		var _dim = getDimension();
+		var _dim = getDimension(preview_index);
 		var _cx = _x + _dim[0] / 2 * _s;
 		var _cy = _y + _dim[1] / 2 * _s;
 		

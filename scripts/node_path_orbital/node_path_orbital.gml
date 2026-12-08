@@ -6,8 +6,8 @@ function Node_Path_Orbital(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 	newInput( 0, nodeValue_Seed());
 	
 	////- =Object
-	newInput( 1, nodeValue_Vec2(  "Origin",           [.25,.25] )).setUnitSimple();
-	newInput( 2, nodeValue_Vec2(  "Initial Velocity", [4,0]     )).setUnitSimple(false);
+	newInput( 1, nodeValue_Vec2(  "Origin",           [.25,.25] )).useUnit();
+	newInput( 2, nodeValue_Vec2(  "Initial Velocity", [4,0]     )).useUnit(false);
 	newInput( 5, nodeValue_Float( "Mass",              10       ));
 	
 	////- =Path
@@ -20,7 +20,7 @@ function Node_Path_Orbital(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 	function createNewInput(index = array_length(inputs)) {
 		var inAmo = array_length(inputs);
 		
-		newInput(index+0, nodeValue_Vec2(  "Position", [.5,.5] )).setUnitSimple().hideLabel();
+		newInput(index+0, nodeValue_Vec2(  "Position", [.5,.5] )).useUnit().hideLabel();
 		newInput(index+1, nodeValue_Float( "Mass",     10      ));
 		
 		postCreateNewInput(index);

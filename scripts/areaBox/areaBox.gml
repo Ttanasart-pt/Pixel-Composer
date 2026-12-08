@@ -6,7 +6,6 @@ function areaBox(_onModify, _unit = noone) : widget() constructor {
 		
 		onModify = _onModify;
 		unit	 = _unit;
-		onSurfaceSize = -1;
 		
 		current_data = [ 0, 0, 0, 0 ];
 		adjust_shape = true;
@@ -170,8 +169,8 @@ function areaBox(_onModify, _unit = noone) : widget() constructor {
 		var x1 = 0, y1 = 0;
 		var ss = [1,1];
 		
-		if(unit.mode == VALUE_UNIT.constant && is_callable(onSurfaceSize))
-			ss = onSurfaceSize();
+		if(unit.mode == VALUE_UNIT.constant)
+			ss = junction.node.getDimension(junction.node.preview_index);
 		
 		switch(mode) {
 			case AREA_MODE.area :
@@ -252,7 +251,6 @@ function areaBox(_onModify, _unit = noone) : widget() constructor {
 		var drawMode = is_real(mode);
 		
 		for( var i = 0, n = array_length(tb); i < n; i++ ) tb[i].junction = junction;
-		onSurfaceSize = struct_try_get( display_data, "onSurfaceSize", -1   );
 		useShape      = struct_try_get( display_data, "useShape",      true );
 		
 		var _bs = min(_h, ui(32));
@@ -295,16 +293,17 @@ function areaBox(_onModify, _unit = noone) : widget() constructor {
 			if(b == 2) mode = setMode(_data, (mode + 1) % 3);
 		}
 		
-		if(onSurfaceSize != -1) {
+		if(junction != undefined) {
 			var _by   = _y + _h + _h / 2 - _bs / 2;
 			var _btxt = __txt("widget_area_fill_surface", "Fill surface");
 			
 			if(buttonInstant_Pad(THEME.button_hide_fill, _bx, _by, _bs, _bs, _m, hover, active, _btxt, THEME.fill) == 2) { 
 				var cnvt = unit != noone && unit.mode == VALUE_UNIT.reference;
+				var indx = junction.node.preview_index;
 				
 				switch(mode) {
 					case AREA_MODE.area :
-						var ss = onSurfaceSize();
+						var ss = junction.node.getDimension(indx);
 						onModify(cnvt? 0.5 : ss[0] / 2, 0);
 						onModify(cnvt? 0.5 : ss[1] / 2, 1);
 						onModify(cnvt? 0.5 : ss[0] / 2, 2);
@@ -312,7 +311,7 @@ function areaBox(_onModify, _unit = noone) : widget() constructor {
 						break;
 						
 					case AREA_MODE.padding :   
-						var ss = onSurfaceSize();
+						var ss = junction.node.getDimension(indx);
 						onModify(0, 0);
 						onModify(0, 1);
 						onModify(0, 2);
@@ -320,7 +319,7 @@ function areaBox(_onModify, _unit = noone) : widget() constructor {
 						break;
 						
 					case AREA_MODE.two_point : 
-						var ss = onSurfaceSize();
+						var ss = junction.node.getDimension(indx);
 						onModify(0,               0);
 						onModify(0,               1);
 						onModify(cnvt? 1 : ss[0], 2);

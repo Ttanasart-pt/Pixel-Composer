@@ -2,17 +2,15 @@ function Node_Shape_Fast(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 	name     = "Draw Shape";
 	doUpdate = doUpdateLite;
 	
-	onSurfaceSize = function() /*=>*/ {return getInputData(0, PROJ_SURF)};
-	
 	////- =Output
 	newInput(0, nodeValue_Dimension());
 	newInput(6, nodeValue_Bool("Anti-aliasing", false));
 	
 	////- =Transform
 	newInput(15, nodeValue_EScroll(  "Positioning Mode",    2, [ "Area", "Center + Scale", "Full Image" ]))
-	newInput( 3, nodeValue_Area(     "Position",          DEF_AREA_REF, { onSurfaceSize, useShape : false })).setHotkey("A").setUnitSimple();
-	newInput(16, nodeValue_Vec2(     "Center",            [.5,.5] )).setHotkey("G").setUnitSimple();
-	newInput(17, nodeValue_Vec2(     "Half Size",         [.5,.5] )).setHotkey("S").setUnitSimple();
+	newInput( 3, nodeValue_Area(     "Position",          DEF_AREA_REF, { useShape : false })).setHotkey("A").useUnit();
+	newInput(16, nodeValue_Vec2(     "Center",            [.5,.5] )).setHotkey("G").useUnit();
+	newInput(17, nodeValue_Vec2(     "Half Size",         [.5,.5] )).setHotkey("S").useUnit();
 	newInput(19, nodeValue_Rotation( "Shape Rotation",      0     )).setHotkey("R");
 	newInput(28, nodeValue_Slider(   "Shape Scale",         1     )).hideLabel();
 	
@@ -28,10 +26,10 @@ function Node_Shape_Fast(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 			{ cond: function() /*=>*/ {return LOADING_VERSION < 1_20_04_1}, list: global.node_shape_keys_204 }, 
 		]);
 		
-	newInput(32, nodeValue_Vec2(     "Point 1",       [ 0, 0]   )).setUnitSimple();
-	newInput(33, nodeValue_Vec2(     "Point 2",       [ 1, 1]   )).setUnitSimple();
-	newInput(35, nodeValue_Vec2(     "Point 3",       [ 1, 0]   )).setUnitSimple();
-	newInput(40, nodeValue_Vec2(     "Half Point",    [.5,.5]   )).setUnitSimple().hideLabel();
+	newInput(32, nodeValue_Vec2(     "Point 1",       [ 0, 0]   )).useUnit();
+	newInput(33, nodeValue_Vec2(     "Point 2",       [ 1, 1]   )).useUnit();
+	newInput(35, nodeValue_Vec2(     "Point 3",       [ 1, 0]   )).useUnit();
+	newInput(40, nodeValue_Vec2(     "Half Point",    [.5,.5]   )).useUnit().hideLabel();
 	newInput(34, nodeValue_Slider(   "Thickness",      .1       )).hideLabel();
 	
 	newInput( 9, nodeValue_Slider(   "Corner radius",   0, [0, 0.5, 0.001] )).hideLabel().setValidator(VV_clamp(0, .5));

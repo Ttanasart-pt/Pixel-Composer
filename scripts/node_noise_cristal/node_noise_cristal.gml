@@ -13,7 +13,7 @@ function Node_Noise_Cristal(_x, _y, _group = noone) : Node_Shader_Generator(_x, 
 	newInput( 4, nodeValue_Int(      "Iteration", 15 )).setShaderProp("iteration").setPieMenu();
 	
 	////- =Transform
-	newInput( 1, nodeValue_Vec2( "Position", [0,0] )).setUnitSimple().setHotkey("G").setShaderProp("position").setPieMenu();
+	newInput( 1, nodeValue_Vec2( "Position", [0,0] )).useUnit().setHotkey("G").setShaderProp("position").setPieMenu();
 	newInput( 2, nodeValue_Vec2( "Scale",    [1,1] )).setHotkey("S").setShaderProp("scale").setPieMenu().hideLabel();
 	
 	////- =Render
@@ -31,7 +31,7 @@ function Node_Noise_Cristal(_x, _y, _group = noone) : Node_Shader_Generator(_x, 
 	];
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
-		var _pos = getInputSingle(1);
+		var _pos = getInputData(1);
 		var  px  = _x + _pos[0] * _s;
 		var  py  = _y + _pos[1] * _s;
 		

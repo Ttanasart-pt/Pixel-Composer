@@ -17,13 +17,13 @@ function Node_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 	newInput( 9, nodeValue_Vec2( "Relative Dimension", [ 1, 1 ] ));
 	
 	////- =Area
-	newInput(13, nodeValue_Area( "Area",    DEF_AREA_REF )).setUnitSimple(true, function() /*=>*/ {return surface_get_dimension(getInputSingle(0))});
+	newInput(13, nodeValue_Area( "Area",    DEF_AREA_REF )).useUnit(true, function() /*=>*/ {return surface_get_dimension(getInputData(0))});
 	
 	////- =Warp
-	newInput( 1, nodeValue_Vec2( "Top Left",       [0,0] )).hideLabel().setUnitSimple();
-	newInput( 2, nodeValue_Vec2( "Top Right",      [1,0] )).hideLabel().setUnitSimple();
-	newInput( 3, nodeValue_Vec2( "Bottom Left",    [0,1] )).hideLabel().setUnitSimple();
-	newInput( 4, nodeValue_Vec2( "Bottom Right",   [1,1] )).hideLabel().setUnitSimple();
+	newInput( 1, nodeValue_Vec2( "Top Left",       [0,0] )).hideLabel().useUnit();
+	newInput( 2, nodeValue_Vec2( "Top Right",      [1,0] )).hideLabel().useUnit();
+	newInput( 3, nodeValue_Vec2( "Bottom Left",    [0,1] )).hideLabel().useUnit();
+	newInput( 4, nodeValue_Vec2( "Bottom Right",   [1,1] )).hideLabel().useUnit();
 	
 	////- =Render
 	newInput(12, nodeValue_Vec2(   "UV Position",  [0,0]         ));
@@ -35,7 +35,7 @@ function Node_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 	newOutput(0, nodeValue_Output("Surface Out", VALUE_TYPE.surface, noone));
 	
 	b_reset_area = button(function() /*=>*/ {
-		var _area = getInputSingle(13);
+		var _area = getInputData(13);
 		
 		var x0 = _area[0] - _area[2];
 		var y0 = _area[1] - _area[3];
@@ -79,32 +79,25 @@ function Node_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 	temp_surface = array_create(2);
 	
 	static getDimension = function(arr = 0) {
-		var _surfF  = getInputSingle(0);
+		var _surfF  = getInputData( 0,, arr);
 		if(!is_surface(_surfF)) return PROJ_SURF;
 		
-		var _dimTyp = getInputSingle(6);
-		var _dim    = getInputSingle(7);
-		var _sdim   = getInputSingle(9);
+		var _dimTyp = getInputData( 6,, arr);
+		var _dim    = getInputData( 7,, arr);
+		var _sdim   = getInputData( 9,, arr);
 			
 		var sw = DEF_SURF_W;
 		var sh = DEF_SURF_H;
 		
 		switch(_dimTyp) {
-			case 0 : 
-				sw = surface_get_width_safe(_surfF);
-				sh = surface_get_height_safe(_surfF); 
-				break;
-				
-			case 1 : 
-				sw = _dim[0];
-				sh = _dim[1]; 
-				break;
-				
-			case 2 : 
-				sw = _sdim[0] * surface_get_width_safe(_surfF);
-				sh = _sdim[1] * surface_get_height_safe(_surfF); 
-				break;
-				
+			case 0 : sw = surface_get_width_safe(_surfF);
+				     sh = surface_get_height_safe(_surfF); break;
+			
+			case 1 : sw = _dim[0];
+				     sh = _dim[1]; break;
+			
+			case 2 : sw = _sdim[0] * surface_get_width_safe(_surfF);
+				     sh = _sdim[1] * surface_get_height_safe(_surfF); break;
 		}
 		
 		return [sw, sh];
@@ -134,7 +127,7 @@ function Node_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 			drawOverlayInput(inputs[13].drawOverlay(hover, active, _x, _y, _s, _mx, _my));
 			return;
 		} else {
-			var _area = getInputSingle(13);
+			var _area = getInputData(13);
 			var x0 = _x + (_area[0] - _area[2]) * _s;
 			var y0 = _y + (_area[1] - _area[3]) * _s;
 			var x1 = _x + (_area[0] + _area[2]) * _s;

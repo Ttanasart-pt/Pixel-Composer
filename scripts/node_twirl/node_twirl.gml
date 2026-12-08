@@ -18,7 +18,7 @@ function Node_Twirl(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 	__init_mask_modifier(5, 9); // inputs 9, 10
 	
 	////- =Twirl
-	newInput(1, nodeValue_Vec2(   "Center",   [.5,.5]              )).setHotkey("G").setUnitSimple().setPieMenu();
+	newInput(1, nodeValue_Vec2(   "Center",   [.5,.5]              )).setHotkey("G").useUnit().setPieMenu();
 	newInput(2, nodeValue_Slider( "Strength",   3, [-10, 10, 0.01] )).setHotkey("S").setMappable(11).setPieMenu();
 	newInput(3, nodeValue_Float(  "Radius",    16                  )).setHotkey("R").setMappable(12).setPieMenu();
 	
@@ -44,7 +44,7 @@ function Node_Twirl(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 		var px   = _x + pos[0] * _s;
 		var py   = _y + pos[1] * _s;
 		
-		var _dim = getDimension();
+		var _dim = getDimension(preview_index);
 		var _cx = _x + _dim[0] / 2 * _s;
 		var _cy = _y + _dim[1] / 2 * _s;
 		

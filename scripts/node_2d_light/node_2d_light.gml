@@ -41,16 +41,16 @@ function Node_2D_light(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 		newInput(index +  0, nodeValue_EScroll("Light shape", 0, typeList));
 		inputs[index].options_histories = [ typeListStr, { cond: function() /*=>*/ {return LOADING_VERSION < 1_18_00_0 && !CLONING}, list: [ "Point", "Line", "Line asymmetric", "Spot" ] } ];
 		
-		newInput(index +  1, nodeValue_Vec2(     "Position",    [.5,.5] )).setUnitSimple().hideLabel();
-		newInput(index +  2, nodeValue_Float(    "Radius",       .5     )).setUnitSimple().hideLabel();
-		newInput(index +  5, nodeValue_Vec2(     "Start",       [.25,.5])).setUnitSimple().hideLabel();
-		newInput(index +  6, nodeValue_Vec2(     "Finish",      [.75,.5])).setUnitSimple().hideLabel();
+		newInput(index +  1, nodeValue_Vec2(     "Position",    [.5,.5] )).useUnit().hideLabel();
+		newInput(index +  2, nodeValue_Float(    "Radius",       .5     )).useUnit().hideLabel();
+		newInput(index +  5, nodeValue_Vec2(     "Start",       [.25,.5])).useUnit().hideLabel();
+		newInput(index +  6, nodeValue_Vec2(     "Finish",      [.75,.5])).useUnit().hideLabel();
 		newInput(index +  7, nodeValue_ISlider(  "Sweep",        15, [-80, 80, 0.1] )).hideLabel();
 		newInput(index +  8, nodeValue_ISlider(  "Sweep End",    0,  [-80, 80, 0.1] )).hideLabel();
 		newInput(index + 22, nodeValue_Int(      "Sweep Soft",   1      )).hideLabel();
 		newInput(index + 23, nodeValue_Float(    "Sweep Spread", 1      )).hideLabel();
-		newInput(index + 15, nodeValue_Float(    "Radius x",    .5      )).setUnitSimple().hideLabel();
-		newInput(index + 16, nodeValue_Float(    "Radius y",    .5      )).setUnitSimple().hideLabel();
+		newInput(index + 15, nodeValue_Float(    "Radius x",    .5      )).useUnit().hideLabel();
+		newInput(index + 16, nodeValue_Float(    "Radius y",    .5      )).useUnit().hideLabel();
 		newInput(index + 17, nodeValue_Rotation( "Rotation",     0      )).hideLabel();
 		newInput(index + 20, nodeValue_Bool(     "Two Sides",    false  )).hideLabel();
 		newInput(index + 21, nodeValue_Float(    "Thickness",    2      )).hideLabel();

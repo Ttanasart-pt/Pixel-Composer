@@ -42,11 +42,10 @@ function Node_Scatter(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 	newInput(27, nodeValue_EScroll( "Animated End", 0, [ "Loop", "Ping Pong", "Hide", "Stop" ] ));
 	
 	////- =Scatter
-	onSurfaceSize = function() /*=>*/ {return getInputData(1, PROJ_SURF)}; 
 	
 		////- =/Source
 	newInput( 6, nodeValue_EScroll(  "Source",  5, [ "Area", "Border", "Map", "Points Array", "Path", "Full image" ] ));
-	newInput( 5, nodeValue_Area(     "Area",          DEF_AREA_REF, { onSurfaceSize } )).setUnitSimple();
+	newInput( 5, nodeValue_Area(     "Area",          DEF_AREA_REF )).useUnit();
 	newInput(13, nodeValue_Surface(  "Distribution Map"    ));
 	newInput(14, nodeValue_Vec2(     "Points Array",    [] )).setAnimable(false).setArrayDepth(1);
 	newInput(17, nodeValue_Text(     "Extra Value",     [] ))
@@ -192,7 +191,7 @@ function Node_Scatter(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 		hk_scale  = [ "Scale Points",  THEME.tools_2d_scale,  Key("S") ];
 	#endregion
 	
-	static getDimension = function() { return getInputData(1, PROJ_SURF); }
+	static getDimension = function(_arr = 0) { return getInputData(1,, _arr); }
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
 		PROCESSOR_OVERLAY_CHECK
@@ -340,7 +339,7 @@ function Node_Scatter(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 			}
 			
 			if(array_length(point_selecting)) {
-				var _dim = getDimension();
+				var _dim = getDimension(preview_index);
 				hotkey_displays = [ hk_rotate, hk_scale ];
 				
 				switch(point_sel_edit) {

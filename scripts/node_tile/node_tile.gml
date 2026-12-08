@@ -11,10 +11,10 @@ function Node_Tile(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 	newInput( 3, nodeValue_Vec2( "Amount", [2,2] )).setPieMenu();
 	
 	////- =Tiling
-	newInput( 5, nodeValue_Vec2(     "Spacing", [0,0] )).setUnitSimple().setPieMenu();
+	newInput( 5, nodeValue_Vec2(     "Spacing", [0,0] )).useUnit().setPieMenu();
 	
 	////- =Transform
-	newInput( 4, nodeValue_Vec2(     "Posiiton",  [0,0] )).setUnitSimple().setPieMenu();
+	newInput( 4, nodeValue_Vec2(     "Posiiton",  [0,0] )).useUnit().setPieMenu();
 	newInput( 8, nodeValue_Rotation( "Rotation",   0    ));
 	newInput(12, nodeValue_Vec2(     "Scale",     [1,1] ));
 	
@@ -45,15 +45,15 @@ function Node_Tile(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 	attribute_surface_depth();
 	attribute_interpolation();
 	
-	static getDimension = function() {
-		var _type = getInputSingle(1);
+	static getDimension = function(_arr) {
+		var _type = getInputData( 1,, _arr);
 		
-		if(_type == 0) return getInputSingle(2);
+		if(_type == 0) return getInputData( 2,, _arr);
 		
-		var _surf = getInputSingle(0);
+		var _surf = getInputData( 0,, _arr);
 		if(!is_surface(_surf)) return PROJ_SURF;
 		
-		var _amo  = getInputSingle(3);
+		var _amo  = getInputData( 3,, _arr);
 		var _idim = surface_get_dimension(_surf);
 		_sw = _idim[0] * _amo[0];
 		_sh = _idim[1] * _amo[1];

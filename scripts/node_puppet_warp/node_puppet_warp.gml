@@ -22,8 +22,8 @@ function Node_Puppet_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	];
 	
 	function createNewInput(index = array_length(inputs)) {
-		newInput(index+0, nodeValue_Vec2("Pin Position", [0,0] )).setUnitSimple();
-		newInput(index+1, nodeValue_Vec2("Pin Offset",   [0,0] )).setUnitSimple();
+		newInput(index+0, nodeValue_Vec2("Pin Position", [0,0] )).useUnit();
+		newInput(index+1, nodeValue_Vec2("Pin Offset",   [0,0] )).useUnit();
 		
 		refreshDynamicDisplay();
 		postCreateNewInput(index);
@@ -48,7 +48,7 @@ function Node_Puppet_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	////- Nodes
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) {
-		var _mesh = PANEL_PREVIEW.tool_current == tool_edit? getInputSingle(1) : getInputSingle(1, preview_index, true);
+		var _mesh = PANEL_PREVIEW.tool_current == tool_edit? getInputData(1) : getOutputData(1);
 		
 		if(is(_mesh, Mesh)) {
 			draw_set_color(COLORS._main_icon);
@@ -60,8 +60,8 @@ function Node_Puppet_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 		
 		for( var i = 0; i < pinAmo; i++ ) {
 			var _ind = input_fix_len + i * data_length;
-			var _pos = getInputSingle(_ind + 0);
-			var _off = getInputSingle(_ind + 1);
+			var _pos = getInputData(_ind + 0);
+			var _off = getInputData(_ind + 1);
 			
 			var _px = _x + _pos[0] * _s;
 			var _py = _y + _pos[1] * _s;
@@ -138,8 +138,8 @@ function Node_Puppet_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 				if(pinHov != undefined) {
 					if(mouse_lpress(active)) {
 						var _ind = input_fix_len + pinHov * data_length;
-						var _pos = getInputSingle(_ind + 0);
-						var _off = getInputSingle(_ind + 1);
+						var _pos = getInputData(_ind + 0);
+						var _off = getInputData(_ind + 1);
 						
 						pin_moving = _ind;
 						

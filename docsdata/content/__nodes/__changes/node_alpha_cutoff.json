@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.109",
+    "changes": [
+      {
+        "date": "2026-12-08T08:00:44.029Z",
+        "node": "",
+        "commit": "**Array Processor**: Fractional unit now work with array of different dimensions."
+      }
+    ]
+  },
+  {
     "version": "1.21.7.110",
     "changes": [
       {

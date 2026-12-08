@@ -43,7 +43,7 @@ function Node_Matrix(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 	}
 	
 	static onDrawNode = function(xx, yy, _mx, _my, _s, _hover, _focus) {
-		var _siz = getInputSingle(0);
+		var _siz = getInputData(0);
 		_siz[0] = max(1, _siz[0]);
 		_siz[1] = max(1, _siz[1]);
 		

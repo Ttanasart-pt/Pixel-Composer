@@ -11,8 +11,8 @@ function Node_RM_Render_Scatter(_x, _y, _group = noone) : Node_RM(_x, _y, _group
 	newInput(17, nodeValue_Vec2(    "Grid",         [4,4]   ));
 	
 	////- =Position
-	newInput(25, nodeValue_Vec2(    "Position",       [0,0] )).setUnitSimple();
-	newInput(19, nodeValue_Vec2(    "Random Offset",  [0,0] )).setUnitSimple();
+	newInput(25, nodeValue_Vec2(    "Position",       [0,0] )).useUnit();
+	newInput(19, nodeValue_Vec2(    "Random Offset",  [0,0] )).useUnit();
 	
 	////- =Rotation
 	newInput(26, nodeValue_Vec3(    "Rotation",        [0,0,0] ));

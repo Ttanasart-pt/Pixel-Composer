@@ -21,7 +21,7 @@ function Node_Normal_to_Direction(_x, _y, _group = noone) : Node_Processor(_x, _
 	////- Nodes
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
-		var _dim = getDimension();
+		var _dim = getDimension(preview_index);
 		var cx = _x + _dim[0] / 2 * _s;
 		var cy = _y + _dim[1] / 2 * _s;
 		

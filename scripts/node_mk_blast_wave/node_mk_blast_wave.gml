@@ -14,7 +14,7 @@ function Node_MK_Blast_Wave(_x, _y, _group = noone) : Node(_x, _y, _group) const
 	
 	////- =Selection
 	newInput( 5, nodeValue_Bool(   "Use Selection", false        ))
-	newInput( 6, nodeValue_Area(   "Area",          AREA_DEF_REF )).setUnitSimple();
+	newInput( 6, nodeValue_Area(   "Area",          AREA_DEF_REF )).useUnit();
 	newInput( 7, nodeValue_Float(  "Falloff",       0            )).setCurvable( 8, CURVE_DEF_01);
 	
 	////- =Wave

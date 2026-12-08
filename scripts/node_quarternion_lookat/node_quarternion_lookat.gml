@@ -29,7 +29,7 @@ function Node_Quarternion_Lookat(_x, _y, _group = noone) : Node_3D_Object(_x, _y
 	
 	static drawOverlay3D = function(active, _mx, _my, _params) {
 		var _targ = isUsingTool("Move Target")? 1 : 0;
-		var _posi = getInputSingle(_targ);
+		var _posi = getInputData(_targ);
 		var _vpos = new __vec3( _posi[0], _posi[1], _posi[2] );
 		
 		tool_object_pos.drawOverlay3D(_targ, _vpos, noone, active, _mx, _my, _params);

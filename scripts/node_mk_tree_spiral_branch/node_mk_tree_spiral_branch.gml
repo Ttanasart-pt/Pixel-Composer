@@ -10,8 +10,8 @@ function Node_MK_Tree_Spiral_Branch(_x, _y, _group = noone) : Node(_x, _y, _grou
 	
 	////- =Selection
 	newInput( 5, nodeValue_EScroll( "Select Type", 0, [ "All", "Area", "Band" ] ));
-	newInput( 6, nodeValue_Area(    "Area",      DEF_AREA_REF )).setUnitSimple();
-	newInput( 9, nodeValue_Vec2(    "Center",    [.5,.5]      )).setUnitSimple();
+	newInput( 6, nodeValue_Area(    "Area",      DEF_AREA_REF )).useUnit();
+	newInput( 9, nodeValue_Vec2(    "Center",    [.5,.5]      )).useUnit();
 	newInput(10, nodeValue_Float(   "Width",       8          ));
 	newInput(11, nodeValue_Rotation("Angle",       0          ));
 	newInput( 7, nodeValue_Float(   "Falloff Distance", 0     )).setCurvable( 8, CURVE_DEF_01);

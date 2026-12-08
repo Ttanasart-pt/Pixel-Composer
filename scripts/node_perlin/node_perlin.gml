@@ -22,7 +22,7 @@ function Node_Perlin(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 	newInput( 4, nodeValue_Bool(     "Tile",      true )).setPieMenu();
 	
 	////- =Transform
-	newInput( 1, nodeValue_Vec2(     "Position",  [0,0]  )).setHotkey("G").setUnitSimple().setPieMenu();
+	newInput( 1, nodeValue_Vec2(     "Position",  [0,0]  )).setHotkey("G").useUnit().setPieMenu();
 	newInput(11, nodeValue_Rotation( "Rotation",   0     )).setHotkey("R").setPieMenu();
 	newInput( 2, nodeValue_Vec2(     "Scale",     [4,4], true )).setHotkey("S").setMappable(10).setPieMenu();
 	
@@ -55,9 +55,9 @@ function Node_Perlin(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 	attribute_surface_depth();
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) {
-		var _dim = getDimension();
-		var _pos = getInputSingle( 1);
-		var _til = getInputSingle( 4);
+		var _dim = getDimension(preview_index);
+		var _pos = getInputData( 1);
+		var _til = getInputData( 4);
 		var  px  = _x + _pos[0] * _s;
 		var  py  = _y + _pos[1] * _s;
 		

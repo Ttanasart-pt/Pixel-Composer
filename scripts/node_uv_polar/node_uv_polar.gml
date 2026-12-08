@@ -8,7 +8,7 @@ function Node_UV_Polar(_x, _y, _group = noone) : Node_Shader_Generator(_x, _y, _
 	newInput( 3, nodeValue_Surface( "Mask"       ));
 	
 	////- =UV
-	newInput( 4, nodeValue_Vec2(     "Position", [.5,.5] )).setUnitSimple().setShaderProp("position");
+	newInput( 4, nodeValue_Vec2(     "Position", [.5,.5] )).useUnit().setShaderProp("position");
 	newInput( 5, nodeValue_Rotation( "Rotation",   0     )).setShaderProp("rotation");
 	newInput( 6, nodeValue_Vec2(     "Tiling",    [1,1]  )).setShaderProp("tile");
 	newInput(10, nodeValue_Bool(     "Invert",    false  )).setShaderProp("invert");

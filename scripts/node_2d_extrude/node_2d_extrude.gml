@@ -14,8 +14,8 @@ function Node_2D_Extrude(_x, _y, _group = noone) : Node_Processor(_x, _y, _group
 	
 	////- =Extrude
 	newInput( 1, nodeValue_Rotation( "Angle",       0             )).setPieMenu();
-	newInput( 2, nodeValue_Float(    "Distance",   .5             )).setUnitSimple().setPieMenu();
-	newInput( 8, nodeValue_Slider(   "Shift",       0, [-1,1,.01] )).setUnitSimple().setPieMenu();
+	newInput( 2, nodeValue_Float(    "Distance",   .5             )).useUnit().setPieMenu();
+	newInput( 8, nodeValue_Slider(   "Shift",       0, [-1,1,.01] )).useUnit().setPieMenu();
 	newInput( 7, nodeValue_Bool(     "Wrap",        false         ));
 	newInput(18, nodeValue_EScroll(  "Depth Order", 0, [ "Minimum", "Maximum" ] ));
 	
@@ -65,18 +65,18 @@ function Node_2D_Extrude(_x, _y, _group = noone) : Node_Processor(_x, _y, _group
 	anchor_drag_my  = 0;
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
-		var _path = getInputSingle(15);
+		var _path = getInputData(15);
 		if(is_path(_path)) {
 			drawOverlayInput(inputs[15].drawOverlay( w_hoverable, active, _x, _y, _s, _mx, _my, _params ));
 			return;
 		}
 		
-		var _dim = getDimension();
+		var _dim = getDimension(preview_index);
 		var _px  = _x + _dim[0] / 2 * _s;
 		var _py  = _y + _dim[1] / 2 * _s;
 		
-		var _ang  = getInputSingle( 1);
-		var _dist = getInputSingle( 2);
+		var _ang  = getInputData( 1);
+		var _dist = getInputData( 2);
 		
 		var _dx = lengthdir_x(_dist, _ang) * _s;
 		var _dy = lengthdir_y(_dist, _ang) * _s;

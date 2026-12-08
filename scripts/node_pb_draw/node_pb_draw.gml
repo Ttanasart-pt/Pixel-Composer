@@ -55,8 +55,8 @@ function Node_PB_Draw(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 		newInput(index + 3, nodeValue_EScroll( "Pattern",     0, { data: fill_pattern_scroll_data, horizontal: 1, text_pad: ui(16) } ));
 		newInput(index + 4, nodeValue_Color(   "Color",       ca_white ));
 		newInput(index + 5, nodeValue_Slider(  "Intensity",   1        ));
-		newInput(index + 6, nodeValue_Vec2(    "Scale",      [1,1]     )).setUnitSimple();
-		newInput(index + 7, nodeValue_Vec2(    "Position",   [0,0]     )).setUnitSimple();
+		newInput(index + 6, nodeValue_Vec2(    "Scale",      [1,1]     )).useUnit();
+		newInput(index + 7, nodeValue_Vec2(    "Position",   [0,0]     )).useUnit();
 		newInput(index + 8, nodeValue_Bool(    "Map BBOX",   false     ));
 		
 		// Stroke
@@ -224,8 +224,8 @@ function Node_PB_Draw(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 	static getDimension = function() { return is(group, Node_Pixel_Builder)? group.dimension : [1,1]; }
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
-		var _pbase = getInputSingle(0);
-		var _pbbox = getInputSingle(1);
+		var _pbase = getInputData(0);
+		var _pbbox = getInputData(1);
 		var _hv = false;
 		
 		if(is(_pbase, __pbBox)) {
@@ -262,8 +262,8 @@ function Node_PB_Draw(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 		dynamic_input_inspecting = clamp(dynamic_input_inspecting, 0, getInputAmount() - 1);
 		var _ind = input_fix_len + dynamic_input_inspecting * data_length;
 		
-		var _type = getInputSingle(_ind + 0);
-		var _patt = getInputSingle(_ind + 3);
+		var _type = getInputData(_ind + 0);
+		var _patt = getInputData(_ind + 3);
 		
 		inputs[_ind +  4].setVisible(_patt > 0);
 		inputs[_ind +  5].setVisible(_patt > 0);

@@ -12,7 +12,7 @@ function Node_Flood_Fill(_x, _y, _group = noone) : Node_Processor(_x, _y, _group
 	
 	////- =Fill
 	newInput(18, nodeValue_EScroll( "Fill Mode",   0, [ "Point", "Path", "Mask" ] ));
-	newInput( 4, nodeValue_Vec2(    "Position",   [.5,.5]   )).setHotkey("G").setUnitSimple();
+	newInput( 4, nodeValue_Vec2(    "Position",   [.5,.5]   )).setHotkey("G").useUnit();
 	newInput(20, nodeValue_Path(    "Path",                 ));
 	newInput(23, nodeValue_Int(     "Resolution",  16       ));
 	newInput(21, nodeValue_Surface( "Fill Mask",            ));

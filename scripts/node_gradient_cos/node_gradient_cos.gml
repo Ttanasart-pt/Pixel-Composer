@@ -30,7 +30,7 @@ function Node_Gradient_Cos(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 	newInput(14, nodeValue_EScroll(  "Type",           0, __gradTypes));
 	newInput(15, nodeValue_Rotation( "Angle",          0      )).setHotkey("R");
 	newInput(16, nodeValue_Float(    "Radius",        .5      ));
-	newInput(17, nodeValue_Vec2(     "Center",        [.5,.5] )).setHotkey("G").setUnitSimple();
+	newInput(17, nodeValue_Vec2(     "Center",        [.5,.5] )).setHotkey("G").useUnit();
 	newInput(18, nodeValue_Vec2(     "Shape",         [1,1]   ));
 	newInput(19, nodeValue_Bool(     "Uniform ratio",  true   ));
 	// inputs 25
@@ -70,10 +70,10 @@ function Node_Gradient_Cos(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
 		PROCESSOR_OVERLAY_CHECK
 		
-		var  dim = getInputSingle( 0);
-		var  typ = getInputSingle(14);
-		var  rot = getInputSingle(15);
-		var  pos = getInputSingle(17);
+		var  dim = getInputData( 0);
+		var  typ = getInputData(14);
+		var  rot = getInputData(15);
+		var  pos = getInputData(17);
 		
 		drawOverlayInput(inputs[17].drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my));
 		

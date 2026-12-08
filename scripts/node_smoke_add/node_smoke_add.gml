@@ -14,8 +14,8 @@ function Node_Smoke_Add(_x, _y, _group = noone) : Node_Smoke(_x, _y, _group) con
 	newInput( 1, nodeValue_Surface(  "Fluid brush" ));
 	newInput(11, nodeValue_EScroll(  "Shape",       0, [ "Disk", "Ring" ]     ));
 	newInput(12, nodeValue_SliRange( "Level",      [0,1]     ));
-	newInput( 2, nodeValue_Vec2(     "Position",   [.5,.5]   )).setUnitSimple();
-	newInput( 9, nodeValue_Vec2(     "Scale",      [.25,.25] )).setUnitSimple();
+	newInput( 2, nodeValue_Vec2(     "Position",   [.5,.5]   )).useUnit();
+	newInput( 9, nodeValue_Vec2(     "Scale",      [.25,.25] )).useUnit();
 	
 	////- =Smoke
 	newInput( 5, nodeValue_Slider( "Density", 1 ));

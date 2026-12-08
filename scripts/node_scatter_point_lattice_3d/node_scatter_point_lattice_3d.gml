@@ -15,7 +15,6 @@ function Node_Scatter_Point_Lattice_3D(_x, _y, _group = noone) : Node_Processor(
 	newInput(0, nodeValue_Seed()).rejectArray();
 	
 	////- =Lattice
-	onSurfaceSize = function() /*=>*/ {return PROJ_SURF}; 
 	newInput( 1, nodeValue_Vec3(  "Center",      [0,0,0] ));
 	newInput( 2, nodeValue_Vec3(  "Half-Size",   [1,1,1] ));
 	newInput( 3, nodeValue_IVec3( "Subdivision", [2,2,2] ));
@@ -41,9 +40,9 @@ function Node_Scatter_Point_Lattice_3D(_x, _y, _group = noone) : Node_Processor(
 		
 		////////////////////////////////////////////////// DRAW POINTS //////////////////////////////////////////////////
 		
-		var _center = getInputSingle(1);
-		var _hsize  = getInputSingle(2);
-		var _points = getInputSingle(0, preview_index, true);
+		var _center = getInputData(1);
+		var _hsize  = getInputData(2);
+		var _points = getOutputData(0);
 		
 		var _v3 = new __vec3();
 		draw_set_circle_precision(32);

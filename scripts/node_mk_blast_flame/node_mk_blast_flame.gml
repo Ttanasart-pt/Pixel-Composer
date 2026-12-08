@@ -21,9 +21,9 @@ function Node_MK_Blast_Flame(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 	newInput( 3, nodeValue_Range( "Lifespan",  [6,8] )).setMappableRange(40, "Group Varience", THEME.mk_blast_group);
 		
 		////- =/Source
-	newInput( 4, nodeValue_Vec2( "Position", [.5,.5]  )).setUnitSimple();
-	newInput( 5, nodeValue_Vec2( "Area",     [.0,.0]  )).setUnitSimple();
-	newInput( 6, nodeValue_Vec2( "Radius",   [.1,.15] )).setUnitSimple().setMappableRange(41, "Group Varience", THEME.mk_blast_group);
+	newInput( 4, nodeValue_Vec2( "Position", [.5,.5]  )).useUnit();
+	newInput( 5, nodeValue_Vec2( "Area",     [.0,.0]  )).useUnit();
+	newInput( 6, nodeValue_Vec2( "Radius",   [.1,.15] )).useUnit().setMappableRange(41, "Group Varience", THEME.mk_blast_group);
 		
 		////- =/Group
 	newInput( 7, nodeValue_Range(    "Group Size", [6,9]     ));
@@ -77,7 +77,7 @@ function Node_MK_Blast_Flame(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 	newInput(18, nodeValue_Range(    "Level", [0,1]             ));
 	
 		////- =/Perspective
-	newInput(15, nodeValue_Vec2(  "View Origin",  [.25,.25]   )).setUnitSimple();
+	newInput(15, nodeValue_Vec2(  "View Origin",  [.25,.25]   )).useUnit();
 	newInput(16, nodeValue_Range( "Perspective",  [2,2]       ));
 	
 		////- =/Depth Darken

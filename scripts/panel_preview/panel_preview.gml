@@ -340,6 +340,7 @@ function Panel_Preview() : PanelContent() constructor {
     	selection_x1 = 0; 
     	selection_y1 = 0; 
     	
+    	mouse_on_array   = false;
     	mouse_on_content = false;
         mouse_on_gizmo   = false;
     #endregion
@@ -3217,6 +3218,7 @@ function Panel_Preview() : PanelContent() constructor {
     	
         if(mouse_lrelease()) preview_selecting = false;
         array_display_offset = false;
+        mouse_on_array       = false;
         
         var _node = getNodePreview();
         var  pseq = getNodePreviewSequence();
@@ -3262,6 +3264,7 @@ function Panel_Preview() : PanelContent() constructor {
         	mouse_on_content = false;
         	mouse_on_preview = false;
             canvas_hover     = false;
+            mouse_on_array   = true;
             
             if(MOUSE_WHEEL != 0 && !key_mod_press_any()) 
             	preview_x_to = clamp(preview_x_to + prevS * MOUSE_WHEEL, -_preview_x_max, 0);
@@ -3538,6 +3541,7 @@ function Panel_Preview() : PanelContent() constructor {
         overHover = overHover && !view_hovering;
         overHover = overHover && tool_hovering == noone && !overlay_hovering;
         overHover = overHover && !canvas_dragging && !canvas_zooming;
+        overHover = overHover && !mouse_on_array;
         overHover = overHover && point_in_rectangle(mx, my, 
         	tool_side_draw_l * toolbar_size, 
         	(pd + toolbar_size) + tool_side_draw_t * toolbar_size, 
@@ -3580,6 +3584,7 @@ function Panel_Preview() : PanelContent() constructor {
         overHover = overHover && !view_hovering;
         overHover = overHover && tool_hovering == noone && !overlay_hovering;
         overHover = overHover && !canvas_dragging && !canvas_zooming;
+        overHover = overHover && !mouse_on_array;
         overHover = overHover && point_in_rectangle(mx, my, 
         	tool_side_draw_l * toolbar_size, 
         	(pd + toolbar_size) + tool_side_draw_t * toolbar_size, 

@@ -10,7 +10,7 @@ function Node_FLIP_Wall(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 	newInput( 0, nodeValue_Fdomain( "Domain" )).setVisible(true, true);
 	
 	////- =Collider
-	newInput( 1, nodeValue_Area( "Area", DEF_AREA_REF, { useShape : false } )).setUnitSimple();
+	newInput( 1, nodeValue_Area( "Area", DEF_AREA_REF, { useShape : false } )).useUnit();
 	// input 2
 	
 	newOutput(0, nodeValue_Output("Domain", VALUE_TYPE.fdomain, noone ));

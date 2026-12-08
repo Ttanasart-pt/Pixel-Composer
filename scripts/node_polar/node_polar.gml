@@ -18,7 +18,7 @@ function Node_Polar(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 	newInput(12, nodeValue_Vec2(    "Tile", [1,1] ));
 	
 	////- =Polar
-	newInput(18, nodeValue_Vec2(     "Center", [.5,.5] )).setUnitSimple();
+	newInput(18, nodeValue_Vec2(     "Center", [.5,.5] )).useUnit();
 	newInput(16, nodeValue_Rotation( "Angle",        0 )).setMappable(17).setPieMenu();
 	newInput( 5, nodeValue_Bool(     "Invert",       0 )).setPieMenu();
 	newInput(10, nodeValue_Bool(     "Swap Axis",    0 )).setPieMenu();

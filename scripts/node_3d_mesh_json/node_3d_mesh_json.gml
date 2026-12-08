@@ -641,8 +641,8 @@ function Node_3D_Mesh_Json(_x, _y, _group = noone) : Node_3D_Mesh(_x, _y, _group
 		}
 		
 		#region prop
-			model_scale   = getInputSingle(in_mesh + 2);
-			model_axis    = getInputSingle(in_mesh + 3);
+			model_scale   = getInputData(in_mesh + 2);
+			model_axis    = getInputData(in_mesh + 3);
 			var _rootPath = project.getVar("json_asset_dir");
 			
 			if(has(_data, "resolution")) {
@@ -920,7 +920,7 @@ function Node_3D_Mesh_Json(_x, _y, _group = noone) : Node_3D_Mesh(_x, _y, _group
 	////- Node
 	
 	static step = function() {
-		var _path = getInputSingle(in_mesh);
+		var _path = getInputData(in_mesh);
 		if(attributes.file_checker && file_get_modify_s(_path) > edit_time) {
 			readJson(_path); 
 			triggerRender();
@@ -928,7 +928,7 @@ function Node_3D_Mesh_Json(_x, _y, _group = noone) : Node_3D_Mesh(_x, _y, _group
 	}
 	
 	static processData_prebatch = function() {
-		var _path = getInputSingle(in_mesh);
+		var _path = getInputData(in_mesh);
 		if(_path != current_path) readJson(_path);
 	}
 	

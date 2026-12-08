@@ -11,7 +11,7 @@ function Node_Path_Fill(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 	newInput( 2, nodeValue_Int(      "Resolution",  32   )).setValidator(VV_min(2));
 	
 	////- =Transform
-	newInput( 9, nodeValue_Vec2(     "Position",  [0,0]   )).setUnitSimple();
+	newInput( 9, nodeValue_Vec2(     "Position",  [0,0]   )).useUnit();
 	newInput(11, nodeValue_Anchor(   "Anchor",    [.5,.5] ));
 	newInput(10, nodeValue_Rot(      "Rotation",   0      ));
 	newInput( 6, nodeValue_Vec2(     "Scale",     [1,1]   ));

@@ -18,8 +18,8 @@ function Node_Spherize(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 	__init_mask_modifier(5, 9); // inputs 9, 10
 	
 	////- =Spherize
-	newInput( 1, nodeValue_Vec2(     "Center",    [.5,.5] )).setHotkey("G").setUnitSimple().setPieMenu();
-	newInput(15, nodeValue_Vec2(     "Position",  [0,0]   )).setHotkey("P").setUnitSimple().setPieMenu();
+	newInput( 1, nodeValue_Vec2(     "Center",    [.5,.5] )).setHotkey("G").useUnit().setPieMenu();
+	newInput(15, nodeValue_Vec2(     "Position",  [0,0]   )).setHotkey("P").useUnit().setPieMenu();
 	newInput(14, nodeValue_Rotation( "Rotation",   0      )).setHotkey("R").setPieMenu();
 	newInput( 2, nodeValue_Slider(   "Strength",   1      )).setHotkey("S").setMappable(11).setPieMenu();
 	newInput( 3, nodeValue_Slider(   "Radius",    .2      )).setMappable(12).setPieMenu();
@@ -55,7 +55,7 @@ function Node_Spherize(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 		var px   = _x + pos[0] * _s;
 		var py   = _y + pos[1] * _s;
 		
-		var _dim = getDimension();
+		var _dim = getDimension(preview_index);
 		var _cx = _x + _dim[0] / 2 * _s;
 		var _cy = _y + _dim[1] / 2 * _s;
 		

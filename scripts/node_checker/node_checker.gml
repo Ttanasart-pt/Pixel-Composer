@@ -17,10 +17,10 @@ function Node_Checker(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 	
 	////- =Pattern
 	newInput( 9, nodeValue_Bool(     "Diagonal",  false  )).setPieMenu();
-	newInput( 1, nodeValue_Float(    "Size",     .5      )).setMappable(6).setUnitSimple().setPieMenu();
+	newInput( 1, nodeValue_Float(    "Size",     .5      )).setMappable(6).useUnit().setPieMenu();
 	newInput(13, nodeValue_Float(    "Aspect",    1      ));
 	newInput( 2, nodeValue_Rotation( "Angle",     0      )).setHotkey("R").setMappable(7).setPieMenu();
-	newInput( 3, nodeValue_Vec2(     "Position", [.5,.5] )).setHotkey("G").setUnitSimple();
+	newInput( 3, nodeValue_Vec2(     "Position", [.5,.5] )).setHotkey("G").useUnit();
 	
 	////- =Render
 	newInput( 8, nodeValue_EButton( "Type",    0, [ "Solid", "Smooth", "AA" ] ));

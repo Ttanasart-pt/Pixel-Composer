@@ -20,7 +20,7 @@ function Node_Stretch(_x, _y, _group = noone) : Node_Shader_Processor(_x, _y, _g
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
 		var _anc = getInputData(shader_index+2);
-		var _dim = getDimension();
+		var _dim = getDimension(preview_index);
 		
 		var cx = _x + _dim[0] * _anc[0] * _s;
 		var cy = _y + _dim[1] * _anc[1] * _s;

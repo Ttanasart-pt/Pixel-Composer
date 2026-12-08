@@ -14,9 +14,9 @@ function Node_Grid_Pentagonal(_x, _y, _group = noone) : Node_Processor(_x, _y, _
 	newInput(18, nodeValue_Surface( "Mask" ));
 	
 	////- =Pattern
-	newInput( 1, nodeValue_Vec2(     "Position", [.5,.5]   )).setHotkey("G").setUnitSimple().setPieMenu();
+	newInput( 1, nodeValue_Vec2(     "Position", [.5,.5]   )).setHotkey("G").useUnit().setPieMenu();
 	newInput( 4, nodeValue_Rotation( "Angle",     0        )).setHotkey("R").setMappable(13).setPieMenu();
-	newInput( 2, nodeValue_Vec2(     "Scale",    [.25,.25] )).setHotkey("S").setMappable(11).setUnitSimple().setPieMenu();
+	newInput( 2, nodeValue_Vec2(     "Scale",    [.25,.25] )).setHotkey("S").setMappable(11).useUnit().setPieMenu();
 	newInput( 3, nodeValue_Slider(   "Gap",       .1, [0, 0.5, 0.001] )).setMappable(12).setPieMenu();
 	
 	////- =Render
@@ -44,24 +44,24 @@ function Node_Grid_Pentagonal(_x, _y, _group = noone) : Node_Processor(_x, _y, _
 	attribute_surface_depth();
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
-		var _pos = getInputSingle(1);
-		var _rot = getInputSingle(4);
+		var _pos = getInputData(1);
+		var _rot = getInputData(4);
 		var  px  = _x + _pos[0] * _s;
 		var  py  = _y + _pos[1] * _s;
 		
 		drawOverlayInput(inputs[ 1].drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my                    ));
 		drawOverlayInput(inputs[ 2].drawOverlay(w_hoverable, active, px, py, _s, _mx, _my, 1, 1, _rot        ));
 		drawOverlayInput(inputs[ 4].drawOverlay(w_hoverable, active, px, py, _s, _mx, _my                    ));
-		drawOverlayInput(inputs[15].drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my, getInputSingle(0) ));
+		drawOverlayInput(inputs[15].drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my, getInputData(0) ));
 		
 		return w_hovering;
 	}
 	
 	static getDimension = function(_arr = 0) {
-		var _dim = getInputSingle( 0, _arr);
-		var _sam = getInputSingle( 7, _arr);
-		var _mod = getInputSingle( 8, _arr);
-		var _txd = getInputSingle(17, _arr);
+		var _dim = getInputData( 0,, _arr);
+		var _sam = getInputData( 7,, _arr);
+		var _mod = getInputData( 8,, _arr);
+		var _txd = getInputData(17,, _arr);
 		var _tex = _mod == 2 || _mod == 3;
 		
 		if(is_surface(_sam) && _tex && _txd) 

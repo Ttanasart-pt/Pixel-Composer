@@ -10,7 +10,7 @@ function Node_Smoke_Add_Collider(_x, _y, _group = noone) : Node_Smoke(_x, _y, _g
 	
 	////- =Collider
 	newInput( 1, nodeValue_Surface( "Collider" ));
-	newInput( 2, nodeValue_Area(    "Area", DEF_AREA_REF, { useShape : false } )).setUnitSimple();
+	newInput( 2, nodeValue_Area(    "Area", DEF_AREA_REF, { useShape : false } )).useUnit();
 	// 3
 	
 	newOutput(0, nodeValue_Output("Domain", VALUE_TYPE.sdomain, noone));

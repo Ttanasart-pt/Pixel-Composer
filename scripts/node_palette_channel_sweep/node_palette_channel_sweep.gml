@@ -35,9 +35,9 @@ function Node_Palette_Channel_Sweep(_x, _y, _group = noone) : Node_Processor(_x,
 			
 			var ind = 2 + index * 2;
 			
-			var _cha  = node.getInputSingle(1);
-			var _rng  = node.getInputSingle(ind);
-			var _shf  = node.getInputSingle(8+index);
+			var _cha  = node.getInputData(1);
+			var _rng  = node.getInputData(ind);
+			var _shf  = node.getInputData(8+index);
 			var _min  = _rng[0];
 			var _max  = _rng[1];
 			

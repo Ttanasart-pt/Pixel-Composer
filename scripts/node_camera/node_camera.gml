@@ -5,7 +5,7 @@ function Node_Camera(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 	////- =Camera
 	newInput( 7, nodeValue_Dimension( "Scene Size"  ));
 	newInput( 6, nodeValue_Dimension( "Camera Size" ));
-	newInput( 0, nodeValue_Vec2(   "Focus Center", [.5,.5] )).setHotkey("G").setUnitSimple();
+	newInput( 0, nodeValue_Vec2(   "Focus Center", [.5,.5] )).setHotkey("G").useUnit();
 	newInput( 1, nodeValue_Slider( "Zoom",           1, [.01,4,.01] ));
 	
 	////- =FOV
@@ -236,7 +236,7 @@ function Node_Camera(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 		
 		newInput(index + 0, nodeValue_Surface( $"Element {_s}" ));
 		newInput(index + 1, nodeValue_EButton( $"Positioning {_s}", false, [ "Space", "Camera" ]));
-		newInput(index + 2, nodeValue_Vec2(    $"Position {_s}",    [0,0] )).setUnitSimple();
+		newInput(index + 2, nodeValue_Vec2(    $"Position {_s}",    [0,0] )).useUnit();
 		newInput(index + 3, nodeValue_EScroll( $"Oversample {_s}",   0, __enum_array_gen(["Empty ", "Repeat ", "Repeat X", "Repeat Y"], s_node_camera_repeat)));
 		newInput(index + 4, nodeValue_Vec2(    $"Parallax {_s}",    [0,0] ));
 		newInput(index + 5, nodeValue_Float(   $"Depth {_s}",        0    ));
@@ -276,9 +276,9 @@ function Node_Camera(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 		var _out  = outputs[0].getValue();
 		if(is_array(_out)) _out = _out[preview_index];
 		
-		var _siz  = getInputSingle(6);
-		var _pos  = getInputSingle(0);
-		var _zoom = getInputSingle(1);
+		var _siz  = getInputData(6);
+		var _pos  = getInputData(0);
+		var _zoom = getInputData(1);
 		
 		var _cam_w = round(_siz[0]);
 		var _cam_h = round(_siz[1]);

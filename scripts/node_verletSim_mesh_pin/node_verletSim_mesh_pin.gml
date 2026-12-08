@@ -15,7 +15,7 @@ function Node_VerletSim_Mesh_Pin(_x, _y, _group = noone) : Node(_x, _y, _group) 
 	
 	////- =Target
 	newInput( 3, nodeValue_EScroll( "Source",     0, [ "Area", "Surface", "Edge Loop" ] ));
-	newInput( 1, nodeValue_Area(    "Area",       DEF_AREA_REF, { useShape : false } )).setUnitSimple();
+	newInput( 1, nodeValue_Area(    "Area",       DEF_AREA_REF, { useShape : false } )).useUnit();
 	newInput( 4, nodeValue_Surface( "Surface",    noone ));
 	newInput( 6, nodeValue_Int(     "Edge Index", 0     ));
 	// input 7

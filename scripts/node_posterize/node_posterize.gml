@@ -35,7 +35,7 @@ function Node_Posterize(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 	newOutput(0, nodeValue_Output("Surface Out", VALUE_TYPE.surface, noone));
 	
 	b_palette_trim = button(function() /*=>*/ {
-		var _surf = getInputSingle(0,, true);
+		var _surf = getOutputData(0);
 		if(!is_surface(_surf)) return;
 		
 		var _pal = [];
@@ -190,10 +190,10 @@ function Node_Posterize(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 	}
 
 	static drawProcessShort = function(cx, cy, cw, ch, _prog) {
-		var _usepal = getInputSingle(2);
+		var _usepal = getInputData(2);
 		if(!_usepal) return undefined;
 		
-		var _pal   = getInputSingle(1);
+		var _pal   = getInputData(1);
 		var _pname = attributes.annotation;
 		var  un    = _pname != "";
 		

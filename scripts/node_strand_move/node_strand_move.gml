@@ -11,8 +11,8 @@ function Node_Strand_Move(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 	newInput( 0, nodeValue_Strand());
 	
 	////- =Transform
-	newInput( 1, nodeValue_Vec2( "Position", [0,0]   )).setUnitSimple();
-	newInput( 2, nodeValue_Vec2( "Anchor",   [.5,.5] )).setUnitSimple();
+	newInput( 1, nodeValue_Vec2( "Position", [0,0]   )).useUnit();
+	newInput( 2, nodeValue_Vec2( "Anchor",   [.5,.5] )).useUnit();
 	newInput( 4, nodeValue_Rot(  "Rotation",  0      ));
 	
 	////- =Physics

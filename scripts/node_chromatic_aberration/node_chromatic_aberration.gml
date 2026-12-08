@@ -14,7 +14,7 @@ function Node_Chromatic_Aberration(_x, _y, _group = noone) : Node_Processor(_x, 
 	////- =Effect
 	newInput( 5, nodeValue_EButton( "Type",       0, [ "Scale", "Continuous", "Gradient" ] ));
 	newInput(21, nodeValue_Gradient("Gradient",   gra_black_white )).addShift(22);
-	newInput( 1, nodeValue_Vec2(    "Center",   [.5,.5] )).hideLabel().setHotkey("G").setUnitSimple().setPieMenu();
+	newInput( 1, nodeValue_Vec2(    "Center",   [.5,.5] )).hideLabel().setHotkey("G").useUnit().setPieMenu();
 	newInput( 2, nodeValue_Slider(  "Strength",   1, [-16, 16, .01] )).setHotkey("S").setMappable(4).setCurvable(19).setPieMenu();
 	newInput( 6, nodeValue_Slider(  "Intensity",  1, [  0,  4, .01] )).setHotkey("I").setMappable(7).setPieMenu();
 	newInput(15, nodeValue_Slider(  "Shift",      0, [ -1,  1, .01] )).setMappable(16);
@@ -39,7 +39,7 @@ function Node_Chromatic_Aberration(_x, _y, _group = noone) : Node_Processor(_x, 
 	attribute_oversample();
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
-		var _dim = getDimension();
+		var _dim = getDimension(preview_index);
 		var _cx = _x + _dim[0] / 2 * _s;
 		var _cy = _y + _dim[1] / 2 * _s;
 		

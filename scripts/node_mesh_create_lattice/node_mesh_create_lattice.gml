@@ -5,7 +5,7 @@ function Node_Mesh_Create_Lattice(_x, _y, _group = noone) : Node(_x, _y, _group)
 	setDrawIcon();
 	
 	////- =Area
-	newInput( 0, nodeValue_Area(  "Area", DEF_AREA_REF, { useShape : false } )).setUnitSimple();
+	newInput( 0, nodeValue_Area(  "Area", DEF_AREA_REF, { useShape : false } )).useUnit();
 	
 	////- =Mesh
 	newInput( 1, nodeValue_IVec2( "Sample",     [8,8] ));

@@ -7,7 +7,7 @@ function Node_Track_Pixel(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 	newInput( 0, nodeValue_Surface( "Surface In" )).setRequired();
 	
 	////- =Tracking
-	newInput( 1, nodeValue_Vec2(    "Origin",       [.5,.5]  )).setUnitSimple().setAnimable(false).hideLabel();
+	newInput( 1, nodeValue_Vec2(    "Origin",       [.5,.5]  )).useUnit().setAnimable(false).hideLabel();
 	newInput( 2, nodeValue_Int(     "Track Radius",   4      )).setAnimable(false);
 	newInput( 3, nodeValue_Int(     "Scan Radius",    8      )).setAnimable(false);
 	

@@ -575,7 +575,7 @@ function Node_Path(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 	function createNewInput(index = array_length(inputs), _x = 0, _y = 0, _dxx = 0, _dxy = 0, _dyx = 0, _dyy = 0, rec = true) {
 		var inAmo = array_length(inputs);
 		
-		var ancIn = newInput(index, nodeValue_Path_Anchor("Anchor", newAnchor())).setUnitSimple();
+		var ancIn = newInput(index, nodeValue_Path_Anchor("Anchor", newAnchor())).useUnit();
 		    ancIn.setValue(newAnchor( _x, _y, _dxx, _dxy, _dyx, _dyy ));
 		
 		if(rec) {

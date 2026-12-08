@@ -14,7 +14,7 @@ function Node_Rigid_Joint_Fix(_x, _y, _group = noone) : Node(_x, _y, _group) con
 	
 	////- =Joint
 	newInput( 2, nodeValue_Bool(   "Custom Anchor", false )).setTooltip("Use custom anchor point. Off to use center of mass.");
-	newInput( 3, nodeValue_Vec2(   "Anchor",        [0,0] )).setUnitSimple().setTooltip("Anchor point in world scope.");
+	newInput( 3, nodeValue_Vec2(   "Anchor",        [0,0] )).useUnit().setTooltip("Anchor point in world scope.");
 	newInput( 4, nodeValue_Float(  "Stiffness",      10   ));
 	newInput( 5, nodeValue_Slider( "Damping",        .5   ));
 	newInput( 6, nodeValue_Float(  "Breaking Force",  0   )).setTooltip("Amount of force to break the joint, zero for unbreakable.");

@@ -28,7 +28,7 @@ function Node_VFX_Boids(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 	
 	////- =Follow
 	newInput( 8, nodeValue_Bool(   "Follow point", false ));
-	newInput( 9, nodeValue_Vec2(   "Point",        [0,0] )).setUnitSimple();
+	newInput( 9, nodeValue_Vec2(   "Point",        [0,0] )).useUnit();
 	newInput(10, nodeValue_Slider( "Influence",    .1    )).setInternalName("fol_influence");
 	
 	input_display_list = [ 0, 7, 

@@ -5,7 +5,7 @@ function Node_Heightmap_Offset(_x, _y, _group = noone) : Node_Shader_Processor(_
 	var i = shader_index;
 	
 	////- =Offset
-	newInput(i+0, nodeValue_Vec2("Offset", [.5,.5] )).setUnitSimple().setShaderProp("offset");
+	newInput(i+0, nodeValue_Vec2("Offset", [.5,.5] )).useUnit().setShaderProp("offset");
 	
 	array_append(input_display_list, [ 
 		[ "Offset", false ], i+0 

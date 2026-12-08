@@ -1,11 +1,11 @@
 function preview_overlay_area_padding(hover, active, _x, _y, _s, _mx, _my, _flag, display_data) {
-	var _val = array_clone(getValue());
+	var _val = array_clone(getValue(NODE_CURRENT_FRAME, false));
+	var _dim = node.getDimension(node.preview_index);
+	if(unitUse && unit.mode == VALUE_UNIT.reference) _val = unit.convertPixel(_val, _dim);
+	
 	var _ref = unit.mode == VALUE_UNIT.reference? unit.reference() : [ 1, 1 ];
 	
 	var hovering = -1;
-	
-	var _onSurfaceSize = struct_try_get(display_data, "onSurfaceSize")
-	if(!is_callable(_onSurfaceSize)) return hovering;
 	
 	var __ax = array_safe_get_fast(_val, 0);
 	var __ay = array_safe_get_fast(_val, 1);
@@ -18,55 +18,57 @@ function preview_overlay_area_padding(hover, active, _x, _y, _s, _mx, _my, _flag
 	var _y0 = __ay - __ah;
 	var _y1 = __ay + __ah;
 	
-	var ss = _onSurfaceSize();
-	
 	var _l  = _x0;
-	var _r  = ss[0] - _x1;
+	var _r  = _dim[0] - _x1;
 	var _t  = _y0;
-	var _b  = ss[1] - _y1;
+	var _b  = _dim[1] - _y1;
 	var _xc = __ax;
 	var _yc = __ay;
 	
 	var x0 = _l * _s + _x;
 	var y0 = _t * _s + _y;
-	var x1 = (ss[0] - _r) * _s + _x;
-	var y1 = (ss[1] - _b) * _s + _y;
+	var x1 = (_dim[0] - _r) * _s + _x;
+	var y1 = (_dim[1] - _b) * _s + _y;
 	var xc = (x0 + x1) / 2;
 	var yc = (y0 + y1) / 2;
 	
 	var drawPos  = _flag & 0b0001;
 	var drawSize = _flag & 0b0010;
 	
-	var _r = ui(PREVIEW_OVERLAY_RAD);
+	var rr = ui(PREVIEW_OVERLAY_RAD);
 	
 	if(drawSize) {
 		draw_set_color(COLORS._main_accent);
 		draw_set_circle_precision(32);
 		switch(__at) {
-			case AREA_SHAPE.rectangle :	draw_rectangle(x0, y0, x1, y1, true); break;
-			case AREA_SHAPE.elipse :	draw_ellipse(x0, y0, x1, y1, true); break;
+			case AREA_SHAPE.rectangle :	draw_rectangle( x0, y0, x1, y1, true ); break;
+			case AREA_SHAPE.elipse :	draw_ellipse(   x0, y0, x1, y1, true ); break;
 		}
 	}
 	
-	var _hov = [ 0, 0, 0, 0 ], _hovPos = 0;
-	
-	     if(drag_type == 1) _r = PANEL_PREVIEW.snapX(drag_sx - (_mx - drag_mx) / _s);
-	else if(drag_type == 2) _t = PANEL_PREVIEW.snapY(drag_sy + (_my - drag_my) / _s);
-	else if(drag_type == 3) _l = PANEL_PREVIEW.snapX(drag_sx + (_mx - drag_mx) / _s);
-	else if(drag_type == 4) _b = PANEL_PREVIEW.snapY(drag_sy - (_my - drag_my) / _s);
+	var _hov = [0,0,0,0], _hovPos = 0;
 	
 	if(drag_type) {
+		hovering = drag_type;
+		switch(drag_type) {
+			case 1: _r = drag_sx - (_mx - drag_mx) / _s; _r = PANEL_PREVIEW.snapX(_r); break;
+			case 2: _t = drag_sy + (_my - drag_my) / _s; _t = PANEL_PREVIEW.snapY(_t); break;
+			case 3: _l = drag_sx + (_mx - drag_mx) / _s; _l = PANEL_PREVIEW.snapX(_l); break;
+			case 4: _b = drag_sy - (_my - drag_my) / _s; _b = PANEL_PREVIEW.snapY(_b); break;
+		}
+		
 		var _sval = array_clone(showValue());
 		_sval[0] *= _ref[0];
 		_sval[1] *= _ref[1];
 		_sval[2] *= _ref[0];
 		_sval[3] *= _ref[1];
 		
-		     if(drag_type == 1) _sval[0] = _r;
-		else if(drag_type == 2) _sval[1] = _t;
-		
-		else if(drag_type == 3) _sval[2] = _l;
-		else if(drag_type == 4) _sval[3] = _b;
+		switch(drag_type) {
+			case 1: _sval[0] = _r; break;
+			case 2: _sval[1] = _t; break;
+			case 3: _sval[2] = _l; break;
+			case 4: _sval[3] = _b; break;
+		}
 		
 		_sval[0] /= _ref[0];
 		_sval[1] /= _ref[1];
@@ -83,8 +85,8 @@ function preview_overlay_area_padding(hover, active, _x, _y, _s, _mx, _my, _flag
 	}
 		
 	if(hover) {
-		if(drawSize && point_in_circle(_mx, _my, xc, y0, _r)) {
-			_hov[0] = 1;
+		if(drawSize && point_in_circle(_mx, _my, xc, y0, rr)) {
+			_hov[0]  = 1;
 			hovering = 1;
 			
 			if(mouse_lpress(active)) {
@@ -92,8 +94,9 @@ function preview_overlay_area_padding(hover, active, _x, _y, _s, _mx, _my, _flag
 				drag_sy   = _t;
 				drag_my   = _my;
 			}
-		} else if(drawSize && point_in_circle(_mx, _my, xc, y1, _r)) {
-			_hov[1] = 1;
+			
+		} else if(drawSize && point_in_circle(_mx, _my, xc, y1, rr)) {
+			_hov[1]  = 1;
 			hovering = 3;
 			
 			if(mouse_lpress(active)) {
@@ -101,8 +104,9 @@ function preview_overlay_area_padding(hover, active, _x, _y, _s, _mx, _my, _flag
 				drag_sy   = _b;
 				drag_my   = _my;
 			}
-		} else if(drawSize && point_in_circle(_mx, _my, x0, yc, _r)) {
-			_hov[2] = 1;
+			
+		} else if(drawSize && point_in_circle(_mx, _my, x0, yc, rr)) {
+			_hov[2]  = 1;
 			hovering = 0;
 			
 			if(mouse_lpress(active)) {
@@ -110,8 +114,9 @@ function preview_overlay_area_padding(hover, active, _x, _y, _s, _mx, _my, _flag
 				drag_sx   = _l;
 				drag_mx   = _mx;
 			}
-		} else if(drawSize && point_in_circle(_mx, _my, x1, yc, _r)) {
-			_hov[3] = 1;
+			
+		} else if(drawSize && point_in_circle(_mx, _my, x1, yc, rr)) {
+			_hov[3]  = 1;
 			hovering = 2;
 			
 			if(mouse_lpress(active)) {
@@ -119,6 +124,7 @@ function preview_overlay_area_padding(hover, active, _x, _y, _s, _mx, _my, _flag
 				drag_sx   = _r;
 				drag_mx   = _mx;
 			}
+			
 		}
 	}
 	
@@ -126,17 +132,19 @@ function preview_overlay_area_padding(hover, active, _x, _y, _s, _mx, _my, _flag
 		__overlay_hover[i] = lerp_float(__overlay_hover[i], _hov[i], 4);
 	
 	if(drawSize) {
-		if(drag_type == 0 || drag_type == 2) draw_anchor_line(__overlay_hover[0], xc, y0, _r,  0);
-		if(drag_type == 0 || drag_type == 4) draw_anchor_line(__overlay_hover[1], xc, y1, _r,  0);
-		if(drag_type == 0 || drag_type == 3) draw_anchor_line(__overlay_hover[2], x0, yc, _r, 90);
-		if(drag_type == 0 || drag_type == 1) draw_anchor_line(__overlay_hover[3], x1, yc, _r, 90);
+		if(drag_type == 0 || drag_type == 2) draw_anchor_line(__overlay_hover[0], xc, y0, rr,  0);
+		if(drag_type == 0 || drag_type == 4) draw_anchor_line(__overlay_hover[1], xc, y1, rr,  0);
+		if(drag_type == 0 || drag_type == 3) draw_anchor_line(__overlay_hover[2], x0, yc, rr, 90);
+		if(drag_type == 0 || drag_type == 1) draw_anchor_line(__overlay_hover[3], x1, yc, rr, 90);
 	}
 	
 	return hovering;
 }
 
 function preview_overlay_area_two_point(hover, active, _x, _y, _s, _mx, _my, _flag) {
-	var _val = array_clone(getValue());
+	var _val = array_clone(getValue(NODE_CURRENT_FRAME, false));
+	var _dim = node.getDimension(node.preview_index);
+	if(unitUse && unit.mode == VALUE_UNIT.reference) _val = unit.convertPixel(_val, _dim);
 	var _ref = unit.mode == VALUE_UNIT.reference? unit.reference() : [ 1, 1 ];
 	
 	var hovering = -1;
@@ -298,7 +306,9 @@ function preview_overlay_area_two_point(hover, active, _x, _y, _s, _mx, _my, _fl
 }
 
 function preview_overlay_area_span(hover, active, _x, _y, _s, _mx, _my, _flag) {
-	var _val = array_clone(getValue());
+	var _val = array_clone(getValue(NODE_CURRENT_FRAME, false));
+	var _dim = node.getDimension(node.preview_index);
+	if(unitUse && unit.mode == VALUE_UNIT.reference) _val = unit.convertPixel(_val, _dim);
 	var _ref = unit.mode == VALUE_UNIT.reference? unit.reference() : [ 1, 1 ];
 	
 	var __ax = array_safe_get_fast(_val, 0);
@@ -529,13 +539,12 @@ function preview_overlay_area_span(hover, active, _x, _y, _s, _mx, _my, _flag) {
 }
 
 function preview_overlay_area(hover, active, _x, _y, _s, _mx, _my, _flag, display_data) {
-	var _val  = array_clone(getValue());
+	var _val = array_clone(getValue(NODE_CURRENT_FRAME, false));
 	var hovering = -1;
 	if(is_array(_val[0])) return hovering;
 	
 	var mode = getEditWidget().mode;
 	
-	__preview_bbox.addArea(_val);
 	__overlay_hover = array_verify(__overlay_hover, 5);
 	
 	switch(mode) {

@@ -26,7 +26,7 @@ function Node_Cellular(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 	newInput(25, nodeValue_Slider(   "Gap",        0  ));
 	
 	////- =Transform
-	newInput( 1, nodeValue_Vec2(     "Position", [.5,.5] )).setHotkey("G").setUnitSimple().setPieMenu();
+	newInput( 1, nodeValue_Vec2(     "Position", [.5,.5] )).setHotkey("G").useUnit().setPieMenu();
 	newInput(12, nodeValue_Rotation( "Rotation",   0     )).setHotkey("R").setPieMenu();
 	newInput( 2, nodeValue_Float(    "Scale",      4     )).setHotkey("S").setMappable(11).setPieMenu();
 	newInput(24, nodeValue_Vec2(     "Size",      [1,1]  ))
@@ -68,7 +68,7 @@ function Node_Cellular(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 	attribute_surface_depth();
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
-		var _pos = getInputSingle(1);
+		var _pos = getInputData(1);
 		var  px  = _x + _pos[0] * _s;
 		var  py  = _y + _pos[1] * _s;
 		

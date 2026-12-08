@@ -8,7 +8,7 @@ function Node_UV_Area(_x, _y, _group = noone) : Node_Shader_Generator(_x, _y, _g
 	newInput( 3, nodeValue_Surface( "Mask"       ));
 	
 	////- =UV
-	newInput( 4, nodeValue_Area(     "Area",     DEF_AREA_REF, { useShape : false } )).setUnitSimple().setShaderProp("area");
+	newInput( 4, nodeValue_Area(     "Area",     DEF_AREA_REF, { useShape : false } )).useUnit().setShaderProp("area");
 	newInput( 5, nodeValue_Rotation( "Rotation",    0    )).setShaderProp("rotation");
 	newInput( 6, nodeValue_Vec2(     "Tile Scale", [1,1] )).setShaderProp("tile");
 	newInput( 7, nodeValue_EScroll(  "Repeat",      1, ["Empty", "Tile", "Clamp", "Ping Pong"]  )).setShaderProp("repeat");

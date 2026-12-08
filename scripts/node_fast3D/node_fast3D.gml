@@ -4,7 +4,7 @@ function Node_Fast3D(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 	newInput( 0, nodeValue_Dimension());
 	
 	////- =Transform
-	newInput( 1, nodeValue_Vec2( "Position", [.5,.5]    )).setUnitSimple();
+	newInput( 1, nodeValue_Vec2( "Position", [.5,.5]    )).useUnit();
 	newInput( 2, nodeValue_Vec3( "Rotation", [30,0,45]  ));
 	newInput( 3, nodeValue_Vec3( "Scale",    [.5,.5,.5] ));
 	

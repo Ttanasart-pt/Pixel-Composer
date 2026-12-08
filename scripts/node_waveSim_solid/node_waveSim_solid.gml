@@ -11,8 +11,8 @@ function Node_WaveSim_Solid(_x, _y, _group = noone) : Node(_x, _y, _group) const
 	
 	////- =Source
 	newInput( 2, nodeValue_EButton( "Shape", 0, ["Circle", "Surface"] ));
-	newInput( 3, nodeValue_Vec2(    "Position", [.5,.5] )).setUnitSimple();
-	newInput( 4, nodeValue_Float(   "Radius",   .25     )).setUnitSimple();
+	newInput( 3, nodeValue_Vec2(    "Position", [.5,.5] )).useUnit();
+	newInput( 4, nodeValue_Float(   "Radius",   .25     )).useUnit();
 	newInput( 5, nodeValue_Surface( "Mask" ));
 	
 	////- =Solid

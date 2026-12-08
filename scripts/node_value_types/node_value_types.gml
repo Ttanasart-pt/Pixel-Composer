@@ -581,159 +581,184 @@
 function nodeValueUnit(__nodeValue) constructor {
 	INLINE
 	
-	_nodeValue  = __nodeValue;
+	junction   = __nodeValue;
+	node       = __nodeValue.node;
 	
-	mode        = VALUE_UNIT.constant;
-	reference   = noone;
-	modeTrigger = function(upd = true) /*=>*/ { 
-		mode = !mode; 
-		contextMenu.name = mode == VALUE_UNIT.constant? __txt("Relative Unit") : __txt("Pixel Unit");
-		
-		_nodeValue.is_modified    = true;
-		_nodeValue.node.project.setModified();
-		
-		_nodeValue.cache_value[0] = false;
-		_nodeValue.unitConvert(mode);
-		if(upd) _nodeValue.node.triggerRender();
-	}
+	mode       = VALUE_UNIT.constant;
+	reference  = noone;
+	modeToggle = function() /*=>*/ { setMode(!mode); node.triggerRender(); }
 	
 	tooltip       = new tooltipSelector("Unit", ["Pixel", "Fraction"]).setSubtitle(__txt("Shift") + ": " + __txt("Change without conversion"));
 	triggerButton = button(function() /*=>*/ { 
 		if(key_mod_press(SHIFT)) {
 			mode = !mode;
-			_nodeValue.is_modified    = true;
-			_nodeValue.node.project.setModified();
+			junction.is_modified    = true;
+			node.project.setModified();
+			node.triggerRender();
 			
-			_nodeValue.node.triggerRender();
-		} else modeTrigger(); 
+		} else modeToggle(); 
 		
-	}).setWheel(modeTrigger)
+	}).setWheel(modeToggle)
 	  .setIcon(THEME.unit_ref, 0, COLORS._main_icon_light).iconPad()
 	  .setTooltip(tooltip, function() /*=>*/ {return mode});
 	
-	contextMenu = menuItem(__txt("Toggle Unit"), function() /*=>*/ {return modeTrigger()});
+	contextMenu = menuItem(__txt("Toggle Unit"), function() /*=>*/ {return modeToggle()});
 	contextMenu.name = mode == VALUE_UNIT.constant? __txt("Relative Unit") : __txt("Pixel Unit");
 	
 	static setMode = function(type) {
-		if((type == "constant" || type == VALUE_UNIT.constant)  && mode == VALUE_UNIT.constant) return;
-		if((type == "relative" || type == VALUE_UNIT.reference) && mode == VALUE_UNIT.reference) return;
+		var _const = type == "constant" || type == VALUE_UNIT.constant;
+		if( _const && mode == VALUE_UNIT.constant)  return;
+		if(!_const && mode == VALUE_UNIT.reference) return;
 		
-		mode = (type == "constant" || type == VALUE_UNIT.constant)? VALUE_UNIT.constant : VALUE_UNIT.reference;
-		_nodeValue.cache_value[0] = false;
-		_nodeValue.unitConvert(mode);
-		_nodeValue.node.triggerRender();
+		mode = _const? VALUE_UNIT.constant : VALUE_UNIT.reference;
+		junction.cache_value[0] = false;
+		junction.is_modified    = true;
 		
+		var _v = junction.animator.values;
+		for( var i = 0, n = array_length(_v); i < n; i++ )
+			_v[i].value = convertUnit(_v[i].value, mode);
+		
+		node.triggerRender();
+		node.project.setModified();
 		contextMenu.name = mode == VALUE_UNIT.constant? __txt("Relative Unit") : __txt("Pixel Unit");
 	}
 	
 	static draw = function(_x, _y, _w, _h, _m) {
-		_nodeValue.getEditWidget().setSuffix(mode? "x" : "");
+		junction.getEditWidget().setSuffix(mode? "x" : "");
 		
 		triggerButton.icon_index = mode;
 		triggerButton.draw(_x, _y, _w, _h, _m, THEME.button_hide_fill);
 	}
 	
+	////- Apply
+	
 	static invApply = function(value, index = 0) {
 		if(mode == VALUE_UNIT.constant) return value;
 		if(reference == noone)          return value;
-		
 		return convertUnit(value, VALUE_UNIT.reference, index);
 	}
 	
 	static apply = function(value, index = 0) {
 		if(mode == VALUE_UNIT.constant) return value;
 		if(reference == noone)			return value;
-		
 		return convertUnit(value, VALUE_UNIT.constant, index);
 	}
 	
+	////- Convert
+	
 	static convertUnit = function(value, unitTo, index = 0) {
-		var disp = _nodeValue.display_type;
 		var base = reference(index);
-		var inv  = unitTo == VALUE_UNIT.reference;
-		
-		var _d = array_get_depth(base);
-		if(_d > 1) base = base[index];
-		
-		if(is_numeric(base)) {
-			if(inv) base = base == 0? 0 : 1 / base;
-			
-			if(!is_array(value)) 
-				return value * base;
-				
-			var _val = array_create(array_length(value));
-			for( var i = 0, n = array_length(value); i < n; i++ )
-				_val[i] = value[i] * base;
-			return _val;
-		}
-		
-		var _d = array_get_depth(value);
-		
-		if(_d == 0) {
-			if(array_empty(value)) return value;
-			base = array_safe_get(base, 0, 1);
-			if(inv) base = base == 0? 0 : 1 / base;
-			return value * base;
-		}
-		
-		if(_d == 1) {
-			base = [
-				toNumber(array_safe_get(base, 0)),
-				toNumber(array_safe_get(base, 1))
-			];
-			
-			if(inv) {
-				base[0] = safe_div(1, base[0]);
-				base[1] = safe_div(1, base[1]);
-			} 
-			
-			var _len = array_length(value);
-			
-			switch(disp) {
-				case VALUE_DISPLAY.padding      :
-				case VALUE_DISPLAY.vector       :
-				case VALUE_DISPLAY.vector_range :
-				case VALUE_DISPLAY.grid_anchor  :
-					var _val = array_clone(value, 1);
-					
-					if(_len % 2 == 0) {
-						for( var i = 0, n = _len; i < n; i++ )
-							_val[i] = is_real(value[i])? value[i] * base[i % 2] : value[i];
-							
-					} else if(_len > 2) {
-						_val[0] = is_real(value[0])? value[0] * base[0] : value[0];
-						_val[1] = is_real(value[1])? value[1] * base[1] : value[1];
-					}
-						
-					return _val;
-					
-				case VALUE_DISPLAY.path_anchor  :
-					var _val = array_clone(value, 1);
-					for( var i = 0; i < min(_len, 6); i++ )
-						_val[i] = is_real(value[i])? value[i] * base[i % 2] : value[i];
-					
-					return _val;
-					
-				case VALUE_DISPLAY.area :
-					var _val = array_create(_len);
-					
-					for( var i = 0; i < 4; i++ )
-						_val[i] = is_real(value[i])? value[i] * base[i % 2] : value[i];
-						
-					_val[4] = array_safe_get(value, 4);
-					return _val;
-					
-				case VALUE_DISPLAY.corner :
-					_val[0] = is_real(value[0])? value[0] * base[0] : value[0];
-					_val[1] = is_real(value[1])? value[1] * base[1] : value[1];
-					_val[2] = is_real(value[2])? value[2] * base[0] : value[2];
-					_val[3] = is_real(value[3])? value[3] * base[1] : value[3];
-					return _val;
-			}
-			
+		switch(unitTo) {
+			case VALUE_UNIT.constant:  return convertPixel(value, base);
+			case VALUE_UNIT.reference: return convertFraction(value, base);
 		}
 		
 		return value;
+	}
+	
+	static convertPixel = function(value, _dim = undefined) {
+		var disp = junction.display_type;
+		var _len = array_safe_length(value);
+			
+		if(_len == 0) return value * _dim[0];
+			
+		switch(disp) {
+			case VALUE_DISPLAY.padding      :
+			case VALUE_DISPLAY.vector       :
+			case VALUE_DISPLAY.vector_range :
+			case VALUE_DISPLAY.grid_anchor  :
+				var _val = array_clone(value, 1);
+				
+				if(_len % 2 == 0) {
+					for( var i = 0, n = _len; i < n; i++ )
+						_val[i] = is_real(value[i])? value[i] * _dim[i % 2] : value[i];
+						
+				} else if(_len > 2) {
+					_val[0] = is_real(value[0])? value[0] * _dim[0] : value[0];
+					_val[1] = is_real(value[1])? value[1] * _dim[1] : value[1];
+				}
+					
+				return _val;
+				
+			case VALUE_DISPLAY.path_anchor  :
+				var _val = array_clone(value, 1);
+				for( var i = 0; i < min(_len, 6); i++ )
+					_val[i] = is_real(value[i])? value[i] * _dim[i % 2] : value[i];
+				
+				return _val;
+				
+			case VALUE_DISPLAY.area :
+				var _val = array_create(_len);
+				
+				_val[0] = is_real(value[0])? value[0] * _dim[0] : value[0];
+				_val[1] = is_real(value[1])? value[1] * _dim[1] : value[1];
+				_val[2] = is_real(value[2])? value[2] * _dim[0] : value[2];
+				_val[3] = is_real(value[3])? value[3] * _dim[1] : value[3];
+				_val[4] = array_safe_get(value, 4);
+				_val[5] = array_safe_get(value, 5);
+				return _val;
+				
+			case VALUE_DISPLAY.corner :
+				_val[0] = is_real(value[0])? value[0] * _dim[0] : value[0];
+				_val[1] = is_real(value[1])? value[1] * _dim[1] : value[1];
+				_val[2] = is_real(value[2])? value[2] * _dim[0] : value[2];
+				_val[3] = is_real(value[3])? value[3] * _dim[1] : value[3];
+				return _val;
+		}
 		
+		return value;
+	}
+	
+	static convertFraction = function(value, _dim = undefined) {
+		var disp = junction.display_type;
+		var _len = array_safe_length(value);
+			
+		if(_len == 0) return value / _dim[0];
+			
+		switch(disp) {
+			case VALUE_DISPLAY.padding      :
+			case VALUE_DISPLAY.vector       :
+			case VALUE_DISPLAY.vector_range :
+			case VALUE_DISPLAY.grid_anchor  :
+				var _val = array_clone(value, 1);
+				
+				if(_len % 2 == 0) {
+					for( var i = 0, n = _len; i < n; i++ )
+						_val[i] = is_real(value[i])? value[i] / _dim[i % 2] : value[i];
+						
+				} else if(_len > 2) {
+					_val[0] = is_real(value[0])? value[0] / _dim[0] : value[0];
+					_val[1] = is_real(value[1])? value[1] / _dim[1] : value[1];
+				}
+					
+				return _val;
+				
+			case VALUE_DISPLAY.path_anchor  :
+				var _val = array_clone(value, 1);
+				for( var i = 0; i < min(_len, 6); i++ )
+					_val[i] = is_real(value[i])? value[i] / _dim[i % 2] : value[i];
+				
+				return _val;
+				
+			case VALUE_DISPLAY.area :
+				var _val = array_create(_len);
+				
+				_val[0] = is_real(value[0])? value[0] / _dim[0] : value[0];
+				_val[1] = is_real(value[1])? value[1] / _dim[1] : value[1];
+				_val[2] = is_real(value[2])? value[2] / _dim[0] : value[2];
+				_val[3] = is_real(value[3])? value[3] / _dim[1] : value[3];
+				_val[4] = array_safe_get(value, 4);
+				_val[5] = array_safe_get(value, 5);
+				return _val;
+				
+			case VALUE_DISPLAY.corner :
+				_val[0] = is_real(value[0])? value[0] / _dim[0] : value[0];
+				_val[1] = is_real(value[1])? value[1] / _dim[1] : value[1];
+				_val[2] = is_real(value[2])? value[2] / _dim[0] : value[2];
+				_val[3] = is_real(value[3])? value[3] / _dim[1] : value[3];
+				return _val;
+		}
+		
+		return value;
 	}
 }

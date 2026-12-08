@@ -24,7 +24,7 @@ function Node_Path_Profile(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 	newInput( 6, nodeValue_Bool(    "Anti-aliasing", false    ));
 	
 	////- =Transform
-	newInput(10, nodeValue_Vec2(     "Position", [.5,.5] )).setUnitSimple();
+	newInput(10, nodeValue_Vec2(     "Position", [.5,.5] )).useUnit();
 	newInput(11, nodeValue_Anchor(   "Anchor",   [.5,.5] ));
 	newInput(12, nodeValue_Rotation( "Rotation", 0       ));
 	newInput(13, nodeValue_Vec2(     "Scale",    [1,1]   ));
@@ -50,7 +50,7 @@ function Node_Path_Profile(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
 		PROCESSOR_OVERLAY_CHECK
 		
-		var _dim  = getDimension();
+		var _dim  = getDimension(preview_index);
 		var _side = current_data[3];
 		var _mirr = current_data[4];
 		

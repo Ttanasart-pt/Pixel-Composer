@@ -9,12 +9,12 @@ function Node_Julia_Set(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 	newInput(7, nodeValue_Surface( "Mask"       ));
 	
 	////- =Julia
-	newInput(1, nodeValue_Vec2(  "C", [ -1, 0 ] )).setUnitSimple();
+	newInput(1, nodeValue_Vec2(  "C", [ -1, 0 ] )).useUnit();
 	newInput(5, nodeValue_Int(   "Max Iteration",     128  ));
 	newInput(6, nodeValue_Float( "Diverge Threshold", 4    ));
 	
 	////- =Transform
-	newInput(2, nodeValue_Vec2(     "Position", [.5,.5] )).setHotkey("G").setUnitSimple();
+	newInput(2, nodeValue_Vec2(     "Position", [.5,.5] )).setHotkey("G").useUnit();
 	newInput(4, nodeValue_Rotation( "Rotation",   0     )).setHotkey("R");
 	newInput(3, nodeValue_Vec2(     "Scale",     [1,1]  ));
 	// input 8
@@ -29,13 +29,13 @@ function Node_Julia_Set(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
 		
-	    var _pos = getInputSingle(2);
+	    var _pos = getInputData(2);
 	    var _px  = _x + _pos[0] * _s;
 	    var _py  = _y + _pos[1] * _s;
 	    drawOverlayInput(inputs[2].drawOverlay(w_hoverable, active,  _x,  _y, _s, _mx, _my));
 	    drawOverlayInput(inputs[4].drawOverlay(w_hoverable, active, _px, _py, _s, _mx, _my));
 	    
-	    var _dim = getInputSingle(0);
+	    var _dim = getInputData(0);
 	    var _px  = _x + _dim[0] / 2 * _s;
 	    var _py  = _y + _dim[1] / 2 * _s;
 	    drawOverlayInput(inputs[1].drawOverlay(w_hoverable, active, _px, _py, _s, _mx, _my));

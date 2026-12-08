@@ -8,10 +8,10 @@ function Node_Path_Transform(_x, _y, _group = noone) : Node_Processor(_x, _y, _g
 	newInput( 0, nodeValue_Path( "Path" ));
 	
 	////- =Transform
-	newInput( 1, nodeValue_Vec2(     "Position", [0,0] )).setHotkey("G").setUnitSimple();
+	newInput( 1, nodeValue_Vec2(     "Position", [0,0] )).setHotkey("G").useUnit();
 	newInput( 2, nodeValue_Rotation( "Rotation",  0    )).setHotkey("R");
 	newInput( 3, nodeValue_Vec2(     "Scale",    [1,1] ));
-	newInput( 4, nodeValue_Vec2(     "Anchor",   [0,0] )).setUnitSimple();
+	newInput( 4, nodeValue_Vec2(     "Anchor",   [0,0] )).useUnit();
 	// 5
 	
 	newOutput(0, nodeValue_Output("Path", VALUE_TYPE.pathnode, noone));
@@ -117,7 +117,7 @@ function Node_Path_Transform(_x, _y, _group = noone) : Node_Processor(_x, _y, _g
 	}
 	
 	static setCenter = function() /*=>*/ {
-		var _path = getInputSingle(0);
+		var _path = getInputData(0);
 		if(!is_path(_path)) return;
 		
 		var _bbox = _path.getBoundary();
@@ -132,11 +132,11 @@ function Node_Path_Transform(_x, _y, _group = noone) : Node_Processor(_x, _y, _g
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
 		drawOverlayInput(outputs[0].drawOverlay(hover, active, _x, _y, _s, _mx, _my, _params));
 		
-		var _ori = getInputSingle(4);
+		var _ori = getInputData(4);
 		var ox = _x + _ori[0] * _s;
 		var oy = _y + _ori[1] * _s;
 		
-		var _pos = getInputSingle(1);
+		var _pos = getInputData(1);
 		var  px  = ox + _pos[0] * _s;
 		var  py  = oy + _pos[1] * _s;
 		

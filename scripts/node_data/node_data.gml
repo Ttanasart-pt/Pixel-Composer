@@ -647,7 +647,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 	}
 	
 	static checkMask = function() {
-		var _msk = is_surface(getInputSingle(__mask_index));
+		var _msk = is_surface(getInputData(__mask_index));
 		inputs[__mask_mod_index + 0].setVisible(_msk);
 		inputs[__mask_mod_index + 1].setVisible(_msk);
 	}
@@ -1524,7 +1524,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 	}
 	
 	doUpdate     = doUpdateFull;
-	getInputData = function(i,d=0) /*=>*/ {return array_safe_get_fast(inputs_data, i, d)};
+	static getInputData      = function(i,d=0) /*=>*/ {return array_safe_get_fast(inputs_data, i, d)};
 	
 	static valueUpdate       = function(i=noone) /*=>*/ { onValueUpdate(i); onValueRefresh(); cacheCheck(); }
 	static valueFromUpdate   = function(i=noone) /*=>*/ {
@@ -3158,7 +3158,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 	__shortProgress       = 0;
 	__shortPreviewSurface = undefined;
 	static getShortsPreviewSurface = function(_channel) {
-		var _dim  = getDimension();
+		var _dim  = getDimension(preview_index);
 		
 		var _outp = outputs[_channel];
 		var _outv = _outp.getValue();

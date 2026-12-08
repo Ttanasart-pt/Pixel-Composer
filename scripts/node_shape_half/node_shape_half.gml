@@ -10,11 +10,11 @@ function Node_Shape_Half(_x, _y, _group = noone) : Node_Processor(_x, _y, _group
 	
 	////- =Transform
 	newInput( 8, nodeValue_EScroll( "Type",     0, [ "Point Angle", "Two Points" ] ));
-	newInput( 4, nodeValue_Vec2( "Center",    [.5,.5] )).setHotkey("G").setUnitSimple().hideLabel();
-	newInput( 5, nodeValue_Vec2( "Half Size", [.5,.5] )).setHotkey("S").setUnitSimple().hideLabel();
+	newInput( 4, nodeValue_Vec2( "Center",    [.5,.5] )).setHotkey("G").useUnit().hideLabel();
+	newInput( 5, nodeValue_Vec2( "Half Size", [.5,.5] )).setHotkey("S").useUnit().hideLabel();
 	newInput( 6, nodeValue_Rot(  "Rotation",    0     )).setHotkey("R").setPieMenu().hideLabel();
-	newInput( 9, nodeValue_Vec2( "Point 1",    [0,.5] )).setHotkey("Q").setUnitSimple().hideLabel();
-	newInput(10, nodeValue_Vec2( "Point 2",    [1,.5] )).setHotkey("W").setUnitSimple().hideLabel();
+	newInput( 9, nodeValue_Vec2( "Point 1",    [0,.5] )).setHotkey("Q").useUnit().hideLabel();
+	newInput(10, nodeValue_Vec2( "Point 2",    [1,.5] )).setHotkey("W").useUnit().hideLabel();
 	
 	////- =Render
 	newInput( 2, nodeValue_Surface( "BG"                 ));

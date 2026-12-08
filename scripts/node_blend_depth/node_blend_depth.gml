@@ -10,7 +10,7 @@ function Node_Blend_Depth(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	newInput( 4, nodeValue_Range(   "Depth Range 1", [0,1]   )).setDrawGroup(0);
 	
 		////- =/Transform
-	newInput( 6, nodeValue_Vec2(    "Position 1", [0,0]   )).setUnitSimple();
+	newInput( 6, nodeValue_Vec2(    "Position 1", [0,0]   )).useUnit();
 	newInput( 7, nodeValue_Anchor(  "Anchor 1",   [.5,.5] ));
 	newInput( 8, nodeValue_Rot(     "Rotation 1",   0     ));
 	newInput( 9, nodeValue_Vec2(    "Scale 1",    [1,1]   ));
@@ -21,7 +21,7 @@ function Node_Blend_Depth(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	newInput( 5, nodeValue_Range(   "Depth Range 2", [0,1] )).setDrawGroup(1);
 	
 		////- =/Transform
-	newInput(10, nodeValue_Vec2(    "Position 2", [0,0]   )).setUnitSimple();
+	newInput(10, nodeValue_Vec2(    "Position 2", [0,0]   )).useUnit();
 	newInput(11, nodeValue_Anchor(  "Anchor 2",   [.5,.5] ));
 	newInput(12, nodeValue_Rot(     "Rotation 2",   0     ));
 	newInput(13, nodeValue_Vec2(    "Scale 2",    [1,1]   ));
@@ -48,7 +48,7 @@ function Node_Blend_Depth(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	attribute_oversample();
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
-		var _dim = getDimension();
+		var _dim = getDimension(preview_index);
 		var _pos = getInputData(10);
 		var _anc = getInputData(11);
 		
@@ -92,7 +92,7 @@ function Node_Blend_Depth(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 		
 		surface_set_shader(_outData, sh_blend_depth);
 			shader_set_interpolation(_surf1);
-			shader_set_2( "dimension",     getDimension() );
+			shader_set_2( "dimension",     getDimension(_array_index) );
 			
 			shader_set_i( "depth_mode",    _dmode );
 			

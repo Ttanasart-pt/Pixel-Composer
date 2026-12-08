@@ -15,8 +15,8 @@ function Node_GrainSim_Explode(_x, _y, _group = noone) : Node(_x, _y, _group) co
 	newInput( 5, nodeValue_Trigger( "Trigger" ));
 	
 	////- =Explosion
-	newInput( 2, nodeValue_Vec2(  "Center",   [.5,.5] )).setUnitSimple();
-	newInput( 3, nodeValue_Vec2(  "Size",     [.5,.5] )).setUnitSimple();
+	newInput( 2, nodeValue_Vec2(  "Center",   [.5,.5] )).useUnit();
+	newInput( 3, nodeValue_Vec2(  "Size",     [.5,.5] )).useUnit();
 	newInput( 4, nodeValue_Float( "Strength",  100    ));
 	// 6
 	

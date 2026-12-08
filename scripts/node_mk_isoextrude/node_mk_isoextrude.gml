@@ -15,8 +15,8 @@ function Node_MK_Isoextrude(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 	
 	////- =Isoextrude
 	newInput( 4, nodeValue_EButton( "Side",      0, [ "Top", "Left", "Right" ] )).setPieMenu();
-	newInput( 1, nodeValue_Float(   "Depth",    .5 )).setUnitSimple().setPieMenu();
-	newInput( 9, nodeValue_Float(   "Depth Ref", 0 )).setUnitSimple();
+	newInput( 1, nodeValue_Float(   "Depth",    .5 )).useUnit().setPieMenu();
+	newInput( 9, nodeValue_Float(   "Depth Ref", 0 )).useUnit();
 	
 	////- =Transform
 	newInput( 7, nodeValue_Rotation( "Rotation",  0    )).setPieMenu();

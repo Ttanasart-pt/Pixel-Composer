@@ -24,7 +24,7 @@ function Node_Normal_Adjust(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 	attribute_surface_depth();
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
-		var _dim = getDimension();
+		var _dim = getDimension(preview_index);
 		var cx = _x + _dim[0] / 2 * _s;
 		var cy = _y + _dim[1] / 2 * _s;
 		

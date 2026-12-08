@@ -10,7 +10,7 @@ function Node_Noise_Scratch(_x, _y, _group = noone) : Node_Shader_Generator(_x, 
 	newInput( 3, nodeValue_Surface( "Mask"       ));
 	
 	////- =Transform
-	newInput(10, nodeValue_Vec2(     "Position",  [0,0]   )).setShaderProp("position").setUnitSimple();
+	newInput(10, nodeValue_Vec2(     "Position",  [0,0]   )).setShaderProp("position").useUnit();
 	newInput(11, nodeValue_Rotation( "Rotation",   0      )).setShaderProp("rotation");
 	newInput(12, nodeValue_Vec2(     "Scale",     [.5,.5] )).setShaderProp("scale");
 	
@@ -36,7 +36,7 @@ function Node_Noise_Scratch(_x, _y, _group = noone) : Node_Shader_Generator(_x, 
 	////- Node
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
-		var pos = getInputSingle(10);
+		var pos = getInputData(10);
 		var px  = _x + pos[0] * _s;
 		var py  = _y + pos[1] * _s;
 		

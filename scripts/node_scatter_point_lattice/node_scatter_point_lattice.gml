@@ -8,8 +8,7 @@ function Node_Scatter_Point_Lattice(_x, _y, _group = noone) : Node_Processor(_x,
 	newInput( 0, nodeValue_Seed()).rejectArray();
 	
 	////- =Scatter
-	onSurfaceSize = function() /*=>*/ {return PROJ_SURF}; 
-	newInput( 1, nodeValue_Area(  "Point Area",   DEF_AREA_REF, { onSurfaceSize, useShape : false } )).setHotkey("A").setUnitSimple();
+	newInput( 1, nodeValue_Area(  "Point Area",   DEF_AREA_REF, { useShape : false } )).setHotkey("A").useUnit();
 	newInput( 2, nodeValue_IVec2( "Subdivision",  [2, 2] ));
 	// inputs 3
 	
@@ -22,8 +21,8 @@ function Node_Scatter_Point_Lattice(_x, _y, _group = noone) : Node_Processor(_x,
 	////- Nodes
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
-		var _area = getInputSingle(1);
-		var _subd = getInputSingle(2);
+		var _area = getInputData(1);
+		var _subd = getInputData(2);
 		
 		var subx = max(_subd[0], 1);
 		var suby = max(_subd[1], 1);

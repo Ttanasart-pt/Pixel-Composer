@@ -14,7 +14,7 @@ function Node_MK_Brownian(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	newInput(15, nodeValue_Bool(    "Offset Lifespan", true ));
 	
 	////- =Spawn
-	newInput( 3, nodeValue_Area( "Area",   DEF_AREA_REF )).setUnitSimple().setHotkey("A");
+	newInput( 3, nodeValue_Area( "Area",   DEF_AREA_REF )).useUnit().setHotkey("A");
 	newInput( 2, nodeValue_Int(  "Amount", 10           ));
 	
 	////- =Movement
@@ -52,7 +52,7 @@ function Node_MK_Brownian(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	px = 0;
 	py = 0;
 	
-	static getDimension = function() /*=>*/ {return inputs[12].getValue()};
+	static getDimension = function(_arr = 0) /*=>*/ {return getInputData(12,, _arr)};
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
 		drawOverlayInput(inputs[3].drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my));

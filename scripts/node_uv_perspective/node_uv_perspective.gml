@@ -13,8 +13,8 @@ function Node_UV_Perspective(_x, _y, _group = noone) : Node_Shader_Generator(_x,
 	newInput(15, nodeValue_Float(    "Distance",     1    )).setMappable(16).setShaderProp("camDistance");
 	
 	////- =UV
-	newInput( 4, nodeValue_Vec2(     "Position",   [0,0] )).setUnitSimple().setShaderProp("position");
-	newInput(13, nodeValue_Vec2(     "Offset",     [0,0] )).setUnitSimple().setShaderProp("offset");
+	newInput( 4, nodeValue_Vec2(     "Position",   [0,0] )).useUnit().setShaderProp("position");
+	newInput(13, nodeValue_Vec2(     "Offset",     [0,0] )).useUnit().setShaderProp("offset");
 	newInput(10, nodeValue_Anchor(   "Anchor",     [0,0] )).setShaderProp("anchor");
 	newInput( 5, nodeValue_Rotation( "Rotation",    0    )).setShaderProp("rotation");
 	newInput( 6, nodeValue_Vec2(     "Scale",      [1,1] )).setShaderProp("tile");

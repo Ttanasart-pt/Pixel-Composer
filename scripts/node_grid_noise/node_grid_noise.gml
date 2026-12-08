@@ -16,7 +16,7 @@ function Node_Grid_Noise(_x, _y, _group = noone) : Node_Processor(_x, _y, _group
 	
 	////- =Noise
 	newInput( 3, nodeValue_Seed()).setPieMenu();
-	newInput( 1, nodeValue_Vec2(        "Position",   [0,0] )).setHotkey("G").setUnitSimple().setPieMenu();
+	newInput( 1, nodeValue_Vec2(        "Position",   [0,0] )).setHotkey("G").useUnit().setPieMenu();
 	newInput( 2, nodeValue_Vec2(        "Scale",      [8,8] )).setHotkey("S").setPieMenu();
 	newInput( 6, nodeValue_EButton( "Shift Axis",  0, ["X", "Y"]        )).setPieMenu();
 	newInput( 4, nodeValue_Slider(      "Shift",       0, [-0.5, 0.5, 0.01] )).setPieMenu();
@@ -42,7 +42,7 @@ function Node_Grid_Noise(_x, _y, _group = noone) : Node_Processor(_x, _y, _group
 	attribute_surface_depth();
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
-		var _pos = getInputSingle(1);
+		var _pos = getInputData(1);
 		var  px  = _x + _pos[0] * _s;
 		var  py  = _y + _pos[1] * _s;
 		

@@ -6,20 +6,20 @@ function Node_PB_Box_Point(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 	
 	newInput( 0, nodeValue_Pbbox());
 	newInput( 1, nodeValue_Anchor());
-	newInput( 2, nodeValue_Vec2( "Position", [0,0] )).setUnitSimple();
+	newInput( 2, nodeValue_Vec2( "Position", [0,0] )).useUnit();
 	
 	newOutput(0, nodeValue_Output("Point", VALUE_TYPE.float, [0,0] )).setDisplay(VALUE_DISPLAY.vector);
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
-		var _pbbox = getInputSingle(0);
+		var _pbbox = getInputData(0);
 		if(is(_pbbox, __pbBox)) {
 			draw_set_color(COLORS._main_icon);
 			_pbbox.drawOverlayBBOX(hover, active, _x, _y, _s, _mx, _my, self);
 		}
 	}
 	
-	static getDimension = function() {
-	    var _pbbox = getInputSingle(0);
+	static getDimension = function(_arr = 0) {
+	    var _pbbox = getInputData(0,, _arr);
 	    var _bbox  = _pbbox.getBBOX();
 	    return [ _bbox[2] - _bbox[0], _bbox[3] - _bbox[1] ];
 	}

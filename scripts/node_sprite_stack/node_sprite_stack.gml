@@ -20,7 +20,7 @@ function Node_Sprite_Stack(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 	newInput( 2, nodeValue_Int(      "Stack Amount",  4    )).setPieMenu();
 	newInput( 3, nodeValue_Vec2(     "Stack Shift",  [0,1] )).setPieMenu();
 	newInput( 8, nodeValue_Bool(     "Move Base",    false, "Make each copy move the original image." )).setPieMenu();
-	newInput( 4, nodeValue_Vec2(     "Position",     [0,0] )).setUnitSimple();
+	newInput( 4, nodeValue_Vec2(     "Position",     [0,0] )).useUnit();
 	newInput( 5, nodeValue_Rotation( "Rotation",      0    )).hideLabel().setPieMenu();
 	
 	////- =Render
@@ -56,7 +56,7 @@ function Node_Sprite_Stack(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
 		PROCESSOR_OVERLAY_CHECK
 		
-		var dim = getDimension()
+		var dim = getDimension(preview_index)
 		var pos = current_data[4];
 		var sck = current_data[3];
 		
@@ -147,15 +147,15 @@ function Node_Sprite_Stack(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 	}
 	
 	static drawPreviewCustom = function() {
-		var _in  = getInputSingle(0);
-		var _dim = getInputSingle(1);
-		var _shf = getInputSingle(3);
+		var _in  = getInputData(0);
+		var _dim = getInputData(1);
+		var _shf = getInputData(3);
 		
-		var _pos = getInputSingle(4);
-		var _rot = getInputSingle(5);
-		var _col = getInputSingle(6);
-		var _alp = getInputSingle(7);
-		var _mov = getInputSingle(8);
+		var _pos = getInputData(4);
+		var _rot = getInputData(5);
+		var _col = getInputData(6);
+		var _alp = getInputData(7);
+		var _mov = getInputData(8);
 		
 		_pos     = [ _pos[0], _pos[1] ];
 		

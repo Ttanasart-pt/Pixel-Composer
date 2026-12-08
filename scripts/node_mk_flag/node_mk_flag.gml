@@ -8,7 +8,7 @@ function Node_MK_Flag(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 	////- =Flag
 	newInput( 4, nodeValue_Int(     "Subdivision", 16                                   ));
 	newInput(13, nodeValue_EScroll( "Shape",       0, [ "Area", "Path" ]                ));
-	newInput( 2, nodeValue_Area(    "Area",        AREA_DEF_REF                         )).setUnitSimple().setHotkey("G");
+	newInput( 2, nodeValue_Area(    "Area",        AREA_DEF_REF                         )).useUnit().setHotkey("G");
 	newInput( 3, nodeValue_EButton( "Pin",         0, [ "Left", "Right", "Up", "Down" ] ));
 	newInput(14, nodeValue_Path(    "Path 1"                                            ));
 	newInput(15, nodeValue_Path(    "Path 2"                                            ));
@@ -78,8 +78,8 @@ function Node_MK_Flag(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 	}
 	
 	static setGeometry = function() {
-		var _pinn = getInputSingle(3);
-		var _subd = getInputSingle(4); _subd = max(2, _subd);
+		var _pinn = getInputData(3);
+		var _subd = getInputData(4); _subd = max(2, _subd);
 		
 		points = array_create((_subd + 1) * (_subd + 1));
 		links  = array_create(2 * _subd * (_subd + 1));
@@ -131,12 +131,12 @@ function Node_MK_Flag(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 	}
 	
 	static stepFlag = function() {
-		var _pinn  = getInputSingle(3);
-		var _wspd  = getInputSingle(5);
-		var _wave  = getInputSingle(6);
-		var _wavz  = getInputSingle(7);
-		var _wphs  = getInputSingle(8);
-		var _clip  = getInputSingle(9);
+		var _pinn  = getInputData(3);
+		var _wspd  = getInputData(5);
+		var _wave  = getInputData(6);
+		var _wavz  = getInputData(7);
+		var _wphs  = getInputData(8);
+		var _clip  = getInputData(9);
 		
 		var _tps = CURRENT_FRAME / TOTAL_FRAMES * _wspd * pi * 2;
 		var _wve = _wave * pi;

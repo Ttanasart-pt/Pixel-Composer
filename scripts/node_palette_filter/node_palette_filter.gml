@@ -30,8 +30,8 @@ function Node_Palette_Filter(_x, _y, _group = noone) : Node_Processor(_x, _y, _g
 			
 			var ind = 1 + index;
 			
-			var _rng  = node.getInputSingle(ind);
-			var _shf  = index == 0? node.getInputSingle(4) : 0;
+			var _rng  = node.getInputData(ind);
+			var _shf  = index == 0? node.getInputData(4) : 0;
 			var _min  = _rng[0];
 			var _max  = _rng[1];
 			

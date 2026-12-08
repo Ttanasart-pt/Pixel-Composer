@@ -53,8 +53,8 @@ function Node_Compose_Texture(_x, _y, _group = noone) : Node_Processor(_x, _y, _
 			var _hh = hg;
 			
 			var _ind = input_fix_len + ind * data_length;
-			var _tex = getInputSingle(_ind + 0);
-			var _tar = getInputSingle(_ind + 1);
+			var _tex = getInputData(_ind + 0);
+			var _tar = getInputData(_ind + 1);
 			
 			var sel = dynamic_input_inspecting == ind;
 			var hov = _hover && point_in_rectangle(_m[0], _m[1], 0, _ay, _w - ss, _ay + hg - 1);
@@ -296,7 +296,7 @@ function Node_Compose_Texture(_x, _y, _group = noone) : Node_Processor(_x, _y, _
 		newInput(index+0, nodeValue_Surface(  "Texture"          )).setVisible(true, true);
 		
 			////- /Transform
-		newInput(index+2, nodeValue_Vec2(     "Offset",   [0,0] )).setUnitSimple();
+		newInput(index+2, nodeValue_Vec2(     "Offset",   [0,0] )).useUnit();
 		newInput(index+3, nodeValue_Rotation( "Rotation",  0    ));
 		newInput(index+4, nodeValue_Vec2(     "Scale",    [1,1] ));
 		
@@ -341,7 +341,7 @@ function Node_Compose_Texture(_x, _y, _group = noone) : Node_Processor(_x, _y, _
 			
 			var _ind = input_fix_len + dynamic_input_inspecting * data_length;
 			
-			var _pos = getInputSingle(_ind+2);
+			var _pos = getInputData(_ind+2);
 			var  px  = _x + _pos[0] * _s;
 			var  py  = _y + _pos[1] * _s;
 			

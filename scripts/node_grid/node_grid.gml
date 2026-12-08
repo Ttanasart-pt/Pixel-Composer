@@ -16,10 +16,10 @@ function Node_Grid(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 	newInput(35, nodeValue_Surface( "Mask"       ));
 	
 	////- =Pattern
-	newInput( 1, nodeValue_Vec2(     "Position",      [0,0]     )).setHotkey("G").setUnitSimple();
+	newInput( 1, nodeValue_Vec2(     "Position",      [0,0]     )).setHotkey("G").useUnit();
 	newInput( 4, nodeValue_Rotation( "Angle",          0        )).setHotkey("R").setMappable(15).setPieMenu();
 	newInput(36, nodeValue_Bool(     "Invert Size",    false    ));
-	newInput( 2, nodeValue_Vec2(     "Grid Size",     [.25,.25] )).setHotkey("S").setUnitSimple().setMappable(13).setPieMenu();
+	newInput( 2, nodeValue_Vec2(     "Grid Size",     [.25,.25] )).setHotkey("S").useUnit().setMappable(13).setPieMenu();
 	newInput(26, nodeValue_Float(    "Gap Width",      1        ));
 	newInput( 3, nodeValue_Slider(   "Gap",           .2, [0,.5,.001] )).setMappable(14).setPieMenu();
 	newInput(28, nodeValue_Bool(     "Uniform Gap",    true     ));
@@ -80,8 +80,8 @@ function Node_Grid(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 	attribute_oversample();
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
-		var pos = getInputSingle(1);
-		var rot = getInputSingle(4);
+		var pos = getInputData(1);
+		var rot = getInputData(4);
 		
 		var px  = _x + pos[0] * _s;
 		var py  = _y + pos[1] * _s;
@@ -89,16 +89,16 @@ function Node_Grid(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 		drawOverlayInput(inputs[ 1].drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my                    ));
 		drawOverlayInput(inputs[ 2].drawOverlay(w_hoverable, active, px, py, _s, _mx, _my, 1, [1,1], rot     ));
 		drawOverlayInput(inputs[ 4].drawOverlay(w_hoverable, active, px, py, _s, _mx, _my                    ));
-		drawOverlayInput(inputs[21].drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my, getInputSingle(0) ));
+		drawOverlayInput(inputs[21].drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my, getInputData(0) ));
 		
 		return w_hovering;
 	}
 	
 	static getDimension = function(_arr = 0) {
-		var _dim = getInputSingle( 0, _arr);
-		var _sam = getInputSingle( 7, _arr);
-		var _mod = getInputSingle(10, _arr);
-		var _txd = getInputSingle(25, _arr);
+		var _dim = getInputData( 0,, _arr);
+		var _sam = getInputData( 7,, _arr);
+		var _mod = getInputData(10,, _arr);
+		var _txd = getInputData(25,, _arr);
 		var _tex = _mod == 3 || _mod == 4;
 		
 		if(is_surface(_sam) && _tex && _txd) 
@@ -108,7 +108,7 @@ function Node_Grid(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 	
 	static processData = function(_outData, _data, _array_index) {
 		#region data
-			var _dim  = getDimension();
+			var _dim  = getDimension(_array_index);
 			var _sam  = _data[ 7];
 			var _mode = _data[10];
 			

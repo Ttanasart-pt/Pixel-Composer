@@ -5,14 +5,14 @@ function Node_Warp_Perspective(_x, _y, _group = noone) : Node_Processor(_x, _y, 
 	
 	newActiveInput(1);
 		
-	newInput( 2, nodeValue_Vec2("Top left",     [0,0] )).setUnitSimple();
-	newInput( 3, nodeValue_Vec2("Top right",    [1,0] )).setUnitSimple();
-	newInput( 4, nodeValue_Vec2("Bottom left",  [0,1] )).setUnitSimple();
-	newInput( 5, nodeValue_Vec2("Bottom right", [1,1] )).setUnitSimple();
-	newInput( 6, nodeValue_Vec2("Top left",     [0,0] )).setUnitSimple();
-	newInput( 7, nodeValue_Vec2("Top right",    [1,0] )).setUnitSimple();
-	newInput( 8, nodeValue_Vec2("Bottom left",  [0,1] )).setUnitSimple();
-	newInput( 9, nodeValue_Vec2("Bottom right", [1,1] )).setUnitSimple();
+	newInput( 2, nodeValue_Vec2("Top left",     [0,0] )).useUnit();
+	newInput( 3, nodeValue_Vec2("Top right",    [1,0] )).useUnit();
+	newInput( 4, nodeValue_Vec2("Bottom left",  [0,1] )).useUnit();
+	newInput( 5, nodeValue_Vec2("Bottom right", [1,1] )).useUnit();
+	newInput( 6, nodeValue_Vec2("Top left",     [0,0] )).useUnit();
+	newInput( 7, nodeValue_Vec2("Top right",    [1,0] )).useUnit();
+	newInput( 8, nodeValue_Vec2("Bottom left",  [0,1] )).useUnit();
+	newInput( 9, nodeValue_Vec2("Bottom right", [1,1] )).useUnit();
 	// 10
 	
 	newOutput(0, nodeValue_Output("Surface Out", VALUE_TYPE.surface, noone));

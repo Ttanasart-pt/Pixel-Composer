@@ -10,7 +10,7 @@ function Node_MK_Smoke(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 	////- =Spawn
 	newInput(28, nodeValue_EScroll(  "Type",      0, [ "Area", "Path", "Map" ] ));
 	newInput( 1, nodeValue_Int(      "Amount",    1                  ));
-	newInput( 7, nodeValue_Area(     "Area",     [0,.5,0,0,AREA_SHAPE.rectangle,AREA_MODE.area], false )).setUnitSimple();
+	newInput( 7, nodeValue_Area(     "Area",     [0,.5,0,0,AREA_SHAPE.rectangle,AREA_MODE.area], false )).useUnit();
 	newInput(29, nodeValue_Path(     "Path"                          ));
 	newInput(33, nodeValue_Bool(     "Loop"                          ));
 	newInput(30, nodeValue_Surface(  "Map"                           ));
@@ -90,7 +90,7 @@ function Node_MK_Smoke(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 	scatter_mapp = [];
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) {
-		var _type = getInputSingle(28);
+		var _type = getInputData(28);
 		
 		switch(_type) {
 			case 0 : drawOverlayInput(inputs[ 7].drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my)); break;

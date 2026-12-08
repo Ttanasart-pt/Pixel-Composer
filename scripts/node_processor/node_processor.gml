@@ -8,10 +8,11 @@ enum ARRAY_PROCESS {
 #macro PROCESSOR_OVERLAY_CHECK if(array_length(current_data) != array_length(inputs)) return 0;
 
 function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
-	current_data	 = [];
-	inputs_is_array  = [];
-	inputs_index     = [];
-	inputs_index_raw = [];
+	current_data	   = [];
+	inputs_is_array    = [];
+	inputs_data_raw    = [];
+	inputs_data_array  = undefined;
+	outputs_data_array = undefined;
 	
 	process_amount	 = 0;
 	process_length   = [];
@@ -35,44 +36,17 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 	
 	////- Getters
 	
-	static getInputData = function(index, def = 0) { INLINE return array_safe_get_fast(inputs_data, index, def); }
-	
-	static getInputSingle = function(_index, _arr = preview_index, output = false) { 
-		if(output) {
-			var _val = outputs[_index].getValue();
-			return process_amount <= 1? _val : array_safe_get_fast(_val, _arr);
-		}
-		
-		var _n = array_safe_get(inputs, _index);
-		if(!is(_n, NodeValue)) return 0;
-		
-		var _val = getInputData(_index);
-		if(process_amount <= 1 || !is_array(_val) || process_length[_index] <= 1) return _val;
-		
-		var _aIndex = _arr;
-		
-		switch(attributes.array_process) {
-			case ARRAY_PROCESS.loop :		_aIndex = safe_mod(_arr, process_length[_index]);	break;
-			case ARRAY_PROCESS.hold :		_aIndex = min(_arr, process_length[_index] - 1	); 	break;
-			case ARRAY_PROCESS.expand :		_aIndex = floor(_arr / process_running[_index]) % process_length[_index]; break;
-			case ARRAY_PROCESS.expand_inv : _aIndex = floor(_arr / process_running[array_length(inputs) - 1 - _index]) % process_length[_index]; break;
-		}
-		
-		return array_safe_get_fast(_val, _aIndex);
-	} 
+	static getInputData  = function(index, def = 0, _arr = preview_index) { return inputs_data_array  != undefined? array_safe_get_fast(inputs_data_array[_arr],  index, def) : inputs[index].getValue();  }
+	static getOutputData = function(index, def = 0, _arr = preview_index) { return outputs_data_array != undefined? array_safe_get_fast(outputs_data_array[_arr], index, def) : outputs[index].getValue(); }
 	
 	static getDimension = function(arr = 0) { 
-		if(dimension_index == -1) return PROJ_SURF;
+		if(dimension_index == -1 || inputs_data_array == undefined) return PROJ_SURF;
 		
 		var _ip = array_safe_get(inputs, dimension_index, noone);
+		var _dt = inputs_data_array[arr][dimension_index];
 		
-	    if(is(_ip, __NodeValue_Surface)) {
-	     	var _surf = getInputSingle(dimension_index, arr);
-			return is_surface(_surf)? surface_get_dimension(_surf) : PROJ_SURF;
-			
-	    } else if(is(_ip, __NodeValue_Dimension)) 
-	    	return getInputSingle(dimension_index, arr);
-		
+	    if(is(_ip, __NodeValue_Dimension)) return _dt;
+	    if(is(_ip, __NodeValue_Surface))   return is_surface(_dt)? surface_get_dimension(_dt) : PROJ_SURF;
 		return PROJ_SURF;
 	} 
 	
@@ -98,16 +72,15 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 	static getInputsProcess = function(frame = CURRENT_FRAME) {
 		if(preGetInputs != undefined) preGetInputs();
 		
-		var _len = array_length(inputs);
+		var _inpLen = array_length(inputs);
 		__frame  = frame;
 		
 		process_amount	 = 1;
-		inputs_data      = array_verify(inputs_data,      _len);
-		inputs_is_array	 = array_verify(inputs_is_array,  _len);
-		inputs_index     = array_verify(inputs_index,     _len);
-		inputs_index_raw = array_verify(inputs_index_raw, _len);
-		process_length   = array_verify(process_length,   _len);
-		process_running  = array_verify(process_running,  _len);
+		inputs_data      = array_verify(inputs_data,      _inpLen);
+		inputs_is_array	 = array_verify(inputs_is_array,  _inpLen);
+		inputs_data_raw  = array_verify(inputs_data_raw,  _inpLen);
+		process_length   = array_verify(process_length,   _inpLen);
+		process_running  = array_verify(process_running,  _inpLen);
 		
 		var raw, amo, val;
 		
@@ -123,7 +96,7 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 				_update |= __dimUpdate;
 			
 			if(_update) {
-				raw = _in.getValue(__frame);
+				raw = _in.getValue(__frame, false);
 				amo = _in.arrayLength(raw);
 				val = raw;
 				
@@ -135,11 +108,11 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 				
 				input_value_map[$ _in.internalName] = val;
 				inputs_is_array[i]  = amo > 1;
-				inputs_index_raw[i] = raw;
+				inputs_data_raw[i]  = raw;
 				inputs_data[i]      = val;
 				
 			} else {
-				raw = inputs_index_raw[i];
+				raw = inputs_data_raw[i];
 				amo = process_length[i];
 				val = raw;
 			}
@@ -163,47 +136,79 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 		});
 		
 		var amoMax = process_amount, i = 0;
-		repeat(_len) {
+		repeat(_inpLen) {
 			amoMax /= inputs[i].ign_array? 1 : process_length[i];
-			process_running[i] = amoMax;
-			inputs_index[i]    = array_verify(inputs_index[i], process_amount);
+			process_running[i]   = amoMax;
 			i++;
 		}
 		
-		var l = 0;
+		var pid = 0;
+		inputs_data_array = array_verify(inputs_data_array, process_amount);
 		repeat(process_amount) { // input preparation
-			var i = -1;
-			repeat(_len) { 
-				i++;
-				inputs_index[i][l] = -1;
-				if(!inputs_is_array[i]) continue;
-				
-				var _index = 0;
-				switch(attributes.array_process) {
-					case ARRAY_PROCESS.loop :		_index = safe_mod(l, process_length[i]);                               break;
-					case ARRAY_PROCESS.hold :		_index = min(l, process_length[i] - 1);                                break;
-					case ARRAY_PROCESS.expand :		_index = floor(l / process_running[i]) % process_length[i];            break;
-					case ARRAY_PROCESS.expand_inv : _index = floor(l / process_running[_len - 1 - i]) % process_length[i]; break;
+			inputs_data_array[pid] = array_verify(inputs_data_array[pid], _inpLen);
+			var _dat = inputs_data_array[pid];
+			
+			for( var i = 0; i < _inpLen; i++ ) {
+				if(!inputs_is_array[i]) {
+					_dat[i] = inputs_data[i];
+					continue;
 				}
 				
-				inputs_index[i][l] = _index;
+				var _index = 0;
+				switch(attributes.array_process) {   
+					case ARRAY_PROCESS.loop :		_index = safe_mod(pid, process_length[i]);                                  break;
+					case ARRAY_PROCESS.hold :		_index = min(pid, process_length[i] - 1);                                   break;
+					case ARRAY_PROCESS.expand :		_index = floor(pid / process_running[i]) % process_length[i];               break;
+					case ARRAY_PROCESS.expand_inv : _index = floor(pid / process_running[_inpLen - 1 - i]) % process_length[i]; break;
+				}
+				
+				_dat[i] = inputs_data[i][_index];
 			}
 			
-			l++;
+			////- =Unit
+			
+			var _dim = PROJ_SURF;
+			if(dimension_index > -1) {
+				var _ip = array_safe_get(inputs, dimension_index, noone);
+				var _dt = _dat[dimension_index];
+				     if(is(_ip, __NodeValue_Dimension)) _dim = _dt;
+			    else if(is(_ip, __NodeValue_Surface))   _dim = surface_get_dimension(_dt);
+			}
+			
+			for( var i = 0; i < _inpLen; i++ ) {
+				if(inputs[i].unit.mode == VALUE_UNIT.reference)
+					_dat[i] = inputs[i].unit.convertPixel(_dat[i], _dim);
+			}
+			
+			pid++;
 		}
 		
 	}
 	
 	static getInputsSimple = function(frame) {
-		var _len = array_length(inputs);
-		inputs_data = array_verify(inputs_data, _len);
+		var _inpLen = array_length(inputs);
+		inputs_data = array_verify(inputs_data, _inpLen);
 		
-		for( var i = 0; i < _len; i++ ) {
+		for( var i = 0; i < _inpLen; i++ ) {
 			var _inp = inputs[i];
 			if(!project.animator.is_playing || _inp.isDynamic()) inputs_data[i] = _inp.getValue(frame);
 			if(_inp.bypass_use) _inp.getBypassJunc().setValue(inputs_data[i]);
 		}
 		
+		var _dim = PROJ_SURF;
+		if(dimension_index > -1) {
+			var _ip = array_safe_get(inputs, dimension_index, noone);
+			var _dt = _dat[dimension_index];
+			     if(is(_ip, __NodeValue_Dimension)) _dim = _dt;
+		    else if(is(_ip, __NodeValue_Surface))   _dim = surface_get_dimension(_dt);
+		}
+		
+		for( var i = 0; i < _inpLen; i++ ) {
+			if(inputs[i].unit.mode == VALUE_UNIT.reference)
+				inputs_data[i] = inputs[i].unit.convertPixel(inputs_data[i], _dim);
+		}
+		
+		inputs_data_array = [inputs_data];
 	}
 	
 	__process_signature  = undefined;
@@ -217,7 +222,7 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 		var data;
 		
 		var _surfOut = outputs[0];
-		var _skip    = active_index != -1 && !inputs_data[active_index];
+		var _skip    = active_index != -1 && !inputs_data_array[0][active_index];
 		
 		if(_skip) {
 			var _skp = inputs_data[0];
@@ -228,7 +233,7 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 		}
 		
 		if(process_amount == 1) {
-			current_data = inputs_data;
+			current_data = inputs_data_array[0];
 			
 			if(dimension_index > -1) {
 				if(use_depth) surface_depth_disable(false);
@@ -237,7 +242,6 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 				for(var i = 0; i < _os; i++) {
 					if(outputs[i].type != VALUE_TYPE.surface || outputs[i].parameters.skip_verify) continue;
 					_out[i] = surface_verify(_out[i], _dim[0], _dim[1], attrDepth());
-					// surface_free(_out[i]); _out[i] = surface_create(_dim[0], _dim[1], attrDepth());
 				}
 				
 				if(use_depth) surface_depth_disable(true);
@@ -245,17 +249,19 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 			
 			if(_os == 1) {
 				__process_signature = outputs[0].type;
-				data = processData(_out[0], inputs_data, 0, frame);
+				data = processData(_out[0], inputs_data_array[0], 0, frame);
 				if(data == undefined) return;
 				
+				outputs_data_array = [[data]];
 				outputs[0].setTypeSignature(__process_signature);
 				outputs[0].setValue(data);
 				
 			} else {
 				__process_signature = array_create_ext(_os, function(i) /*=>*/ {return outputs[i].type});
-				data = processData(_out, inputs_data, 0, frame);
+				data = processData(_out, inputs_data_array[0], 0, frame);
 				if(data == undefined) return;
 				
+				outputs_data_array = [data];
 				var _amo = min(_os, array_length(data));
 				for(var i = 0; i < _amo; i++) {
 					outputs[i].setTypeSignature(__process_signature[i]);
@@ -269,11 +275,10 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 		var _inputs  = array_create(_is);
 		var _outputs = array_create(_os);
 		var _signat  = array_create(_os);
+		outputs_data_array = array_verify(outputs_data_array, process_amount);
 		
 		for( var l = 0; l < process_amount; l++ ) {
-			for(var i = 0; i < _is; i++) 
-				_inputs[i] = inputs_index[i][l] == -1? inputs_data[i] : inputs_data[i][inputs_index[i][l]];
-				
+			_inputs = inputs_data_array[l];
 			if(l == 0 || l == preview_index) current_data = _inputs;
 			
 			var _outa = array_create(_os);
@@ -302,6 +307,7 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 				__process_signature = outputs[0].type;
 				data = processData(_outa[0], _inputs, l, frame);
 				
+				outputs_data_array[l] = [data];
 				_signat[0][l]  = __process_signature;
 				_outputs[0][l] = data;
 				
@@ -309,6 +315,7 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 				__process_signature = array_create_ext(_os, function(i) /*=>*/ {return outputs[i].type});
 				data = processData(_outa, _inputs, l, frame);
 				
+				outputs_data_array[l] = data;
 				var i = 0;
 				repeat(_os) { 
 					_signat[i][l]  = __process_signature[i];
@@ -359,11 +366,13 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 			__process_signature = outputs[0].type;
 			var _res = processData(_outputs, inputs_data, 0, frame);
 			
+			outputs_data_array = [[_res]];
 			outputs[0].setTypeSignature(__process_signature);
 			outputs[0].setValue(_res);
 			
 		} else {
 			_outputs = [];
+			
 			for( var i = 0, n = os; i < n; i++ ) {
 				var _out = outputs[i];
 				_outputs[i] = _out.getValue(frame);
@@ -374,6 +383,7 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 			__process_signature = array_create_ext(os, function(i) /*=>*/ {return outputs[i].type});
 			var _res = processData(_outputs, inputs_data, 0, frame);
 			
+			outputs_data_array = [_res];
 			for( var i = 0, n = array_length(_res); i < n; i++ ) {
 				outputs[i].setTypeSignature(__process_signature[i]);
 				outputs[i].setValue(_res[i]);

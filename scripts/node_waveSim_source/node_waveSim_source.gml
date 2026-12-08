@@ -11,8 +11,8 @@ function Node_WaveSim_Source(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 	
 	////- =Source
 	newInput( 7, nodeValue_EButton( "Shape", 0, ["Circle", "Surface"] ));
-	newInput( 0, nodeValue_Vec2(    "Position", [.5,.5] )).setUnitSimple();
-	newInput( 3, nodeValue_Float(   "Radius",   2       )).setUnitSimple(false);
+	newInput( 0, nodeValue_Vec2(    "Position", [.5,.5] )).useUnit();
+	newInput( 3, nodeValue_Float(   "Radius",   2       )).useUnit(false);
 	newInput( 8, nodeValue_Surface( "Mask"              ));
 	
 	////- =Wave
@@ -20,7 +20,7 @@ function Node_WaveSim_Source(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 	newInput( 9, nodeValue_Rot(   "Phase",     0     ));
 	newInput( 2, nodeValue_Float( "Period",    6     ));
 	newInput( 1, nodeValue_Float( "Intensity", 16    ));
-	newInput( 4, nodeValue_Float( "Velocity",  1     )).setUnitSimple();
+	newInput( 4, nodeValue_Float( "Velocity",  1     )).useUnit();
 	newInput( 6, nodeValue_Range( "Range",    [-1,1] ));
 	// 12
 	

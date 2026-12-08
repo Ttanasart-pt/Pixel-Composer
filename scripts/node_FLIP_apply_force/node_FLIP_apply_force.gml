@@ -35,7 +35,7 @@ function Node_FLIP_Apply_Force(_x, _y, _group = noone) : Node(_x, _y, _group) co
 	newInput( 4, nodeValue_Vec2(   "Size",   [4,4]         )).hideLabel();
 	
 	////- =Obstracle
-	newInput( 1, nodeValue_Vec2(    "Position", [0,0] )).setHotkey("G").setUnitSimple().hideLabel();
+	newInput( 1, nodeValue_Vec2(    "Position", [0,0] )).setHotkey("G").useUnit().hideLabel();
 	newInput( 5, nodeValue_Surface( "Texture"         ));
 	// input 6
 	

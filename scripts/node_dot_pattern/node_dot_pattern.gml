@@ -10,12 +10,12 @@ function Node_Dotted(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 	newInput( 1, nodeValue_Surface( "Mask"       ));
 	
 	////- =Transform
-	newInput(14, nodeValue_Vec2(     "Position", [0,0] )).setHotkey("G").setUnitSimple().setPieMenu();
+	newInput(14, nodeValue_Vec2(     "Position", [0,0] )).setHotkey("G").useUnit().setPieMenu();
 	newInput( 4, nodeValue_Rotation( "Angle",     0    )).setHotkey("R").setMappable(5).setPieMenu();
 	
 	////- =Pattern
 	newInput(13, nodeValue_EButton(  "Pattern",   0, [ "Grid", "Hexagonal" ]));
-	newInput( 2, nodeValue_Float(    "Size",     .25           )).setHotkey("S").setUnitSimple().setMappable(3);
+	newInput( 2, nodeValue_Float(    "Size",     .25           )).setHotkey("S").useUnit().setMappable(3);
 	newInput(15, nodeValue_Vec2(     "Spacing",  [1,1]         ));
 	newInput( 9, nodeValue_Slider(   "Dot Size", .5, [0,2,.01] )).setMappable(10).setPieMenu();
 	
@@ -49,8 +49,8 @@ function Node_Dotted(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
 		PROCESSOR_OVERLAY_CHECK
 		
-		var _pos = getInputSingle(14);
-		var _rot = getInputSingle( 4);
+		var _pos = getInputData(14);
+		var _rot = getInputData( 4);
 		var _px  = _x + _pos[0] * _s;
 		var _py  = _y + _pos[1] * _s;
 		

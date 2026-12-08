@@ -9,7 +9,7 @@ function Node_MK_Tree_Bush(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 	newInput( 1, nodeValue_Seed());
 	
 	////- =Spawning
-	newInput( 0, nodeValue_Area( "Area", DEF_AREA_REF, false )).setUnitSimple();
+	newInput( 0, nodeValue_Area( "Area", DEF_AREA_REF, false )).useUnit();
 	
 	////- =Bush
 	newInput( 2, nodeValue_EButton( "Scatter",   1, [ "Grid", "Random", "Poisson" ] )).rejectArray();

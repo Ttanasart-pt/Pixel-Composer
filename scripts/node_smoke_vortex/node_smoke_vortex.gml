@@ -8,8 +8,8 @@ function Node_Smoke_Vortex(_x, _y, _group = noone) : Node_Smoke(_x, _y, _group) 
 	newInput( 0, nodeValue_Sdomain());
 	
 	////- =Vortex
-	newInput( 1, nodeValue_Vec2(   "Position",   [.5,.5] )).setUnitSimple().setHotkey("G");
-	newInput( 2, nodeValue_Float(  "Radius",      .5     )).setUnitSimple().setHotkey("S");
+	newInput( 1, nodeValue_Vec2(   "Position",   [.5,.5] )).useUnit().setHotkey("G");
+	newInput( 2, nodeValue_Float(  "Radius",      .5     )).useUnit().setHotkey("S");
 	newInput( 3, nodeValue_Slider( "Strength",    .10, [-1, 1, 0.01] ));
 	newInput( 4, nodeValue_Slider( "Attraction",   0,  [-1, 1, 0.01] ));
 	// 5

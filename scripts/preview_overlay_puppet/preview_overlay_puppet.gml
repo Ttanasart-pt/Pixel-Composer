@@ -1,5 +1,8 @@
 function preview_overlay_puppet(hover, active, _x, _y, _s, _mx, _my) {
-	var _val = getValue();
+	var _val = getValue(NODE_CURRENT_FRAME, false);
+	var _dim = node.getDimension(node.preview_index);
+    if(unitUse && unit.mode == VALUE_UNIT.reference) _val = unit.convertPixel(_val, _dim);
+    
 	var _hov = -1;
 	if(is_array(_val[0])) return _hov;
 	

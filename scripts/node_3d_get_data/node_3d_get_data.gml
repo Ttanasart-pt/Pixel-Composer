@@ -29,5 +29,5 @@ function Node_3D_Get_Data(_x, _y, _group = noone) : Node_3D(_x, _y, _group) cons
 		return _output;
 	}
 	
-	static getPreviewObject = function() /*=>*/ {return getInputSingle(0)};
+	static getPreviewObject = function() /*=>*/ {return getInputData(0)};
 }

@@ -29,8 +29,8 @@ function Node_Separate(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 	temp_surface = array_create(4, noone);
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
-		var _mask = getInputSingle(1);
-		var _thr  = getInputSingle(2);
+		var _mask = getInputData(1);
+		var _thr  = getInputData(2);
 		
 		var _panl = _params.panel;
 		var _pw   = _params.w;

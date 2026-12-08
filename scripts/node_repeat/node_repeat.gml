@@ -52,7 +52,7 @@ function Node_Repeat(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 	
 	////- =Pattern
 	newInput( 3, nodeValue_EScroll(  "Pattern", 0, __enum_array_gen([ "Linear", "Grid", "Circular"], s_node_repeat_axis) ));
-	newInput( 9, nodeValue_Vec2(     "Start Position",  [.5,.5] )).setHotkey("G").setUnitSimple();
+	newInput( 9, nodeValue_Vec2(     "Start Position",  [.5,.5] )).setHotkey("G").useUnit();
 	newInput(32, nodeValue_Rotation( "Start Rotation",   0      )).setHotkey("R");
 	
 		////- =/Amount
@@ -63,7 +63,7 @@ function Node_Repeat(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 	newInput(22, nodeValue_Anchor(   "Global Anchor",   [ 0, 0] ));
 	newInput(45, nodeValue_Rotation( "Global Rotation",  0      ));
 	newInput( 7, nodeValue_RotRange( "Angle Range",     [0,360] ));
-	newInput( 8, nodeValue_Float(    "Radius",          .25     )).setUnitSimple();
+	newInput( 8, nodeValue_Float(    "Radius",          .25     )).useUnit();
 	newInput(49, nodeValue_Slider(   "Circular Ratio",   1      ))
 	newInput(50, nodeValue_Rotation( "Circular Angle",   0      ))
 	
@@ -76,9 +76,9 @@ function Node_Repeat(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 	newInput(52, nodeValue_Bool(     "Offset Path Rotation", false ));
 	
 	////- =Position
-	newInput( 4, nodeValue_Vec2(     "Shift Position",  [.5,0]     )).setUnitSimple().setCurvable(38, CURVE_DEF_11, "Over Copy");
+	newInput( 4, nodeValue_Vec2(     "Shift Position",  [.5,0]     )).useUnit().setCurvable(38, CURVE_DEF_11, "Over Copy");
 	newInput(26, nodeValue_EButton(  "Stack",             0,       )).setChoices([ "None", "X", "Y" ]).setTooltip("Place each copy next to each other, taking surface dimension into account.");
-	newInput(19, nodeValue_Vec2(     "Shift Column",     [0,.5]    )).setUnitSimple();
+	newInput(19, nodeValue_Vec2(     "Shift Column",     [0,.5]    )).useUnit();
 	newInput(39, nodeValue_Anchor(   "Anchor"                      ));
 	newInput(15, nodeValue_Range2(   "Random Position", [0,0,0,0]  ));
 	newInput(44, nodeValue_Bool(     "Use Shift as Endpoint",false ));
@@ -125,11 +125,11 @@ function Node_Repeat(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 		
 		////- =Selection
 		newInput(index+ 1, nodeValue_EScroll(  "Select Mode",    0, enum_select_mode ));
-		newInput(index+ 9, nodeValue_Area(     "Select Area",    DEF_AREA_REF        )).setUnitSimple();
+		newInput(index+ 9, nodeValue_Area(     "Select Area",    DEF_AREA_REF        )).useUnit();
 		newInput(index+10, nodeValue_Float(    "Select Index",   0      ));
 		newInput(index+11, nodeValue_Float(    "Select Range",   2      ));
 		newInput(index+14, nodeValue_Surface(  "Select Surface"         ));
-		newInput(index+16, nodeValue_Vec2(     "Select Position", [0,0] )).setUnitSimple();
+		newInput(index+16, nodeValue_Vec2(     "Select Position", [0,0] )).useUnit();
 		newInput(index+17, nodeValue_Rotation( "Select Rotation",  0    ));
 		newInput(index+12, nodeValue_Float(    "Select Falloff",   0    )).setCurvable(index+13, CURVE_DEF_10, "Curve");
 		
@@ -290,7 +290,7 @@ function Node_Repeat(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 		inputs[19].setValue([0, _sdim[1]]);
 	}
 	
-	static getDimension = function() { return getInputData(1); }
+	static getDimension = function(_arr = 0) { return getInputData(1,,_arr); }
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
 		PROCESSOR_OVERLAY_CHECK
@@ -388,8 +388,8 @@ function Node_Repeat(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 	}
 	
 	static preGetInputs = function() {
-		var _arr = getInputSingle(16);
-		var _pat = getInputSingle(3);
+		var _arr = getInputData(16);
+		var _pat = getInputData(3);
 		
 		inputs[ 0].setArrayDepth(_arr != 2);
 		

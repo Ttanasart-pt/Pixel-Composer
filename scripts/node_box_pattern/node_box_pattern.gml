@@ -16,9 +16,9 @@ function Node_Box_Pattern(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	
 	////- =Pattern
 	newInput(11, nodeValue_EButton( "Pattern",    0, [ "Cross", "Xor" ]));
-	newInput( 3, nodeValue_Vec2(        "Position", [.5,.5] )).setHotkey("G").setUnitSimple().setPieMenu();
+	newInput( 3, nodeValue_Vec2(        "Position", [.5,.5] )).setHotkey("G").useUnit().setPieMenu();
 	newInput( 2, nodeValue_Rotation(    "Angle",      0     )).setHotkey("R").setMappable(7).setPieMenu();
-	newInput( 1, nodeValue_Slider(      "Scale",     .5     )).setHotkey("S").setMappable(6).setUnitSimple().setPieMenu();
+	newInput( 1, nodeValue_Slider(      "Scale",     .5     )).setHotkey("S").setMappable(6).useUnit().setPieMenu();
 	newInput( 9, nodeValue_Slider(      "Width",      0.25  )).setMappable(10).setPieMenu();
 	newInput(12, nodeValue_Int(         "Iteration",  4     ))
 	
@@ -54,7 +54,7 @@ function Node_Box_Pattern(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	}
 	
 	static step = function() {
-		var _pat = getInputSingle(11);
+		var _pat = getInputData(11);
 		inputs[ 9].setVisible(_pat == 0);
 		inputs[12].setVisible(_pat == 1);
 	}

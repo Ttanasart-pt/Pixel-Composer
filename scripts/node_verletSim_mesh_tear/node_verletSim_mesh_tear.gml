@@ -13,7 +13,7 @@ function Node_VerletSim_Mesh_Tear(_x, _y, _group = noone) : Node(_x, _y, _group)
 	
 	////- =Target
 	newInput( 1, nodeValue_EScroll( "Source",     0, [ "Area", "Surface", "Edge Loop" ] ));
-	newInput( 2, nodeValue_Area(    "Area",       DEF_AREA_REF, { useShape : false } )).setHotkey("A").setUnitSimple();
+	newInput( 2, nodeValue_Area(    "Area",       DEF_AREA_REF, { useShape : false } )).setHotkey("A").useUnit();
 	newInput( 3, nodeValue_Surface( "Surface",    noone ));
 	newInput( 5, nodeValue_Int(     "Edge Index", 0     ));
 	

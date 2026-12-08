@@ -36,10 +36,10 @@ function Node_Point_3D_Camera(_x, _y, _group = noone) : Node_3D_Object(_x, _y, _
 	newInput(i+ 3, nodeValue_Slider(   "Orthographic Scale", .5,  [ .01,  4, .01 ] ));
 	
 	////- =Remap Range
-	newInput(i+13, nodeValue_Vec2( "Range From",  [-1,1] )).setUnitSimple(false);
-	newInput(i+14, nodeValue_Vec2( "Range To",    [ 0,1] )).setUnitSimple();
-	newInput(i+11, nodeValue_Vec2( "Depth From",  [ 0,1] )).setUnitSimple(false);
-	newInput(i+12, nodeValue_Vec2( "Depth To",    [ 0,1] )).setUnitSimple();
+	newInput(i+13, nodeValue_Vec2( "Range From",  [-1,1] )).useUnit(false);
+	newInput(i+14, nodeValue_Vec2( "Range To",    [ 0,1] )).useUnit();
+	newInput(i+11, nodeValue_Vec2( "Depth From",  [ 0,1] )).useUnit(false);
+	newInput(i+12, nodeValue_Vec2( "Depth To",    [ 0,1] )).useUnit();
 	// input i+16
 	
 	in_cam = array_length(inputs);
@@ -275,7 +275,7 @@ function Node_Point_3D_Camera(_x, _y, _group = noone) : Node_3D_Object(_x, _y, _
 	static getPreviewObject = function() { return noone; }
 	
 	static getPreviewObjects = function() { 
-		var _posm = getInputSingle(in_d3d + 4);
+		var _posm = getInputData(in_d3d + 4);
 		switch(_posm) {
 			case 0 : return [ object ];
 			case 1 : return [ object, lookat, lookLine ];

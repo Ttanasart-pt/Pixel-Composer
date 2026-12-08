@@ -13,7 +13,7 @@ function Node_Fluffify(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 	////- =Fluff
 	newInput(16, nodeValue_EScroll(  "Shape",  0, [ "Circle", "Diamond", "Square", "Surface" ] ));
 	newInput(26, nodeValue_Surface(  "Surface" ));
-	newInput( 6, nodeValue_Slider(   "Size",   1, [0, 2, .01] )).setUnitSimple().setPieMenu();
+	newInput( 6, nodeValue_Slider(   "Size",   1, [0, 2, .01] )).useUnit().setPieMenu();
 	newInput( 9, nodeValue_Slider(   "Radius", 1, [0, 2, .01] )).setMappable(15).setPieMenu();
 	newInput( 8, nodeValue_Rotation( "Phase",  0              )).setPieMenu();
 	newInput(28, nodeValue_Bool(     "Brightness effect Radius", true ));
@@ -61,7 +61,7 @@ function Node_Fluffify(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
 		PROCESSOR_OVERLAY_CHECK
 		
-		var _dim = getDimension();
+		var _dim = getDimension(preview_index);
 		var _cx = _x + _dim[0] / 2 * _s;
 		var _cy = _y + _dim[1] / 2 * _s;
 		

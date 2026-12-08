@@ -29,7 +29,7 @@ function Node_Fur(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) const
 	newInput(13, nodeValue_Float(    "Wiggle",    10    )).setPieMenu();
 	
 	////- =Transform
-	newInput(15, nodeValue_Vec2(    "Position", [0,0]   )).setUnitSimple();
+	newInput(15, nodeValue_Vec2(    "Position", [0,0]   )).useUnit();
 	newInput(16, nodeValue_Rotation("Rotation",  0      ));
 	newInput(17, nodeValue_Vec3(    "Scale",    [1,1]   ));
 	
@@ -73,7 +73,7 @@ function Node_Fur(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) const
 	attribute_oversample();
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) {
-		var pos = getInputSingle(15);
+		var pos = getInputData(15);
 		var px  = _x + pos[0] * _s;
 		var py  = _y + pos[1] * _s;
 		

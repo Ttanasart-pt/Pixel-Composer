@@ -19,7 +19,7 @@ function Node_Simple_Pattern(_x, _y, _group = noone) : Node_Processor(_x, _y, _g
 	
 	pattern_set = undefined;
 	pattern_editor = new Inspector_Custom_Renderer(function(_x, _y, _w, _m, _hover, _focus) {
-		var _size = getInputSingle( 5);
+		var _size = getInputData( 5);
 		
 		attributes.pattern = array_verify(attributes.pattern, _size[0]);
 		for( var i = 0; i < _size[0]; i++ ) 

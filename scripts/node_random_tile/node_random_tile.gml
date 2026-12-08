@@ -14,9 +14,9 @@ function Node_Random_Tile(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	newInput(21, nodeValue_Surface( "Mask" ));
 	
 	////- =Pattern
-	newInput( 1, nodeValue_Vec2(     "Position",  [.5,.5]   )).setHotkey("G").setUnitSimple().setPieMenu();
+	newInput( 1, nodeValue_Vec2(     "Position",  [.5,.5]   )).setHotkey("G").useUnit().setPieMenu();
 	newInput( 3, nodeValue_Rotation( "Angle",      0        )).setHotkey("R").setMappable(12).setPieMenu();
-	newInput( 2, nodeValue_Vec2(     "Scale",     [.25,.25] )).setHotkey("S").setUnitSimple().setMappable(11).setPieMenu();
+	newInput( 2, nodeValue_Vec2(     "Scale",     [.25,.25] )).setHotkey("S").useUnit().setMappable(11).setPieMenu();
 	newInput( 4, nodeValue_Slider(   "Gap", .1, [0,.5,.001] )).setMappable(13).setPieMenu();
 	
 	////- =Render
@@ -54,15 +54,15 @@ function Node_Random_Tile(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	attribute_oversample();
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
-		var _rot = getInputSingle(3);
-		var _pos = getInputSingle(1);
+		var _rot = getInputData(3);
+		var _pos = getInputData(1);
 		var  px  = _x + _pos[0] * _s;
 		var  py  = _y + _pos[1] * _s;
 		
 		drawOverlayInput(inputs[ 1].drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my                    ));
 		drawOverlayInput(inputs[ 3].drawOverlay(w_hoverable, active, px, py, _s, _mx, _my                    ));
 		drawOverlayInput(inputs[ 2].drawOverlay(w_hoverable, active, px, py, _s, _mx, _my, 1, [1,1], _rot    ));
-		drawOverlayInput(inputs[18].drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my, getInputSingle(0) ));
+		drawOverlayInput(inputs[18].drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my, getInputData(0) ));
 		
 		return w_hovering;
 	}

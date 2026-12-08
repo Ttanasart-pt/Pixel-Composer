@@ -1076,7 +1076,7 @@ function Node_Composite(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 		newInput(index+5, nodeValue_Slider(   $"Opacity",   1              ));
 		
 		newInput(index+7, nodeValue_Float(    $"Order",    _s*100          ));
-		newInput(index+1, nodeValue_Vec2(     $"Position", [.5,.5]         )).setUnitSimple();
+		newInput(index+1, nodeValue_Vec2(     $"Position", [.5,.5]         )).useUnit();
 		newInput(index+6, nodeValue_Anchor(                                ));
 		newInput(index+2, nodeValue_Rotation( $"Rotation",  0              ));
 		newInput(index+3, nodeValue_Vec2(     $"Scale",    [1,1]           ));
@@ -1182,7 +1182,7 @@ function Node_Composite(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 		}
 		
 		var pad   = current_data[0];
-		var outs  = getInputSingle(0, preview_index, true);
+		var outs  = getOutputData(0);
 		var ww    = surface_get_width_safe(outs);
 		var hh    = surface_get_height_safe(outs);
 		var panel = _params[$ "panel"] ?? noone;
@@ -2038,15 +2038,15 @@ function Node_Composite(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 	static getDimension = function(arr = 0) { 
 		if(getInputAmount() == 0) return PROJ_SURF;
 		
-		var padd = getInputSingle(0, arr);
-		var dimt = getInputSingle(1, arr);
+		var padd = getInputData(0,, arr);
+		var dimt = getInputData(1,, arr);
 		
 		var ww = 0;
 		var hh = 0;
 		
 		switch(dimt) {
 			case COMPOSE_OUTPUT_SCALING.first :
-				var base = getInputSingle(input_fix_len, arr);
+				var base = getInputData(input_fix_len,, arr);
 				ww = surface_get_width_safe(base);
 				hh = surface_get_height_safe(base);
 				break;
@@ -2056,7 +2056,7 @@ function Node_Composite(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 				
 				for( var i = 0; i < _amo; i++ ) {
 					var _ind = input_fix_len + i * data_length;
-					var _srf = getInputSingle(_ind, arr);
+					var _srf = getInputData(_ind,, arr);
 					ww = max(ww, surface_get_width_safe(_srf));
 					hh = max(hh, surface_get_height_safe(_srf));
 				}
@@ -2064,7 +2064,7 @@ function Node_Composite(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 				break;
 				
 			case COMPOSE_OUTPUT_SCALING.constant :	
-				var _dim = getInputSingle(2, arr);
+				var _dim = getInputData(2,, arr);
 				ww = _dim[0];
 				hh = _dim[1];
 				break;

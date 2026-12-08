@@ -15,12 +15,12 @@ function Node_GrainSim_Force(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 	
 	////- =Area
 	newInput( 1, nodeValue_EScroll( "Shape",      0, [ "Rectangle", "Circle", "Surface" ] ));
-	newInput( 2, nodeValue_Vec2(    "Center",   [.5,.5] )).setUnitSimple();
-	newInput( 3, nodeValue_Vec2(    "Size",     [.5,.5] )).setUnitSimple();
+	newInput( 2, nodeValue_Vec2(    "Center",   [.5,.5] )).useUnit();
+	newInput( 3, nodeValue_Vec2(    "Size",     [.5,.5] )).useUnit();
 	newInput( 7, nodeValue_Surface( "Surface"           ));
 	
 	////- =Force
-	newInput( 4, nodeValue_Vec2(    "Force",    [4,.0] )).setUnitSimple(false);
+	newInput( 4, nodeValue_Vec2(    "Force",    [4,.0] )).useUnit(false);
 	newInput( 8, nodeValue_Float(   "Strength",     1  ));
 	newInput( 6, nodeValue_Float(   "Positional Velocity", 0  ));
 	// 9

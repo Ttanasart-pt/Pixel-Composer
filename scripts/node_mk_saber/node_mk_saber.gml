@@ -4,8 +4,8 @@ function Node_MK_Saber(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 	newInput( 0, nodeValue_Dimension());
 	
 	////- =Saber
-	newInput( 1, nodeValue_Vec2(     "Point 1",       [0,0]      )).setUnitSimple();
-	newInput( 2, nodeValue_Vec2(     "Point 2",       [16,16]    )).setUnitSimple();
+	newInput( 1, nodeValue_Vec2(     "Point 1",       [0,0]      )).useUnit();
+	newInput( 2, nodeValue_Vec2(     "Point 2",       [16,16]    )).useUnit();
 	newInput( 3, nodeValue_Int(      "Thickness",      2         ))
 	newInput( 6, nodeValue_Bool(     "Fix Length",     false     ));
 	
@@ -37,8 +37,8 @@ function Node_MK_Saber(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 	surface_blur_init();
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
-		var _p1 = getInputSingle(1);
-		var _p2 = getInputSingle(2);
+		var _p1 = getInputData(1);
+		var _p2 = getInputData(2);
 		
 		var _p1x = _x + _p1[0] * _s;
 		var _p1y = _y + _p1[1] * _s;

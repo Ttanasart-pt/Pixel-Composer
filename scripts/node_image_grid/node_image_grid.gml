@@ -19,7 +19,7 @@ function Node_Image_Grid(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 	////- =Fix Grid
 	newInput( 5, nodeValue_Bool( "Fix Grid",   false ));
 	newInput( 6, nodeValue_Int(  "Fix Amount", 1     ));
-	newInput( 7, nodeValue_Vec2( "Empty Size", [1,1] )).setUnitSimple();
+	newInput( 7, nodeValue_Vec2( "Empty Size", [1,1] )).useUnit();
 	
 	////- =Grouping
 	newInput( 4, nodeValue_Text(    "Group",     noone      )).setVisible(true, true).setArrayDepth(1);

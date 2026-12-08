@@ -16,9 +16,9 @@ function Node_MK_Cloud(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 	newInput(12, nodeValue_Int(   "Layers",    2      ));
 	
 		////- =/Transform
-	newInput(11, nodeValue_Vec2(  "Position",    [.5,.5] )).setUnitSimple()
-	newInput(28, nodeValue_Vec2(  "Layer Shift", [0,0]   )).setUnitSimple()
-	newInput( 3, nodeValue_Vec2(  "Size",        [.3,.3] )).setUnitSimple()
+	newInput(11, nodeValue_Vec2(  "Position",    [.5,.5] )).useUnit()
+	newInput(28, nodeValue_Vec2(  "Layer Shift", [0,0]   )).useUnit()
+	newInput( 3, nodeValue_Vec2(  "Size",        [.3,.3] )).useUnit()
 		.setCurvable(14, CURVE_DEF_01, "Over Layer", "curved", THEME.mk_cloud_curve_layer )
 	
 		////- =/Rendering

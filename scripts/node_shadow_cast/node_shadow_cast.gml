@@ -25,8 +25,8 @@ function Node_Shadow_Cast(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 		
 		////- =Shape
 		newInput(index+ 0, nodeValue_EScroll( "Type",       0, __ltype   ));
-		newInput(index+ 3, nodeValue_Vec2(    "Position", [.5,.5]        )).setUnitSimple().hideLabel();
-		newInput(index+ 4, nodeValue_Float(   "Radius",    .5            )).setUnitSimple().hideLabel();
+		newInput(index+ 3, nodeValue_Vec2(    "Position", [.5,.5]        )).useUnit().hideLabel();
+		newInput(index+ 4, nodeValue_Float(   "Radius",    .5            )).useUnit().hideLabel();
 		
 		////- =Light
 		newInput(index+ 2, nodeValue_Float(   "Intensity",  1            ));

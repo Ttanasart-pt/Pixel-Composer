@@ -10,8 +10,8 @@ function Node_MK_Tree_Wave_Branch(_x, _y, _group = noone) : Node(_x, _y, _group)
 	
 	////- =Selection
 	newInput( 6, nodeValue_EScroll( "Select Type", 0, [ "All", "Area", "Band" ] ));
-	newInput( 7, nodeValue_Area(    "Area",      DEF_AREA_REF )).setUnitSimple();
-	newInput(10, nodeValue_Vec2(    "Center",    [.5,.5]      )).setUnitSimple();
+	newInput( 7, nodeValue_Area(    "Area",      DEF_AREA_REF )).useUnit();
+	newInput(10, nodeValue_Vec2(    "Center",    [.5,.5]      )).useUnit();
 	newInput(11, nodeValue_Float(   "Width",       8          ));
 	newInput(12, nodeValue_Rotation("Angle",       0          ));
 	newInput( 8, nodeValue_Float(   "Falloff Distance", 0     )).setCurvable( 9, CURVE_DEF_01);

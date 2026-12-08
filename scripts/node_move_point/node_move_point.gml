@@ -9,11 +9,11 @@ function Node_Move_Point(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 	////- =Points
 	newInput( 0, nodeValue_Vec2( "Point",  [ 0, 0] )).setVisible(true, true);
 	newInput(12, nodeValue_Bool( "Use Initial Position as Anchor", false ));
-	newInput( 1, nodeValue_Vec2( "Anchor", [.5,.5] )).setUnitSimple();
+	newInput( 1, nodeValue_Vec2( "Anchor", [.5,.5] )).useUnit();
 	
 	////- =Position
 	newInput( 7, nodeValue_Bool(    "Do Move",  true            ));
-	newInput( 2, nodeValue_Range2(  "Position", [0,0,0,0], true )).setUnitSimple(false).setMappableConst(6);
+	newInput( 2, nodeValue_Range2(  "Position", [0,0,0,0], true )).useUnit(false).setMappableConst(6);
 	
 	////- =Rotation
 	newInput( 8, nodeValue_Bool(    "Do Rotate", true           ));

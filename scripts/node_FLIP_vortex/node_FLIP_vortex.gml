@@ -10,7 +10,7 @@ function Node_FLIP_Vortex(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 	newInput( 0, nodeValue_Fdomain( "Domain" )).setVisible(true, true);
 	
 	////- =Vortex
-	newInput( 1, nodeValue_Vec2(   "Position", [.5,.5] )).setHotkey("G").setUnitSimple();
+	newInput( 1, nodeValue_Vec2(   "Position", [.5,.5] )).setHotkey("G").useUnit();
 	newInput( 2, nodeValue_Float(  "Radius",     4     ));
 	newInput( 3, nodeValue_Slider( "Strength",   4, [ -8, 8, 0.01 ] ));
 	newInput( 4, nodeValue_Slider( "Attraction", 0, [ -8, 8, 0.01 ] ));

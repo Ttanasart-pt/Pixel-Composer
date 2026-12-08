@@ -12,7 +12,7 @@ function Node_VerletSim_Bloat(_x, _y, _group = noone) : Node(_x, _y, _group) con
 	newInput( 0, nodeValue_Mesh( "Mesh" )).setCustomData(global.VERLET_MESH_JUNC).setVisible(true, true);
 	
 	////- =Bloat
-	newInput( 2, nodeValue_Area(  "Area", AREA_DEF_REF )).setHotkey("G").setUnitSimple();
+	newInput( 2, nodeValue_Area(  "Area", AREA_DEF_REF )).setHotkey("G").useUnit();
 	newInput( 3, nodeValue_Float( "Falloff",       4     ));
 	newInput( 4, nodeValue_Curve( "Falloff Curve", CURVE_DEF_01 ));
 	newInput( 5, nodeValue_Float( "Strength",      1     ));

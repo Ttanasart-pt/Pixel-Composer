@@ -8,8 +8,8 @@ function Node_Gradient_from_Surface(_x, _y, _group = noone) : Node_Processor(_x,
 	
 	////- Sampling
 	newInput( 1, nodeValue_EScroll( "Type",    0, [ "Linear", "Path" ] ));
-	newInput( 2, nodeValue_Vec2(    "Point 1", [0,.5] )).setUnitSimple();
-	newInput( 3, nodeValue_Vec2(    "Point 2", [1,.5] )).setUnitSimple();
+	newInput( 2, nodeValue_Vec2(    "Point 1", [0,.5] )).useUnit();
+	newInput( 3, nodeValue_Vec2(    "Point 2", [1,.5] )).useUnit();
 	newInput( 4, nodeValue_Path(    "Path"            ));
 	newInput( 5, nodeValue_Int(     "Resolution", 8   ));
 	newInput( 7, nodeValue_Bool(    "Remove Repeat", false ));
@@ -28,17 +28,17 @@ function Node_Gradient_from_Surface(_x, _y, _group = noone) : Node_Processor(_x,
 	
 	////- Nodes
 	
-	static getDimension           = function() /*=>*/ {return surface_get_dimension(getInputData(0))}; 
+	static getDimension           = function(_arr=0) /*=>*/ {return surface_get_dimension(getInputData(0,,_arr))}; 
 	static getPreviewValues       = function() /*=>*/ {return getInputData(0)}; 
 	static getGraphPreviewSurface = function() /*=>*/ {return getInputData(0)}; 
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
-		var _type = getInputSingle( 1);
+		var _type = getInputData( 1);
 		
 		switch(_type) {
 			case 0 :
-				var _pnt1 = getInputSingle( 2);
-				var _pnt2 = getInputSingle( 3);
+				var _pnt1 = getInputData( 2);
+				var _pnt2 = getInputData( 3);
 				
 				var _p0x = _x + _pnt1[0] * _s;
 				var _p0y = _y + _pnt1[1] * _s;

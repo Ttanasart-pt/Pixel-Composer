@@ -90,6 +90,7 @@ function __NodeValue_Dimension(_node, value, _name = "Dimension") : __NodeValue_
 		
 		var _d = array_get_depth(val);
 		
+		applyUnit = true;
 		if(applyUnit && nod == self) {
 			relw = 1;
 			relh = 1;

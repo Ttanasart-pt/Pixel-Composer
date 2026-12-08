@@ -47,11 +47,11 @@ function Node_Color_Select(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 		var ww = _w;
 		var hh = ui(12);
 		
-		var _Shf  = getInputSingle(20);
-		var _Min  = getInputSingle( 7);
-		var _MinR = getInputSingle( 8);
-		var _Max  = getInputSingle( 9);
-		var _MaxR = getInputSingle(10);
+		var _Shf  = getInputData(20);
+		var _Min  = getInputData( 7);
+		var _MinR = getInputData( 8);
+		var _Max  = getInputData( 9);
+		var _MaxR = getInputData(10);
 		
 		bar_surface = surface_verify(bar_surface, ww, hh);
 		surface_set_shader(bar_surface);
@@ -103,10 +103,10 @@ function Node_Color_Select(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 		var ww = _w;
 		var hh = ui(12);
 		
-		var _Min  = getInputSingle(12);
-		var _MinR = getInputSingle(13);
-		var _Max  = getInputSingle(14);
-		var _MaxR = getInputSingle(15);
+		var _Min  = getInputData(12);
+		var _MinR = getInputData(13);
+		var _Max  = getInputData(14);
+		var _MaxR = getInputData(15);
 		
 		bar_surface = surface_verify(bar_surface, ww, hh);
 		surface_set_shader(bar_surface);
@@ -157,10 +157,10 @@ function Node_Color_Select(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 		var ww = _w;
 		var hh = ui(12);
 		
-		var _Min  = getInputSingle(16);
-		var _MinR = getInputSingle(17);
-		var _Max  = getInputSingle(18);
-		var _MaxR = getInputSingle(19);
+		var _Min  = getInputData(16);
+		var _MinR = getInputData(17);
+		var _Max  = getInputData(18);
+		var _MaxR = getInputData(19);
 		
 		bar_surface = surface_verify(bar_surface, ww, hh);
 		surface_set_shader(bar_surface);

@@ -14,7 +14,7 @@ function Node_MK_Blast_Force(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 	
 	////- =Selection
 	newInput( 7, nodeValue_Bool(   "Use Selection", false        ))
-	newInput( 8, nodeValue_Area(   "Area",          AREA_DEF_REF )).setUnitSimple();
+	newInput( 8, nodeValue_Area(   "Area",          AREA_DEF_REF )).useUnit();
 	newInput( 9, nodeValue_Float(  "Falloff",       0            )).setCurvable(10, CURVE_DEF_01);
 	
 	////- =Force

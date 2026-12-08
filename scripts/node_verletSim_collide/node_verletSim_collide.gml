@@ -12,7 +12,7 @@ function Node_VerletSim_Collide(_x, _y, _group = noone) : Node(_x, _y, _group) c
 	newInput( 0, nodeValue_Mesh( "Mesh" )).setCustomData(global.VERLET_MESH_JUNC).setVisible(true, true);
 	
 	////- =Collider
-	newInput( 2, nodeValue_Area(    "Area", [ .5, .5, .2, .2, AREA_SHAPE.rectangle, AREA_MODE.area ], false )).setUnitSimple();
+	newInput( 2, nodeValue_Area(    "Area", [ .5, .5, .2, .2, AREA_SHAPE.rectangle, AREA_MODE.area ], false )).useUnit();
 	newInput( 3, nodeValue_EScroll( "Shape", 0, [ "Rectangle", "Circle" ] ));
 	// input 4
 	

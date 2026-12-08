@@ -13,7 +13,7 @@ function Node_Rigid_Object_Spawner(_x, _y, _group = noone) : Node(_x, _y, _group
 	
 	////- =Spawn
 	newInput(6, nodeValue_Bool(    "Spawn",        true         ));
-	newInput(1, nodeValue_Area(    "Spawn Area",   DEF_AREA_REF )).setHotkey("A").setUnitSimple();
+	newInput(1, nodeValue_Area(    "Spawn Area",   DEF_AREA_REF )).setHotkey("A").useUnit();
 	newInput(2, nodeValue_EButton( "Spawn Type",   0, [ "Stream", "Burst" ] ));
 	newInput(3, nodeValue_Int(     "Spawn Delay",  4 ));
 	newInput(5, nodeValue_Int(     "Spawn Frame",  0 ));

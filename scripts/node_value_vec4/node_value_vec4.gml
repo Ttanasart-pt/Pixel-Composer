@@ -25,12 +25,17 @@ function __NodeValue_Vec4(_name, _node, _value, _data = {}) : __NodeValue_Array(
 		
 		getValueRecursive(self.__curr_get_val, _time);
 		var val = __curr_get_val[0];
+		var nod = __curr_get_val[1];
 		var _d  = array_get_depth(val);
 		
+		__nod       = nod;
+		__applyUnit = applyUnit;
+		__arrIndex  = arrIndex;
+		
 		switch(_d) {
-			case 0: return valueProcess(array_create(def_length, val));
-			case 1: return valueProcess(_array_verify(val, def_length));
-			case 2: return array_map(val, function(v, i) /*=>*/ {return valueProcess(_array_verify(v, def_length))});
+			case 0: return valueProcess( array_create(def_length, val), __nod, __applyUnit, __arrIndex);
+			case 1: return valueProcess(_array_verify(val, def_length), __nod, __applyUnit, __arrIndex);
+			case 2: return array_map(val, function(v, i) /*=>*/ {return valueProcess(_array_verify(v, def_length), __nod, __applyUnit, __arrIndex)});
 		}
 		
 		return val;

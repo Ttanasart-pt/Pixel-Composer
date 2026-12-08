@@ -12,7 +12,7 @@ function Node_MK_Facet(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 	    new scrollItem( "Ellipse",   s_node_shape_circle    ),
 	    "Path",
     ]));
-	newInput( 1, nodeValue_Area(     "Area", AREA_DEF_REF, false )).setUnitSimple();
+	newInput( 1, nodeValue_Area(     "Area", AREA_DEF_REF, false )).useUnit();
 	newInput(12, nodeValue_Path(     "Path"           ));
 	newInput(13, nodeValue_Int(      "Sample",  32    ));
 	newInput(14, nodeValue_Bool(     "Reverse", false ));

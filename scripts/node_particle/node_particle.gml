@@ -33,7 +33,7 @@ function Node_Particle(_x, _y, _group = noone) : Node(_x, _y, _group) constructo
 	
 		////- =/Source
 	newInput( 4, nodeValue_EScroll( "Spawn Source",     0             )).setChoices([ "Area Inside", "Area Border", "Map", "Path", "Direct Data" ]);
-	newInput( 3, nodeValue_Area(    "Spawn Area",       DEF_AREA_REF  )).setHotkey("A").setUnitSimple();
+	newInput( 3, nodeValue_Area(    "Spawn Area",       DEF_AREA_REF  )).setHotkey("A").useUnit();
 	newInput(30, nodeValue_Surface( "Distribution Map"                ));
 	newInput(55, nodeValue_Path(    "Spawn Path"                      ));
 	newInput(62, nodeValue_Vector(  "Spawn Data"                      )).setArrayDepth(1).setTooltip("Array of vec2 points to spawn particles at.");

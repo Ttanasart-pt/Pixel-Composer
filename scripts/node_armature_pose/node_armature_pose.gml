@@ -443,7 +443,7 @@ function Node_Armature_Pose(_x, _y, _group = noone) : Node(_x, _y, _group) const
 	
 	////- =Armature
 	newInput( 0, nodeValue_Armature());
-	newInput( 1, nodeValue_Vec2(     "Position", [0,0] )).setUnitSimple().setHotkey("G");
+	newInput( 1, nodeValue_Vec2(     "Position", [0,0] )).useUnit().setHotkey("G");
 	newInput( 2, nodeValue_Rotation( "Rotation",  0    )).setHotkey("R");
 	// 3
 	

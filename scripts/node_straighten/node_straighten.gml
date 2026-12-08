@@ -7,13 +7,13 @@ function Node_Straighten(_x, _y, _group = noone) : Node_Shader_Processor(_x, _y,
 	////- =Straighten
 	newInput(i+ 0, nodeValue_EScroll( "Mode", 0, [ "2D", "Perspective" ] )).setShaderProp("mode");
 	
-	newInput(i+ 1, nodeValue_Vec2( "Point Start", [0,.5] )).setUnitSimple().setShaderProp("points1");
-	newInput(i+ 2, nodeValue_Vec2( "Point End",   [1,.5] )).setUnitSimple().setShaderProp("points2");
+	newInput(i+ 1, nodeValue_Vec2( "Point Start", [0,.5] )).useUnit().setShaderProp("points1");
+	newInput(i+ 2, nodeValue_Vec2( "Point End",   [1,.5] )).useUnit().setShaderProp("points2");
 	
-	newInput(i+ 3, nodeValue_Vec2( "Guide 1 Point Start", [0,0] )).setUnitSimple().setShaderProp("persPoints1");
-	newInput(i+ 4, nodeValue_Vec2( "Guide 1 Point End",   [1,0] )).setUnitSimple().setShaderProp("persPoints2");
-	newInput(i+ 5, nodeValue_Vec2( "Guide 2 Point Start", [0,1] )).setUnitSimple().setShaderProp("persPoints3");
-	newInput(i+ 6, nodeValue_Vec2( "Guide 2 Point End",   [1,1] )).setUnitSimple().setShaderProp("persPoints4");
+	newInput(i+ 3, nodeValue_Vec2( "Guide 1 Point Start", [0,0] )).useUnit().setShaderProp("persPoints1");
+	newInput(i+ 4, nodeValue_Vec2( "Guide 1 Point End",   [1,0] )).useUnit().setShaderProp("persPoints2");
+	newInput(i+ 5, nodeValue_Vec2( "Guide 2 Point Start", [0,1] )).useUnit().setShaderProp("persPoints3");
+	newInput(i+ 6, nodeValue_Vec2( "Guide 2 Point End",   [1,1] )).useUnit().setShaderProp("persPoints4");
 	
 	array_append(input_display_list, [ 
 		[ "Straighten", false ], i+0, i+1, i+2, i+3, i+4, i+5, i+6, 

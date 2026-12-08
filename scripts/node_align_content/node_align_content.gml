@@ -9,7 +9,7 @@ function Node_Align_Content(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 	
 	////- =Alignment
 	newInput( 3, nodeValue_Anchor(   "Align Anchor"           )).setPieMenu();
-	newInput( 4, nodeValue_IPadding( "Pad Content", [0,0,0,0] )).setUnitSimple(false);
+	newInput( 4, nodeValue_IPadding( "Pad Content", [0,0,0,0] )).useUnit(false);
 	// 5
 	
 	newOutput( 0, nodeValue_Output( "Surface Out", VALUE_TYPE.surface, noone ));
@@ -35,7 +35,7 @@ function Node_Align_Content(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 		var ppos = array_safe_get(surface_pos,  preview_index, noone);
 		if(!is_array(bbox)) return;
 		
-		var _padd = getInputSingle( 4);
+		var _padd = getInputData( 4);
 		
 		var minx = bbox[0];
 		var miny = bbox[1];

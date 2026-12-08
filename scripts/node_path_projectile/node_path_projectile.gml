@@ -7,7 +7,7 @@ function Node_Path_Projectile(_x, _y, _group = noone) : Node(_x, _y, _group) con
 	
 	////- =Path
 	newInput( 0, nodeValue_Int(   "Amount",   6     ));
-	newInput( 1, nodeValue_Vec2(  "Origin", [.5,.5] )).setUnitSimple();
+	newInput( 1, nodeValue_Vec2(  "Origin", [.5,.5] )).useUnit();
 	newInput( 3, nodeValue_Range( "Length", [8,16]  ));
 	
 	////- =Direction
@@ -16,7 +16,7 @@ function Node_Path_Projectile(_x, _y, _group = noone) : Node(_x, _y, _group) con
 	
 	////- =Projectile
 	newInput( 5, nodeValue_Range( "Height", [8,16]  ));
-	newInput( 6, nodeValue_Vec2(  "Offset", [0,0]   )).setUnitSimple();
+	newInput( 6, nodeValue_Vec2(  "Offset", [0,0]   )).useUnit();
 	// 8
 	
 	newOutput(0, nodeValue_Output("Path", VALUE_TYPE.pathnode, noone));

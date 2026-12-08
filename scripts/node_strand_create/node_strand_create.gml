@@ -24,7 +24,7 @@ function Node_Strand_Create(_x, _y, _group = noone) : Node(_x, _y, _group) const
 	newInput( 0, nodeValue_EScroll( "Source",       0, [ "Point", "Path", "Mesh" ]  ));
 	newInput( 1, nodeValue_Int(     "Strands",      8,                              )).setTooltip("How many strands to generate.");
 	newInput( 5, nodeValue_Path(    "Path"                                          ));
-	newInput( 6, nodeValue_Vec2(    "Position",   [.5,.5]                           )).setUnitSimple();
+	newInput( 6, nodeValue_Vec2(    "Position",   [.5,.5]                           )).useUnit();
 	newInput( 7, nodeValue_EButton( "Side",         0, [ "Inner", "Outer", "Both" ] ));
 	newInput(13, nodeValue_Mesh(    "Mesh"                                          ));
 	newInput(14, nodeValue_EScroll( "Distribution", 0, [ "Uniform", "Random" ]      ));

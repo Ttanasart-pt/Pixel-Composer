@@ -13,7 +13,7 @@ function Node_Corner_Detect(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 		
 	////- =Detection
 	newInput( 1, nodeValue_EScroll( "Algorithm",  0, [ "Harris" ] )).setPieMenu();
-	newInput( 9, nodeValue_Float(   "Radius",     4 )).setUnitSimple(false);
+	newInput( 9, nodeValue_Float(   "Radius",     4 )).useUnit(false);
 	newInput(10, nodeValue_Slider(  "k",         .2 ));
 	newInput(11, nodeValue_Slider(  "Threshold", .2 ));
 	// 12

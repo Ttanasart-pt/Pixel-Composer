@@ -39,16 +39,16 @@ function __NodeValue_Area(_name, _node, _value, _data = {}) : NodeValue(_name, _
 	static valueProcess = function(val, nodeFrom, applyUnit = true, arrIndex = 0) {
 		val = _array_verify(val, AREA_ARRAY_LENGTH);
 		
-		if(!is_undefined(nodeFrom) && struct_has(nodeFrom.display_data, "onSurfaceSize")) {
-			var surf     = nodeFrom.display_data.onSurfaceSize();
+		if(is(nodeFrom, NodeValue)) {
+			var _dim     = nodeFrom.node.getDimension(arrIndex);
 			var dispType = array_safe_get_fast(val, 5, AREA_MODE.area);
 			
 			switch(dispType) {
 				case AREA_MODE.area : break;
 				
 				case AREA_MODE.padding : 
-					var ww = unit.mode == VALUE_UNIT.reference? 1 : surf[0];
-					var hh = unit.mode == VALUE_UNIT.reference? 1 : surf[1];
+					var ww = unit.mode == VALUE_UNIT.reference? 1 : _dim[0];
+					var hh = unit.mode == VALUE_UNIT.reference? 1 : _dim[1];
 					
 					var cx = (ww - val[0] + val[2]) / 2
 					var cy = (val[1] + hh - val[3]) / 2;

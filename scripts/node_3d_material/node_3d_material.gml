@@ -119,5 +119,5 @@ function Node_3D_Material(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	}
 	
 	static getPreviewValues       = function() /*=>*/ {return outputs[0].getValue()};
-	static getGraphPreviewSurface = function() /*=>*/ {return getInputSingle(0)};
+	static getGraphPreviewSurface = function() /*=>*/ {return getInputData(0)};
 }

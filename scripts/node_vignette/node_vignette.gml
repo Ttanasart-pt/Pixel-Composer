@@ -10,7 +10,7 @@ function Node_Vignette(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 	__init_mask_modifier(11, 13); // inputs 13, 14
 	
 	////- =Vignette
-	newInput(15, nodeValue_Vec2(   "Center",     [.5,.5] )).setUnitSimple();
+	newInput(15, nodeValue_Vec2(   "Center",     [.5,.5] )).useUnit();
 	newInput( 5, nodeValue_Slider( "Roundness",  0  )).setHotkey("R").setMappable(7).setPieMenu();
 	newInput( 2, nodeValue_Float(  "Exposure",   15 )).setHotkey("E").setMappable(8).setPieMenu();
 	newInput( 3, nodeValue_Slider( "Strength",   1, [ 0, 2, 0.01 ] )).setHotkey("S").setMappable(9).setCurvable(10, CURVE_DEF_01).setPieMenu();
@@ -36,7 +36,7 @@ function Node_Vignette(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
 		PROCESSOR_OVERLAY_CHECK
 		
-		var _dim = getDimension();
+		var _dim = getDimension(preview_index);
 		var _cx = _x + _dim[0] / 2 * _s;
 		var _cy = _y + _dim[1] / 2 * _s;
 		

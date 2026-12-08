@@ -74,17 +74,17 @@ function Node_MK_IsoCube(_x, _y, _group = noone) : Node_Processor(_x, _y, _group
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
 		draw_set_color(COLORS._main_accent);
 		
-		var _dimT  = getInputSingle(20);
-		var _dim2  = getInputSingle(21);
-		var _padd  = getInputSingle( 7);
+		var _dimT  = getInputData(20);
+		var _dim2  = getInputData(21);
+		var _padd  = getInputData( 7);
 		
-		var _base  = getInputSingle( 0);
-		var _basOf = getInputSingle( 8);
-		var _basRt = getInputSingle(22);
+		var _base  = getInputData( 0);
+		var _basOf = getInputData( 8);
+		var _basRt = getInputData(22);
 		
-		var _dept  = getInputSingle( 1);
-		var _depOf = getInputSingle( 2);
-		var _depRf = getInputSingle( 3);
+		var _dept  = getInputData( 1);
+		var _depOf = getInputData( 2);
+		var _depRf = getInputData( 3);
 		
 		var pdx = view_offset[0];
 		var pdy = view_offset[1];

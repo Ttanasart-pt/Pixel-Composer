@@ -97,8 +97,6 @@ function Node_Shape(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 	name   = "Draw Shape";
 	inputs = array_create(51);
 	
-	onSurfaceSize = function() /*=>*/ {return getInputData(0, PROJ_SURF)};
-	
 	////- =Output
 	newInput( 0, nodeValue_Dimension());
 	newInput(50, nodeValue_Surface( "Mask"       ));
@@ -113,9 +111,9 @@ function Node_Shape(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 	
 	////- =Transform
 	newInput(15, nodeValue_EScroll(  "Positioning Mode",    1, [ "Area", "Center + Scale", "Full Image" ]))
-	newInput( 3, nodeValue_Area(     "Position",          DEF_AREA_REF, { onSurfaceSize, useShape : false })).setUnitSimple();
-	newInput(16, nodeValue_Vec2(     "Center",            [.5,.5] )).setHotkey("G").setUnitSimple();
-	newInput(17, nodeValue_Vec2(     "Half Size",         [.5,.5] )).setUnitSimple().hideLabel();
+	newInput( 3, nodeValue_Area(     "Position",          DEF_AREA_REF, { useShape : false })).useUnit();
+	newInput(16, nodeValue_Vec2(     "Center",            [.5,.5] )).setHotkey("G").useUnit();
+	newInput(17, nodeValue_Vec2(     "Half Size",         [.5,.5] )).useUnit().hideLabel();
 	newInput(19, nodeValue_Rotation( "Shape Rotation",      0     )).setHotkey("R").setPieMenu();
 	newInput(28, nodeValue_Slider(   "Shape Scale",         1     )).setHotkey("S").hideLabel().setPieMenu();
 	
@@ -139,14 +137,14 @@ function Node_Shape(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 		[ [s_node_shape_hexagon,   0], function() /*=>*/ {return inputs[2].setValue("Regular Polygon")} ],
 	]));
 	
-	newInput(32, nodeValue_Vec2(     "Point 1",       [ 0, 0]                  )).setUnitSimple().hideLabel();
-	newInput(33, nodeValue_Vec2(     "Point 2",       [ 1, 1]                  )).setUnitSimple().hideLabel();
-	newInput(35, nodeValue_Vec2(     "Point 3",       [ 1, 0]                  )).setUnitSimple().hideLabel();
-	newInput(52, nodeValue_Vec2(     "Point 4",       [.6,.2]                  )).setUnitSimple().hideLabel();
-	newInput(40, nodeValue_Vec2(     "Half Point",    [.5,.5]                  )).setUnitSimple().hideLabel();
+	newInput(32, nodeValue_Vec2(     "Point 1",       [ 0, 0]                  )).useUnit().hideLabel();
+	newInput(33, nodeValue_Vec2(     "Point 2",       [ 1, 1]                  )).useUnit().hideLabel();
+	newInput(35, nodeValue_Vec2(     "Point 3",       [ 1, 0]                  )).useUnit().hideLabel();
+	newInput(52, nodeValue_Vec2(     "Point 4",       [.6,.2]                  )).useUnit().hideLabel();
+	newInput(40, nodeValue_Vec2(     "Half Point",    [.5,.5]                  )).useUnit().hideLabel();
 	newInput(34, nodeValue_Slider(   "Thickness",      .1                      )).hideLabel();
 	
-	newInput( 9, nodeValue_Slider(   "Corner Radius",   0, [0,.5,.001]         )).setUnitSimple().hideLabel();
+	newInput( 9, nodeValue_Slider(   "Corner Radius",   0, [0,.5,.001]         )).useUnit().hideLabel();
 	newInput( 4, nodeValue_Int(      "Sides",           3                      )).hideLabel().setVisible(false);
 	newInput(13, nodeValue_Slider(   "Start Radius",   .1                      )).hideLabel().setVisible(false);
 	newInput( 5, nodeValue_Slider(   "Inner Radius",   .5                      )).hideLabel().setVisible(false);
@@ -167,7 +165,7 @@ function Node_Shape(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 	newInput(31, nodeValue_Float(    "Factor",           2.5                   )).hideLabel();
 	newInput(36, nodeValue_EButton(  "Corner Shape",     0, [ "Round", "Cut" ] ));
 	newInput(49, nodeValue_Bool(     "Uniform Corner",  true                   ));
-	newInput(48, nodeValue_Vec4(     "Custom Corner",   [0,0,0,0]              )).setUnitSimple();
+	newInput(48, nodeValue_Vec4(     "Custom Corner",   [0,0,0,0]              )).useUnit();
 	
 	////- =Deform
 	newInput(41, nodeValue_Slider(   "Twist",            0, [-1,1,.01 ]        ));

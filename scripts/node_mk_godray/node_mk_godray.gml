@@ -10,8 +10,8 @@ function Node_MK_GodRay(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 	
 	////- =Light
 	newInput( 3, nodeValue_EScroll( "Type",     0, [ "Point", "Sun", "Infinite Sun" ] ));
-	newInput( 4, nodeValue_Vec2(    "Origin", [.5,.5] )).setUnitSimple();
-	newInput( 5, nodeValue_Float(   "Range",    1     )).setUnitSimple().setMappable(18);
+	newInput( 4, nodeValue_Vec2(    "Origin", [.5,.5] )).useUnit();
+	newInput( 5, nodeValue_Float(   "Range",    1     )).useUnit().setMappable(18);
 	newInput(13, nodeValue_Float(   "Spread",   4     ));
 	newInput(14, nodeValue_EScroll( "Attenuation", 0, [ "Linear", "Quadratic", "Inv. Quadratic", "None" ] ));
 	newInput(17, nodeValue_Slider(  "Brightness", .0  ));
@@ -47,8 +47,8 @@ function Node_MK_GodRay(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 	temp_surface = [ noone ];
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) {
-		var _pos = getInputSingle( 4);
-		var _rad = getInputSingle( 5);
+		var _pos = getInputData( 4);
+		var _rad = getInputData( 5);
 		
 		var _px  = _x + _pos[0] * _s;
 		var _py  = _y + _pos[1] * _s;

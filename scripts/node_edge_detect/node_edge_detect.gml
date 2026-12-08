@@ -20,7 +20,7 @@ function Node_Edge_Detect(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	////- =Edge
 	newInput( 1, nodeValue_EScroll( "Algorithm",  2, ["Sobel", "Prewitt", "Laplacian", "Neighbor max diff", "Radial Scan"] )).setPieMenu();
 	newInput(12, nodeValue_Bool(    "Shape Edge", true  ));
-	newInput(13, nodeValue_Float(   "Radius",     3     )).setUnitSimple(false);
+	newInput(13, nodeValue_Float(   "Radius",     3     )).useUnit(false);
 	newInput(16, nodeValue_Slider(  "Threshold", .1     ));
 	
 	////- =Rendering

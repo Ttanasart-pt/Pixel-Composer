@@ -17,7 +17,6 @@ enum PUPPET_FORCE_MODE {
 function controlPointBox(_onModify) : widget() constructor {
 	always_break_line = true;
 	onModify          = _onModify;
-	onSurfaceSize     = -1;
 	
 	sMode = [
 		__txt("widget_control_point_move",   "Move"), 

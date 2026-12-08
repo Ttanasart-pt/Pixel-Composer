@@ -20,7 +20,7 @@ function Node_Blur_Box(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 	
 	////- =Blur
 	newInput( 8, nodeValue_Bool(  "Separate Axis",  false )).setPieMenu();
-	newInput( 1, nodeValue_Float( "Size",           8     )).setMappable(12).setHotkey("S").setUnitSimple(false).setPieMenu();
+	newInput( 1, nodeValue_Float( "Size",           8     )).setMappable(12).setHotkey("S").useUnit(false).setPieMenu();
 	newInput( 9, nodeValue_Float( "Size X",         3     )).setMappable(14).setPieMenu();
 	newInput(13, nodeValue_Float( "Size Y",         3     )).setMappable(15).setPieMenu();
 	newInput(16, nodeValue_Curve( "Intensity Modulation", CURVE_DEF_11 ));
@@ -44,7 +44,7 @@ function Node_Blur_Box(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
 		PROCESSOR_OVERLAY_CHECK
 		
-		var _dim = getDimension();
+		var _dim = getDimension(preview_index);
 		var _cx = _x + _dim[0] / 2 * _s;
 		var _cy = _y + _dim[1] / 2 * _s;
 		

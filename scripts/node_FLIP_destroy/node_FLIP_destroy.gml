@@ -16,7 +16,7 @@ function Node_FLIP_Destroy(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 		new scrollItem( "Surface"                           ),
 	]));
 	
-	newInput( 1, nodeValue_Vec2(    "Position", [0,0] )).setHotkey("G").setUnitSimple();
+	newInput( 1, nodeValue_Vec2(    "Position", [0,0] )).setHotkey("G").useUnit();
 	newInput( 3, nodeValue_Slider(  "Radius",    4, [1,16,.1] ));
 	newInput( 4, nodeValue_Vec2(    "Size",     [4,4] ));
 	newInput( 6, nodeValue_Surface( "Mask"            ));

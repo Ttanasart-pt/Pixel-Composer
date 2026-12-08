@@ -29,13 +29,13 @@ function Node_Path_Map_Area(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 	cached_pos = ds_map_create();
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) {  
-		var _toType = getInputSingle(4);
+		var _toType = getInputData(4);
 		
 		switch(_toType) {
 			case 0 : drawOverlayInput(inputs[1].drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my)); break;
 			
 			case 1 : 
-				var _tdim = getInputSingle(5);
+				var _tdim = getInputData(5);
 				draw_set_color(COLORS._main_accent);
 				draw_rectangle(
 					_x + 0 * _s,
@@ -47,7 +47,7 @@ function Node_Path_Map_Area(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 				break;
 			
 			case 2 : 
-				var _tbox = getInputSingle(7);
+				var _tbox = getInputData(7);
 				draw_set_color(COLORS._main_accent);
 				draw_rectangle(
 					_x + _tbox[0] * _s,

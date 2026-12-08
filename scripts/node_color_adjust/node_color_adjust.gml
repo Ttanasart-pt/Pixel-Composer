@@ -49,7 +49,7 @@ function Node_Color_adjust(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
 		PROCESSOR_OVERLAY_CHECK
 		
-		var _dim = getDimension();
+		var _dim = getDimension(preview_index);
 		var _cx = _x + _dim[0] / 2 * _s;
 		var _cy = _y + _dim[1] / 2 * _s;
 		
@@ -61,7 +61,7 @@ function Node_Color_adjust(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 	}
 	
 	static processData_prebatch = function() {
-		var _type = getInputSingle(12);
+		var _type = getInputData(12);
 		
 		inputs[ 0].setVisible(_type == 0, _type == 0);
 		inputs[ 8].setVisible(_type == 0, _type == 0);

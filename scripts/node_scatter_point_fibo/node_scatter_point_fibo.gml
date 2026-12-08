@@ -9,7 +9,7 @@ function Node_Scatter_Point_Fibonacci(_x, _y, _group = noone) : Node_Processor(_
 	
 	////- =Points
 	newInput( 2, nodeValue_Int(      "Amount",     16    ));
-	newInput( 1, nodeValue_Vec2(     "Center",   [.5,.5] )).setHotkey("G").setUnitSimple();
+	newInput( 1, nodeValue_Vec2(     "Center",   [.5,.5] )).setHotkey("G").useUnit();
 	newInput( 6, nodeValue_Rotation( "Rotation",   0     )).setHotkey("R");
 	newInput( 3, nodeValue_Vec2(     "Scale",     [1,1]  )).setHotkey("S");
 	

@@ -36,8 +36,8 @@ function Node_MK_Flare(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 	newInput(2, nodeValue_Dimension());
 	
 	////- =Positions
-	newInput(1, nodeValue_Vec2( "Origin", [ 0, 0] )).setUnitSimple();
-	newInput(6, nodeValue_Vec2( "Focus",  [.5,.5] )).setUnitSimple();
+	newInput(1, nodeValue_Vec2( "Origin", [ 0, 0] )).useUnit();
+	newInput(6, nodeValue_Vec2( "Focus",  [.5,.5] )).useUnit();
 	
 	////- =Flare
 	newInput(5, nodeValue_Struct("Flares", [
@@ -500,8 +500,8 @@ function Node_MK_Flare(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 	}
 	
 	static drawOverlay    = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
-		var _flares = getInputSingle(5);
-		var _sca    = getInputSingle(3);
+		var _flares = getInputData(5);
+		var _sca    = getInputData(3);
 		
 		draw_set_circle_precision(32);
 		for( var i = 0, n = array_length(_flares); i < n; i++ ) {
@@ -547,12 +547,9 @@ function Node_MK_Flare(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 	}
 	
 	static getDimension   = function(arr = 0) {
-		var _sr = getInputSingle(0, arr);
-		var _dm = getInputSingle(2, arr);
-		
-		if(is_surface(_sr)) 
-			return surface_get_dimension(_sr);
-		return _dm;
+		var _sr = getInputData(0,, arr);
+		var _dm = getInputData(2,, arr);
+		return is_surface(_sr)? surface_get_dimension(_sr) : _dm;
 	}
 	
 	static flare_circle   = function(_flare) {

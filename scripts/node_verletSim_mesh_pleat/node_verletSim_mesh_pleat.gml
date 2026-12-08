@@ -10,7 +10,7 @@ function Node_VerletSim_Mesh_Pleat(_x, _y, _group = noone) : Node(_x, _y, _group
 	
 	////- =Target
 	newInput( 8, nodeValue_EScroll( "Source",     1, [ "Area", "Edge Loop" ] ));
-	newInput( 1, nodeValue_Area(    "Area",       DEF_AREA_REF, { useShape : false } )).setHotkey("A").setUnitSimple();
+	newInput( 1, nodeValue_Area(    "Area",       DEF_AREA_REF, { useShape : false } )).setHotkey("A").useUnit();
 	newInput( 9, nodeValue_Int(     "Edge Index", 0 ));
 	
 	////- =Pleat

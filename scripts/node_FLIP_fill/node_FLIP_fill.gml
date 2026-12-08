@@ -14,7 +14,7 @@ function Node_FLIP_Fill(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 	spawner_shapes = [ new scrollItem( "Rectangle", s_node_shape_rectangle, 0 ), "Surface" ];
 	newInput( 1, nodeValue_EScroll( "Spawn Shape",  0, spawner_shapes   ));
 	newInput( 2, nodeValue_Surface( "Spawn Surface"                     ));
-	newInput( 3, nodeValue_Area(    "Spawn Area",   DEF_AREA_REF, false )).setUnitSimple();
+	newInput( 3, nodeValue_Area(    "Spawn Area",   DEF_AREA_REF, false )).useUnit();
 	newInput( 4, nodeValue_Slider(  "Density",      .5, [0,4,.01]       ));
 	// 6
 	

@@ -8,17 +8,17 @@ function Node_Path_Repeat(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	////- =Repeat
 	newInput( 6, nodeValue_EButton( "Pattern",      0, ["Linear", "Circular"] ));
 	newInput( 1, nodeValue_Int(     "Amount",       4     ));
-	newInput( 7, nodeValue_Vec2(    "Center",     [.5,.5] )).setUnitSimple();
-	newInput( 8, nodeValue_Vec2(    "Radius",     [.5,.5] )).setUnitSimple();
+	newInput( 7, nodeValue_Vec2(    "Center",     [.5,.5] )).useUnit();
+	newInput( 8, nodeValue_Vec2(    "Radius",     [.5,.5] )).useUnit();
 	
 	////- =Position
-	newInput(10, nodeValue_Vec2(    "Position",       [0,0]  )).setUnitSimple();
-	newInput( 2, nodeValue_Vec2(    "Shift Position", [0,0]  )).setHotkey("G").setUnitSimple();
+	newInput(10, nodeValue_Vec2(    "Position",       [0,0]  )).useUnit();
+	newInput( 2, nodeValue_Vec2(    "Shift Position", [0,0]  )).setHotkey("G").useUnit();
 	
 	////- =Rotation
 	newInput(11, nodeValue_Rotation( "Rotation",         0     ));
 	newInput( 3, nodeValue_Rotation( "Shift Rotation",   0     )).setHotkey("R");
-	newInput( 5, nodeValue_Vec2(     "Anchor",          [0,0]  )).setUnitSimple();
+	newInput( 5, nodeValue_Vec2(     "Anchor",          [0,0]  )).useUnit();
 	newInput( 9, nodeValue_Bool(     "Rotate Along",    true   ));
 	
 	////- =Scale
@@ -40,7 +40,7 @@ function Node_Path_Repeat(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
 		drawOverlayInput(outputs[0].drawOverlay(hover, active, _x, _y, _s, _mx, _my, _params));
 		
-		var _pos = getInputSingle(2);
+		var _pos = getInputData(2);
 		var _px = _x + _pos[0] * _s;
 		var _py = _y + _pos[1] * _s;
 		

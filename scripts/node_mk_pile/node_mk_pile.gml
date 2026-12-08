@@ -9,14 +9,14 @@ function Node_MK_Pile(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 	newInput( 0, nodeValue_Surface( "Surface In" )).setRequired().setArrayDepth(1);
 	newInput(14, nodeValue_EScroll( "Array Select",     0, [ "Ordered", "Random" ] ));
 	newInput( 3, nodeValue_EScroll( "Pattern",          0, [ "Auto", "Manual"    ] ));
-	newInput( 4, nodeValue_Float(   "Depth",           .2 )).setUnitSimple();
-	newInput( 9, nodeValue_Float(   "Depth Adjustment", 0 )).setUnitSimple();
+	newInput( 4, nodeValue_Float(   "Depth",           .2 )).useUnit();
+	newInput( 9, nodeValue_Float(   "Depth Adjustment", 0 )).useUnit();
 	
 	////- =Pile
-	newInput( 5, nodeValue_Vec2(   "Origin",             [.5,.8] )).setUnitSimple().setPieMenu();
+	newInput( 5, nodeValue_Vec2(   "Origin",             [.5,.8] )).useUnit().setPieMenu();
 	newInput( 6, nodeValue_Int(    "Amount",              4            )).setValidator(VV_min(1)).setPieMenu();
 	newInput( 7, nodeValue_Range(  "Angles of Repose",   [45,45], true )).setPieMenu();
-	newInput( 8, nodeValue_Vec2(   "Column Shift",       [0,0]         )).setUnitSimple();
+	newInput( 8, nodeValue_Vec2(   "Column Shift",       [0,0]         )).useUnit();
 	newInput(10, nodeValue_Float(  "Center Bias",         0            ));
 	newInput(13, nodeValue_Slider( "Shuffle",             0            ));
 	

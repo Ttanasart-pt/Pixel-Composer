@@ -16,7 +16,7 @@ function Node_Hough_Transform(_x, _y, _group = noone) : Node_Processor(_x, _y, _
 	newInput( 8, nodeValue_Float(   "Intensity",  256 )).setPieMenu();
 	newInput( 7, nodeValue_Slider(  "Threshold", .25  )).setPieMenu();
 	newInput(18, nodeValue_Float(   "Epsilon",   .01  )).setPieMenu();
-	newInput(15, nodeValue_Float(   "Max Range", .5   )).setUnitSimple();
+	newInput(15, nodeValue_Float(   "Max Range", .5   )).useUnit();
 	newInput(17, nodeValue_Float(   "Snap Angle", 0   ));
 	
 	////- =Rendering

@@ -13,7 +13,7 @@ function Node_Rigid_Joint_Rotate(_x, _y, _group = noone) : Node(_x, _y, _group) 
 	newInput(1, nodeValue( "Object B", self, CONNECT_TYPE.input, VALUE_TYPE.rigid, noone)).setVisible(true, true);
 	
 	////- =Joint
-	newInput(2, nodeValue_Vec2(  "Offset",        [0,0] )).setUnitSimple();
+	newInput(2, nodeValue_Vec2(  "Offset",        [0,0] )).useUnit();
 	newInput(3, nodeValue_Float( "Max Force",      100  ));
 	newInput(4, nodeValue_Float( "Max Torque",     100  ));
 	newInput(5, nodeValue_Float( "Breaking Force", 0    )).setTooltip("Amount of force to break the joint, zero for unbreakable.");

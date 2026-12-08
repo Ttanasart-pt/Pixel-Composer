@@ -25,8 +25,8 @@ function Node_Shadow(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 	
 	////- =Position
 	newInput(11, nodeValue_EButton( "Positioning",     0, [ "Shift", "Light" ] ));
-	newInput( 3, nodeValue_Vec2(    "Shift",          [0,0] )).setUnitSimple(false).hideLabel().setPieMenu();
-	newInput(12, nodeValue_Vec2(    "Light Position", [0,0] )).setUnitSimple().hideLabel().setPieMenu();
+	newInput( 3, nodeValue_Vec2(    "Shift",          [0,0] )).useUnit(false).hideLabel().setPieMenu();
+	newInput(12, nodeValue_Vec2(    "Light Position", [0,0] )).useUnit().hideLabel().setPieMenu();
 	
 	////- =Rendering
 	newInput(15, nodeValue_Bool(    "Remove Original",  true ));
@@ -51,16 +51,16 @@ function Node_Shadow(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 	temp_surface = [ noone ];
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
-		var _dim = getDimension();
+		var _dim = getDimension(preview_index);
 		var ww   = _s * _dim[0];
 		var hh   = _s * _dim[1];
 		var cx   = _x + ww / 2;
 		var cy   = _y + hh / 2;
 		
-		var _typ = getInputSingle(11);
+		var _typ = getInputData(11);
 		
 		if(_typ == 0) {
-			var shf = getInputSingle(3);
+			var shf = getInputData(3);
 			var sx  = cx + shf[0] * _s;
 			var sy  = cy + shf[1] * _s;
 			
@@ -70,7 +70,7 @@ function Node_Shadow(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 	 		drawOverlayInput(inputs[ 3].drawOverlay(w_hoverable, active, cx, cy, _s, _mx, _my, 1));
 	 		
 		} else if(_typ == 1) {
-			var shf = getInputSingle(12);
+			var shf = getInputData(12);
 			var sx  = _x + shf[0] * _s;
 			var sy  = _y + shf[1] * _s;
 			

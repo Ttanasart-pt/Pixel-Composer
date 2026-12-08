@@ -66,7 +66,7 @@ function Node_Matrix_Math(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	
 	static onDrawNode = function(xx, yy, _mx, _my, _s, _hover, _focus) {
 		var bbox = draw_bbox;
-		var opr  = getInputSingle(2);
+		var opr  = getInputData(2);
 		var str  = "";
 		
 		switch(operation_scroll[opr].name) {

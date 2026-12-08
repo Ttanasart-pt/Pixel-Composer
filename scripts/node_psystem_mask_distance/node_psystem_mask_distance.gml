@@ -12,10 +12,10 @@ function Node_pSystem_Mask_Distance(_x, _y, _group = noone) : Node(_x, _y, _grou
 	newInput( 1, nodeValue_Buffer(   "Mask"      ));
 	
 	////- =Distance
-	newInput( 2, nodeValue_Vec2( "Target", [0,0] )).setUnitSimple();
+	newInput( 2, nodeValue_Vec2( "Target", [0,0] )).useUnit();
 	
 	////- =Remap
-	newInput( 3, nodeValue_Range( "Distance Range", [0,1]        )).setUnitSimple(); 
+	newInput( 3, nodeValue_Range( "Distance Range", [0,1]        )).useUnit(); 
 	newInput( 4, nodeValue_Curve( "Remap Curve",    CURVE_DEF_01 )); 
 	// 5
 	

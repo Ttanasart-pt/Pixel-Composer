@@ -12,14 +12,14 @@ function Node_Extends(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 	
 	////- =Select
 	newInput( 7, nodeValue_EScroll(  "Type",        0, [ "Line", "Point", "Path" ] ));
-	newInput( 8, nodeValue_Vec2(     "Point 1",   [.5,0] )).setUnitSimple();
-	newInput( 9, nodeValue_Vec2(     "Point 2",   [.5,1] )).setUnitSimple();
+	newInput( 8, nodeValue_Vec2(     "Point 1",   [.5,0] )).useUnit();
+	newInput( 9, nodeValue_Vec2(     "Point 2",   [.5,1] )).useUnit();
 	newInput(13, nodeValue_Path(     "Path"              ));
 	newInput(14, nodeValue_Int(      "Path Sample", 16   ));
 	
 	////- =Extends
 	newInput(23, nodeValue_Bool(     "Infinity",   false ));
-	newInput(10, nodeValue_Float(    "Length",    .25    )).setUnitSimple().setMappable(17);
+	newInput(10, nodeValue_Float(    "Length",    .25    )).useUnit().setMappable(17);
 	newInput(15, nodeValue_Bool(     "Use Normal", false ));
 	newInput(11, nodeValue_Rotation( "Direction",   0    ));
 	newInput(12, nodeValue_Bool(     "Extends",    true  ));
@@ -29,7 +29,7 @@ function Node_Extends(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 	
 	////- =Repeat
 	newInput(19, nodeValue_EScroll( "Repeat",         0, [ "None", "Loop", "Pingpong" ] ));
-	newInput(20, nodeValue_Float(   "Repeat Length", .1 )).setUnitSimple();
+	newInput(20, nodeValue_Float(   "Repeat Length", .1 )).useUnit();
 	
 	////- =Render
 	newInput(18, nodeValue_Color( "Blend Color", ca_white ));
@@ -49,13 +49,13 @@ function Node_Extends(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 	////- Nodes
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
-		var _type = getInputSingle(7);
+		var _type = getInputData(7);
 		
 		if(_type == 0) {
-			var _pnt1 = getInputSingle( 8);
-			var _pnt2 = getInputSingle( 9);
-			var _dirr = getInputSingle(11);
-			var _norm = getInputSingle(15);
+			var _pnt1 = getInputData( 8);
+			var _pnt2 = getInputData( 9);
+			var _dirr = getInputData(11);
+			var _norm = getInputData(15);
 			
 			var px0 = _x + _pnt1[0] * _s;
 			var py0 = _y + _pnt1[1] * _s;
@@ -78,8 +78,8 @@ function Node_Extends(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 				drawOverlayInput(inputs[11].drawOverlay(w_hoverable, active, cx, cy, _s, _mx, _my ));
 			
 		} else if(_type == 1) {
-			var _pnt1 = getInputSingle( 8);
-			var _dirr = getInputSingle(11);
+			var _pnt1 = getInputData( 8);
+			var _dirr = getInputData(11);
 			
 			var cx = _x + _pnt1[0] * _s;
 			var cy = _y + _pnt1[1] * _s;
@@ -89,7 +89,7 @@ function Node_Extends(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 			drawOverlayInput(inputs[11].drawOverlay(w_hoverable, active, cx, cy, _s, _mx, _my ));
 		
 		} else if(_type == 2) {
-			var _norm = getInputSingle(15);
+			var _norm = getInputData(15);
 			
 			if(!_norm)
 				drawOverlayInput(inputs[13].drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my ));

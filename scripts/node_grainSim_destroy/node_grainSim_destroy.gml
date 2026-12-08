@@ -15,8 +15,8 @@ function Node_GrainSim_Destroy(_x, _y, _group = noone) : Node(_x, _y, _group) co
 	
 	////- =Destroy
 	newInput( 1, nodeValue_EScroll( "Shape",      0, [ "Rectangle", "Circle", "Surface" ] ));
-	newInput( 2, nodeValue_Vec2(    "Center",   [.5,.5] )).setUnitSimple();
-	newInput( 3, nodeValue_Vec2(    "Size",     [.5,.5] )).setUnitSimple();
+	newInput( 2, nodeValue_Vec2(    "Center",   [.5,.5] )).useUnit();
+	newInput( 3, nodeValue_Vec2(    "Size",     [.5,.5] )).useUnit();
 	newInput( 4, nodeValue_Float(   "Spacing",    1     ));
 	newInput( 5, nodeValue_Surface( "Surface"           ));
 	// 7

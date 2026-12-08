@@ -11,15 +11,15 @@ function Node_MK_Cable(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 	////- =Anchors
 	newInput(15, nodeValue_EScroll( "Type", 0, [ "Fix Points", "Fix Point Array", "Path Anchor", "Path Sample", "Areas" ] ));
 	
-	newInput( 1, nodeValue_Vec2(  "Point 1",    [0,.5] )).setUnitSimple();
-	newInput( 2, nodeValue_Vec2(  "Point 2",    [1,.5] )).setUnitSimple();
+	newInput( 1, nodeValue_Vec2(  "Point 1",    [0,.5] )).useUnit();
+	newInput( 2, nodeValue_Vec2(  "Point 2",    [1,.5] )).useUnit();
 	newInput( 9, nodeValue_Float( "Radius 1",    0     ));
 	newInput(10, nodeValue_Float( "Radius 2",    0     ));
 	newInput(16, nodeValue_Vec2(  "Points",      []    )).setArrayDepth(1);
 	newInput(17, nodeValue_Path(  "Path",        noone ));
 	newInput(18, nodeValue_Int(   "Path Points", 8     ));
-	newInput(22, nodeValue_Area(  "Area 1",      [.25,.5,.25,.25,0,0], false )).setUnitSimple();
-	newInput(23, nodeValue_Area(  "Area 2",      [.75,.5,.25,.25,0,0], false )).setUnitSimple();
+	newInput(22, nodeValue_Area(  "Area 1",      [.25,.5,.25,.25,0,0], false )).useUnit();
+	newInput(23, nodeValue_Area(  "Area 2",      [.75,.5,.25,.25,0,0], false )).useUnit();
 	
 	////- =Cable
 	newInput( 5, nodeValue_Int(      "Amount",    1          ));
@@ -75,18 +75,18 @@ function Node_MK_Cable(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 	gravy = 0; gravsy = 0;
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
-		var _type = getInputSingle(15);
+		var _type = getInputData(15);
 		
-		var _swng = getInputSingle(11);
-		var _swne = _swng && getInputSingle(24);
+		var _swng = getInputData(11);
+		var _swne = _swng && getInputData(24);
 		
 		switch(_type) {
 			case 0 : 
-				var _pos1 = getInputSingle( 1);
-				var _pos2 = getInputSingle( 2);
+				var _pos1 = getInputData( 1);
+				var _pos2 = getInputData( 2);
 				
-				var _rad1 = getInputSingle( 9);
-				var _rad2 = getInputSingle(10);
+				var _rad1 = getInputData( 9);
+				var _rad2 = getInputData(10);
 				
 				var _p1x = _x + _pos1[0]*_s;
 				var _p1y = _y + _pos1[1]*_s;
@@ -99,8 +99,8 @@ function Node_MK_Cable(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 				draw_circle_dash(_p2x, _p2y, _rad2*_s);
 				
 				if(_swne) {
-					var _grv = getInputSingle(14);
-					var _rat = getInputSingle(26);
+					var _grv = getInputData(14);
+					var _rat = getInputData(26);
 					
 					var _dir = point_direction(_p1x, _p1y, _p2x, _p2y);
 					var _dis = point_distance(_p1x, _p1y, _p2x, _p2y);
@@ -250,7 +250,7 @@ function Node_MK_Cable(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 	    draw_primitive_end();
 	}
 	
-	static getDimension = function() /*=>*/ {return inputs[19].getValue()};
+	static getDimension = function(_arr = 0) /*=>*/ {return getInputData(19,, _arr)};
 	
 	static processData = function(_outSurf, _data, _array_index) {
 		#region data

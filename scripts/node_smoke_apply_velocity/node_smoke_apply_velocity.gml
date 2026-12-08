@@ -11,8 +11,8 @@ function Node_Smoke_Apply_Velocity(_x, _y, _group = noone) : Node_Smoke(_x, _y, 
 	////- =Brush
 	newInput( 5, nodeValue_EButton( "Type", 0, [ "Shape", "Surface" ] ));
 	newInput( 1, nodeValue_Surface( "Brush" ));
-	newInput( 6, nodeValue_Vec2(    "Scale",    [ .25,.25 ] )).setUnitSimple().setHotkey("S");
-	newInput( 2, nodeValue_Vec2(    "Position", [ .50,.50 ] )).setUnitSimple().setHotkey("G");
+	newInput( 6, nodeValue_Vec2(    "Scale",    [ .25,.25 ] )).useUnit().setHotkey("S");
+	newInput( 2, nodeValue_Vec2(    "Position", [ .50,.50 ] )).useUnit().setHotkey("G");
 	
 	////- =Velocity
 	newInput( 3, nodeValue_Vec2(    "Velocity", [ 1, 0 ] ));

@@ -14,7 +14,7 @@ function Node_MK_Blast_Gravity(_x, _y, _group = noone) : Node(_x, _y, _group) co
 	
 	////- =Selection
 	newInput( 4, nodeValue_Bool(   "Use Selection", false        ))
-	newInput( 5, nodeValue_Area(   "Area",          AREA_DEF_REF )).setUnitSimple();
+	newInput( 5, nodeValue_Area(   "Area",          AREA_DEF_REF )).useUnit();
 	newInput( 6, nodeValue_Float(  "Falloff",       0            )).setCurvable( 7, CURVE_DEF_01);
 	
 	////- =Gravity

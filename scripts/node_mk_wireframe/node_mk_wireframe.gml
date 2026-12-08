@@ -12,7 +12,7 @@ function Node_MK_WireFrame(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 	newInput( 2, nodeValue_Int(    "Sample",  16    ));
 	
 	////- =Thickness
-	newInput( 3, nodeValue_Vec2(  "Offset",  [.25,.25]     )).setUnitSimple();
+	newInput( 3, nodeValue_Vec2(  "Offset",  [.25,.25]     )).useUnit();
 	newInput( 4, nodeValue_Int(   "Step",      1           ));
 	newInput(11, nodeValue_Curve( "Profile",  CURVE_DEF_11 ));
 	newInput(12, nodeValue_Int(   "Sample",    2           ));
@@ -38,8 +38,8 @@ function Node_MK_WireFrame(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 	////- Nodes
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
-		var _dim  = getInputSingle(0);
-		var _offs = getInputSingle(3);
+		var _dim  = getInputData(0);
+		var _offs = getInputData(3);
 		
 		var _cx = _x + _dim[0] / 2 * _s;
 		var _cy = _y + _dim[1] / 2 * _s;

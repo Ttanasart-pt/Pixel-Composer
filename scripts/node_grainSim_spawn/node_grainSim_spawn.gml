@@ -19,8 +19,8 @@ function Node_GrainSim_Spawn(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 	newInput( 8, nodeValue_Trigger( "Trigger"   ));
 	
 	newInput( 1, nodeValue_EScroll( "Shape",      0, [ "Rectangle", "Circle", "Surface" ] ));
-	newInput( 2, nodeValue_Vec2(    "Center",   [.5,.5] )).setUnitSimple();
-	newInput( 3, nodeValue_Vec2(    "Size",     [.1,.1] )).setUnitSimple();
+	newInput( 2, nodeValue_Vec2(    "Center",   [.5,.5] )).useUnit();
+	newInput( 3, nodeValue_Vec2(    "Size",     [.1,.1] )).useUnit();
 	newInput( 4, nodeValue_Float(   "Spacing",    2     ));
 	newInput( 5, nodeValue_Surface( "Surface"           ));
 	

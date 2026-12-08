@@ -15,8 +15,8 @@ function Node_Zigzag(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 	newInput( 9, nodeValue_Surface( "Mask"       ));
 	
 	////- =Pattern
-	newInput( 1, nodeValue_Slider(   "Size",        1     )).setUnitSimple().setMappable(6).setPieMenu();
-	newInput( 2, nodeValue_Vec2(     "Position",  [.5,.5] )).setHotkey("G").setUnitSimple().setPieMenu();
+	newInput( 1, nodeValue_Slider(   "Size",        1     )).useUnit().setMappable(6).setPieMenu();
+	newInput( 2, nodeValue_Vec2(     "Position",  [.5,.5] )).setHotkey("G").useUnit().setPieMenu();
 	newInput( 8, nodeValue_Rotation( "Angle",       0     )).setHotkey("R").setMappable(7).setPieMenu();
 	newInput(13, nodeValue_Vec2(     "Scale",      [1,1]  )).setHotkey("S").setPieMenu();
 	newInput(14, nodeValue_Slider(   "Offset",      0, [-1,1,.01] ));

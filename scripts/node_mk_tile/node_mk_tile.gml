@@ -161,9 +161,9 @@ function Node_MK_Tile(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 		
 		if(!attributes.show_tile_index) return;
 		
-		var _tex = getInputSingle(0);
-		var _typ = getInputSingle(2);
-		var _out = getInputSingle(0,, true);
+		var _tex = getInputData(0);
+		var _typ = getInputData(2);
+		var _out = getOutputData(0);
 		
 		if(!is_surface(_tex)) return;
 		if(!is_surface(_out)) return;

@@ -6,7 +6,7 @@ function Node_Project_Layer(_x, _y, _group = noone) : Node(_x, _y, _group) const
 	newInput( 1, nodeValue_Int(     "Depth",      0 ));
 	
 	////- =Transform
-	newInput( 2, nodeValue_Vec2(     "Position",  [.5,.5] )).setUnitSimple();
+	newInput( 2, nodeValue_Vec2(     "Position",  [.5,.5] )).useUnit();
 	newInput( 3, nodeValue_Anchor());
 	newInput( 4, nodeValue_Rotation( "Rotation",   0      ));
 	newInput( 5, nodeValue_Vec2(     "Scale",     [1,1]   ));

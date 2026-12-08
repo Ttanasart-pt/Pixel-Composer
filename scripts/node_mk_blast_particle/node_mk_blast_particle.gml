@@ -69,7 +69,7 @@ function Node_MK_Blast_Particle(_x, _y, _group = noone) : Node(_x, _y, _group) c
 	newInput(18, nodeValue_Range(    "Level", [0,1]  ));
 	
 		////- =/Perspective
-	newInput(19, nodeValue_Vec2(  "View Origin", [.5,.5] )).setUnitSimple();
+	newInput(19, nodeValue_Vec2(  "View Origin", [.5,.5] )).useUnit();
 	newInput(20, nodeValue_Range( "Perspective", [2,2]   ));
 	// 39
 	

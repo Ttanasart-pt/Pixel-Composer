@@ -19,7 +19,7 @@ function Node_Blur_Directional(_x, _y, _group = noone) : Node_Processor(_x, _y, 
 	__init_mask_modifier(3, 7); // inputs 7, 8
 	
 	////- =Blur
-	newInput( 1, nodeValue_Float(    "Strength",         8     )).setUnitSimple(false).setHotkey("S").setMappable(9).setCurvable(16).setPieMenu();
+	newInput( 1, nodeValue_Float(    "Strength",         8     )).useUnit(false).setHotkey("S").setMappable(9).setCurvable(16).setPieMenu();
 	newInput( 2, nodeValue_Rotation( "Direction",        0     )).setHotkey("R").setMappable(10).setPieMenu();
 	newInput(11, nodeValue_Bool(     "Single Direction", false )).setPieMenu();
 	newInput(13, nodeValue_Bool(     "Fade Distance",    false )).setPieMenu();
@@ -61,7 +61,7 @@ function Node_Blur_Directional(_x, _y, _group = noone) : Node_Processor(_x, _y, 
 			_surf = _surf[preview_index];
 		}
 		
-		var _dim = getDimension();
+		var _dim = getDimension(preview_index);
 		var _cx = _x + _dim[0] / 2 * _s;
 		var _cy = _y + _dim[1] / 2 * _s;
 		

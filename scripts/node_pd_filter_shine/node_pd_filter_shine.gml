@@ -63,7 +63,7 @@ function Node_PB_FX_Shine(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	    #endregion
 	    
 	    var _useSurf = is_surface(_surf);
-	    var _dim     = _useSurf? surface_get_dimension(_surf) : getDimension();
+	    var _dim     = _useSurf? surface_get_dimension(_surf) : getDimension(_array_index);
 	    
 	    surface_set_shader(_outData, sh_pb_fx_shine);
 	    	shader_set_uv(_data[14], _data[15]);

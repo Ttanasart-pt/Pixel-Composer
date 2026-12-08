@@ -4,8 +4,8 @@ function Node_Path_Pathfind(_x, _y, _group = noone) : Node(_x, _y, _group) const
 	newInput( 0, nodeValue_Surface( "Mask" ));
 	
 	////- =Pathfinding
-	newInput( 1, nodeValue_Vec2( "Start",    [0,0] )).setUnitSimple();
-	newInput( 2, nodeValue_Vec2( "End",      [1,1] )).setUnitSimple();
+	newInput( 1, nodeValue_Vec2( "Start",    [0,0] )).useUnit();
+	newInput( 2, nodeValue_Vec2( "End",      [1,1] )).useUnit();
 	newInput( 3, nodeValue_Bool( "Diagonal", false ));
 	
 	////- =Path

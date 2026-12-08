@@ -1,9 +1,10 @@
 #macro PREVIEW_OVERLAY_RAD 10
 
 function preview_overlay_scalar(interact, active, _x, _y, _s, _mx, _my, _angle, _scale, _type = 0) {
-	var _val   = getValue();
+	var _val = getValue(NODE_CURRENT_FRAME, false);
 	var _hover = -1;
 	if(!is_real(_val)) return _hover;
+	if(unitUse && unit.mode == VALUE_UNIT.reference) _val = unit.convertPixel(_val, node.getDimension(node.preview_index));
 	
 	////- Hotkey
 	
@@ -62,7 +63,8 @@ function preview_overlay_scalar(interact, active, _x, _y, _s, _mx, _my, _angle, 
 		var _dist = point_project_distance_line_angle(_mx, _my, _x, _y, _angle) / (_s * _scale);
 		if(key_mod_press(KCONTROL)) _dist = round(_dist);
 		
-		if(setValueInspector( unit.invApply(_dist) ))
+		var _val = _dist;
+		if(setValue(_val))
 			UNDO_HOLDING = true;
 							
 		if(mouse_lrelease()) {

@@ -637,18 +637,13 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 		node.triggerRender();
 	}
 	
-	static setUnitSimple = function(r = true, _unitRef = undefined) { 
-		var _mode = r? VALUE_UNIT.reference : VALUE_UNIT.constant;
+	static useUnit = function(relative = true, _unitRef = undefined) { 
+		var _mode = relative? VALUE_UNIT.reference : VALUE_UNIT.constant;
 		var _ref  = _unitRef ?? function(i) /*=>*/ {return node.getDimension(i)};
 		
 		unitUse = true;
-		display_data.onSurfaceSize = _ref;
 		
-		if(editWidget) {
-			editWidget.unit = unit;
-			editWidget.onSurfaceSize = unit.reference;
-		}
-		
+		if(editWidget) editWidget.unit = unit;
 		unit.reference = _ref;
 		unit.mode      = _mode;
 		def_unit       = _mode;
@@ -656,7 +651,7 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 		cache_value[0] = false;
 		
 		if(_mode == VALUE_UNIT.reference && PREFERENCES.node_def_dim_unit == 0) {
-			var pxValue = unit.convertUnit(def_val, VALUE_UNIT.constant);
+			var pxValue = unit.convertPixel(def_val, node.getDimension());
 			setDefValue(pxValue);
 			unit.mode = VALUE_UNIT.constant;
 			def_unit = VALUE_UNIT.constant;
@@ -1368,9 +1363,7 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 						
 					case VALUE_DISPLAY.area :		
 						editWidget = new areaBox(function(val, i) /*=>*/ {return setValueInspector(val, i)}, unit);
-						
-						editWidget.onSurfaceSize = struct_try_get(display_data, "onSurfaceSize", noone);
-						editWidget.showShape     = struct_try_get(display_data, "useShape", true);
+						editWidget.showShape = struct_try_get(display_data, "useShape", true);
 						
 						for( var i = 0, n = animVector; i < n; i++ )
 							animatorSuffix[i] = $" {array_safe_get_fast(global.displaySuffix_Area, i, "")}";
@@ -1753,11 +1746,7 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 		graphWidget    = undefined;
 		timelineWidget = undefined;
 		
-		if(unitUse) {
-			editWidget.unit = unit;
-			editWidget.onSurfaceSize = unit.reference;
-		}
-		
+		if(unitUse) editWidget.unit = unit;
 		if(onInitWidget) onInitWidget();
 		
 	} 
@@ -1872,8 +1861,8 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 		if(display_type == VALUE_DISPLAY.palette && !is_array(_value)) return [ _value ];
 		
 		if(display_type == VALUE_DISPLAY.area) {
-			if(!is_undefined(nodeFrom) && has(nodeFrom.display_data, "onSurfaceSize")) {
-				var surf     = nodeFrom.display_data.onSurfaceSize();
+			if(!is_undefined(nodeFrom)) {
+				var surf     = nodeFrom.getDimension();
 				var dispType = array_safe_get_fast(_value, 5, AREA_MODE.area);
 				
 				switch(dispType) {
@@ -2094,13 +2083,6 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 		return val;
 	}
 	
-	static unitConvert = function(mode) {
-		var _v = animator.values;
-		
-		for( var i = 0; i < array_length(_v); i++ ) 
-			_v[i].value = unit.convertUnit(_v[i].value, mode);
-	}
-	
 	static isDynamicArray = function() {
 		if(dynamic_array) return true;
 		
@@ -2200,12 +2182,12 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 	static onValidate = undefined;
 	
 	static onSetValue = undefined;
-	static setValue = function(val = 0, record = true, time = NODE_CURRENT_FRAME, _update = true) { //// Set value
+	static setValue = function(_val = 0, record = true, time = NODE_CURRENT_FRAME, _update = true) { //// Set value
 		set_default = false;
-		val = unit.invApply(val);
-		var _set = setValueDirect(val, noone, record, time, _update);
 		
-		if(onSetValue != undefined) onSetValue(val);
+		if(unitUse && unit.mode == VALUE_UNIT.reference) _val = unit.convertFraction(_val, node.getDimension(node.preview_index));
+		var _set = setValueDirect(_val, noone, record, time, _update);
+		if(onSetValue != undefined) onSetValue(_val);
 		
 		return _set;
 	}

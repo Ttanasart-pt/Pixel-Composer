@@ -2,8 +2,8 @@ function Node_Armature_Human(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 	name = "Armature Humanoid";
 	
 	////- =Transform
-	newInput( 0, nodeValue_Vec2(     "Position",   [.5,1]  )).setUnitSimple();
-	newInput( 1, nodeValue_Float(    "Height",      .75    )).setUnitSimple();
+	newInput( 0, nodeValue_Vec2(     "Position",   [.5,1]  )).useUnit();
+	newInput( 1, nodeValue_Float(    "Height",      .75    )).useUnit();
 	
 	////- =Head
 	newInput( 2, nodeValue_Slider(   "Size",        .2     )).setInternalName("head_size" );

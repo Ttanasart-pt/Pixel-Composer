@@ -40,9 +40,9 @@ function Node_Path_Shape(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 	setDimension(96, 48);
 	
     ////- =Transform
-	newInput( 0, nodeValue_Vec2(     "Position",  [.5,.5] )).setUnitSimple().setHotkey("G").setPieMenu();
+	newInput( 0, nodeValue_Vec2(     "Position",  [.5,.5] )).useUnit().setHotkey("G").setPieMenu();
 	newInput( 2, nodeValue_Rotation( "Rotation",    0     ))                .setHotkey("R");
-	newInput( 1, nodeValue_Vec2(     "Half Size", [.5,.5] )).setUnitSimple().setHotkey("S").setPieMenu().hideLabel();
+	newInput( 1, nodeValue_Vec2(     "Half Size", [.5,.5] )).useUnit().setHotkey("S").setPieMenu().hideLabel();
 	
     ////- =Shape
 	newInput( 3, nodeValue_EString(  "Shape", "Rectangle", { 
@@ -61,7 +61,7 @@ function Node_Path_Shape(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 	newInput( 6, nodeValue_Float(    "Factor",         4             ));
 	newInput( 7, nodeValue_Int(      "Sides",          4             ));
 	newInput( 8, nodeValue_Float(    "Inner Radius",  .5             ));
-	newInput( 9, nodeValue_Corner(   "Corner Radius", [0,0,0,0]      )).setUnitSimple();
+	newInput( 9, nodeValue_Corner(   "Corner Radius", [0,0,0,0]      )).useUnit();
 	newInput(12, nodeValue_Rotation( "Angle",          0             ));
 	newInput(10, nodeValue_Float(    "Revolution",     4             ));
 	newInput(15, nodeValue_Bool(     "Reverse",        false         ));

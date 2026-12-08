@@ -20,7 +20,7 @@ function Node_Gradient_Points_N(_x, _y, _group = noone) : Node_Processor(_x, _y,
 		var index = array_length(inputs);
 		var i = (index - input_fix_len) / data_length;
 		
-		newInput(index+0, nodeValue_Vec2(  $"Point {i}",     [0,0]    )).setUnitSimple();
+		newInput(index+0, nodeValue_Vec2(  $"Point {i}",     [0,0]    )).useUnit();
 		newInput(index+1, nodeValue_Color( $"Color {i}",     ca_white ));
 		newInput(index+2, nodeValue_Float( $"Influence {i}",  6       ));
 		

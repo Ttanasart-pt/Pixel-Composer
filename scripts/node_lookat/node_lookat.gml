@@ -3,8 +3,8 @@ function Node_Lookat(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 	setDimension(96, 48);
 	setDrawIcon();
 	
-	newInput( 0, nodeValue_Vec2( "From", [0,0] )).setUnitSimple().setVisible(true, true);
-	newInput( 1, nodeValue_Vec2( "To",   [1,1] )).setUnitSimple().setVisible(true, true);
+	newInput( 0, nodeValue_Vec2( "From", [0,0] )).useUnit().setVisible(true, true);
+	newInput( 1, nodeValue_Vec2( "To",   [1,1] )).useUnit().setVisible(true, true);
 	// 2
 	
 	newOutput(0, nodeValue_Output("Direction", VALUE_TYPE.float, 0));

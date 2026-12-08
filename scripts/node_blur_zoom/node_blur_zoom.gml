@@ -23,7 +23,7 @@ function Node_Blur_Zoom(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 	newInput(15, nodeValue_EButton( "Mode",         0, [ "Blur", "Step" ] )).setPieMenu();
 	newInput( 4, nodeValue_EScroll( "Zoom origin",  1, [ "Start", "Middle", "End" ] ));
 	newInput( 1, nodeValue_Float(   "Strength",     8     )).setHotkey("S").setMappable(12).setCurvable(19).setPieMenu();
-	newInput( 2, nodeValue_Vec2(    "Center",     [.5,.5] )).setHotkey("G").setUnitSimple();
+	newInput( 2, nodeValue_Vec2(    "Center",     [.5,.5] )).setHotkey("G").useUnit();
 	
 	////- =Colorize
 	newInput(20, nodeValue_EScroll(  "Colorize",     0, [ "None", "Spectral", "Gradient" ] ));
@@ -55,7 +55,7 @@ function Node_Blur_Zoom(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 	surface_blur_init();
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
-		var _dim = getDimension();
+		var _dim = getDimension(preview_index);
 		var pos  = getInputData(2);
 		var px   = _x + pos[0] * _s;
 		var py   = _y + pos[1] * _s;

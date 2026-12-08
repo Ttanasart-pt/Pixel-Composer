@@ -6,11 +6,11 @@ function Node_Heightmap_Shadow(_x, _y, _group = noone) : Node_Shader_Processor(_
 	
 	////- =Heightmap
 	newInput(i+7, nodeValue_Surface(  "Heightmap" )).setShaderProp("heightmap");
-	newInput(i+2, nodeValue_Float(    "Height", 1 )).setShaderProp("height").setPieMenu().setUnitSimple();
+	newInput(i+2, nodeValue_Float(    "Height", 1 )).setShaderProp("height").setPieMenu().useUnit();
 	
 	////- =Cast
 	newInput(i+0, nodeValue_Rotation( "Direction",    315 )).setShaderProp("direction").setHotkey("R").setPieMenu();
-	newInput(i+1, nodeValue_Float(    "Max Distance", .5  )).setShaderProp("maxDistance").setHotkey("S").setPieMenu().setUnitSimple().hideLabel();
+	newInput(i+1, nodeValue_Float(    "Max Distance", .5  )).setShaderProp("maxDistance").setHotkey("S").setPieMenu().useUnit().hideLabel();
 	
 	////- =Rendering
 	newInput(i+3, nodeValue_Color(    "Shadow Color",   ca_black )).setShaderProp("shadowColor");
@@ -34,8 +34,8 @@ function Node_Heightmap_Shadow(_x, _y, _group = noone) : Node_Shader_Processor(_
 		PROCESSOR_OVERLAY_CHECK
 		
 		var i = shader_index;
-		var _dim = getDimension();
-		var _rot = getInputSingle(i+0);
+		var _dim = getDimension(preview_index);
+		var _rot = getInputData(i+0);
 		var cx = _x + _dim[0] / 2 * _s;
 		var cy = _y + _dim[1] / 2 * _s;
 		

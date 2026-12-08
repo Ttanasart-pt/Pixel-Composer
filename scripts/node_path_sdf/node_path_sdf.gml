@@ -11,7 +11,7 @@ function Node_Path_SDF(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 	newInput( 2, nodeValue_Int(    "Subdivision", 64   )).setValidator(VV_min(2)).rejectArray();
 	
 	////- =Transform
-	newInput( 5, nodeValue_Vec2(   "Position",  [0,0]   )).setUnitSimple();
+	newInput( 5, nodeValue_Vec2(   "Position",  [0,0]   )).useUnit();
 	newInput( 6, nodeValue_Anchor( "Anchor",    [.5,.5] ));
 	newInput( 7, nodeValue_Rot(    "Rotation",   0      ));
 	newInput( 8, nodeValue_Vec2(   "Scale",     [1,1]   ));

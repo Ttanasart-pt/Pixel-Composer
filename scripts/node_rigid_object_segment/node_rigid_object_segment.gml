@@ -11,8 +11,8 @@ function Node_Rigid_Object_Segment(_x, _y, _group = noone) : Node(_x, _y, _group
 	objects    = [];
 	
 	////- =Segment
-	newInput( 0, nodeValue_Vec2( "Segment Start", [0,0] )).setUnitSimple();
-	newInput( 1, nodeValue_Vec2( "Segment End",   [1,0] )).setUnitSimple();
+	newInput( 0, nodeValue_Vec2( "Segment Start", [0,0] )).useUnit();
+	newInput( 1, nodeValue_Vec2( "Segment End",   [1,0] )).useUnit();
 		
 	////- =Physics
 	newInput( 2, nodeValue_Float(  "Friction",   .2 ));

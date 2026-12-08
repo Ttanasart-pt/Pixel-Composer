@@ -19,11 +19,11 @@ function Node_Line_2Points(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 	
 	////- =Points
 	newInput(16, nodeValue_EScroll( "Point Mode",   0, [ "2 Point", "Start + Offset", "Start + Polar" ] ));
-	newInput( 2, nodeValue_Vec2(    "Start Point", [0,.5] )).setUnitSimple();
-	newInput( 3, nodeValue_Vec2(    "End Point",   [1,.5] )).setUnitSimple();
-	newInput(17, nodeValue_Vec2(    "Offset",      [0, 1] )).setUnitSimple();
+	newInput( 2, nodeValue_Vec2(    "Start Point", [0,.5] )).useUnit();
+	newInput( 3, nodeValue_Vec2(    "End Point",   [1,.5] )).useUnit();
+	newInput(17, nodeValue_Vec2(    "Offset",      [0, 1] )).useUnit();
 	newInput(18, nodeValue_Rotation("Direction",    0     ));
-	newInput(19, nodeValue_Float(   "Distance",    .5     )).setUnitSimple();
+	newInput(19, nodeValue_Float(   "Distance",    .5     )).useUnit();
 	newInput(22, nodeValue_Range(   "Range",       [0, 1] ));
 	
 	////- =Line

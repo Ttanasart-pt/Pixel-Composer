@@ -351,7 +351,7 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 	newInput( 0, nodeValue_Surface( "Surface In" )).setRequired();
 	
 	////- =Mesh
-	newInput( 4, nodeValue_Area(  "Area",       DEF_AREA_REF )).setUnitSimple();
+	newInput( 4, nodeValue_Area(  "Area",       DEF_AREA_REF )).useUnit();
 	newInput( 2, nodeValue_IVec2( "Grid",       [2,2]        )).setTooltip("Amount of grid subdivision. Higher number means more grid, detail.").rejectArray();
 	newInput( 3, nodeValue_Int(   "Subdivision", 4           ));
 	newInput( 5, nodeValue_Bool(  "Bezier",     true         ));
@@ -372,7 +372,7 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 		var index = array_length(inputs);
 		var i = index - input_fix_len;
 		
-		newInput( index, nodeValue_Grid_Anchor($"Anchor {i}", array_create(10) )).setUnitSimple();
+		newInput( index, nodeValue_Grid_Anchor($"Anchor {i}", array_create(10) )).useUnit();
 		
 		array_push(input_display_list, index);
 		inputs[index].overlay_draw_text = false;

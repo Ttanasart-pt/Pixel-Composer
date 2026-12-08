@@ -17,7 +17,7 @@ function Node_VerletSim_Mesh(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 	
 	////- =UV
 	newInput( 2, nodeValue_Bool( "Remap",  false  ));
-	newInput( 3, nodeValue_Area( "UV Map", DEF_AREA_REF, { useShape : false } )).setUnitSimple();
+	newInput( 3, nodeValue_Area( "UV Map", DEF_AREA_REF, { useShape : false } )).useUnit();
 	// input 5
 	
 	newOutput(0, nodeValue_Output("Mesh", VALUE_TYPE.mesh, noone)).setCustomData(global.VERLET_MESH_JUNC);

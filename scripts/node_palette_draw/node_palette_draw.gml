@@ -11,7 +11,7 @@ function Node_Palette_Draw(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 	newInput( 6, nodeValue_EScroll( "Overflow", 0, [ "Loop", "Ping Pong", "Clamp" ] ));
 	
 	////- Transform
-	newInput( 3, nodeValue_Vec2( "Position", [.5,.5] )).setUnitSimple().setHotkey("G");
+	newInput( 3, nodeValue_Vec2( "Position", [.5,.5] )).useUnit().setHotkey("G");
 	newInput( 4, nodeValue_Rot(  "Rotation",  0      )).setHotkey("R");
 	newInput( 5, nodeValue_Vec2( "Scale",    [1,1]   )).setHotkey("S");
 	
@@ -32,7 +32,7 @@ function Node_Palette_Draw(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 	////- Nodes
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
-		var _pos = getInputSingle(3);
+		var _pos = getInputData(3);
 		var  px  = _x + _pos[0] * _s;
 		var  py  = _y + _pos[1] * _s;
 		

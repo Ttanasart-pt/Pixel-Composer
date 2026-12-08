@@ -19,7 +19,7 @@
 	newInput( 6, nodeValue_Int(      "Iteration",  1)).setShaderProp("iteration").setPieMenu();
 	
 	////- =Transform
-	newInput( 1, nodeValue_Vec2(     "Position",  [0,0] )).setHotkey("G").setShaderProp("position").setUnitSimple().setPieMenu();
+	newInput( 1, nodeValue_Vec2(     "Position",  [0,0] )).setHotkey("G").setShaderProp("position").useUnit().setPieMenu();
 	newInput( 3, nodeValue_Rotation( "Rotation",   0    )).setHotkey("R").setShaderProp("rotation").setPieMenu();
 	newInput( 2, nodeValue_Vec2(     "Scale",     [2,2] )).setHotkey("S").setShaderProp("scale").setPieMenu();
 	
@@ -36,7 +36,7 @@
 	];
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
-		var _pos = getInputSingle(1);
+		var _pos = getInputData(1);
 		var  px  = _x + _pos[0] * _s;
 		var  py  = _y + _pos[1] * _s;
 		

@@ -1,10 +1,13 @@
 function preview_overlay_vector(interact, active, _x, _y, _s, _mx, _my, _type = 0, _scale = [ 1, 1 ], _angle = 0) {
 	static __p = [0,0];
 	
-	var _val  = array_clone(getValue());
+	var _val  = getValue(NODE_CURRENT_FRAME, false);
 	var hover = -1;
 	if(!is_array(_val) || array_empty(_val)) return hover;
 	if(is_array(_val[0])) return hover;
+	
+	_val = array_clone(_val);
+	if(unitUse && unit.mode == VALUE_UNIT.reference) _val = unit.convertPixel(_val, node.getDimension(node.preview_index));
 	
 	var __ax = _val[0];
 	var __ay = _val[1];
@@ -30,7 +33,7 @@ function preview_overlay_vector(interact, active, _x, _y, _s, _mx, _my, _type = 
 		
 		var _nx = __p[0];
 		var _ny = __p[1];
-
+		
 		_nx = PANEL_PREVIEW.snapX(_nx);
 		_ny = PANEL_PREVIEW.snapY(_ny);
 		
@@ -63,7 +66,7 @@ function preview_overlay_vector(interact, active, _x, _y, _s, _mx, _my, _type = 
 		
 		if(preview_hotkey_axis == -1 || preview_hotkey_axis == 0) _val[0] = _nx;
 		if(preview_hotkey_axis == -1 || preview_hotkey_axis == 1) _val[1] = _ny;
-							
+		
 		if(setValue(_val)) 
 			UNDO_HOLDING = true;
 							

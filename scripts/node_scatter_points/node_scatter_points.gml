@@ -20,9 +20,8 @@ function Node_Scatter_Points(_x, _y, _group = noone) : Node_Processor(_x, _y, _g
 	newInput( 7, nodeValue_Vec2( "Reference Dimension", PROJ_SURF ));
 	
 	////- =Scatter
-	onSurfaceSize = function() /*=>*/ {return PROJ_SURF}; 
 	newInput( 1, nodeValue_EButton( "Distribution", 0, [ "Area", "Border", "Map", "Path" ]  )).rejectArray();
-	newInput( 0, nodeValue_Area(    "Point area",   DEF_AREA_REF, { onSurfaceSize } )).setHotkey("A").setUnitSimple();
+	newInput( 0, nodeValue_Area(    "Point area",   DEF_AREA_REF )).setHotkey("A").useUnit();
 	newInput( 4, nodeValue_Surface( "Distribution Map" ));
 	newInput(14, nodeValue_Path(    "Path"             ));
 	

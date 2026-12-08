@@ -299,7 +299,7 @@ function Node_Transform(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 	newInput( 7, nodeValue_EButton( "Render Mode",      0, [ "Normal", "Tile", "Wrap" ] ));
 	
 	////- =Position
-	newInput( 2, nodeValue_Vec2( "Position", [.5,.5] )).setUnitSimple().setPieMenu()
+	newInput( 2, nodeValue_Vec2( "Position", [.5,.5] )).useUnit().setPieMenu()
 		.setAnimPreset([
 			[ "Left",  [ [ 0, [ 1.5, 0.5] ], [ 1, [-0.5, 0.5] ]], THEME.apreset_left  ], 
 			[ "Right", [ [ 0, [-0.5, 0.5] ], [ 1, [ 1.5, 0.5] ]], THEME.apreset_right ], 
@@ -749,7 +749,7 @@ function Node_Transform(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 	////- Nodes
 	
 	static getDimension = function(arr = 0) {
-		var surf = getInputSingle( 0, arr);
+		var surf = getInputData( 0,, arr);
 		if(!is_surface(surf)) return PROJ_SURF;
 		
 		var _out_type = inputs[9].getValue();
@@ -762,7 +762,7 @@ function Node_Transform(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 				break;
 				
 			case OUTPUT_SCALING.relative :
-				var dSca = getInputSingle(15, arr);
+				var dSca = getInputData(15,, arr);
 				
 				ww = surface_get_width_safe(surf)  * dSca[0];
 				hh = surface_get_height_safe(surf) * dSca[1];
@@ -776,8 +776,8 @@ function Node_Transform(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 				break;
 				
 			case OUTPUT_SCALING.scale :	
-				var rot  = getInputSingle( 5, arr);
-				var sca  = getInputSingle( 6, arr);
+				var rot  = getInputData( 5,, arr);
+				var sca  = getInputData( 6,, arr);
 				
 				ww = surface_get_width_safe(surf)  * sca[0];
 				hh = surface_get_height_safe(surf) * sca[1];

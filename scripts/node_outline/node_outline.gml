@@ -42,7 +42,7 @@ function Node_Outline(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 		new scrollItem("Diamond", s_node_shape_misc,      0), 
 	]));
 	
-	newInput( 1, nodeValue_Float(   "Width",       0     )).setHotkey("S").setMappable(15).setValidator(VV_min(0)).setUnitSimple(false).setPieMenu();
+	newInput( 1, nodeValue_Float(   "Width",       0     )).setHotkey("S").setMappable(15).setValidator(VV_min(0)).useUnit(false).setPieMenu();
 	newInput( 8, nodeValue_Int(     "Start",       0, "Shift outline inside, outside the shape." )).setMappable(17).setPieMenu();
 	newInput(12, nodeValue_Bool(    "Crop border", false ));
 	newInput(19, nodeValue_Slider(  "Threshold",   1     ));
@@ -114,7 +114,7 @@ function Node_Outline(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
 		PROCESSOR_OVERLAY_CHECK
 		
-		var _dim = getDimension();
+		var _dim = getDimension(preview_index);
 		var _cx = _x + _dim[0] / 2 * _s;
 		var _cy = _y + _dim[1] / 2 * _s;
 		

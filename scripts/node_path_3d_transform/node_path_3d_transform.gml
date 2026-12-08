@@ -97,7 +97,7 @@ function Node_Path_3D_Transform(_x, _y, _group = noone) : Node_Processor(_x, _y,
 	////- Node
 	
 	static setCenter = function() /*=>*/ {
-		var _path = getInputSingle(0);
+		var _path = getInputData(0);
 		if(!is_path(_path)) return;
 		
 		var _bbox = _path.getBoundary();

@@ -15,7 +15,7 @@ function Node_Flow_Path(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 	newInput( 7, nodeValue_Path(  "Path" ));
 	newInput(10, nodeValue_Int(   "Sample",          16    )).setPieMenu();
 	newInput(13, nodeValue_Bool(  "Invert",          false )).setPieMenu();
-	newInput( 8, nodeValue_Float( "Radius",          .25   )).setUnitSimple().setPieMenu();
+	newInput( 8, nodeValue_Float( "Radius",          .25   )).useUnit().setPieMenu();
 	newInput(11, nodeValue_Bool(  "Apply Weight",    false )).setPieMenu();
 	newInput(16, nodeValue_Curve( "Weight Blending", CURVE_DEF_01 ));
 	

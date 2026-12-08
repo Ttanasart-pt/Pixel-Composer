@@ -9,8 +9,8 @@ function Node_Wave_Interfere(_x, _y, _group = noone) : Node_Shader_Generator(_x,
 	
 	////- =Pattern
 	newInput(11, nodeValue_EScroll( "Pattern", 0, [ "Axis", "Polar" ] )).setShaderProp("pattern");
-	newInput(12, nodeValue_Vec2(    "Polar Center 1", [0,.5] )).setUnitSimple().setShaderProp("polarPos1");
-	newInput(13, nodeValue_Vec2(    "Polar Center 2", [1,.5] )).setUnitSimple().setShaderProp("polarPos2");
+	newInput(12, nodeValue_Vec2(    "Polar Center 1", [0,.5] )).useUnit().setShaderProp("polarPos1");
+	newInput(13, nodeValue_Vec2(    "Polar Center 2", [1,.5] )).useUnit().setShaderProp("polarPos2");
 	newInput(14, nodeValue_Vec2(    "Phases",         [0,0] )).setShaderProp("phase");
 	
 	////- =Wave
@@ -21,7 +21,7 @@ function Node_Wave_Interfere(_x, _y, _group = noone) : Node_Shader_Generator(_x,
 	newInput(10, nodeValue_EScroll( "Blend Mode",   0, [ "Add", "Multiply", "Max" ] )).setShaderProp("blendMode");
 	
 	////- =Transform
-	newInput( 5, nodeValue_Vec2(     "Position", [.5,.5] )).setUnitSimple().setShaderProp("position");
+	newInput( 5, nodeValue_Vec2(     "Position", [.5,.5] )).useUnit().setShaderProp("position");
 	newInput( 6, nodeValue_Rotation( "Rotation",   0     )).setShaderProp("rotation");
 	newInput( 4, nodeValue_Vec2(     "Scale",     [4,4]  )).setShaderProp("scale");
 	

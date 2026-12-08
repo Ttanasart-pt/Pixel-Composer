@@ -19,9 +19,9 @@ function Node_Noise_Simplex(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 	newInput(17, nodeValue_Bool(    "Tile",     true )).setPieMenu();
 	
 	////- =Transform
-	newInput( 1, nodeValue_Vec2(     "Position",   [0,0]   )).setHotkey("G").setUnitSimple().setPieMenu();
+	newInput( 1, nodeValue_Vec2(     "Position",   [0,0]   )).setHotkey("G").useUnit().setPieMenu();
 	newInput(10, nodeValue_Rotation( "Rotation",    0      )).setHotkey("R").setPieMenu();
-	newInput( 2, nodeValue_Vec2(     "Scale",    [.25,.25] )).setHotkey("S").setUnitSimple().setMappable(8).setPieMenu();
+	newInput( 2, nodeValue_Vec2(     "Scale",    [.25,.25] )).setHotkey("S").useUnit().setMappable(8).setPieMenu();
 	
 	////- =Iteration
 	newInput(20, nodeValue_EScroll( "Blend Method", 0, [ "Add", "Max", "Min", "Multiply" ] ));
@@ -52,7 +52,7 @@ function Node_Noise_Simplex(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 	attribute_surface_depth();
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
-		var _pos = getInputSingle(1);
+		var _pos = getInputData(1);
 		var  px  = _x + _pos[0] * _s;
 		var  py  = _y + _pos[1] * _s;
 		

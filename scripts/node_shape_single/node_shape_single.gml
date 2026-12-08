@@ -9,8 +9,8 @@ function Node_Shape_Single(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 	newInput( 1, nodeValue_Surface( "Mask" ));
 	
 	////- =Transform
-	newInput( 4, nodeValue_Vec2( "Center",    [.5,.5] )).setHotkey("G").setUnitSimple();
-	newInput( 5, nodeValue_Vec2( "Half Size", [.5,.5] )).setHotkey("S").setUnitSimple();
+	newInput( 4, nodeValue_Vec2( "Center",    [.5,.5] )).setHotkey("G").useUnit();
+	newInput( 5, nodeValue_Vec2( "Half Size", [.5,.5] )).setHotkey("S").useUnit();
 	newInput( 6, nodeValue_Rot(  "Rotation",    0     )).setHotkey("R").setPieMenu();
 	
 	////- =Render

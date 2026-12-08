@@ -16,7 +16,7 @@ function Node_MK_Drip(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 	////- =Fluid
 	newInput(23, nodeValue_EScroll(  "Type",       0, [ "Linear", "Point" ] ));
 	newInput( 4, nodeValue_Rotation( "Direction", -90             ));
-	newInput(24, nodeValue_Vec2(     "Center",    [.50,.50]       )).setUnitSimple();
+	newInput(24, nodeValue_Vec2(     "Center",    [.50,.50]       )).useUnit();
 	newInput( 5, nodeValue_Range(    "Distance",  [.25,.25], true )).setMappableConst(19);
 	newInput( 6, nodeValue_Range(    "Thickness", [.20,.20], true )).setCurvable( 7, CURVE_DEF_11 );
 	newInput( 8, nodeValue_Range(    "Threshold", [.20,.20], true ));
@@ -54,7 +54,7 @@ function Node_MK_Drip(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 	temp_surface = [ noone, noone, noone, noone ];
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) {
-		var _type = getInputSingle(23);
+		var _type = getInputData(23);
 		
 		if(_type == 1) drawOverlayInput(inputs[24].drawOverlay(hover, active, _x, _y, _s, _mx, _my));
 	}

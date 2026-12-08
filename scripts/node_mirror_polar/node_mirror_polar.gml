@@ -18,11 +18,11 @@ function Node_Mirror_Polar(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 	newInput( 9, nodeValue_Vec2(     "Constant Dimension",  PROJ_SURF ));
 	
 	////- =Transform
-	newInput(15, nodeValue_Vec2(     "Position",     [0,0]  )).setUnitSimple();
+	newInput(15, nodeValue_Vec2(     "Position",     [0,0]  )).useUnit();
 	newInput(14, nodeValue_Rotation( "Rotation",      0     ));
 	
 	////- =Mirror
-	newInput( 1, nodeValue_Vec2(     "Center",      [.5,.5] )).setHotkey("G").setUnitSimple().setPieMenu();
+	newInput( 1, nodeValue_Vec2(     "Center",      [.5,.5] )).setHotkey("G").useUnit().setPieMenu();
 	newInput( 2, nodeValue_Rotation( "Angle",         0     )).setHotkey("R").setPieMenu();
 	newInput( 6, nodeValue_Vec2(     "Scale",        [1,1]  )).setPieMenu();
 	newInput(10, nodeValue_EScroll(  "Radial Scale",  0, [ "Linear", "Exponential" ] ));
@@ -80,10 +80,10 @@ function Node_Mirror_Polar(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 	}
 	
 	static getDimension = function(arr = 0) { 
-		var _surf = getInputSingle(0, arr);
-		var _outt = getInputSingle(7, arr);
-		var _relS = getInputSingle(8, arr);
-		var _conS = getInputSingle(9, arr);
+		var _surf = getInputData(0,, arr);
+		var _outt = getInputData(7,, arr);
+		var _relS = getInputData(8,, arr);
+		var _conS = getInputData(9,, arr);
 		
 		var _dim = surface_get_dimension(_surf);
 		

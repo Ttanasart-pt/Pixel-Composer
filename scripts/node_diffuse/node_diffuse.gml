@@ -18,7 +18,7 @@ function Node_Diffuse(_x, _y, _group = noone) : Node(_x, _y, _group) constructor
 	////- =Forces
 	newInput(10, nodeValue_EScroll(  "External Type",   0, [ "Point", "Vector" ] ));
 	newInput( 7, nodeValue_Surface(  "External Force"                            ));
-	newInput(19, nodeValue_Vec2(     "Position", [.5,.5]                         )).setUnitSimple();
+	newInput(19, nodeValue_Vec2(     "Position", [.5,.5]                         )).useUnit();
 	newInput(20, nodeValue_Float(    "Radius",          1                        ));
 	newInput( 8, nodeValue_Slider(   "Strength",       .1, [ -0.25, 0.25, 0.01]  )).setMappable(15);
 	newInput(11, nodeValue_Rotation( "Direction",       0                        )).setMappable(16);

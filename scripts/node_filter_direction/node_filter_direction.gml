@@ -9,7 +9,7 @@ function Node_Filter_Direction(_x, _y, _group = noone) : Node_Shader_Processor(_
 	newInput(i+1, nodeValue_Float( "Range",      0 )).setShaderProp("sweep").setPieMenu();
 	
 	////- =Range
-	newInput(i+2, nodeValue_Float( "Distance",   4 )).setUnitSimple(false).setShaderProp("radius").setHotkey("S").setPieMenu();
+	newInput(i+2, nodeValue_Float( "Distance",   4 )).useUnit(false).setShaderProp("radius").setHotkey("S").setPieMenu();
 	
 	////- =Rendering
 	newInput(i+3, nodeValue_Bool(  "Shaded",      true         )).setShaderProp("shade").setPieMenu();
@@ -27,7 +27,7 @@ function Node_Filter_Direction(_x, _y, _group = noone) : Node_Shader_Processor(_
 	////- Node
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
-		var _dim = getDimension();
+		var _dim = getDimension(preview_index);
 		var _cx = _x + _dim[0] / 2 * _s;
 		var _cy = _y + _dim[1] / 2 * _s;
 		

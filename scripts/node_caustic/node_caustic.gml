@@ -14,8 +14,8 @@ function Node_Caustic(_x, _y, _group = noone) : Node_Shader_Generator(_x, _y, _g
 	newInput( 5, nodeValue_Int(    "Detail",    1            )).setShaderProp("detail"   ).setPieMenu();
 	
 	////- =Transform
-	newInput( 1, nodeValue_Vec2(   "Position", [0,0]   )).setHotkey("G").setShaderProp("position").setUnitSimple().setPieMenu();
-	newInput( 2, nodeValue_Vec2(   "Scale",    [.5,.5] )).setHotkey("S").setShaderProp("scale").setUnitSimple().setPieMenu();
+	newInput( 1, nodeValue_Vec2(   "Position", [0,0]   )).setHotkey("G").setShaderProp("position").useUnit().setPieMenu();
+	newInput( 2, nodeValue_Vec2(   "Scale",    [.5,.5] )).setHotkey("S").setShaderProp("scale").useUnit().setPieMenu();
 	// 12
 	
 	input_display_list = [ 3, 

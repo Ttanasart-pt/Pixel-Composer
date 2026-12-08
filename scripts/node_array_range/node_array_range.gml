@@ -73,9 +73,9 @@ function Node_Array_Range(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	
 	static onDrawNode = function(xx, yy, _mx, _my, _s, _hover, _focus) {
 		draw_set_text(f_sdf, fa_center, fa_center, COLORS._main_text);
-		var str = getInputSingle(0);
-		var edd = getInputSingle(1);
-		var stp = getInputSingle(2);
+		var str = getInputData(0);
+		var edd = getInputData(1);
+		var stp = getInputData(2);
 		var arr = outputs[0].getValue();
 		
 		var str	= "";

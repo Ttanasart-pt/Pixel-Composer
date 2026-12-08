@@ -10,7 +10,7 @@ function Node_Crack_Pattern(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 	newInput( 3, nodeValue_Int(      "Amount",         5      ));
 	
 	newInput( 1, nodeValue_EButton(  "Pattern",        1, [ "Anisotropic", "Circular", "Path Scatter" ]));
-	newInput( 5, nodeValue_Vec2(     "Origin",       [.5,.5]  )).setUnitSimple();
+	newInput( 5, nodeValue_Vec2(     "Origin",       [.5,.5]  )).useUnit();
 	newInput(16, nodeValue_Rotation( "Pattern Angle",  0      ));
 	newInput(21, nodeValue_RotRange( "Angle Range",   [0,360] ));
 	newInput(26, nodeValue_Slider(   "Ratio",          1      ));
@@ -82,7 +82,7 @@ function Node_Crack_Pattern(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 	interConnect   = [];
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
-		var _patt = getInputSingle( 1);
+		var _patt = getInputData( 1);
 		
 		
 		switch(_patt) {

@@ -18,7 +18,7 @@ function Node_PB_Filter_Polar(_x, _y, _group = noone) : Node_Processor(_x, _y, _
 	////- Node
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
-		var _pbase = getInputSingle(0);
+		var _pbase = getInputData(0);
 		
 		if(is(_pbase, __pbBox)) {
 			draw_set_color(COLORS._main_icon);

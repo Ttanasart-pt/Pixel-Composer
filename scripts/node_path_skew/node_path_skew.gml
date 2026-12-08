@@ -9,7 +9,7 @@ function Node_Path_Skew(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 	////- =Skew
 	newInput( 1, nodeValue_EButton( "Axis",       0, ["X", "Y"]    )).setPieMenu();
 	newInput( 2, nodeValue_Slider(  "Strength",   0, [-1, 1, 0.01] )).setPieMenu();
-	newInput( 3, nodeValue_Vec2(    "Center",   [.5,.5] )).setHotkey("G").setUnitSimple().setPieMenu();
+	newInput( 3, nodeValue_Vec2(    "Center",   [.5,.5] )).setHotkey("G").useUnit().setPieMenu();
 	// 4
 	
 	newOutput(0, nodeValue_Output(  "Path", VALUE_TYPE.pathnode, noone));

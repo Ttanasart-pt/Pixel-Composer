@@ -48,7 +48,7 @@ function Node_White_Balance(_x, _y, _group = noone) : Node_Shader_Processor(_x, 
 			draw_sprite_stretched_add(THEME.box_r2, 1, xx, _y, ww, hh, c_white, 0.3);
 			
 			var _mval = lerp(minK, maxK, clamp((_m[0] - xx) / ww, 0, 1));
-			var _val  = node.getInputSingle(ind);
+			var _val  = node.getInputData(ind);
 			var _valx = xx + ww * clamp((_val - minK) / (maxK - minK), 0, 1);
 			
 			var _hov  = _hover && point_in_rectangle(_m[0], _m[1], _valx - ui(8), _y - ui(2), _valx + ui(8), _y + hh + ui(2));

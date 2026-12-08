@@ -12,7 +12,7 @@ function Node_Path_Revolve(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 	newInput( 7, nodeValue_Int(      "Resolution", 16    )).setValidator(VV_min(2)).rejectArray();
 	
 	////- =Revolve
-	newInput( 8, nodeValue_Vec2(     "Center",        [.5,.5] )).setUnitSimple();
+	newInput( 8, nodeValue_Vec2(     "Center",        [.5,.5] )).useUnit();
 	newInput( 9, nodeValue_Rotation( "Direction",      90     ));
 	newInput(11, nodeValue_RotRange( "Revolve Range", [0,360] ));
 	newInput(13, nodeValue_Rotation( "Revolve Offset", 0      ));
@@ -22,7 +22,7 @@ function Node_Path_Revolve(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 	newInput( 3, nodeValue_Int(      "Subdivision",    16     )).setValidator(VV_min(2)).rejectArray();
 	
 	////- =Transform
-	newInput(18, nodeValue_Vec2(     "Position",  [0,0]   )).setUnitSimple();
+	newInput(18, nodeValue_Vec2(     "Position",  [0,0]   )).useUnit();
 	newInput(19, nodeValue_Anchor(   "Anchor",    [.5,.5] ));
 	newInput(20, nodeValue_Rot(      "Rotation",   0      ));
 	newInput(21, nodeValue_Vec2(     "Scale",     [1,1]   ));

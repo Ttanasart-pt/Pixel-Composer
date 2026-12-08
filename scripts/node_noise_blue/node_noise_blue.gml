@@ -11,7 +11,7 @@ function Node_Noise_Blue(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 	////- =Noise
 	newInput( 6, nodeValue_Slider( "Threshold",  .9 )).setPieMenu();
 	newInput( 3, nodeValue_Int(    "Iteration",  32 )).setPieMenu();
-	newInput( 4, nodeValue_Float(  "Radius",      8 )).setUnitSimple(false).setPieMenu();
+	newInput( 4, nodeValue_Float(  "Radius",      8 )).useUnit(false).setPieMenu();
 	newInput( 5, nodeValue_Float(  "Sigma",     1.9 )).setPieMenu();
 	
 	////- =Performance

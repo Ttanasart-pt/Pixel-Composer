@@ -69,7 +69,7 @@ function __NodeValue_Vec2_Path(_name, _node, _value) : __NodeValue_Vec2(_name, _
 			var vy = path_point_sy + (_my - path_point_my) / _s;
 			
 			var key = allPos[path_point_drag];
-			var pos = unit.invApply([vx,vy]);
+			var pos = unit.mode == VALUE_UNIT.constant? [vx,vy] : unit.convertFraction([vx,vy], node.getDimension(preview_index));
 			
 			key.value    = pos;
 			UNDO_HOLDING = true;
