@@ -14,7 +14,9 @@ function Node_Collection(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 		isPure    = false;
 		nodeTopo  = [];
 		nodeTree  = noone;
-		thumbnail = noone;
+		
+		 thumbnail = noone;
+		_thumbnail = noone;
 	
 		reset_all_child = false;
 		isInstancer		= false;
@@ -264,7 +266,11 @@ function Node_Collection(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 	////- RENDERING
 	
 	static update = function(frame = CURRENT_FRAME) {
-		thumbnail = noone;
+		if(_thumbnail != thumbnail) {
+			_thumbnail = thumbnail;	
+			refreshNodePreview();
+		} thumbnail = noone;
+		
 		if(isPure) renderTopo(frame);
 	}
 	

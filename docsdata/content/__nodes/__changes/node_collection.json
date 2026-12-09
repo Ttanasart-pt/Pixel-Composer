@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.110",
+    "changes": [
+      {
+        "date": "2026-12-09T02:53:17.465Z",
+        "node": "Group",
+        "commit": "**Group**: Fix thumbnail not update when moving, deleting `Group Thumbnail` node."
+      }
+    ]
+  },
+  {
     "version": "1.22.4.108",
     "changes": [
       {

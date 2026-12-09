@@ -2748,7 +2748,10 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 	static getDrawPreview = function() {
 		_preview_channel_temp = preview_channel_temp;
 		var surf = getGraphPreviewSurface();
-		if(surf == noone) return;
+		if(surf == noone) {
+			preview_surface = noone;
+			return;
+		}
 		
 		preview_amount = array_safe_length(surf);
 		if(is_array(surf)) {
@@ -2769,6 +2772,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 	static drawPreview    = function(xx, yy, _s) {
 		if(preview_channel_temp != _preview_channel_temp) getDrawPreview();
 		if(!reqpass || !preview_is_surface)  return;
+		
 		if(!surface_exists(preview_surface)) return;
 		
 		var bbox = draw_bbox;
