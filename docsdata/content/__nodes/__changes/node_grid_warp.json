@@ -6,6 +6,11 @@
         "date": "2026-12-09T06:05:23.674Z",
         "node": "Toolbar",
         "commit": "**Toolbar**: Now use vertical dialog control."
+      },
+      {
+        "date": "2026-12-09T08:32:48.913Z",
+        "node": "Warp/Grid Warp",
+        "commit": "**Warp/Grid Warp**: Add Invert toggle, Preview Original tool."
       }
     ]
   },

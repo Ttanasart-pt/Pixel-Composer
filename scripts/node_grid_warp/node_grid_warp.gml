@@ -355,7 +355,8 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 	newInput( 2, nodeValue_IVec2( "Grid",       [2,2]        )).setTooltip("Amount of grid subdivision. Higher number means more grid, detail.").rejectArray();
 	newInput( 3, nodeValue_Int(   "Subdivision", 4           ));
 	newInput( 5, nodeValue_Bool(  "Bezier",     true         ));
-	// 6
+	newInput( 6, nodeValue_Bool(  "Inverted",   false        ));
+	// 7
 	
 	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	
@@ -364,7 +365,7 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 	b_reset = button(function() /*=>*/ {return resetInput(true)}).setIcon(THEME.refresh_16, 0, COLORS._main_value_negative).setTooltip(__txt("Reset All"));
 	
 	input_display_list = [ 1, 0, 
-		[ "Mesh",    false ],  4,  2,  3,  5, 
+		[ "Mesh",    false ],  4,  2,  3,  5,  6, 
 		[ "Anchors",  true, noone, b_reset ], 
 	];
 	
@@ -382,8 +383,11 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 	////- Nodes
 	
 	#region ---- edit ----
+		tool_orig = new NodeTool( "Preview Original", THEME.tools_image );
+		
 		tools = [
-			new NodeTool( "Edit Area",     THEME.canvas_resize   ), 
+			new NodeTool( "Edit Area",     THEME.canvas_resize   ),
+			tool_orig, 
 			-1,
 			new NodeTool( "Move Points",   THEME.tools_2d_move   ).setVisible(false).setToolObject(new grid_warp_tool_move(self)),
 			new NodeTool( "Rotate Points", THEME.tools_2d_rotate ).setVisible(false).setToolObject(new grid_warp_tool_rotate(self)),
@@ -1056,6 +1060,7 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 			var _grid  = _data[ 2];
 			var _subd  = _data[ 3];
 			var _bezr  = _data[ 5];
+			var _invt  = _data[ 6];
 			
 			var _gridW = round(_grid[0]);
 			var _gridH = round(_grid[1]);
@@ -1064,14 +1069,17 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 		#endregion
 		
 		var _dim  = surface_get_dimension(_surf);
+		var sw = _dim[0];
+		var sh = _dim[1];
+		
 		var _stW  = _gridW? 1 / _gridW : 1;
 		var _stH  = _gridH? 1 / _gridH : 1;
 		var _imp  = 1 / _subd;
 		
-		var u0 = (_area[0] - _area[2]) / _dim[0];
-		var v0 = (_area[1] - _area[3]) / _dim[1];
-		var u1 = (_area[0] + _area[2]) / _dim[0];
-		var v1 = (_area[1] + _area[3]) / _dim[1];
+		var u0 = (_area[0] - _area[2]) / sw;
+		var v0 = (_area[1] - _area[3]) / sh;
+		var u1 = (_area[0] + _area[2]) / sw;
+		var v1 = (_area[1] + _area[3]) / sh;
 		
 		surface_set_target(_outSurf);
 			DRAW_CLEAR
@@ -1166,13 +1174,25 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 						var _vv0  = lerp(_v0, _v1, iy0);
 						var _vv1  = lerp(_v0, _v1, iy1);
 						
-						draw_vertex_texture(aa0[0], aa0[1], _uu0, _vv0);
-						draw_vertex_texture(aa1[0], aa1[1], _uu1, _vv0);
-						draw_vertex_texture(aa2[0], aa2[1], _uu0, _vv1);
-						
-						draw_vertex_texture(aa1[0], aa1[1], _uu1, _vv0);
-						draw_vertex_texture(aa2[0], aa2[1], _uu0, _vv1);
-						draw_vertex_texture(aa3[0], aa3[1], _uu1, _vv1);
+						if(!_invt) {
+							draw_vertex_texture(aa0[0], aa0[1], _uu0, _vv0);
+							draw_vertex_texture(aa1[0], aa1[1], _uu1, _vv0);
+							draw_vertex_texture(aa2[0], aa2[1], _uu0, _vv1);
+							
+							draw_vertex_texture(aa1[0], aa1[1], _uu1, _vv0);
+							draw_vertex_texture(aa2[0], aa2[1], _uu0, _vv1);
+							draw_vertex_texture(aa3[0], aa3[1], _uu1, _vv1);
+								
+						} else {
+							draw_vertex_texture(_uu0*sw, _vv0*sh, aa0[0]/sw, aa0[1]/sh);
+							draw_vertex_texture(_uu1*sw, _vv0*sh, aa1[0]/sw, aa1[1]/sh);
+							draw_vertex_texture(_uu0*sw, _vv1*sh, aa2[0]/sw, aa2[1]/sh);
+							
+							draw_vertex_texture(_uu1*sw, _vv0*sh, aa1[0]/sw, aa1[1]/sh);
+							draw_vertex_texture(_uu0*sw, _vv1*sh, aa2[0]/sw, aa2[1]/sh);
+							draw_vertex_texture(_uu1*sw, _vv1*sh, aa3[0]/sw, aa3[1]/sh);
+							
+						}
 						
 						if(++_itr > 32) {
 							draw_primitive_end();
@@ -1192,4 +1212,6 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 		
 		return _outSurf;
 	}
+	
+	static getPreviewValues = function() { return isUsingTool(tool_orig)? inputs[0].getValue() : outputs[0].getValue(); }
 }
