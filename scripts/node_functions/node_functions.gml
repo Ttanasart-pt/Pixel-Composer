@@ -236,44 +236,55 @@
 	
 	function nodeGetData(str, project = PROJECT) {
 		str = string_trim(str);
-		var strs = string_splice(str, ".");
+		var strs = string_split(str, ".");
+		var _len = array_length(strs);
 		
-		if(array_length(strs) == 0) return 0;
-		
-		if(array_length(strs) == 1) {
-			var key = strs[0];
-			var frm = project.animator.current_frame;
-			var val = project.globalNode.getInputData(key, frm);
-			return val;
-		} 
-		
-		if(has(PROJECT_VARIABLES, strs[0])) {
-			var _cat = strs[0];
-			var _fnc = strs[1];
-			var _str_var = PROJECT_VARIABLES[$ _cat];
-			if(!has(_str_var, _fnc)) { noti_warning($"Variable {_fnc} not found."); return 0; }
+		switch(_len) {
+			case 0 : return 0;
 			
-			var val = _str_var[$ _fnc][0];
-			return is_callable(val)? val() : val;
-		} 
-		
-		if(array_length(strs) > 2) { 
-			var key = strs[0];
-			if(!ds_map_exists(project.nodeNameMap, key)) return 0;
-		
-			var node = project.nodeNameMap[? key];
-			var map  = noone;
-			switch(string_lower(strs[1])) {
-				case "inputs"  : case "input"  : map = node.inputMap;  break;
-				case "outputs" : case "output" : map = node.outputMap; break;
-				default : return 0;
-			}
+			case 1 : 
+				var key = strs[0];
+				var frm = project.animator.current_frame;
+				var val = project.globalNode.getInputData(key, frm);
+				return val;
 			
-			var _junc_key = string_lower(strs[2]);
-			var _junc     = struct_try_get(map, _junc_key, noone);
-			if(_junc == noone) { noti_warning($"Junction {_junc_key} not found."); return 0; }
+			case 2 : 
+				if(!has(PROJECT_VARIABLES, strs[0])) 
+					return 0;
+					
+				var  cat = strs[0];
+				var  fnc = strs[1];
+				var _var = PROJECT_VARIABLES[$ cat];
+				
+				if(!has(_var, fnc)) { 
+					noti_warning($"Variable {fnc} not found."); 
+					return 0; 
+				}
+				
+				var val = _var[$ fnc][0];
+				return is_callable(val)? val() : val;
+				
+			default :
+				var key = strs[0];
+				var typ = strs[1];
+				var jun = strs[2];
+				
+				if(!ds_map_exists(project.nodeNameMap, key)) return 0;
 			
-			return _junc.getValue();
+				var node = project.nodeNameMap[? key];
+				var map  = noone;
+				
+				switch(string_lower(typ)) {
+					case "inputs"  : case "input"  : map = node.inputMap;  break;
+					case "outputs" : case "output" : map = node.outputMap; break;
+					default : return 0;
+				}
+				
+				var _jkey = string_lower(jun);
+				var _junc = struct_try_get(map, _jkey, noone);
+				if(_junc == noone) { noti_warning($"Junction {_jkey} not found."); return 0; }
+				
+				return _junc.getValue();
 		}
 		
 		return 0;

@@ -263,7 +263,7 @@ function Panel_Action_Manager() : PanelContent() constructor {
 				}
 				
 				var cc = _tg? COLORS._main_accent : COLORS._main_icon;
-				draw_sprite_ui(THEME.circle_toggle_8, _tg, _bx, _by, 1, 1, 0, cc, .5+.5*(_hv||_tg));
+				draw_sprite_ui_uniform(THEME.circle_toggle_8, _tg, _bx, _by, 1, cc, .5+.5*(_hv||_tg));
 				if(mouse_lpress(_hv)) {
 					if(_tg) struct_remove(_vali, "value");
 					else    _vali[$ "value"] = _in.getValue();
@@ -279,7 +279,7 @@ function Panel_Action_Manager() : PanelContent() constructor {
 					}
 					
 					var cc = _tg? COLORS._main_value_positive : COLORS._main_icon;
-					draw_sprite_ui(THEME.circle_toggle_8, _tg, _bx, _by, 1, 1, 0, cc, .5+.5*(_hv||_tg));
+					draw_sprite_ui_uniform(THEME.node_use_expression, 1, _bx, _by, .75, cc, .5+.5*(_hv||_tg));
 					if(mouse_lpress(_hv)) {
 						if(_tg) struct_remove(_vali, "expression");
 						else    _vali[$ "expression"] = _in.expression;
