@@ -2,13 +2,13 @@ function Panel_Toolbar() : PanelContent() constructor {
 	title    = "Toolbar";
 	auto_pin = true;
 	
-	w = ui(480);
-	h = ui(48);
+	w = ui(320);
+	h = ui(32);
 	
-	min_w = ui(4);
-	min_h = ui(4);
+	min_w = ui(16);
+	min_h = ui(16);
 	
-	padding	= ui(4);
+	padding	= ui(2);
 	
 	key = $"custom_toolbar_{array_length(struct_get_names(PREFERENCES_MENUITEMS))}";
 	
@@ -22,15 +22,18 @@ function Panel_Toolbar() : PanelContent() constructor {
 		content_hover = false;
 		title = key;
 		
-		var menus = menuItems_gen(key);
+		var strs  = menuItems_get(key);
+		var menus = menuItems_gen(strs);
+		
 		var pd = padding;
-		var bs = icon_size;
+		var rw = max(1, floor((h-pd*2) / icon_size));
+		var bs = round((h-pd*2) / rw);
 		var bx = pd - scroll;
 		var by = pd;
 		
 		var cy = h / 2;
 		var ww = ui(16);
-		var sp = ui(2);
+		var sp = ui(1);
 		
 		var _spFrm = THEME_VALUE.panel_separation_type == "frame";
 		var _m  = [mx,my];
@@ -54,9 +57,11 @@ function Panel_Toolbar() : PanelContent() constructor {
 			
 			var _name = _menu.name;
 			var _spr  = _menu.getSpr();
-			if(!sprite_exists(_spr)) _spr = THEME.pxc_hub;
+			var _pad  = ui(8);
+			if(!sprite_exists(_spr))
+				_spr = THEME.pxc_hub;
 			
-			var b = buttonInstant_Pad(THEME.button_hide_fill, bx, by, bs, bs, _m, hover, focus, _name, _spr, 0, _cc, 1, ui(8));
+			var b = buttonInstant_Pad(THEME.button_hide_fill, bx, by, bs, bs, _m, hover, focus, _name, _spr, 0, _cc, 1, _pad);
 			if(b) content_hover = true;
 			if(b == 2) {
 				global.FUNCTION_CALL_EVENT.type = "button";

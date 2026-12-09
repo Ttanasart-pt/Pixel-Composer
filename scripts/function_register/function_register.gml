@@ -134,6 +134,7 @@ function functionObject(_context, _name, _key, _mod, _action, _param = noone) co
 		
 		if(shelf) menu.setIsShelf();
 		if(toggle != undefined) menu.setToggle(toggle);
+		if(_spr == noone && has(THEME, _id)) menu.spr = THEME[$ _id];
 		
 		MENU_ITEMS[$ _id] = menu;
 		

@@ -3,14 +3,10 @@ if !ready exit;
 
 panel.preDraw();
 var _cnt = panel.getContent();
+DIALOG_WINDOW_START
 
 #region dialog	
-	DIALOG_WINDOW_START
-	
 	var dpd = THEME_VALUE.dialog_padding;
-	if(!is_winwin(window)) draw_sprite_stretched( THEME.dialog_shadow, 0, _dialog_x-dpd, _dialog_y-dpd, dialog_w+dpd*2, dialog_h+dpd*2 );
-	draw_sprite_stretched( THEME.dialog, 0, _dialog_x, _dialog_y, dialog_w, dialog_h );
-	
 	var p = ui(8);
 	var m_in = point_in_rectangle(mouse_mx, mouse_my, _dialog_x + p, _dialog_y + p, _dialog_x + dialog_w - p, _dialog_y + dialog_h - p);
 	var m_ot = point_in_rectangle(mouse_mx, mouse_my, _dialog_x, _dialog_y, _dialog_x + dialog_w, _dialog_y + dialog_h);
@@ -18,9 +14,18 @@ var _cnt = panel.getContent();
 
 #region toolbar
 	if(toolbar) {
-		var _menu_w  = ui(28);
+		
+	#region dialog	
+		var dpd = THEME_VALUE.dialog_padding;
+		draw_sprite_stretched(  THEME.ui_panel_bg, 3, _dialog_x, _dialog_y, dialog_w, dialog_h );
+		draw_sprite_stretched_add( THEME.ui_panel, 1, _dialog_x, _dialog_y, dialog_w, dialog_h, c_white, .1 );
+	#endregion
+		
+		var pd = ui(2);
+		var bs = min((dialog_h - pd*2) / 2, ui(20));
+			
+		var _menu_w  = bs + pd*2;
 		title_height = dialog_h;
-		draggable_always = true;
 		
 		var cnx = _dialog_x;
 		var cny = _dialog_y;
@@ -29,11 +34,14 @@ var _cnt = panel.getContent();
 		
 		if(MAC) {
 			cnx = _dialog_x + dialog_w - _menu_w;
-			cny = _dialog_y;
 			cnw =  _menu_w;
-			cnh =  dialog_h;
 		}
 		
+		cnx += ui(1);
+		cny += ui(1);
+		cnw -= ui(2);
+		cnh -= ui(2);
+
 		panel.x = cnx;
 		panel.y = cny;
 		panel.draw_outline = false;
@@ -59,30 +67,28 @@ var _cnt = panel.getContent();
 		panel.drawFrame(true);
 		panel.drawGUI();
 		
-		draggable = !_cnt.content_hover;
+		draggable_always = _cnt.pHOVER && !_cnt.content_hover;
 		
 		#region action
 			var hov = sHOVER;
 			var foc = sFOCUS;
+			var bb  = noone;
 			
-			var bb = MAC? noone : THEME.button_hide_fill;
-			var bs = ui(20);
-		
-			var bx = MAC? _dialog_x + ui(4) : _dialog_x + dialog_w - ui(4) - bs;
-			var by = _dialog_y + ui(4);
+			var bx = MAC? _dialog_x + pd : _dialog_x + dialog_w - pd - bs;
+			var by = _dialog_y + pd;
 			
 			var bbx = bx;
 			var _hx, _hy, _hw, _hh;
 			
 			if(!MAC) {
-				_hw = bs + ui(8);
+				_hw = bs + pd*2;
 				_hh = dialog_h;
 				
 				_hx = _dialog_x + _dialog_w - _hw;
 				_hy = _dialog_y;
 				
 			} else {
-				_hw = bs + ui(8);
+				_hw = bs + pd*2;
 				_hh = dialog_h;
 				
 				_hx = _dialog_x;
@@ -90,24 +96,32 @@ var _cnt = panel.getContent();
 				
 			}
 			
-			if(point_in_rectangle(mouse_mx, mouse_my, _hx, _hy, _hx + _hw, _hy + _hh)) draggable = true;
+			var hovRec = point_in_rectangle(mouse_mx, mouse_my, _hx, _hy, _hx + _hw, _hy + _hh);
+			if(hovRec) draggable = true;
+			
+			var _scis = gpu_get_scissor();
+			gpu_set_scissor(_hx, _hy, _hw, _hh);
 			
 			var bc = MAC? c_white : CARRAY.button_negative;
 			var bi = MAC? [action_button_hovering,1] : 0;
-			var b  = buttonInstant(bb, bx, by, bs, bs, mouse_ui, hov, foc, "", THEME.window_exit_icon, bi, bc);
+			var b  = buttonInstant_Pad(bb, bx, by, bs, bs, mouse_ui, hov, foc, "", THEME.window_exit_icon, bi, bc, 1, ui(2));
 			if(b == 2) {
 				onDestroy();
 				instance_destroy();
 			}
-			by += bs + ui(1);
+			by += bs + 1;
 			
-	    	var bc = [ COLORS._main_icon, COLORS._main_icon_light ];
-			var b  = buttonInstant(bb, bx, by, bs, bs, mouse_ui, hov, foc, "", THEME.window_pan_icon, 0, bc);
-			if(b == 2) {
-				_cnt.dragSurface = undefined;
-				PANEL_DRAGGING = _cnt;
-				instance_destroy();
+			if(hovRec) {
+		    	var bc = [ COLORS._main_icon, COLORS._main_icon_light ];
+				var b  = buttonInstant_Pad(bb, bx, by, bs, bs, mouse_ui, hov, foc, "", THEME.window_pan_icon, 0, bc, 1, ui(2));
+				if(b == 2) {
+					_cnt.dragSurface = undefined;
+					PANEL_DRAGGING = _cnt;
+					instance_destroy();
+				}
 			}
+			
+			gpu_set_scissor(_scis);
 		#endregion
 	    
 		if(HOVER_WINDOW == window)
@@ -115,6 +129,12 @@ var _cnt = panel.getContent();
 		if(is_winwin(window)) winwin_end();
 		exit;
 	}
+#endregion
+
+#region dialog	
+	var dpd = THEME_VALUE.dialog_padding;
+	if(!is_winwin(window)) draw_sprite_stretched( THEME.dialog_shadow, 0, _dialog_x-dpd, _dialog_y-dpd, dialog_w+dpd*2, dialog_h+dpd*2 );
+	draw_sprite_stretched( THEME.dialog, 0, _dialog_x, _dialog_y, dialog_w, dialog_h );
 #endregion
 
 #region content

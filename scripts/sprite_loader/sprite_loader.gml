@@ -40,7 +40,7 @@ function __initTheme(_force = false) {
 		loadGraphic(PREFERENCES.theme);			printDebug($"  - Load graphic | complete in {(get_timer()-t)/1000}ms");    t = get_timer();
 		loadNodeIcons(_force);
 		
-	} catch(e) { if(!_force) __initTheme(true); }
+	} catch(e) { print($"THEME ERROR", e) if(!_force) __initTheme(true); }
 }
 
 function _sprite_path(rel, theme) {
@@ -95,6 +95,20 @@ function _sprite_load_from_struct(str, theme, key) {
 	sprite_set_nineslice(spr, slice);
 	
 	return spr; 
+}
+
+function _sprite_load_custom(theme) {
+	var _dir  = $"{DIRECTORY}Themes/{theme}/menus"; 
+	var _fils = directory_listdir(_dir, 0, true);
+	
+	for( var i = 0, n = array_length(_fils); i < n; i++ ) {
+		var _file  = _fils[i];
+		var _fname = filename_name_only(_file);
+		var _ext   = filename_ext(_file);
+		if(_ext != ".png") continue;
+		
+		THEME[$ _fname] = sprite_add_center(_file);
+	}
 }
 
 function loadGraphic(theme = "default") {
@@ -174,6 +188,7 @@ function loadGraphic(theme = "default") {
 	THEME.dFolder_add               = new sprite_drawer_white(THEME.folder_add, COLORS._main_value_positive);
 	THEME.dCache_clear              = new sprite_drawer_white(THEME.cache_remove, COLORS._main_value_negative);
 	
+	_sprite_load_custom(theme);
 }
 
 function __test_generate_theme() {
