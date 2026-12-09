@@ -541,6 +541,8 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 		var hoverType  = undefined;
 		var hoverGroup = 0;
 		
+		setHOTKEY(name, [Key(,MOD_KEY.shift), "Break Control Pairing"]);
+		
 		if(key_mod_press(SHIFT)) 
 			hoverGroup = key_mod_press(ALT)? 2 : 1;
 		

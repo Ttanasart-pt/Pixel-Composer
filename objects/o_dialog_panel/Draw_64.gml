@@ -7,16 +7,114 @@ var _cnt = panel.getContent();
 #region dialog	
 	DIALOG_WINDOW_START
 	
-	if(!auto_hide || sFOCUS) {
-		var dpd = THEME_VALUE.dialog_padding;
-		if(!is_winwin(window)) draw_sprite_stretched( THEME.dialog_shadow, 0, _dialog_x-dpd, _dialog_y-dpd, dialog_w+dpd*2, dialog_h+dpd*2 );
-		draw_sprite_stretched( THEME.dialog, 0, _dialog_x, _dialog_y, dialog_w, dialog_h );
-	}
+	var dpd = THEME_VALUE.dialog_padding;
+	if(!is_winwin(window)) draw_sprite_stretched( THEME.dialog_shadow, 0, _dialog_x-dpd, _dialog_y-dpd, dialog_w+dpd*2, dialog_h+dpd*2 );
+	draw_sprite_stretched( THEME.dialog, 0, _dialog_x, _dialog_y, dialog_w, dialog_h );
 	
 	var p = ui(8);
 	var m_in = point_in_rectangle(mouse_mx, mouse_my, _dialog_x + p, _dialog_y + p, _dialog_x + dialog_w - p, _dialog_y + dialog_h - p);
 	var m_ot = point_in_rectangle(mouse_mx, mouse_my, _dialog_x, _dialog_y, _dialog_x + dialog_w, _dialog_y + dialog_h);
-	var m_task = mouse_mys <= _dialog_y + title_height;
+#endregion
+
+#region toolbar
+	if(toolbar) {
+		var _menu_w  = ui(28);
+		title_height = dialog_h;
+		draggable_always = true;
+		
+		var cnx = _dialog_x;
+		var cny = _dialog_y;
+		var cnw =  dialog_w - _menu_w;
+		var cnh =  dialog_h;
+		
+		if(MAC) {
+			cnx = _dialog_x + dialog_w - _menu_w;
+			cny = _dialog_y;
+			cnw =  _menu_w;
+			cnh =  dialog_h;
+		}
+		
+		panel.x = cnx;
+		panel.y = cny;
+		panel.draw_outline = false;
+		
+		if(_dialog_w != dialog_w || _dialog_h != dialog_h) {
+			_dialog_w = dialog_w;
+			_dialog_h = dialog_h;
+			panel_toRefresh = true;
+		}
+		
+		if(panel_toRefresh) {
+			panel.w = cnw;
+			panel.h = cnh;
+			
+			panel.refreshSize(true);
+			panel.onResize();
+			panel_toRefresh = false;
+		}
+		
+		panel.verify(cnw, cnh);
+		panel.step();
+		panel.draw();
+		panel.drawFrame(true);
+		panel.drawGUI();
+		
+		draggable = !_cnt.content_hover;
+		
+		#region action
+			var hov = sHOVER;
+			var foc = sFOCUS;
+			
+			var bb = MAC? noone : THEME.button_hide_fill;
+			var bs = ui(20);
+		
+			var bx = MAC? _dialog_x + ui(4) : _dialog_x + dialog_w - ui(4) - bs;
+			var by = _dialog_y + ui(4);
+			
+			var bbx = bx;
+			var _hx, _hy, _hw, _hh;
+			
+			if(!MAC) {
+				_hw = bs + ui(8);
+				_hh = dialog_h;
+				
+				_hx = _dialog_x + _dialog_w - _hw;
+				_hy = _dialog_y;
+				
+			} else {
+				_hw = bs + ui(8);
+				_hh = dialog_h;
+				
+				_hx = _dialog_x;
+				_hy = _dialog_y;
+				
+			}
+			
+			if(point_in_rectangle(mouse_mx, mouse_my, _hx, _hy, _hx + _hw, _hy + _hh)) draggable = true;
+			
+			var bc = MAC? c_white : CARRAY.button_negative;
+			var bi = MAC? [action_button_hovering,1] : 0;
+			var b  = buttonInstant(bb, bx, by, bs, bs, mouse_ui, hov, foc, "", THEME.window_exit_icon, bi, bc);
+			if(b == 2) {
+				onDestroy();
+				instance_destroy();
+			}
+			by += bs + ui(1);
+			
+	    	var bc = [ COLORS._main_icon, COLORS._main_icon_light ];
+			var b  = buttonInstant(bb, bx, by, bs, bs, mouse_ui, hov, foc, "", THEME.window_pan_icon, 0, bc);
+			if(b == 2) {
+				_cnt.dragSurface = undefined;
+				PANEL_DRAGGING = _cnt;
+				instance_destroy();
+			}
+		#endregion
+	    
+		if(HOVER_WINDOW == window)
+			PANEL_DRAW_DRAG();
+		if(is_winwin(window)) winwin_end();
+		exit;
+	}
 #endregion
 
 #region content
@@ -61,7 +159,7 @@ var _cnt = panel.getContent();
 	var foc = sFOCUS;
 	var x1 = _dialog_x + dialog_w - ui(6);
 	
-	if((!auto_hide || sFOCUS) && title_height) {
+	if(title_height) {
 		var dh = title_height;
 		draw_sprite_stretched_ext( THEME.dialog, 3, _dialog_x, _dialog_y, _dialog_w, dh, COLORS._main_icon_light, 1);
 		
@@ -120,12 +218,14 @@ var _cnt = panel.getContent();
 		
 		action_button_hovering = hov && point_in_rectangle(mouse_mx, mouse_my, _dialog_x, _dialog_y, bx, _dialog_y + dh);
 		
-		var _tx   = bx + ui(2);
-		var _scis = gpu_get_scissor();
-		gpu_set_scissor(_tx, _dialog_y, x1 - _tx, title_height);
-			draw_set_text(f_p3, fa_left, fa_center, COLORS._main_text_sub);
-			draw_text_add(_tx, _dialog_y + dh / 2, title);
-		gpu_set_scissor(_scis);
+		if(!toolbar) {
+			var _tx   = bx + ui(2);
+			var _scis = gpu_get_scissor();
+			gpu_set_scissor(_tx, _dialog_y, x1 - _tx, title_height);
+				draw_set_text(f_p3, fa_left, fa_center, COLORS._main_text_sub);
+				draw_text_add(_tx, _dialog_y + dh / 2, title);
+			gpu_set_scissor(_scis);
+		}
 		
 	}
 #endregion

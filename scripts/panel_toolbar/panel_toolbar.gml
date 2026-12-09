@@ -3,7 +3,7 @@ function Panel_Toolbar() : PanelContent() constructor {
 	auto_pin = true;
 	
 	w = ui(480);
-	h = ui(24);
+	h = ui(48);
 	
 	min_w = ui(4);
 	min_h = ui(4);
@@ -15,9 +15,11 @@ function Panel_Toolbar() : PanelContent() constructor {
 	scroll    = 0;
 	scroll_to = 0;
 	
-	icon_size = ui(28);
+	content_hover = false;
+	icon_size     = ui(28);
 	
 	function drawContent(panel) {
+		content_hover = false;
 		title = key;
 		
 		var menus = menuItems_gen(key);
@@ -55,6 +57,7 @@ function Panel_Toolbar() : PanelContent() constructor {
 			if(!sprite_exists(_spr)) _spr = THEME.pxc_hub;
 			
 			var b = buttonInstant_Pad(THEME.button_hide_fill, bx, by, bs, bs, _m, hover, focus, _name, _spr, 0, _cc, 1, ui(8));
+			if(b) content_hover = true;
 			if(b == 2) {
 				global.FUNCTION_CALL_EVENT.type = "button";
 				var _res = _menu.toggleFunction();
@@ -93,6 +96,7 @@ function Panel_Toolbar() : PanelContent() constructor {
 			
 			if(key_mod_press(KCONTROL)) icon_size = clamp(icon_size + MOUSE_WHEEL * 4, ui(12), ui(64));
 		}
+		
 	}
 	
     ////- Serialize

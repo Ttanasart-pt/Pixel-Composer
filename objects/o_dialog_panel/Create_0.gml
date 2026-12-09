@@ -51,7 +51,7 @@ function setContent(_content) {
 			_cnt = panel.getContentRecurs();
 	}
 	
-	if(is(_content, Panel_Toolbar)) auto_hide = true;
+	if(is(_content, Panel_Toolbar)) toolbar = true;
 	
 	if(!is(_cnt, PanelContent)) {
 		instance_destroy();
@@ -65,8 +65,15 @@ function setContent(_content) {
 	if(has(_cnt, "title_height"))
 		title_height = _cnt.title_height;
 	
-	dialog_w         = _dia_w +  padding * 2;
-	dialog_h         = _dia_h + (padding * 2 + title_height) + ui(24);
+	if(toolbar) {
+		dialog_w = _dia_w + title_height;
+		dialog_h = _dia_h;
+		
+	} else {
+		dialog_w = _dia_w +  padding * 2;
+		dialog_h = _dia_h + (padding * 2 + title_height) + ui(24);
+	}
+	
 	dialog_w_min     = _cnt.min_w;
 	dialog_h_min     = _cnt.min_h;
 	dialog_resizable = _cnt.resizable;
@@ -83,7 +90,7 @@ function setContent(_content) {
 }
 
 #region draw
-	auto_hide = false;
+	toolbar = false;
 	
 	function onDrag(dx, dy) {  if(!is_winwin(window)) panel.move(dx, dy); }
 	

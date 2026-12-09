@@ -91,6 +91,7 @@
 	
 	mouse_active	= false;
 	draggable		= true;
+	draggable_always= false;
 	dialog_dragging = false;
 	dialog_drag_sx  = 0;
 	dialog_drag_sy  = 0;
@@ -138,7 +139,8 @@
 		
 		if(mouse_draggable && !dialog_resizing && point_in_rectangle(mx, my, _x0, _y0, _x1, _y1)) {
 			mouse_active = false;
-			if(mouse_lpress(sFOCUS)) {
+			
+			if(mouse_lpress(sFOCUS || draggable_always)) {
 				dialog_dragging = true;
 				dialog_drag_sx  = dialog_x;
 				dialog_drag_sy  = dialog_y;
