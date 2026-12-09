@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.110",
+    "changes": [
+      {
+        "date": "2026-12-09T02:34:40.448Z",
+        "node": "",
+        "commit": "Fix matrix array treated as single value."
+      }
+    ]
+  },
+  {
     "version": "1.22.1.206",
     "changes": [
       {

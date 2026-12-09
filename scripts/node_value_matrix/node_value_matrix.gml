@@ -12,17 +12,18 @@ function __NodeValue_Matrix(_name, _node, _value, _data = {}) : NodeValue(_name,
 		getValueRecursive(self.__curr_get_val, _time);
 		var val = __curr_get_val[0];
 		var nod = __curr_get_val[1]; if(!is(nod, NodeValue)) return val;
+		if(is(val, Matrix) || nod.display_type == VALUE_DISPLAY.matrix) return val;
 		
-		if(is(val, Matrix)) return val;
-		if(is_array(val)) {
+		if(array_valid(val) && is_numeric(val[0])) {
 		    var _len = array_length(val);
 		    var _siz = floor(sqrt(_len));
 		    
 		    __temp_matrix_object.setSize(_siz);
 		    __temp_matrix_object.setArray(val);
+			return __temp_matrix_object;
 		}
 		
-		return __temp_matrix_object;
+		return val;
 	}
 	
 	static setValueDirect = function(val = 0, index = noone, record = true, time = NODE_CURRENT_FRAME, _update = true) {
@@ -52,4 +53,6 @@ function __NodeValue_Matrix(_name, _node, _value, _data = {}) : NodeValue(_name,
 		
 		return true;
 	}
+	
+	arrayLength = arrayLengthSimple;
 }

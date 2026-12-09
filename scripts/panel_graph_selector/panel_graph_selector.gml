@@ -56,7 +56,7 @@ function Panel_Graph_Selector(_graph) : PanelContent() constructor {
 				}
 				
 				if(color != -1) {
-					var s = n.attributes.color == color;
+					var s = n.getColor() == color;
 					mAny |= s; mAll &= s;
 				}
 				
@@ -84,7 +84,7 @@ function Panel_Graph_Selector(_graph) : PanelContent() constructor {
 		prop_color         = new buttonColor(function(c) /*=>*/ { color = c; }).isSimple().setTooltip(__txt("Color Picker"));
 		prop_color.padding = ui(4);
 		prop_color.trigger = function() /*=>*/ {return graph.dropperActive(function(n) /*=>*/ {
-			color = is(n, Node)? n.attributes.color : -1; 
+			color = is(n, Node)? n.getColor() : -1; 
 			select();
 		})};
 		

@@ -37,27 +37,27 @@ function Node_Interpret_Matrix(_x, _y, _group = noone) : Node_Processor(_x, _y, 
 		#region data
 			static BATCH_SIZE = 128;
 			
-			var _dim = _data[6];
+			var _dim = _data[ 6];
 			
-			var _mat = _data[0];
-			var _off = _data[8];
+			var _mat = _data[ 0];
+			var _off = _data[ 8];
 			
-			var _mod = _data[1];
-			var _ran = _data[2];
-			var _pal = _data[7];
+			var _mod = _data[ 1];
+			var _ran = _data[ 2];
+			var _pal = _data[ 7];
 			
 			inputs[2].setVisible(_mod != 2);
 			inputs[7].setVisible(_mod == 1);
 			inputs[3].setVisible(_mod == 2);
 		#endregion
 		
-		var _num = _mat.raw;
+		var _arr = _mat.raw;
 		var _siz = _mat.size;
 		
 		surface_set_shader( _outSurf, sh_interpret_matrix );
 			shader_set_2( "dimension", _dim );
 			
-			shader_set_f( "matrix", _num );
+			shader_set_f( "matrix", _arr );
 			shader_set_2( "size",   _siz );
 			shader_set_2( "offset", _off );
 			

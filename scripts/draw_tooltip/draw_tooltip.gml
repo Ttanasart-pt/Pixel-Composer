@@ -111,7 +111,7 @@
 					if(_type[i] != _types) { _types = undefined; break; }
 				}
 				
-				if(_types != undefined) { 
+				if(_types != undefined && array_valid(_content)) { 
 					var _draws  = is_struct(_content[0]) && _types != VALUE_TYPE.gradient && _types != VALUE_TYPE.pathnode;
 					    _draws |= _types == VALUE_TYPE.color;
 					
