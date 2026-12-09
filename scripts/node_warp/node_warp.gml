@@ -17,20 +17,21 @@ function Node_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 	newInput( 9, nodeValue_Vec2( "Relative Dimension", [ 1, 1 ] ));
 	
 	////- =Area
-	newInput(13, nodeValue_Area( "Area",    DEF_AREA_REF )).useUnit(true, function() /*=>*/ {return surface_get_dimension(getInputData(0))});
+	newInput(13, nodeValue_Area( "Area", DEF_AREA_REF )).useUnit(true, function() /*=>*/ {return surface_get_dimension(getInputData(0))});
 	
 	////- =Warp
 	newInput( 1, nodeValue_Vec2( "Top Left",       [0,0] )).hideLabel().useUnit();
 	newInput( 2, nodeValue_Vec2( "Top Right",      [1,0] )).hideLabel().useUnit();
 	newInput( 3, nodeValue_Vec2( "Bottom Left",    [0,1] )).hideLabel().useUnit();
 	newInput( 4, nodeValue_Vec2( "Bottom Right",   [1,1] )).hideLabel().useUnit();
+	newInput(15, nodeValue_Bool( "Inverted",       false ));
 	
 	////- =Render
 	newInput(12, nodeValue_Vec2(   "UV Position",  [0,0]         ));
 	newInput(11, nodeValue_Vec2(   "UV Scale",     [1,1]         ));
 	newInput( 8, nodeValue_Toggle( "Tile",          0, ["X","Y"] ));
 	newInput(14, nodeValue_Bool(   "Draw Original", false        ));
-	// 15
+	// 16
 	
 	newOutput(0, nodeValue_Output("Surface Out", VALUE_TYPE.surface, noone));
 	
@@ -52,7 +53,7 @@ function Node_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 	input_display_list = [  5,
 		[ "Surfaces", false ],  0, 10,  6,  7,  9, 
 		[ "Area",     false ], 13, 
-		[ "Warp",     false, noone, b_reset_area ],  1,  2,  3,  4, 
+		[ "Warp",     false, noone, b_reset_area ],  1,  2,  3,  4, 15, 
 		[ "Render",   false ], 12, 11,  8, 14, 
 		
 	];
@@ -68,7 +69,8 @@ function Node_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 	
 	#region tool
 		tool_area = new NodeTool( "Edit Area", THEME.area_tool );
-		tools     = [ tool_area ];
+		tool_orig = new NodeTool( "Preview Original", THEME.tools_image );
+		tools     = [ tool_area, tool_orig ];
 	
 		drag_side = -1;
 		drag_mx   = 0;
@@ -401,6 +403,7 @@ function Node_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 			var tr      = _data[ 2];
 			var bl      = _data[ 3]; 
 			var br      = _data[ 4];
+			var inv     = _data[15];
 			
 			var uvPos   = _data[12];
 			var uvSca   = _data[11];
@@ -422,6 +425,7 @@ function Node_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 		shader_set(sh_warp_4points);
 			shader_set_2( "uvPosition", uvPos );
 			shader_set_2( "uvScale",    uvSca );
+			shader_set_i( "inverted",   inv   );
 			
 			shader_set_2( "position",   [ x0, y0 ] ); 
 			shader_set_2( "scale",      [ x1 - x0, y1 - y0 ] );
@@ -453,6 +457,6 @@ function Node_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 		return _outSurf;
 	}
 	
-	static getPreviewValues = function() { return isUsingTool(tool_area)? inputs[0].getValue() : outputs[0].getValue(); }
+	static getPreviewValues = function() { return isUsingTool(tool_area) || isUsingTool(tool_orig)? inputs[0].getValue() : outputs[0].getValue(); }
 	
 }

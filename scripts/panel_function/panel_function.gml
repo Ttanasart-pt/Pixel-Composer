@@ -548,10 +548,9 @@ function __fnInit_Panels() {
         	var _tol = new Panel_Toolbar();
         	dialogPanelCall(_tol);
         	menuItemEdit(_tol.key);
-    	}).setMenuAlt("Toolbar",        "toolbar_panel")
+    	}).setMenuAlt("Toolbar", "toolbar_panel")
 	}
-
-
+	
 	////- Draw Selector
 	
 function drawSelectorInit() {

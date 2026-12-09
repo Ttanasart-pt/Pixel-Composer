@@ -1,5 +1,4 @@
 #pragma use(sampler_ext)
-
 #region -- sampler_ext -- [1788846724.3057852]
 	uniform int  interpolation;
 	uniform vec2 sampleDimension;
@@ -356,6 +355,7 @@ uniform vec2 p2;
 uniform vec2 p3;
 uniform int  tile;
 uniform int  flip;
+uniform int  inverted;
 
 uniform vec2 uvPosition;
 uniform vec2 uvScale;
@@ -363,36 +363,25 @@ uniform vec2 uvScale;
 uniform vec2 position;
 uniform vec2 scale;
 
+vec2 _p0, _p1, _p2, _p3;
 float unmix( float st, float ed, float val) { return (val - st) / (ed - st); }
 
 // 2 1
 // 3 0
 
-void main() {
-	vec2 pos = position / dimension;
-	vec2 sca = scale    / dimension;
-	
-	vec2 tx = v_vTexcoord;
-	
+vec2 warp(vec2 tx) {
 	float px = tx.x;
 	float py = tx.y;
 	float u, v;
-	vec2 uv, _p;
-	
-	vec2 _p0 = p0 / surfaceSize;
-	vec2 _p1 = p1 / surfaceSize;
-	vec2 _p2 = p2 / surfaceSize;
-	vec2 _p3 = p3 / surfaceSize;
+	vec2 uv;
 	
 	bool aliX = abs(p2.x - p3.x) < 1. && abs(p1.x - p0.x) < 1.;
 	bool aliY = abs(p3.y - p0.y) < 1. && abs(p2.y - p1.y) < 1.;
-	gl_FragColor = vec4(0.);
 	
 	if(aliX && aliY) {
-		float tx = (px - _p2.x) / (_p1.x - _p2.x);
-		float ty = (py - _p2.y) / (_p3.y - _p2.y);
-		
-		uv = vec2(tx, ty);
+		u = (px - _p2.x) / (_p1.x - _p2.x);
+		v = (py - _p2.y) / (_p3.y - _p2.y);
+		uv = vec2(u, v);
 	
 	} else if(aliX) { // trapezoid edge case
 		float t  = (px - _p2.x) / (_p1.x - _p2.x);
@@ -405,7 +394,6 @@ void main() {
 		uv = vec2(u, v);
 		
 		int side = y0 > y1? 1 : 0;
-		// if(flip != side) return;
 		if(side == 1) discard;
 	
 	} else if (aliY) { // trapezoid edge case
@@ -447,6 +435,66 @@ void main() {
 		uv =  vec2(u, v);
 		uv = vec2(1. - uv.x, uv.y);
 	}
+	
+	return uv;
+}
+
+vec2 warpInv(vec2 tx) {
+	float px = tx.x;
+	float py = tx.y;
+	float u, v;
+	vec2 uv;
+	
+	bool aliX = abs(p2.x - p3.x) < 1. && abs(p1.x - p0.x) < 1.;
+	bool aliY = abs(p3.y - p0.y) < 1. && abs(p2.y - p1.y) < 1.;
+	
+	if(aliX && aliY) {
+		u  = mix(_p2.x, _p1.x, px);
+		v  = mix(_p2.y, _p3.y, py);
+		uv = vec2(u, v);
+	
+	} else if(aliX) { // trapezoid edge case
+		u  = mix(_p2.x, _p1.x, px);
+		v  = mix(mix(_p2.y, _p1.y, px), mix(_p3.y, _p0.y, px), py);
+		uv = vec2(u, v);
+		
+	} else if (aliY) { // trapezoid edge case
+		u  = mix(mix(_p2.x, _p3.x, py), mix(_p1.x, _p0.x, py), px);
+		v  = mix(_p2.y, _p3.y, py);
+		uv = vec2(u, v);
+		
+	} else {
+		vec2 top = vec2(
+			mix(_p2.x, _p1.x, px),
+			mix(_p2.y, _p1.y, px)
+		);
+		
+		vec2 bot = vec2(
+			mix(_p3.x, _p0.x, px),
+			mix(_p3.y, _p0.y, px)
+		);
+		
+		uv = vec2(
+			mix(top.x, bot.x, py), 
+			mix(top.y, bot.y, py)
+		);
+	}
+	
+	return uv;
+}
+
+void main() {
+	gl_FragColor = vec4(0.);
+	vec2 pos = position / dimension;
+	vec2 sca = scale    / dimension;
+	
+	_p0 = p0 / surfaceSize;
+	_p1 = p1 / surfaceSize;
+	_p2 = p2 / surfaceSize;
+	_p3 = p3 / surfaceSize;
+	
+	vec2 tx = v_vTexcoord;
+	vec2 uv = inverted == 1? warpInv(tx) : warp(tx);
 	
 	bool tileX = tile == 1 || tile == 3;
 	bool tileY = tile == 2 || tile == 3;
