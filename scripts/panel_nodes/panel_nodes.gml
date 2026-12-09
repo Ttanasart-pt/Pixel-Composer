@@ -511,6 +511,57 @@ function Panel_Nodes() : PanelContent() constructor {
 		py += th + ui(4);
 		ph -= th + ui(4);
 		
+		#region context
+			var ctx = PANEL_GRAPH.getCurrentContext();
+			if(ctx != noone) {
+				py -= ui(8);
+				ph += ui(8);
+				
+				var lbh = ui(16);
+				
+				var ctxs = [];
+				var cpnt = ctx;
+				while(is(cpnt, Node)) {
+					array_insert(ctxs, 0, cpnt);
+					cpnt = cpnt.group;
+				}
+				
+				array_insert(ctxs, 0, "Global");
+				
+				draw_set_text(f_p4, fa_left, fa_center);
+				var ccx = px;
+				var ccy = py + lbh / 2;
+				
+				for( var i = 0, n = array_length(ctxs); i < n; i++ ) {
+					var _ctx = ctxs[i];
+					
+					var _txt = i? _ctx.getDisplayName() : _ctx;
+					var _cw  = string_width(_txt);
+					
+					var hov = pHOVER && point_in_rectangle(mx, my, ccx, py, ccx + _cw, py+lbh);
+					if(hov && i < n-1) {
+						draw_sprite_stretched_ext(THEME.box_r2, 0, ccx - ui(4), py, _cw + ui(8), lbh, COLORS._main_icon, .15);
+						if(mouse_lpress(pFOCUS)) {
+							if(i) PANEL_GRAPH.setContext(ctxs[i+1]);
+							else  PANEL_GRAPH.resetContext();
+						}
+					}
+					
+					draw_set_color(i == n-1? COLORS._main_text : COLORS._main_text_sub);
+					draw_text_add(ccx, ccy, _txt);
+					
+					if(i < n-1) {
+						ccx += _cw + ui(8);
+						draw_sprite_ui_uniform(THEME.arrow, 0, ccx, ccy + ui(1), .75, COLORS._main_icon);
+						ccx += ui(8);
+					}
+				}
+				
+				py += lbh + ui(12);
+				ph -= lbh + ui(12);
+			}
+		#endregion
+		
 		draw_sprite_stretched(THEME.ui_panel_bg, 1, px - ui(8), py - ui(8), pw + ui(16), ph + ui(16));
 		
 		if(search_string == "") {
