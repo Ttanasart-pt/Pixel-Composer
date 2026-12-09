@@ -49,7 +49,7 @@ function fontScrollBox(_onModify) : widget() constructor {
 			_w -= _bs;
 		}
 		
-		if(_w - _bs > ui(100) && refresh_button != noone) {
+		if(refresh_button != noone) {
 			if(hide == 0) draw_sprite_stretched_ext(THEME.textbox, 3, _x, _y, _bs, _h, CDEF.main_mdwhite, 1);
 			refresh_button.setFocusHover(active, hover);
 			refresh_button.draw(_x, _y + _h / 2 - _bs / 2, _bs, _bs, _m, THEME.button_hide_fill);
