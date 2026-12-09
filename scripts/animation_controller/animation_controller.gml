@@ -30,6 +30,7 @@
 	#macro CURRENT_FRAME            project.animator.current_frame
 	
 	#macro TOTAL_FRAMES             project.animator.frames_total
+	#macro FRAMERATE                project.animator.framerate
 	
 	#macro FIRST_FRAME              project.animator.getFirstFrame()
 	#macro LAST_FRAME               project.animator.getLastFrame()

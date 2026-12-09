@@ -6,6 +6,11 @@
         "date": "2026-12-09T02:53:17.466Z",
         "node": "",
         "commit": "**Group**: Fix thumbnail not update when moving, deleting `Group Thumbnail` node."
+      },
+      {
+        "date": "2026-12-09T04:25:42.119Z",
+        "node": "Image GIF/MP4",
+        "commit": "**Image GIF/MP4**: Add match framerate button."
       }
     ]
   },

@@ -3087,24 +3087,24 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 		return hv;
 	}
 	
-	static doDrawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params = {}) { 
+	static doDrawOverlay = function(_hover, _active, _x, _y, _s, _mx, _my, _params = {}) { 
 		w_hovering     = false; 
-		w_hoverable    = hover;
-		w_active       = active;
+		w_hoverable    = _hover;
+		w_active       = _active;
 		__preview_bbox = getPreviewBoundingBox();
 		
 		try {
-			var _hv = drawOverlay(hover, active, _x, _y, _s, _mx, _my, _params);
+			var _hv = drawOverlay(_hover, _active, _x, _y, _s, _mx, _my, _params);
 			if(_hv != undefined) w_hovering = w_hovering || _hv;
 		} catch(e) { log_warning($"{toString()}, drawOverlay", exception_print(e)); }
 		
-		attribute_drawOverlay(hover, active);
+		attribute_drawOverlay(_hover, _active);
 		for( var i = 0, n = array_length(preview_overlay_inputs); i < n; i++ ) 
-			drawOverlayInput(preview_overlay_inputs[i].drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my));
+			drawOverlayInput(preview_overlay_inputs[i].drawOverlay(w_hoverable, _active, _x, _y, _s, _mx, _my));
 		
 		return w_hovering;
 	}
-	static drawOverlay   = function(hover, active, _x, _y, _s, _mx, _my, _params = {}) {}
+	static drawOverlay   = function(_hover, _active, _x, _y, _s, _mx, _my, _params = {}) {}
 	
 	static drawOverlayTransform      = undefined; // function(_node) { return noone; }
 	static drawOverlayChainTransform = function(_node) {
@@ -3127,7 +3127,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 		return _tr;
 	}
 	
-	static drawPreviewToolOverlay = undefined; // function(hover, active, _mx, _my, _panel) { return false; }
+	static drawPreviewToolOverlay = undefined; // function(_hover, _active, _mx, _my, _panel) { return false; }
 	static drawAnimationTimeline  = undefined; // function(_w, _h, _s) {}
 	static drawTimeline           = undefined; // function(_x, _y, _s, _mx, _my, _panel) {}
 	static drawProcessShort       = undefined; // function(cx, cy, cw, ch, _prog) {}

@@ -152,8 +152,9 @@ function sprite_add_gif(_path, _center = true) {
 	
 	var _cached = GifReadCache(_path);
 	if(_cached != undefined) {
-		if(_center) sprite_set_offset(_cached, sprite_get_width(_cached) / 2, sprite_get_height(_cached) / 2);
-		return _cached;
+		var _sprite = _cached.sprite;
+		if(_center) sprite_set_offset(_sprite, sprite_get_width(_sprite) / 2, sprite_get_height(_sprite) / 2);
+		return _sprite;
 	}
 	
 	var gifBuff = buffer_load(_path);

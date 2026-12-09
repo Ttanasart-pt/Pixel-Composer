@@ -37,13 +37,18 @@
 		var _dirr = $"{DIRECTORY}Cache/{_hash}";
 		if(!directory_exists(_dirr)) return undefined;
 		
+		var _inf = $"{_dirr}/info.json";
+		if(!file_exists(_inf)) return undefined;
+		
+		var _dat = json_load_struct(_inf);
+		
 		var _files = directory_listdir(_dirr, 0, false);
 		for( var i = 0, n = array_length(_files); i < n; i++ ) {
 			var _f = _files[i];
 			if(string_starts_with(_f, "strip")) {
 				var _amo = toNumber(string_replace(filename_name_only(_f), "strip", ""));
 				var _spr = sprite_add($"{_dirr}/{_f}", _amo, false, false, 0, 0);
-				return _spr;
+				return {sprite: _spr, data: _dat};
 			}
 			
 		}
@@ -57,6 +62,7 @@
 		width  =  0;
 		height =  0;
 		frames = [];
+		delay  = undefined;
 		reader_data = undefined;
 		
 		static destroy = function() {
@@ -101,6 +107,9 @@
 						
 						if (_gce != undefined) {
 							_gf.delay = _gce.delay;
+							if(delay == undefined)
+								delay = _gce.delay;
+							
 							if (_gce.hasTransparentColor) _transparentIndex = _gce.transparentIndex;
 							
 							switch (_gce.disposalMethod) {
@@ -625,7 +634,7 @@
 		
 	}
 	
-	function GifCache(_path, _spr) {
+	function GifCache(_path, _spr, _delay) {
 		var _filemod = file_get_modify_s(_path);
 		var _hash = md5_string_unicode($"{_path}{_filemod}");
 		var _dirr = $"{DIRECTORY}/Cache/{_hash}";
@@ -633,6 +642,9 @@
 		
 		var len = sprite_get_number(_spr);
 		sprite_save_strip(_spr, $"{_dirr}/strip{len}.png");
+		
+		var _dat = {delay: _delay};
+		json_save_struct($"{_dirr}/info.json", _dat);
 	}
 #endregion
 

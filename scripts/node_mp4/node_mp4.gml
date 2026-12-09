@@ -42,7 +42,6 @@ function Node_Image_mp4(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 	
 	////- =Animation
 	newInput( 1, nodeValue_Trigger("Match Animation Length" ));
-	b_match_len = button(function() /*=>*/ { TOTAL_FRAMES = max(1, array_length(sprs)); }).setText("Match Length");
 	
 	newInput( 3, nodeValue_EScroll( "Loop Mode",         0, [ "Loop", "Ping pong", "Hold last frame", "Hide" ])).rejectArray();
 	newInput( 4, nodeValue_Int(     "Start Frame",       1    ));
@@ -60,10 +59,14 @@ function Node_Image_mp4(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 	
 	libHeader("FFmpeg");
 	
+	b_match_len = button(function() /*=>*/ { TOTAL_FRAMES = max(1, array_length(sprs)); }).setText("Match Project Length");
+	b_match_fps = button(function() /*=>*/ { FRAMERATE    = frame_rate;                 }).setText("Match Project Framerate");
+	
 	input_display_list = [ libLabel, 8, 
 		[ "File",      false ],  0, detail, 
 		[ "Output",    false ],  2, 
-		[ "Animation", false ], b_match_len,  3,  4,  7,  9, 
+		[ "Animation", false ],  3,  4,  7,  9, 
+		[ "Actions",   false ], b_match_len, b_match_fps, 
 		[ "Custom Frame Order", false, 5 ],  6,
 	];
 	
@@ -81,6 +84,9 @@ function Node_Image_mp4(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 	video_width  = 1;
 	video_height = 1;
 	
+	frame_counts = 1;
+	frame_rate   = 1;
+		
 	file_reading     = false;
 	file_hash        = "";
 	file_reader_pid  = 0;
@@ -125,21 +131,35 @@ function Node_Image_mp4(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 		logNode($"==== metadata ====")
 		var _filemod = file_get_modify_s(path_current);
 		
-		shell_cmd = $"-v error -stats -i \"{path_current}\" -map 0:v:0 -f null NUL";
+		shell_cmd = $"-hide_banner -i \"{path_current}\" -map 0:v:0 -f null NUL";
 		frame_res = shell_execute(ffmpeg, shell_cmd)
 		logNode($"raw_result: {frame_res}")
 		
-		if(!string_pos("frame=", frame_res)) { noti_warning("Can't read file metadata."); return; }
+		var _framePos = string_pos("frame=", frame_res);
+		if(_framePos == 0) { noti_warning("Can't read file metadata."); return; }
 		
-		var res = string_split(frame_res, " ", true);
-		var ind = array_find(res, "frame=");
+		////- =Frame
+		_framePos += 6; // frame=
+		var _frameEnd = _framePos;
+		while(string_letters(string_char_at(frame_res, _frameEnd)) == "")
+			_frameEnd++;
 		
-		if(ind < 0) { noti_warning("Can't read frame data."); return; }
-		
-		frame_counts_raw = array_safe_get_fast(res, ind + 1);
+		frame_counts_raw = string_copy(frame_res, _framePos, _frameEnd - _framePos);
 		frame_counts     = toNumber(frame_counts_raw);
 		
-		logNode($"frame_counts: {frame_counts}")
+		var _fpsPos = string_pos("fps=", frame_res);
+		if(_fpsPos == 0) { noti_warning("Can't read fps data."); return; }
+		
+		////- =FPS
+		_fpsPos += 4; // fps=
+		var _fpsEnd = _fpsPos;
+		while(string_letters(string_char_at(frame_res, _fpsEnd)) == "")
+			_fpsEnd++;
+		
+		frame_rate_raw = string_copy(frame_res, _fpsPos, _fpsEnd - _fpsPos);
+		frame_rate     = toNumber(frame_counts_raw);
+		
+		logNode($"frame_data: {frame_counts} frames at {frame_rate}")
 		
 		file_reading     = true;
 		file_hash        = md5_string_unicode($"{path_current}{_filemod}");
@@ -252,6 +272,9 @@ function Node_Image_mp4(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 			
 			parameters.timeline_override = _edit;
 		#endregion
+		
+		b_match_len.setText($"Match Project Length [{max(1, array_length(sprs))}]");
+		b_match_fps.setText($"Match Project Framerate [{frame_rate}]");
 		
 		if(array_empty(sprs)) return;
 		

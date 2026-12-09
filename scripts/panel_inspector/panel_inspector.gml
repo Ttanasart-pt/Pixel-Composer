@@ -979,6 +979,7 @@ function Panel_Inspector() : PanelContent() constructor {
             if(is(jun, Inspector_Custom_Renderer)) _disp = jun.visible;
             if(is(jun, Inspector_Label))           _disp = jun.visible;
             if(is(jun, NodeValue))                 _disp = jun.show_in_inspector;
+            if(is(jun, widget))                    _disp = jun.visible;
             
             if(_disp) {
 	        	if(_currSec != "") _amoMap[$ _currSec]++;

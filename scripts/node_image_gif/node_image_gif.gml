@@ -41,12 +41,7 @@ function Node_Image_gif(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 	newInput( 2, nodeValue_Bool( "Output as Array",    false ));
 	
 	////- =Animation
-	newInput( 1, nodeValue_Trigger("Match Animation Length" ));
-	b_match_len = button(function() /*=>*/ { 
-		if(!spr || !sprite_exists(spr)) return;
-		TOTAL_FRAMES = sprite_get_number(spr);
-	}).setText("Match Project Length");
-	
+	/**/ newInput( 1, nodeValue_Trigger( "Match Animation Length" ));
 	newInput(10, nodeValue_Bool(    "Stretch Animation", false ));
 	newInput( 7, nodeValue_Float(   "Animation Speed",   1     ));
 	
@@ -63,10 +58,14 @@ function Node_Image_gif(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 	newOutput(1, nodeValue_Output( "Path",        VALUE_TYPE.path,    ""    )).setVisible(true, true);
 	newOutput(2, nodeValue_Output( "Dimension",   VALUE_TYPE.integer, [1,1] )).setDisplay(VALUE_DISPLAY.vector);
 	
+	b_match_len = button(function() /*=>*/ { if(!spr || !sprite_exists(spr)) return; TOTAL_FRAMES = sprite_get_number(spr); }).setText("Match Project Length");
+	b_match_fps = button(function() /*=>*/ { if(!spr || !sprite_exists(spr)) return; FRAMERATE    = 100/gifData.delay;      }).setText("Match Project Framerate");
+	
 	input_display_list = [ 8, 
 		[ "Image",     false ],  0, detail, 
 		[ "Output",    false ],  2, 
-		[ "Animation", false ], b_match_len, 10,  7,  -2,  3,  4,  9, 
+		[ "Animation", false ], 10,  7,  -2,  3,  4,  9, 
+		[ "Actions",   false ], b_match_len, b_match_fps, 
 		[ "Custom Frame Order", false, 5 ],   6,
 	];
 	
@@ -74,10 +73,12 @@ function Node_Image_gif(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 	
 	attribute_surface_depth();
 	
+	gif_builder	 = noone; 
 	spr_builder	 = noone; 
 	spr_buffer   = undefined;
 	
 	spr			 = noone;
+	gifData      = {delay: 1};
 	path_current = "";
 	loading		 = 0;
 	load_start_t = 0;
@@ -105,22 +106,24 @@ function Node_Image_gif(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 			if(_gifCache != undefined) {
 				surface_array_free(surfaces);
 				surfaces = [];
-				spr      = _gifCache;
+				spr      = _gifCache.sprite;
+				gifData.delay = _gifCache.data.delay;
+				
 				print($"Load gif from cache finished in {(get_timer() - load_start_t) / 1_000} ms.")
 				return;
 			}
 			
 			spr_buffer  = buffer_load(path);
-			spr_builder = new Gif(spr_buffer);
+			gif_builder = new Gif(spr_buffer);
 			loading     = 1;
 			
 			GIF_READING = true;
 		}
 		
 		function read_gif_reading() {
-			var _readComplete = spr_builder.reading();
+			var _readComplete = gif_builder.reading();
 			if(_readComplete) {
-				spr_builder = new __gif_sprite_builder(spr_builder);
+				spr_builder = new __gif_sprite_builder(gif_builder);
 				loading = 2;
 			}
 		}
@@ -133,10 +136,11 @@ function Node_Image_gif(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 		function read_gif_completed() {
 			surface_array_free(surfaces);
 				
-			surfaces    = [];
-			spr         = spr_builder._spr;
-			detail.text = $"{filename_name(path_current)}\n{sprite_get_number(spr)} frames";
-			GifCache(path_current, spr);
+			surfaces      = [];
+			spr           = spr_builder._spr;
+			gifData.delay = gif_builder.delay;
+			GifCache(path_current, spr, gifData.delay);
+			
 			print($"Load gif finished in {(get_timer() - load_start_t) / 1_000} ms");
 			
 			triggerRender();
@@ -148,6 +152,7 @@ function Node_Image_gif(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 			GIF_READING = false;
 			
 			delete spr_builder;
+			delete gif_builder;
 		}
 	#endregion
 	
@@ -222,7 +227,14 @@ function Node_Image_gif(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 			parameters.timeline_override = _edit;
 		#endregion
 		
+		detail.text = "";
 		if(!spr || !sprite_exists(spr)) return;
+		
+		detail.text += $"{filename_name(path_current)}\n";
+		detail.text += $"{sprite_get_number(spr)} frames, {gifData.delay*10} ms";
+		
+		b_match_len.setText($"Match Project Length [{sprite_get_number(spr)}]");
+		b_match_fps.setText($"Match Project Framerate [{100/gifData.delay}]");
 		
 		var ww = sprite_get_width(spr);
 		var hh = sprite_get_height(spr);
