@@ -17,6 +17,8 @@ function buttonColor(_onModify, dialog = noone) : widget() constructor {
 	editing_sat  = false;
 	edit_sat_hue = undefined;
 	
+	tooltip = "";
+	
 	b_picker      = button(function(ctx) /*=>*/ {
 		var _dia = colorSelectorCall(undefined, function(c) /*=>*/ {return onModify(c)});
 		_dia.selector.dropper_active = true;
@@ -36,8 +38,9 @@ function buttonColor(_onModify, dialog = noone) : widget() constructor {
 		onModify(current_color);
 	}).setFont(f_p4).setAlign(fa_center).setIncrement(false);
 	
-	static isSimple  = function() /*=>*/ { show_alpha = false; simple = true; return self; };
-	static hideAlpha = function() /*=>*/ { show_alpha = false;                return self; };
+	static isSimple   = function() /*=>*/ { show_alpha = false; simple = true; return self; };
+	static hideAlpha  = function() /*=>*/ { show_alpha = false;                return self; };
+	static setTooltip = function(_t) /*=>*/ { tooltip  = _t;                   return self; }
 	
 	static isTriggered = function() {
 		var t = triggered;
@@ -112,6 +115,7 @@ function buttonColor(_onModify, dialog = noone) : widget() constructor {
 		if(!simple && _m[0] < _x + _h && _m[1] < _y + _h) hoverRect = false;
 		
 		if(hoverRect) {
+			if(tooltip != "") setTOOLTIP(tooltip);
 			draw_sprite_stretched_ext(THEME.button_def, 3, x, y, w, h, CDEF.main_grey);	
 			
 			if(mouse_lpress(iactive)) 

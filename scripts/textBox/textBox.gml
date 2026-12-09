@@ -33,7 +33,8 @@ function textBox(_input, _onModify) : textInput(_input, _onModify) constructor {
 		disp_x_min	= 0;
 		disp_x_max	= 0;
 		
-		clearable    = false;
+		clearable    = false; 
+		onClear      = undefined;
 		refresh_text = false;
 		
 		apply_on_deactivate = true;
@@ -193,7 +194,7 @@ function textBox(_input, _onModify) : textInput(_input, _onModify) constructor {
 	static setEmpty      = function(  ) /*=>*/ { no_empty    = false; return self; }
 	static setFormat     = function(_f) /*=>*/ { format      = _f;    return self; }
 	static setAutoupdate = function(  ) /*=>*/ { auto_update = true;  return self; }
-	static setClearable  = function(  ) /*=>*/ { clearable   = true;  return self; }
+	static setClearable  = function(_c=undefined) /*=>*/ { clearable   = true; onClear = _c;  return self; } 
 	static setDeactivate = function(_d) /*=>*/ { onDeactivate = _d;   return self; }
 	static setApplyDeactivate = function(_d) /*=>*/ { apply_on_deactivate = _d;   return self; }
 	
@@ -1256,6 +1257,7 @@ function textBox(_input, _onModify) : textInput(_input, _onModify) constructor {
 			
 			if(hv && mouse_lpress(active)) {
 				_input_text = "";
+				if(onClear != undefined) onClear();
 				apply();
 			}
 		}

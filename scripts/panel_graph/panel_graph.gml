@@ -976,7 +976,11 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
         	}
         	if(_dupe) return;
         	
-        	dialogPanelCall(_dia, x + w - ui(8), y + h - toolbar_height - ui(8), { anchor: ANCHOR.bottom | ANCHOR.right });
+	    	var pd = THEME_VALUE.panel_toolbar_padding;
+        	var diax = x + w - ui(8);
+        	var diay = y + h - toolbar_height - ui(8) - ui(pd);
+        	
+        	dialogPanelCall(_dia, diax, diay, { anchor: ANCHOR.bottom | ANCHOR.right });
 	    }
 	    
         hk_editing = noone;

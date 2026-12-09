@@ -41,7 +41,7 @@ function Node_Palette_Channel_Sweep(_x, _y, _group = noone) : Node_Processor(_x,
 			var _min  = _rng[0];
 			var _max  = _rng[1];
 			
-			var _const = node.inputs[ind];
+			var _const = node.inputs[ind].attributes.linked;
 			
 			bar_surface = surface_verify(bar_surface, ww, hh);
 			surface_set_shader(bar_surface);
