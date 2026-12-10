@@ -28,6 +28,7 @@
 
 function Node_Logic(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 	name  = "Logic Opr";
+	icon  = THEME.node_processor_icon;
 	color = COLORS.node_blend_number;
 	
 	setDimension(96, 48);

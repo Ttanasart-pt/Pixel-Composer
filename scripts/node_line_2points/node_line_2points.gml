@@ -10,6 +10,7 @@
 
 function Node_Line_2Points(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 	name = "Draw Line 2 Points";
+	icon = THEME.node_processor_icon;
 	
 	newInput( 1, nodeValue_Seed());
 	

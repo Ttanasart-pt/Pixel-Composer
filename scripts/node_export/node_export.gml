@@ -57,8 +57,9 @@ enum NODE_EXPORT_FORMAT {
 
 function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor { 
 	name = "Export";
-	requirePermission(PERM_TYPE.file_write);
+	icon = THEME.node_processor_icon;
 	preview_channel = 0;
+	requirePermission(PERM_TYPE.file_write);
 	
 	playing = false;
 	

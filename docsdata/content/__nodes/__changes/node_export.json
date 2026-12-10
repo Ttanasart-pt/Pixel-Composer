@@ -16,6 +16,11 @@
         "date": "2026-12-10T06:40:52.524Z",
         "node": "",
         "commit": "**Preference**: Add whitelisted folder, domain settings."
+      },
+      {
+        "date": "2026-12-10T07:52:22.985Z",
+        "node": "",
+        "commit": "Add array processor node to some non-array processor nodes that does support array."
       }
     ]
   },

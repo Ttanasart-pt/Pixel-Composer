@@ -77,6 +77,7 @@
 
 function Node_Math(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 	name     = "Math";
+	icon     = THEME.node_processor_icon;
 	color    = COLORS.node_blend_number;
 	doUpdate = doUpdateLite;
 	setDimension(96, 48);
