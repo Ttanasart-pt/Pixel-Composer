@@ -6,6 +6,7 @@ function NEW() {
 	CALL("new");
 	
 	PROJECT = new Project();
+	PROJECT.trusted = true;
 	array_push(PROJECTS, PROJECT);
 	
 	var graph = new Panel_Graph(PROJECT);

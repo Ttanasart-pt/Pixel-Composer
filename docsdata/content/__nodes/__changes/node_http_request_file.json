@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.111",
+    "changes": [
+      {
+        "date": "2026-12-10T04:13:39.025Z",
+        "node": "",
+        "commit": "**Http/ Http Download**: Add confirmation dialog before making a request when loading node from Steam Workshop."
+      }
+    ]
+  },
+  {
     "version": "1.22.0.205",
     "changes": [
       {

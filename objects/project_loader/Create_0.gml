@@ -24,3 +24,5 @@ load_noti.progress = 0;
 array_append(STATS_PROGRESS, load_noti);
 
 PROJECT.deserialize(content);
+if(PROJECT.meta.author_steam_id != 0 && PROJECT.meta.author_steam_id == STEAM_USER_ID)
+	PROJECT.trusted = true;

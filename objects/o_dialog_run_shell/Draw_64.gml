@@ -15,25 +15,31 @@ DIALOG_DRAW_BG
 
 #region text
 	var py  = _dialog_y + ui(20);
-	var txt = __txt($"Running shell script");
+	var txt = __txt(title);
 	draw_set_text(f_sdf, fa_left, fa_top, COLORS._main_text);
 	draw_text_add(_dialog_x + ui(24), py, txt, .5);
 	py += line_get_height(noone, 8) * .5;
 	
 	draw_set_text(f_p1, fa_left, fa_top, COLORS._main_text_sub);
-	draw_text_ext(_dialog_x + ui(24), py, ctxt[0], -1, dialog_w - ui(48));
-	py += string_height_ext(ctxt[0], -1, dialog_w - ui(48)) + ui(16);
+	draw_text_ext(_dialog_x + ui(24), py, subtitle, -1, dialog_w - ui(48));
+	py += string_height_ext(subtitle, -1, dialog_w - ui(48)) + ui(16);
 	
 	draw_set_text(f_code, fa_left, fa_top, COLORS._main_text);
-	var _hh = string_height_ext_override(ctxt[1], -1, dialog_w - ui(64), true);
+	var _hh = string_height_ext_override(cmd, -1, dialog_w - ui(64), true);
 	draw_sprite_stretched(THEME.ui_panel_bg, 1, _dialog_x + ui(24), py - ui(8), dialog_w - ui(48), _hh + ui(16));
 	
-	draw_text_line(_dialog_x + ui(32), py, ctxt[1], -1, dialog_w - ui(64), true);
+	var bs = ui(28);
+	var bx = _dialog_x + dialog_w - ui(24 + 4) - bs;
+	var by = py - ui(4);
+	if(buttonInstant(THEME.button_hide, bx, by, bs, bs, mouse_ui, sHOVER, sFOCUS, __txt("Copy"), THEME.copy) == 2)
+		clipboard_set_text(cmd);
+	
+	draw_text_line(_dialog_x + ui(32), py, cmd, -1, dialog_w - ui(64), true);
 	py += _hh + ui(16);
 	
 	draw_set_text(f_p1, fa_left, fa_top, COLORS._main_text_sub);
-	draw_text_ext(_dialog_x + ui(24), py, ctxt[2], -1, dialog_w - ui(48));
-	py += string_height_ext(ctxt[2], -1, dialog_w - ui(48));
+	draw_text_ext(_dialog_x + ui(24), py, desc, -1, dialog_w - ui(48));
+	py += string_height_ext(desc, -1, dialog_w - ui(48));
 	
 	var bpad = ui(THEME_VALUE.dialog_modal_button_spacing);
 	
@@ -52,7 +58,7 @@ DIALOG_DRAW_BG
 	
 	bx0 -= bw + bpad;
 	var b = buttonInstant(THEME.button_def, bx0, by0, bw, bh, mouse_ui, sHOVER, sFOCUS);
-	draw_text_add(bx0 + bw / 2, by0 + bh / 2, __txt("run", "Run"));
+	draw_text_add(bx0 + bw / 2, by0 + bh / 2, __txt(action));
 	if(b == 2) {
 		node.trusted = true;
 		node.triggerRender();

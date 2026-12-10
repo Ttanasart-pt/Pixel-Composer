@@ -1,6 +1,7 @@
 function Node_HTTP_request(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
-	name = "HTTP";
+	name       = "HTTP";
 	always_pad = true;
+	requirePermission(PERM_TYPE.http);
 	setDimension(96, 72);
 	
 	newInput( 0, nodeValue_Text(    "Address" ));
@@ -97,7 +98,7 @@ function Node_HTTP_request(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 		return hh + ui(8);
 	});
 	
-	input_display_list = [  0,
+	input_display_list = [ trust_label, 0,
 		[ "Request", false ],  1,  3,  
 		[ "Content", false ],  2, 
 		[ "Headers", false ],  headers_render, 
@@ -135,6 +136,9 @@ function Node_HTTP_request(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 		var _addr = getInputData( 0);
 		var _type = getInputData( 1);
 		var _cont = getInputData( 2);
+		
+		if(!permissionCheck($"{_addr}")) 
+			return;
 		
 		var _headers = ds_map_create();
 		

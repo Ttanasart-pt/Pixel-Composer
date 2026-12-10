@@ -528,6 +528,30 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 		load_igroup = noone;
 	#endregion
 	
+	#region ---- Permission ----
+		enum PERM_TYPE {
+			shell,
+			http, 
+		}
+		
+		static requirePermission = function(_type) {
+			permission_type = _type;
+			trusted     = project.trusted;
+			trust_label = new Inspector_Label(trusted? "Trusted" : "Untrusted");
+		}
+		
+		static permissionCheck = function(_cmd) {
+			trust_label.setText(trusted? "Trusted" : "Untrusted").setBorder(trusted? undefined : COLORS._main_value_negative);
+			
+			if(!trusted) { 
+				var dia = dialogCall(o_dialog_run_shell);
+				if(dia) dia.setData(self, _cmd);
+			} 
+			
+			return trusted;
+		}
+	#endregion
+	
 	////- NAME
 	
 	static getFullName       = function() /*=>*/ {return renamed? $"[{name}] " + display_name : name};

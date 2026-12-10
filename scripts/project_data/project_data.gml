@@ -46,6 +46,7 @@
 
 	function __initProject() {
 		PROJECT  = new Project();
+		PROJECT.trusted = true;
 		PROJECTS = [ PROJECT ];
 	}
 #endregion
@@ -68,6 +69,7 @@ function Project() constructor {
 	readonly    = false;
 	safeMode    = false;
 	online      = false;
+	trusted     = false;
 	
 	allNodes    = [];
 	nodes	    = [];
@@ -953,8 +955,9 @@ function Project() constructor {
 		readonly    = _map[$ "readonly"]    ?? readonly;
 		usage_timer = _map[$ "usage_timer"] ?? usage_timer;
 		
-		if(has(_map, "attributes")) struct_override(attributes, _map.attributes);
 		if(has(_map, "metadata"))   meta.deserialize(_map.metadata);
+		
+		if(has(_map, "attributes")) struct_override(attributes, _map.attributes);
 		if(has(_map, "composer"))   composer = _map.composer;
 		if(has(_map, "freeze"))     freeze   = _map.freeze;
 		if(has(_map, "data"))       data     = variable_clone(_map.data);

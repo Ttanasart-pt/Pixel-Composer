@@ -1,12 +1,12 @@
 function Node_Shell(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
-	name = "Execute Shell";
+	name       = "Execute Shell";
 	always_pad = true;
+	requirePermission(PERM_TYPE.shell);
 	setDimension(96, 48);
 	
-	newInput( 0, nodeValue_FPath( "Path"  ));
+	newInput( 0, nodeValue_FPath( "Path"   ));
 	newInput( 1, nodeValue_Text(  "Script" ));
-	
-	trust_label = new Inspector_Label(PROGRAM_ARGUMENTS._trusted? "Trusted" : "Untrusted");
+	// 2
 	
 	input_display_list = [
 		trust_label,
@@ -18,23 +18,18 @@ function Node_Shell(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 	insp1button = button(function() /*=>*/ {return update()}).setTooltip(__txt("Run"))
 		.setIcon(THEME.sequence_control, 1, COLORS._main_value_positive).iconPad(ui(6))
 		.setBaseSprite(THEME.button_hide_fill);
-	trusted = PROGRAM_ARGUMENTS._trusted;
 	
 	static onValueUpdate = function() { trusted = false; }
 	static update = function() { 
-		trust_label.text = trusted? "Trusted" : "Untrusted";
-		if(project.online) return false;
-		
 		var _pro = getInputData(0);
 		var _scr = getInputData(1);
 		if(_pro == "" && _scr == "") return;
 		
-		if(trusted) {
-			shell_execute_async(_pro, _scr);
-		} else {
-			var dia = dialogCall(o_dialog_run_shell);
-			if(dia) dia.setData(self, _pro, _scr);
-		}
+		if(!permissionCheck($"{_pro} {_scr}")) 
+			return;
+		
+		shell_execute_async(_pro, _scr);
+		
 	}
 	
 	static onDrawNode = function(xx, yy, _mx, _my, _s, _hover, _focus) {
