@@ -1955,7 +1955,7 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
                 
                 for( var i = 0, n = array_length(nodes_selecting); i < n; i++ ) {
                     var _node = nodes_selecting[i];
-                    if(!is(_node, Node)) continue;
+                    if(!is(_node, Node) || !has(_node, "__drag_sx")) continue;
                     
                     var _nx = _node.__drag_sx + dx;
                     var _ny = _node.__drag_sy + dy;

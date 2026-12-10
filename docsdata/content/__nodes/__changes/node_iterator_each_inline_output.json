@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.111",
+    "changes": [
+      {
+        "date": "2026-12-10T08:39:45.032Z",
+        "node": "Loop Array Group",
+        "commit": "**Loop Array Group**: Fix creating nested array use the same array reference in all indexes."
+      }
+    ]
+  },
+  {
     "version": "1.21.10.102",
     "changes": [
       {
