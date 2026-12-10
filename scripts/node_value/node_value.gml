@@ -3063,9 +3063,9 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 		if(visible_manual != 0)    _map.visible_manual = visible_manual;
 		if(color != -1)            _map.color          = color;
 		if(drawValue)              _map.drawValue      = drawValue;
-		if(connect_type == CONNECT_TYPE.output) return _map;
 		
 		if(name_custom) { _map.name = name; _map.name_custom = name_custom; }
+		if(connect_type == CONNECT_TYPE.output) return _map;
 		
 		if(inspector_timeline)          _map.insp_tm    = inspector_timeline;
 		if(on_end != KEYFRAME_END.hold) _map.on_end		= on_end;
