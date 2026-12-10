@@ -1,5 +1,20 @@
 [
   {
+    "version": "1.22.4.111",
+    "changes": [
+      {
+        "date": "2026-12-10T00:31:19.337Z",
+        "node": "",
+        "commit": "**Preview Panel**: Add \"Preview Original\" button to switch to input surface (remove the same tool from warp, straighten node)"
+      },
+      {
+        "date": "2026-12-10T01:00:33.298Z",
+        "node": "",
+        "commit": "Fix incorrect dimension reference"
+      }
+    ]
+  },
+  {
     "version": "1.22.4.110",
     "changes": [
       {

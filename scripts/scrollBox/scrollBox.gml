@@ -189,7 +189,7 @@ function scrollBox(_data, _onModify, _update_hover = true) : widget() constructo
 			_w -= bs;
 		}
 		
-		if(_w - bs > ui(100) && front_button) {
+		if(_w - bs > ui(64) && front_button) {
 			if(hide == 0) draw_sprite_stretched_ext(THEME.textbox, 3, _x, _y, bs, _h, CDEF.main_mdwhite, 1);
 			front_button.setFocusHover(active, hover);
 			front_button.draw(_x, _y + h / 2 - bs / 2, bs, bs, _m, THEME.button_hide_fill);

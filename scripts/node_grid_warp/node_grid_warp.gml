@@ -383,11 +383,8 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 	////- Nodes
 	
 	#region ---- edit ----
-		tool_orig = new NodeTool( "Preview Original", THEME.tools_image );
-		
 		tools = [
 			new NodeTool( "Edit Area",     THEME.canvas_resize   ),
-			tool_orig, 
 			-1,
 			new NodeTool( "Move Points",   THEME.tools_2d_move   ).setVisible(false).setToolObject(new grid_warp_tool_move(self)),
 			new NodeTool( "Rotate Points", THEME.tools_2d_rotate ).setVisible(false).setToolObject(new grid_warp_tool_rotate(self)),
@@ -1213,5 +1210,4 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 		return _outSurf;
 	}
 	
-	static getPreviewValues = function() { return isUsingTool(tool_orig)? inputs[0].getValue() : outputs[0].getValue(); }
 }

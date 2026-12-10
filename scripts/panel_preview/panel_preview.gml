@@ -53,9 +53,10 @@
 	    function panel_preview_set_reset_view_on()    { CALL("preview_set_reset_view_on");         PANEL_PREVIEW.set_reset_view_on();                }
 	    function panel_preview_toggle_reset_view(d=1) { CALL("preview_toggle_reset_view");         mod_del_mf0 PANEL_PREVIEW.resetViewOnDoubleClick mod_del_mf1 PANEL_PREVIEW.resetViewOnDoubleClick mod_del_mf2  2 mod_del_mf3  2 mod_del_mf4; }
 	    
-	    function panel_preview_set_mode_2d()          { CALL("preview_set_mode_2d"); PANEL_PREVIEW.preview_mode = PREV_MODE.D2; }
-	    function panel_preview_set_mode_3d()          { CALL("preview_set_mode_3d"); PANEL_PREVIEW.preview_mode = PREV_MODE.D3; }
-	    function panel_preview_toggle_mode(d=1)       { CALL("preview_toggle_mode"); PANEL_PREVIEW.preview_mode = !PANEL_PREVIEW.preview_mode;  }
+	    function panel_preview_set_mode_2d()          { CALL("preview_set_mode_2d");     PANEL_PREVIEW.preview_mode = PREV_MODE.D2; }
+	    function panel_preview_set_mode_3d()          { CALL("preview_set_mode_3d");     PANEL_PREVIEW.preview_mode = PREV_MODE.D3; }
+	    function panel_preview_toggle_mode(d=1)       { CALL("preview_toggle_mode");     PANEL_PREVIEW.preview_mode = !PANEL_PREVIEW.preview_mode;  }
+	    function panel_preview_toggle_original()      { CALL("preview_toggle_original"); PANEL_PREVIEW.togglePreviewOriginal(); }
 	    
 	    function panel_preview_toggle_lock()          { CALL("preview_toggle_lock");               PANEL_PREVIEW.toggle_lock();        }
 	    function panel_preview_toggle_mini()          { CALL("preview_toggle_mini");               PANEL_PREVIEW.toggle_mini();        }
@@ -169,6 +170,11 @@
 	        	.setSpriteInd(function() /*=>*/ {return PANEL_PREVIEW.preview_lock? 2 : bool(PANEL_PREVIEW.d3_active)} )
 	        	.setColorFn(function()   /*=>*/ {return PANEL_PREVIEW.previewing_node && PANEL_PREVIEW.previewing_node.is_3D? COLORS._main_accent : COLORS._main_icon} )
 	        	.setTooltip(new tooltipSelector(__txt("Mode"), [ __txt("2D"), __txt("3D"), __txt("3D Locked") ]))
+	        	
+	        registerFunction(p, "Preview Original", "P", s, panel_preview_toggle_original )
+	        	.setMenu("preview_toggle_original", THEME.icon_preview_original)
+	        	.setSpriteInd(function() /*=>*/ {return PANEL_PREVIEW.preview_original})
+	        	.setColorFn(function()   /*=>*/ {return PANEL_PREVIEW.preview_original? COLORS._main_accent : COLORS._main_icon} )
 	        
 	        registerFunction(p, "Set Preview Object", "", n, function(_dat) /*=>*/ { 
 	        	var _indx = PANEL_PREVIEW.d3_preview_objects;
@@ -183,13 +189,13 @@
 	        registerFunction(p, "Copy Color",               "",  n, panel_preview_copy_color                ).setMenu("preview_copy_color")
 	        registerFunction(p, "Copy Color Hex",           "",  n, panel_preview_copy_color_hex            ).setMenu("preview_copy_color_hex")
 	        
-	        registerFunction(p, "Toggle Grid",              "G", c,  panel_preview_toggle_grid_visible     ).setMenu("preview_toggle_grid_visible")
-	        registerFunction(p, "Toggle Pixel Grid",        "G", cs, panel_preview_toggle_grid_pixel       ).setMenu("preview_toggle_grid_pixel")
-	        registerFunction(p, "Toggle Snap to Grid",      "",  n,  panel_preview_toggle_grid_snap        ).setMenu("preview_toggle_grid_snap")
+	        registerFunction(p, "Toggle Grid",              "G", c,  panel_preview_toggle_grid_visible      ).setMenu("preview_toggle_grid_visible")
+	        registerFunction(p, "Toggle Pixel Grid",        "G", cs, panel_preview_toggle_grid_pixel        ).setMenu("preview_toggle_grid_pixel")
+	        registerFunction(p, "Toggle Snap to Grid",      "",  n,  panel_preview_toggle_grid_snap         ).setMenu("preview_toggle_grid_snap")
 	        
-	        registerFunction(p, "Toggle Onion Skin",        "", n, panel_preview_onion_enabled             ).setMenu("preview_onion_enabled")
-	        registerFunction(p, "Toggle Onion Skin view",   "", n, panel_preview_onion_on_top              ).setMenu("preview_onion_on_top")
-	        registerFunction(p, "Toggle Lock",              "", n, panel_preview_toggle_lock               )
+	        registerFunction(p, "Toggle Onion Skin",        "", n, panel_preview_onion_enabled              ).setMenu("preview_onion_enabled")
+	        registerFunction(p, "Toggle Onion Skin view",   "", n, panel_preview_onion_on_top               ).setMenu("preview_onion_on_top")
+	        registerFunction(p, "Toggle Lock",              "", n, panel_preview_toggle_lock                )
 	        	.setMenu("preview_toggle_lock", THEME.lock )
 	        	.setSpriteInd( function() /*=>*/ {return !PANEL_PREVIEW.locked} )
 	        	.setColorFn(   function() /*=>*/ {return PANEL_PREVIEW.locked? COLORS._main_accent : COLORS._main_icon} )
@@ -354,6 +360,7 @@ function Panel_Preview() : PanelContent() constructor {
         preview_node        = [ noone, noone ];
         preview_data        = [ noone, noone ];
         preview_surfaces    = [ 0, 0 ];
+    	preview_original    = false;
         
         preview_junction    = noone;
         tile_surface        = noone;
@@ -511,7 +518,13 @@ function Panel_Preview() : PanelContent() constructor {
             
             if(resetViewOnDoubleClick) 
             	do_fullView = true;
-        });
+            	
+        }).setFrontButton(button(function() /*=>*/ {
+        	preview_original = !preview_original;
+			getPreviewData();
+        })  .setIcon(THEME.icon_preview_original, function() /*=>*/ {return preview_original}, function() /*=>*/ {return preview_original? COLORS._main_accent : COLORS._main_icon})
+        	.iconPad().setTooltip(new tooltipHotkey(__txt("Preview Original"), "Preview", "Preview Original"))
+    	);
         
         sbChannelIndex       = [];
         sbChannel.font       = f_p3;
@@ -856,7 +869,7 @@ function Panel_Preview() : PanelContent() constructor {
             if(node == noone) continue;
             if(!node.active) { resetNodePreview(); continue; }
             
-            var value = node.getPreviewValues();
+            var value = preview_original? node.getInputSurface() : node.getPreviewValues();
             
             if(is_array(value)) {
                 preview_sequence[i] = value;
@@ -901,6 +914,12 @@ function Panel_Preview() : PanelContent() constructor {
         
         if(resetViewOnDoubleClick) 
         	do_fullView = true;
+    }
+    
+    static togglePreviewOriginal = function() {
+		preview_original = !preview_original;
+		getPreviewData();
+		return self;
     }
     
     ////- VIEW
@@ -3102,19 +3121,27 @@ function Panel_Preview() : PanelContent() constructor {
             		rx  = right_menu_x;
 	            	ry += lh + ui(2);
 	            	
-	            	if(_node.preview_channel >= 0) {
+	            	var _jval;
+					var _jname;
+
+	            	if(preview_original) {
+	            		_jval  = false;
+						_jname = $"Input";
+
+	            	} else if(_node.preview_channel >= 0) {
 		            	var _junc  = array_safe_get(_node.outputs, _node.preview_channel);
-		            	var _jval  = is(_junc, NodeValue);
-		            	var _jname = _jval? _junc.name : __txt("no output");
+		            	_jval  = is(_junc, NodeValue);
+		            	_jname = _jval? _junc.name : __txt("no output");
 		            	
 	            	} else {
-	            		var _jval  = false;
-		            	var _jname = $"Temp surface {-_node.preview_channel-1}";
+	            		_jval  = false;
+		            	_jname = $"Temp surface {-_node.preview_channel-1}";
 	            	}
 	            	
 	            	var tw = string_width(_jname) + ui(8);
 	                draw_sprite_stretched_ext(ls, 0, rx-tw+ui(4), ry, tw, lh, lc, .8);
-	                draw_set_color(_jval? COLORS._main_text_inner : COLORS._main_text_sub); draw_text_add(rx, ry, _jname); 
+	                draw_set_color(_jval? COLORS._main_text_inner : COLORS._main_text_sub); 
+	                draw_text_add(rx, ry, _jname); 
 	                rx -= tw + ui(2); 
 	                
 	                draw_sprite_ui(THEME.arrow, 0, rx, ry + lh/2, .75, .75, 0, COLORS._main_icon);
@@ -3766,8 +3793,9 @@ function Panel_Preview() : PanelContent() constructor {
         if(array_length(sbChannelIndex) <= 1) return 0;
         
         if(!array_empty(chName)) {
-        	var currName = _node.preview_channel >= 0? _node.getOutputChannelName(_node.preview_channel) : 
-        	                                           $"Temp surface {-_node.preview_channel - 1}";
+        	var chn = _node.preview_channel;
+        	var currName = chn >= 0? _node.getOutputChannelName(chn) : $"Temp surface {-chn - 1}";
+        	if(preview_original) currName = "Input";
         	
             sbChannel.data_list = chName;
             sbChannel.setFocusHover(pFOCUS, pHOVER);
@@ -3876,19 +3904,23 @@ function Panel_Preview() : PanelContent() constructor {
         } else {
 			var m  = [mx,my];
 			
+			var ttx = w - ui(6) - pd;
+			var tty = ui(6) + pd;
+			var tth = toolbar_size - ui(11);
+			
 			var cw = ui(120);
-			var ch = toolbar_size - ui(11);
-			var cx = w - ui(6) - cw - pd;
-			var cy = ui(6) + pd;
-            
+			var ch = tth;
+			var cx = ttx - cw;
+			var cy = tty;
+			
 			sb_shader.setFocusHover(pFOCUS, pHOVER);
 			sb_shader.setTextColor(preview_shader? COLORS._main_accent : COLORS._main_text);
 			sb_shader.draw(cx, cy, cw, ch, preview_shader, m, x, y);
 			_trw += cw + ui(6);
 			
-			var bs  = ch;
 			var bx  = cx - ui(2);
 			var by  = cy;
+			var bs  = tth;
 			var bb  = THEME.button_hide;
 			
 			var spr = THEME.shader_alpha;

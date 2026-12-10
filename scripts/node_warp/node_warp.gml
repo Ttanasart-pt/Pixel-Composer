@@ -17,7 +17,7 @@ function Node_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 	newInput( 9, nodeValue_Vec2( "Relative Dimension", [ 1, 1 ] ));
 	
 	////- =Area
-	newInput(13, nodeValue_Area( "Area", DEF_AREA_REF )).useUnit(true, function() /*=>*/ {return surface_get_dimension(getInputData(0))});
+	newInput(13, nodeValue_Area( "Area", DEF_AREA_REF )).useUnit(true);
 	
 	////- =Warp
 	newInput( 1, nodeValue_Vec2( "Top Left",       [0,0] )).hideLabel().useUnit();
@@ -69,8 +69,7 @@ function Node_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 	
 	#region tool
 		tool_area = new NodeTool( "Edit Area", THEME.area_tool );
-		tool_orig = new NodeTool( "Preview Original", THEME.tools_image );
-		tools     = [ tool_area, tool_orig ];
+		tools     = [ tool_area ];
 	
 		drag_side = -1;
 		drag_mx   = 0;
@@ -401,7 +400,7 @@ function Node_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 			
 			var tl      = _data[ 1];
 			var tr      = _data[ 2];
-			var bl      = _data[ 3]; 
+			var bl      = _data[ 3];
 			var br      = _data[ 4];
 			var inv     = _data[15];
 			
@@ -457,6 +456,6 @@ function Node_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 		return _outSurf;
 	}
 	
-	static getPreviewValues = function() { return isUsingTool(tool_area) || isUsingTool(tool_orig)? inputs[0].getValue() : outputs[0].getValue(); }
+	static getPreviewValues = function() { return isUsingTool(tool_area)? inputs[0].getValue() : outputs[0].getValue(); }
 	
 }

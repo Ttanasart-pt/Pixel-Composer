@@ -135,10 +135,17 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 			return true;
 		});
 		
-		var amoMax = process_amount, i = 0;
+		var amoMax  = process_amount, i = 0;
+		var inpUnit = [];
+		
 		repeat(_inpLen) {
-			amoMax /= inputs[i].ign_array? 1 : process_length[i];
+			var _inp = inputs[i];
+			
+			amoMax /= _inp.ign_array? 1 : process_length[i];
 			process_running[i]   = amoMax;
+			if(_inp.unit.mode == VALUE_UNIT.reference)
+				array_push(inpUnit, i);
+			
 			i++;
 		}
 		
@@ -165,22 +172,20 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 				_dat[i] = inputs_data[i][_index];
 			}
 			
-			////- =Unit
-			
-			var _dim = PROJ_SURF;
-			if(dimension_index > -1) {
-				var _ip = array_safe_get(inputs, dimension_index, noone);
-				var _dt = _dat[dimension_index];
-				     if(is(_ip, __NodeValue_Dimension)) _dim = _dt;
-			    else if(is(_ip, __NodeValue_Surface))   _dim = surface_get_dimension(_dt);
-			}
-			
-			for( var i = 0; i < _inpLen; i++ ) {
-				if(inputs[i].unit.mode == VALUE_UNIT.reference)
-					_dat[i] = inputs[i].unit.convertPixel(_dat[i], _dim);
-			}
-			
 			pid++;
+		}
+		
+		////- =Unit
+		pid = 0;
+		var inpUnitAmo = array_length(inpUnit);
+		
+		repeat(process_amount) {
+			var _dim = getDimension(pid++);
+			for( var i = 0; i < inpUnitAmo; i++ ) {
+				var _ind = inpUnit[i];
+				_dat[_ind] = inputs[_ind].unit.convertPixel(_dat[_ind], _dim);
+			}
+			
 		}
 		
 	}
@@ -195,14 +200,7 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 			if(_inp.bypass_use) _inp.getBypassJunc().setValue(inputs_data[i]);
 		}
 		
-		var _dim = PROJ_SURF;
-		if(dimension_index > -1) {
-			var _ip = array_safe_get(inputs, dimension_index, noone);
-			var _dt = _dat[dimension_index];
-			     if(is(_ip, __NodeValue_Dimension)) _dim = _dt;
-		    else if(is(_ip, __NodeValue_Surface))   _dim = surface_get_dimension(_dt);
-		}
-		
+		var _dim = getDimension();
 		for( var i = 0; i < _inpLen; i++ ) {
 			if(inputs[i].unit.mode == VALUE_UNIT.reference)
 				inputs_data[i] = inputs[i].unit.convertPixel(inputs_data[i], _dim);

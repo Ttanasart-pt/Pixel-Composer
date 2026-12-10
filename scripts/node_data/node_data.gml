@@ -812,6 +812,17 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 	
 	static onInputResize  = function() /*=>*/ { refreshDynamicInput(); triggerRender(); }
 	
+	static getInputSurface = function() {
+		var list  = array_empty(inputDisplayList)? inputs : inputDisplayList;
+		for( var i = 0, n = array_length(list); i < n; i++ ) {
+			var _inp = list[i];
+			if(is(_inp, NodeValue) && _inp.type == VALUE_TYPE.surface) 
+				return _inp.getValue();
+		}
+		
+		return noone;
+	}
+	
 	static getInput = function(_y = 0, _junc = noone, _shft = input_fix_len, _over = false) {
 		var _targ = noone;
 		var _dy   = infinity;
