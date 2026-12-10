@@ -6,6 +6,11 @@
         "date": "2026-12-10T08:02:13.515Z",
         "node": "",
         "commit": "Fix custom output name not saving"
+      },
+      {
+        "date": "2026-12-10T08:13:05.550Z",
+        "node": "",
+        "commit": "**Condition**: Fix incorrect type signature output."
       }
     ]
   },

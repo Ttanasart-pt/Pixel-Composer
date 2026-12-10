@@ -87,11 +87,13 @@ function Node_Condition(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 		if(_array_index == 0) {
 			if(res) {
 				outputs[0].setType(inputs[3].type);
-				outputs[0].display_type = inputs[3].display_type;
+				outputs[0].setDisplay(inputs[3].display_type);
+				outputs[0].setTypeSignature(inputs[3].getTypeSignature());
 				
 			} else {
 				outputs[0].setType(inputs[4].type);	
-				outputs[0].display_type = inputs[4].display_type;
+				outputs[0].setDisplay(inputs[4].display_type);
+				outputs[0].setTypeSignature(inputs[4].getTypeSignature());
 			}
 		}
 		

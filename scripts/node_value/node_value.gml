@@ -3150,6 +3150,15 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 		inspector_timeline = _map[$ "insp_tm"] ?? inspector_timeline;
 		drawValue          = _map[$ "drawValue"] ?? drawValue;
 		
+		if(has(_map, "global_name")) {
+			name_custom = true;
+			name = _map[$ "global_name"];
+			
+		} else {
+			name_custom = _map[$ "name_custom"]   ?? false;
+			if(name_custom) name = _map[$ "name"] ?? name;
+		}
+		
 		if(connect_type == CONNECT_TYPE.output) return;
 		
 		on_end     = _map[$ "on_end"]     ?? on_end;
@@ -3182,15 +3191,6 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 			if(has(_map, "attri"))  struct_append(attributes, _map.attri);
 		#endregion
 			
-		if(has(_map, "global_name")) {
-			name_custom = true;
-			name = _map[$ "global_name"];
-			
-		} else {
-			name_custom = _map[$ "name_custom"]   ?? false;
-			if(name_custom) name = _map[$ "name"] ?? name;
-		}
-		
 		if(!preset) {
 			con_node  = _map[$ "from_node"]  ?? -1;
 			con_index = _map[$ "from_index"] ?? -1;

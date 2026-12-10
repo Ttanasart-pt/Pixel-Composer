@@ -166,6 +166,7 @@ function Node_Switch(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 			var _res   = _data[ 1];
 			
 			var _typ = inputs[1].value_from? inputs[1].value_from.type : VALUE_TYPE.any;
+			var _sig = inputs[1].getTypeSignature();
 			
 			inputs[ 3].setVisible(_sType == 0, _sType == 0);
 			inputs[ 0].setVisible(_sType == 1, _sType == 1);
@@ -187,11 +188,14 @@ function Node_Switch(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 			if(_sel == _cas) {
 				input_selecting = inputs[i + 1];
 				_res = _val;
-				_typ = inputs[i + 1].value_from? inputs[i + 1].value_from.type : inputs[i + 1].type;
+				_typ = inputs[i + 1].type;
+				_sig = inputs[i + 1].getTypeSignature();
 			}
 		}
 		
 		outputs[0].setType(_typ);
+		outputs[0].setTypeSignature(_sig);
+		
 		return _res;
 	}
 	

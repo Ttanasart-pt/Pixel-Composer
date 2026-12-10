@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.111",
+    "changes": [
+      {
+        "date": "2026-12-10T08:13:05.549Z",
+        "node": "Condition",
+        "commit": "**Condition**: Fix incorrect type signature output."
+      }
+    ]
+  },
+  {
     "version": "1.22.4.109",
     "changes": [
       {
