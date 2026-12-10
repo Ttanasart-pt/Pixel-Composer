@@ -137,7 +137,7 @@ function Node_HTTP_request(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 		var _type = getInputData( 1);
 		var _cont = getInputData( 2);
 		
-		if(!permissionCheck($"{_addr}")) return;
+		if(!permissionCheck(_addr)) return;
 		
 		var _headers = ds_map_create();
 		

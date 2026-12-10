@@ -28,13 +28,19 @@ function Node_create_XML_File_Read_path(_x, _y, path) {
 function Node_XML_File_Read(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 	name  = "XML File In";
 	color = COLORS.node_blend_input;
+	requirePermission(PERM_TYPE.file_read);
 	
 	w = 128;
 	
 	newInput( 0, nodeValue_FPath( "Path" )).setDisplay(VALUE_DISPLAY.path_load, { filter: "XML File (.xml)|*.xml" }).rejectArray();
-		
+	// 1
+	
 	newOutput(0, nodeValue_Output( "Content", VALUE_TYPE.struct, {} ));
 	newOutput(1, nodeValue_Output( "Path",    VALUE_TYPE.path,   "" )).setVisible(true, true);
+	
+	input_display_list = [ trust_label, 0 ];
+	
+	////- Node
 	
 	content      = {};
 	path_current = "";
@@ -58,6 +64,7 @@ function Node_XML_File_Read(_x, _y, _group = noone) : Node(_x, _y, _group) const
 	
 	function updatePaths(path = path_current) {
 		path = path_get(path);
+		if(!permissionCheck(path)) return noone;
 		if(path == -1) return false;
 		
 		var ext = string_lower(filename_ext(path));

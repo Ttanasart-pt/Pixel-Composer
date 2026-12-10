@@ -2,8 +2,9 @@
 event_inherited();
 
 #region data
-	dialog_w = ui(480);
+	dialog_w = ui(560);
 	dialog_h = ui(140);
+	padding  = ui(8);
 	
 	node  = noone;
 	
@@ -31,7 +32,7 @@ event_inherited();
 				title    = "Connecting to the Internet";
 				subtitle = $"Do you want the [{node.name}] node to connect to:"; 
 				desc     = $"Connecting to the internet can leads to security issues. Make sure you trust the author of the node before running it.";
-				action   = "Connect";
+				action   = "Connect Once";
 				break;
 				
 			case PERM_TYPE.monitor  : 
@@ -42,17 +43,17 @@ event_inherited();
 				break;
 				
 			case PERM_TYPE.file_read  : 
-				title    = "File Read";
+				title    = "File Read Permission";
 				subtitle = $"Do you want the [{node.name}] node to read file from:"; 
 				desc     = $"";
-				action   = "Allow";
+				action   = "Allow Once";
 				break;
 				
 			case PERM_TYPE.file_write  : 
-				title    = "File Read";
+				title    = "File Write Permission";
 				subtitle = $"Do you want the [{node.name}] node to write file to:"; 
 				desc     = $"";
-				action   = "Allow";
+				action   = "Allow Once";
 				break;
 				
 		}

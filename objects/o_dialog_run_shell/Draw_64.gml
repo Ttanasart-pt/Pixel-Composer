@@ -44,8 +44,16 @@ DIALOG_DRAW_BG
 	py += string_height_ext(desc, -1, dialog_w - ui(48));
 	
 	var bpad = ui(THEME_VALUE.dialog_modal_button_spacing);
+	var bamo = 2;
 	
-	var bw = bpad > 0? ui(128) : (dialog_w - DIALOG_PAD - bpad) / 2;
+	switch(node.permission_type) {
+		case PERM_TYPE.http  : 
+		case PERM_TYPE.file_read  : 
+		case PERM_TYPE.file_write : 
+			bamo++;
+	}
+	
+	var bw = bpad > 0? ui(160) : (dialog_w - DIALOG_PAD - bpad) / bamo;
 	var bh = BUTTON_HEIGHT;
 	var bx1 = _dialog_x + dialog_w - DIALOG_PAD / 2 - bpad;
 	var by1 = _dialog_y + dialog_h - DIALOG_PAD / 2 - bpad;
@@ -56,6 +64,7 @@ DIALOG_DRAW_BG
 	var b = buttonInstant(THEME.button_def, bx0, by0, bw, bh, mouse_ui, sHOVER, sFOCUS);
 	draw_text_add(bx0 + bw / 2, by0 + bh / 2, __txt("Cancel"));
 	if(b == 2) {
+		node.renderActive = false;
 		node.onPermissionDenied();
 		instance_destroy();
 	}
@@ -66,13 +75,37 @@ DIALOG_DRAW_BG
 	if(b == 2) {
 		node.trusted_manual = true;
 		node.triggerRender();
-		
 		instance_destroy();
 	}
 	
 	switch(node.permission_type) {
 		case PERM_TYPE.http  : 
+			bx0 -= bw + bpad;
+			var b = buttonInstant(THEME.button_def, bx0, by0, bw, bh, mouse_ui, sHOVER, sFOCUS);
+			draw_text_add(bx0 + bw / 2, by0 + bh / 2, __txt("Whitelist Domain"));
+			if(b == 2) {
+				array_push(PREFERENCES.whitelist_domain, cmd);
+				PREF_SAVE();
+				
+				node.triggerRender();
+				instance_destroy();
+			}
+			break;
 			
+		case PERM_TYPE.file_read  : 
+		case PERM_TYPE.file_write : 
+			bx0 -= bw + bpad;
+			var _dir = filename_dir(cmd);
+			var b = buttonInstant(THEME.button_def, bx0, by0, bw, bh, mouse_ui, sHOVER, sFOCUS);
+			draw_text_add(bx0 + bw / 2, by0 + bh / 2, __txt("Whitelist Folder"));
+			if(b) setTOOLTIP(_dir);
+			if(b == 2) {
+				array_push(PREFERENCES.whitelist_directory, _dir);
+				PREF_SAVE();
+				
+				node.triggerRender();
+				instance_destroy();
+			}
 			break;
 	}
 #endregion

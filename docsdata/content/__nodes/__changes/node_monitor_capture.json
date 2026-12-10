@@ -11,6 +11,11 @@
         "date": "2026-12-10T06:15:29.891Z",
         "node": "",
         "commit": "**Preference**: Add trust level settings. (Trust All, Local, None)"
+      },
+      {
+        "date": "2026-12-10T06:39:06.609Z",
+        "node": "",
+        "commit": "**File Inputs] Add file read permission dialog. - [Export**: Add file write permission dialog."
       }
     ]
   },

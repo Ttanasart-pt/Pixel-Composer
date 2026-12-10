@@ -118,7 +118,7 @@ function Node_Websocket_Receiver(_x, _y, _group = noone) : Node(_x, _y, _group) 
 	static update = function(frame = CURRENT_FRAME) {
 		if(project.online) return false;
 		
-		if(!permissionCheck($"{getInputData(3)}")) return;
+		if(!permissionCheck(getInputData(3))) return;
 		
 		if(CLONING) return;
 		setPort();

@@ -19,11 +19,7 @@ function Node_Monitor_Capture(_x, _y, _group = noone) : Node(_x, _y, _group) con
 	////- Node
 	
 	surface  = -1;
-	
-	static onPermissionDenied = function() {
-		renderActive = false;
-	}
-	
+
 	static step = function() {
 		LIVE_UPDATE = true;
 	}

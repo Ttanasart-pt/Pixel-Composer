@@ -37,6 +37,7 @@ function Node_Image_Animated(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 	name  = "Image Sequence";
 	spr   = [];
 	color = COLORS.node_blend_input;
+	requirePermission(PERM_TYPE.file_read);
 	setAlwaysTimeline(new timelineItemNode_Image_Animated(self));
 	
 	update_on_frame = true;
@@ -67,7 +68,7 @@ function Node_Image_Animated(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 	newOutput(0, nodeValue_Output("Surface Out", VALUE_TYPE.surface, noone));
 	newOutput(1, nodeValue_Output("Dimension",   VALUE_TYPE.integer, [1,1] )).setDisplay(VALUE_DISPLAY.vector);
 	
-	input_display_list = [ 11, 
+	input_display_list = [ trust_label, 11, 
 		[ "Image",     false ],  0,  1,  8, 
 		[ "Animation", false ], b_match_len,  2,  3, -2,  4,  9, 10, 
 		[ "Custom Frame Order", false, 6 ],   7, 
@@ -116,6 +117,7 @@ function Node_Image_Animated(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 		for( var i = 0, n = array_length(paths); i < n; i++ )  {
 			var _path = path_get(paths[i]);
 			if(_path == -1) continue;
+			if(!permissionCheck(_path)) return noone;
 			
 			array_push(path_current, _path);
 			if(!renamedManual && file_exists_empty(_path)) setDisplayName(filename_name_only(_path), false, false);

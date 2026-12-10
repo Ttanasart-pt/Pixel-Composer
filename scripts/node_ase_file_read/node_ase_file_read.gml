@@ -28,6 +28,7 @@ function Node_ASE_File_Read(_x, _y, _group = noone) : Node(_x, _y, _group) const
 	name = "ASE File In";
 	w    = 128;
 	update_on_frame = false;
+	requirePermission(PERM_TYPE.file_read);
 	
 	newInput( 0, nodeValue_FPath(   "Path" )).setDisplay(VALUE_DISPLAY.path_load, { filter: "Aseprite File (.ase, .aseprite)|*.ase;*.aseprite" });
 	newInput( 1, nodeValue_Trigger( "Generate Layers" ));
@@ -296,7 +297,7 @@ function Node_ASE_File_Read(_x, _y, _group = noone) : Node(_x, _y, _group) const
 		return _h;
 	}); 
 	
-	input_display_list = [ 0, b_set_frame, 
+	input_display_list = [ trust_label, 0, b_set_frame, 
 		[ "Layers",   false, noone, b_gen_layer  ], 3, layer_renderer, 
 		[ "Tags",     false, noone, b_tag_import ], 2, tag_renderer,
 		[ "Tilesets", false                      ], tile_renderer, 
@@ -414,6 +415,7 @@ function Node_ASE_File_Read(_x, _y, _group = noone) : Node(_x, _y, _group) const
 		if(!active)    return false;
 		if(path == -1) return false;
 		if(!file_exists_empty(path)) { noti_warning("File not exist.", noone, self); return false; }
+		if(!permissionCheck(path)) return noone;
 		
 		edit_time = max(edit_time, file_get_modify_s(path));
 		
@@ -565,7 +567,7 @@ function Node_ASE_File_Read(_x, _y, _group = noone) : Node(_x, _y, _group) const
 	}
 	
 	static update = function(frame = CURRENT_FRAME) { 
-		var path        = path_get(getInputData(0));
+		var path = path_get(getInputData(0));
 		var current_tag = getInputData(2);
 		
 		outputs[2].setValue(path);

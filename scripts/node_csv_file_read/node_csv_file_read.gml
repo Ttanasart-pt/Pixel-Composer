@@ -28,17 +28,19 @@ function Node_create_CSV_File_Read_path(_x, _y, path) {
 function Node_CSV_File_Read(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 	name  = "CSV File In";
 	color = COLORS.node_blend_input;
+	requirePermission(PERM_TYPE.file_read);
 	w     = 128;
 	
 	newInput( 0, nodeValue_FPath( "Path" )).setDisplay(VALUE_DISPLAY.path_load, { filter: "CSV File (.csv)|*.csv" }).rejectArray();
 	
 	////- =Data
 	newInput( 1, nodeValue_Bool(  "Convert to Number", false )).rejectArray();
+	// 2
 	
 	newOutput( 0, nodeValue_Output( "Content", VALUE_TYPE.text, "" ));
 	newOutput( 1, nodeValue_Output( "Path",    VALUE_TYPE.path, "" )).setVisible(true, true);
 	
-	input_display_list = [ 0,
+	input_display_list = [ trust_label, 0,
 		[ "Data", false ], 1,
 	];
 	
@@ -59,6 +61,7 @@ function Node_CSV_File_Read(_x, _y, _group = noone) : Node(_x, _y, _group) const
 	function updatePaths(path = path_current) {
 		path = path_get(path);
 		if(path == -1) return false;
+		if(!permissionCheck(path)) return noone;
 		
 		var  ext  = string_lower(filename_ext(path));
 		var _name = filename_name_only(path);

@@ -30,6 +30,7 @@ function Node_WAV_File_Read(_x, _y, _group = noone) : Node(_x, _y, _group) const
 	color = COLORS.node_blend_input;
 	update_on_frame = true;
 	parameters.timeline_override = true;
+	requirePermission(PERM_TYPE.file_read);
 	setAlwaysTimeline(new timelineItemNode_Wav(self));
 	
 	////- =File
@@ -55,7 +56,7 @@ function Node_WAV_File_Read(_x, _y, _group = noone) : Node(_x, _y, _group) const
 		TOTAL_FRAMES = max(1, ceil(wav_duration * project.animator.framerate) + 1);
 	}).setText("Sync");
 	
-	input_display_list  = [ 
+	input_display_list  = [ trust_label, 
 		[ "File",     false ],  0, 
 		[ "Audio",    false ], b_sync,  2, 
 		[ "Playback", false ],  3,  4, 
@@ -103,6 +104,7 @@ function Node_WAV_File_Read(_x, _y, _group = noone) : Node(_x, _y, _group) const
 	
 	function updatePaths(path) {
 		if(path == -1) return false;
+		if(!permissionCheck(path)) return noone;
 		
 		if(path_current == "") 
 			first_update = true;

@@ -11,6 +11,7 @@ function Node_create_SVG_path(_x, _y, path) {
 function Node_SVG(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 	name  = "SVG";
 	color = COLORS.node_blend_input;
+	requirePermission(PERM_TYPE.file_read);
 	
 	newInput( 0, nodeValue_FPath( "Path" )).setDisplay(VALUE_DISPLAY.path_load, { filter: "Scalable Vector Graphics (.svg)|*.svg" });
 	
@@ -23,7 +24,7 @@ function Node_SVG(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 	newOutput( 0, nodeValue_Output( "Surface Out",    VALUE_TYPE.surface, noone ));
 	newOutput( 1, nodeValue_Output( "Base Dimension", VALUE_TYPE.integer, [1,1] )).setDisplay(VALUE_DISPLAY.vector);
 	
-	input_display_list = [ 0, 
+	input_display_list = [ trust_label, 0, 
 		[ "Dimension", false ],  2,  1,  3, 
 	];
 	
@@ -58,6 +59,7 @@ function Node_SVG(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 	static update = function(frame = CURRENT_FRAME) {
 		var path = path_get(getInputData(0));
 		if(!file_exists_empty(path)) return;
+		if(!permissionCheck(path))   return noone;
 		
 		var _res = svg_setup(path);
 		logNode($"reading: {path} [{_res}]");

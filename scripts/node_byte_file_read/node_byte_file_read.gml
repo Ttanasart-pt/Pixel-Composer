@@ -2,16 +2,19 @@ function Node_Byte_File_Read(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 	name  = "Byte File In";
 	color = COLORS.node_blend_input;
 	always_pad = true;
+	requirePermission(PERM_TYPE.file_read);
 	
 	w = 128;
 	
-	newInput(0, nodeValue_FPath("Path"))
-		.setDisplay(VALUE_DISPLAY.path_load, { filter: "All Files|*" })
-		.rejectArray();
+	newInput( 0, nodeValue_FPath( "Path" )).setDisplay(VALUE_DISPLAY.path_load, { filter: "All Files|*" }).rejectArray();
+	// 1
 	
-	newOutput(0, nodeValue_Output("Content", VALUE_TYPE.buffer, noone));
-	newOutput(1, nodeValue_Output("Path", VALUE_TYPE.path, ""))
-		.setVisible(true, true);
+	newOutput( 0, nodeValue_Output( "Content", VALUE_TYPE.buffer, noone ));
+	newOutput( 1, nodeValue_Output( "Path",    VALUE_TYPE.path,   ""    )).setVisible(true, true);
+	
+	input_display_list = [ trust_label, 0 ];
+	
+	////- Node
 	
 	content = noone;
 	
@@ -38,6 +41,7 @@ function Node_Byte_File_Read(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 	
 	function updatePaths(path = path_current) {
 		if(path == -1) return false;
+		if(!permissionCheck(path)) return noone;
 		
 		path_current = path;
 		edit_time    = max(edit_time, file_get_modify_s(path_current));

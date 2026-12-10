@@ -28,6 +28,7 @@ function Node_PXC(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 	name  = "PXC";
 	icon  = THEME.node_pxc;
 	color = CDEF.orange;
+	requirePermission(PERM_TYPE.file_read);
 	setAlwaysTimeline(new timelineItemNode_PXC(self));
 	setCacheManual();
 	
@@ -114,7 +115,7 @@ function Node_PXC(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 		return hh - ui(6);
 	});
 	
-	input_display_list = [ 
+	input_display_list = [ trust_label, 
 		[ "Project",   false ],  0, 
 		[ "Animation", false ],  1,  4,  2,  3,  5,  6, 
 		[ "Settings",  false ], setting_editor, 
@@ -152,6 +153,7 @@ function Node_PXC(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 	static updatePaths = function(_path, _force = false) {
 		if(filename_ext(_path) != ".pxc") return;
 		if(!_force && curr_path == _path) return;
+		if(!permissionCheck(_path)) return noone;
 		
 		curr_path = _path;
 		edit_time = file_get_modify_s(_path);
@@ -205,7 +207,6 @@ function Node_PXC(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 	static update = function() {
 		#region data
 			var path = path_get(getInputData(0));
-			// print("update", path);
 			
 			var  anim  = getInputData( 1);
 			var _loop  = getInputData( 4);

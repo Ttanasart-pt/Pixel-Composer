@@ -44,6 +44,7 @@ function Node_Image_Sequence(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 	name  = "Image Array";
 	spr   = [];
 	color = COLORS.node_blend_input;
+	requirePermission(PERM_TYPE.file_read);
 	
 	////- =Image
 	newInput( 0, nodeValue_FPath(   "Paths",        []        )).setDisplay(VALUE_DISPLAY.path_array, { filter: [FILE_SEL_IMAGE, ""] });
@@ -56,7 +57,7 @@ function Node_Image_Sequence(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 	newOutput( 1, nodeValue_Output( "Paths",        VALUE_TYPE.path,    []      )).setVisible(true, true);
 	newOutput( 2, nodeValue_Output( "Dimensions",   VALUE_TYPE.integer, [[1,1]] )).setDisplay(VALUE_DISPLAY.vector);
 	
-	input_display_list = [
+	input_display_list = [ trust_label, 
 		[ "Image", false ],  0,  1,  2,  3
 	];
 	
@@ -98,14 +99,16 @@ function Node_Image_Sequence(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 	function updatePaths() {
 		var _paths   = getInputData(0);
 		var paths    = path_get(_paths);
+		
 		path_current = array_clone(paths);
 		
-		array_foreach(spr, function(s) /*=>*/ { if(sprite_exists(s)) sprite_delete(s); });
+		array_foreach(spr, function(s,_) /*=>*/ { if(sprite_exists(s)) sprite_delete(s); return false; });
 		spr = [];
 		
 		for( var i = 0, n = array_length(paths); i < n; i++ )  {
 			var path = paths[i];
 			if(path == -1) continue;
+			if(!permissionCheck(path)) return noone;
 			
 			var ext = string_lower(filename_ext(path));
 			if(!renamedManual && file_exists_empty(path)) setDisplayName(filename_name_only(path), false, false);

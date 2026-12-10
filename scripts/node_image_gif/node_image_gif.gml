@@ -29,6 +29,7 @@ function Node_Image_gif(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 	name  = "Image GIF";
 	color = COLORS.node_blend_input;
 	update_on_frame = true;
+	requirePermission(PERM_TYPE.file_read);
 	setAlwaysTimeline(new timelineItemNode_Image_gif(self));
 	
 	newInput( 8, nodeValue_Bool( "Edit in Timeline",   true  ));
@@ -61,7 +62,7 @@ function Node_Image_gif(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 	b_match_len = button(function() /*=>*/ { if(!spr || !sprite_exists(spr)) return; TOTAL_FRAMES = sprite_get_number(spr); }).setText("Match Project Length");
 	b_match_fps = button(function() /*=>*/ { if(!spr || !sprite_exists(spr)) return; FRAMERATE    = 100/gifData.delay;      }).setText("Match Project Framerate");
 	
-	input_display_list = [ 8, 
+	input_display_list = [ trust_label, 8, 
 		[ "Image",     false ],  0, detail, 
 		[ "Output",    false ],  2, 
 		[ "Animation", false ], 10,  7,  -2,  3,  4,  9, 
@@ -158,6 +159,7 @@ function Node_Image_gif(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 	
 	function updatePaths(path = path_current) {
 		if(path == -1) return false;
+		if(!permissionCheck(path)) return noone;
 		
 		var ext   = string_lower(filename_ext(path));
 		if(ext != ".gif") return false;

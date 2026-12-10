@@ -29,6 +29,7 @@ function Node_ORA_File_Read(_x, _y, _group = noone) : Node(_x, _y, _group) const
 	name = "ORA File In";
 	w    = 128;
 	update_on_frame = false;
+	requirePermission(PERM_TYPE.file_read);
 	
 	////- Inputs
 	
@@ -70,7 +71,7 @@ function Node_ORA_File_Read(_x, _y, _group = noone) : Node(_x, _y, _group) const
 	
 	b_gen_layer = button(function() /*=>*/ {return refreshLayers()}).setIcon(THEME.generate_layers).iconPad().setTooltip("Generate Layers");
 	
-	input_display_list = [ 0, 
+	input_display_list = [ trust_label, 0, 
 		["Layers",	false, noone, b_gen_layer], layer_renderer, 
 	];
 	
@@ -137,6 +138,7 @@ function Node_ORA_File_Read(_x, _y, _group = noone) : Node(_x, _y, _group) const
 		if(path == -1) return false;
 		if(!_override && path_current == path) return false;
 		if(!file_exists_empty(path)) { noti_warning("File not exist.", noone, self); return false; }
+		if(!permissionCheck(path)) return noone;
 		
 		path_current = path;
 		edit_time = max(edit_time, file_get_modify_s(path_current));

@@ -27,6 +27,7 @@ function Node_create_Image_path(_x, _y, path) {
 function Node_Image(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 	name  = "Image";
 	color = COLORS.node_blend_input;
+	requirePermission(PERM_TYPE.file_read);
 	
 	newInput( 0, nodeValue_FPath(    "Path" )).setDisplay(VALUE_DISPLAY.path_load, { filter: FILE_SEL_IMAGE }).rejectArray();
 	newInput( 1, nodeValue_IPadding( "Padding", [0,0,0,0] ));
@@ -38,7 +39,7 @@ function Node_Image(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 	
 	b_splice = button(function() /*=>*/ {return autoSplice()}).setText(__txt("Auto Splice"));
 	
-	input_display_list = [ 
+	input_display_list = [ trust_label, 
 		[ "Path",  false ],  0, 
 		[ "Image", false ],  1, b_splice, 
 	];
@@ -63,7 +64,8 @@ function Node_Image(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 	}
 	
 	static createSprite = function(_path) {
-		if(!file_exists(_path)) return noone;
+		if(!file_exists(_path))     return noone;
+		if(!permissionCheck(_path)) return noone;
 		
 		var _name = filename_name_only(_path);
 		var _spr  = sprite_add_map(_path);	
@@ -192,7 +194,6 @@ function Node_Image(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 		_splice.inputs[2].setValue(amo);
 		_splice.inputs[3].setValue([ amo, 1 ]);
 	}
-	
 	
 	////- Cache
 	

@@ -14,7 +14,6 @@ function Node_Application_In(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 	
 	APP_SURF_OVERRIDE = true;
 	
-	static onPermissionDenied = function() { renderActive = false; }
 	static step = function() { LIVE_UPDATE = true; }
 	
 	static update = function() {

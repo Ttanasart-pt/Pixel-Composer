@@ -103,7 +103,7 @@ function Node_Websocket_Sender(_x, _y, _group = noone) : Node(_x, _y, _group) co
 		var _port   = getInputData(0);
 		var _target = getInputData(5);
 		
-		if(!permissionCheck($"{_target}")) return;
+		if(!permissionCheck(_target)) return;
 		
 		var _type = getInputData(1);
 		var _buff, res;
