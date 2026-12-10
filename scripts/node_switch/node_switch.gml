@@ -1,12 +1,12 @@
-function Node_Switch(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
+function Node_Switch(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) constructor {
 	name = "Switch";
 	reactive_on_hover = true;
 	setDimension(96, 48);
 	
 	////- =Switch
 	newInput( 2, nodeValue_EButton( "Selector Type", 1, [ "Number", "Text" ] )).rejectArray();
-	newInput( 3, nodeValue_Float( "Index" )).setVisible(true, true).rejectArray();
-	newInput( 0, nodeValue_Text(  "Index" )).setVisible(true, true).rejectArray();
+	newInput( 3, nodeValue_Float( "Index" )).setVisible(true, true);
+	newInput( 0, nodeValue_Text(  "Index" )).setVisible(true, true);
 	
 	newInput( 1, nodeValue( "Default value", self, CONNECT_TYPE.input, VALUE_TYPE.any, 0 )).setVisible(false, true);
 	// 4
@@ -158,12 +158,12 @@ function Node_Switch(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 		}
 	}
 	
-	static update = function(frame = CURRENT_FRAME) {
+	static processData = function(_output, _data, _array_index = 0, _frame = CURRENT_FRAME) {  
 		#region data
-			var _sType = getInputData( 2);
-			var _sNum  = getInputData( 3);
-			var _sTxt  = getInputData( 0);
-			var _res   = getInputData( 1);
+			var _sType = _data[ 2];
+			var _sNum  = _data[ 3];
+			var _sTxt  = _data[ 0];
+			var _res   = _data[ 1];
 			
 			var _typ = inputs[1].value_from? inputs[1].value_from.type : VALUE_TYPE.any;
 			
@@ -179,9 +179,9 @@ function Node_Switch(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 		
 		input_selecting = inputs[1];
 		
-		for( var i = input_fix_len; i < array_length(inputs); i += data_length ) {
-			var _cas = getInputData(i + 0);
-			var _val = getInputData(i + 1);
+		for( var i = input_fix_len, n = array_length(inputs); i < n; i += data_length ) {
+			var _cas = _data[i+0];
+			var _val = _data[i+1];
 			
 			if(_cas == "") continue;
 			if(_sel == _cas) {
@@ -192,7 +192,7 @@ function Node_Switch(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 		}
 		
 		outputs[0].setType(_typ);
-		outputs[0].setValue(_res);
+		return _res;
 	}
 	
 	static onDrawNode = function(xx, yy, _mx, _my, _s, _hover, _focus) {

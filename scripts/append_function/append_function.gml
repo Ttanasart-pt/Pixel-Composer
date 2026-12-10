@@ -40,7 +40,7 @@ function __APPEND_MAP(_map, context = PANEL_GRAPH.getCurrentContext(), appended_
 	if(has(_map, "meta") && is_struct(_map.meta)) {
 		var _aid = _map.meta[$ "author_steam_id"];
 		if(_aid != 0 && _aid == STEAM_USER_ID)
-			PROJECT.trusted = true;
+			PROJECT.setTrust(true);
 	}
 	
 	if(!has(_map, "nodes")) return noone;

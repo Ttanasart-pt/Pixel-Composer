@@ -2065,7 +2065,7 @@ function Panel_Steam_Workshop(_contentPage = 0, _page = 0) : PanelContent() cons
 						var _dir = ds_map_info[? "folder"];
 						var _fil = file_find_first(_dir + "/*.pxc", 0); file_find_close();
 						var _pat = filename_combine(_dir, _fil);
-						PROJECT.trusted = false;
+						PROJECT.setTrust(false);
 						
 						LOAD_PATH(_pat, false, true);
 					}
@@ -2083,7 +2083,7 @@ function Panel_Steam_Workshop(_contentPage = 0, _page = 0) : PanelContent() cons
 						var _dir = ds_map_info[? "folder"];
 						var _fil = file_find_first(_dir + "/*.pxcc", 0); file_find_close();
 						var _pat = filename_combine(_dir, _fil);
-						PROJECT.trusted = false;
+						PROJECT.setTrust(false);
 						
 						APPEND(_pat);
 					}

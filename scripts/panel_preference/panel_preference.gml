@@ -279,15 +279,21 @@ function Panel_Preference() : PanelContent() constructor {
     		));
     	
     		ds_list_add(pref_global, new Setting_Item_Pref(
+    			__txt("pref_untrust_safemode", "Open untrusted project in safe mode"),
+    			"untrust_safe",
+    			new checkBox(function() /*=>*/ {return prefToggle("untrust_safe")})
+    		));
+    	
+    		ds_list_add(pref_global, new Setting_Item_Pref(
     			__txt("pref_whitelist_domain", "Whitelisted Directories"),
-    			"whitelist_domain",
-    			new folderArrayBox(PREFERENCES.whitelist_domain, function() /*=>*/ {return PREF_SAVE()}).setFont(f_p2),
+    			"whitelist_directory",
+    			new folderArrayBox(PREFERENCES.whitelist_directory, function() /*=>*/ {return PREF_SAVE()}).setFont(f_p2),
     		));
     		
     		ds_list_add(pref_global, new Setting_Item_Pref(
     			__txt("pref_whitelist_domain", "Whitelisted Domain"),
     			"whitelist_domain",
-    			new textArrayBox(function() /*=>*/ {return PREFERENCES.whitelist_domain}, []).setAddable().setFont(f_p2),
+    			new folderArrayBox(PREFERENCES.whitelist_domain, function() /*=>*/ {return PREF_SAVE()}).setFont(f_p2),
     		));
     		
     	ds_list_add(pref_global, __txt("Save/Load"));

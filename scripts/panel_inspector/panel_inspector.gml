@@ -2544,17 +2544,68 @@ function Panel_Inspector() : PanelContent() constructor {
 			        	}
 			    	#endregion
 			    	
-			    	if(!PROJECT.trusted) {
-		                var _txt = __txt("Untrusted");
+			    	if(PROJECT.safeMode) {
+			    		var _txt = __txt("Safe mode on. Rendering disabled.");
 		                var lbx = ui(8);
 		                var lbw = con_w - ui(16);
 		                
-		                draw_set_text(f_p3, fa_left, fa_top, COLORS._main_value_negative);
-		                var _sh = string_height_ext(_txt, -1, lbw - ui(16)) + ui(16);
-		                draw_sprite_stretched_ext(THEME.ui_panel_bg, 1, lbx, yy, lbw, _sh, COLORS._main_icon_light);
+		                var bh = ui(24);
+		                
+		                draw_set_text(f_p3, fa_left, fa_top, COLORS._main_text);
+		                var _th = string_height_ext(_txt, -1, lbw - ui(16));
+		                var _sh = _th + ui(4) + bh + ui(16);
+		                draw_sprite_stretched_ext(THEME.ui_panel_bg, 1, lbx, yy, lbw, _sh, COLORS._main_icon);
+		                
+		                draw_text_ext_add(lbx + ui(8), yy + ui(8), _txt, -1, lbw - ui(16));
+		                draw_sprite_stretched_ext(THEME.ui_panel, 1, lbx, yy, lbw, _sh, COLORS._main_icon, .5);
+		                
+		                var bw = ui(104);
+		                var bx = con_w - ui(8 + 4) - bw;
+		                var by = yy + ui(8) + _th + ui(4);
+		                var bc = COLORS._main_value_negative;
+		                
+		                if(buttonTextInstant(true, THEME.button_def, bx, by, bw, bh, _m, _focus, _hover, "", __txt("Turns Off"), bc) == 2)
+		                	PROJECT.safeMode = !PROJECT.safeMode;
+		                bx -= ui(8);
+		                
+		                yy += _sh + padd;
+			        	hh += _sh + padd;
+			    	}
+			    	
+			    	if(!PROJECT.trusted) {
+		                var _txt = __txt("Untrusted project. Node that require special permission will prompt confirmation dialog.");
+		                var lbx = ui(8);
+		                var lbw = con_w - ui(16);
+		                
+		                var bh = ui(24);
+		                
+		                draw_set_text(f_p3, fa_left, fa_top, COLORS._main_text);
+		                var _th = string_height_ext(_txt, -1, lbw - ui(16));
+		                var _sh = _th + ui(4) + bh + ui(16);
+		                draw_sprite_stretched_ext(THEME.ui_panel_bg, 1, lbx, yy, lbw, _sh, COLORS._main_icon);
 		                
 		                draw_text_ext_add(lbx + ui(8), yy + ui(8), _txt, -1, lbw - ui(16));
 		                draw_sprite_stretched_ext(THEME.ui_panel, 1, lbx, yy, lbw, _sh, COLORS._main_value_negative);
+		                
+		                var bw = ui(104);
+		                var bx = con_w - ui(8 + 4) - bw;
+		                var by = yy + ui(8) + _th + ui(4);
+		                var bc = COLORS._main_value_negative;
+		                
+		                if(buttonTextInstant(true, THEME.button_def, bx, by, bw, bh, _m, _focus, _hover, "", __txt("Trust"), bc) == 2)
+		                	PROJECT.setTrust(true);
+		                bx -= ui(8);
+		                
+		                draw_set_font(f_p4);
+		                var txt = __txt("Trust Level Setting...");
+		                var bw  = string_width(txt);
+		                var hv  = _hover && point_in_rectangle(_m[0], _m[1], bx - bw, by, bx, by + bh);
+		                
+		                draw_set_text(f_p4, fa_right, fa_center, hv? COLORS._main_text : COLORS._main_text_sub)
+		                draw_text_add(bx, by + bh / 2, txt);
+		                
+		                if(hv && mouse_lpress(_focus))
+		                	prefOpenKey("trust_level")
 		                
 		                yy += _sh + padd;
 			        	hh += _sh + padd;

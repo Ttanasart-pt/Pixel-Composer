@@ -543,7 +543,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 			trusted_manual  = project.trusted;
 			trusted         = false;
 			
-			trust_label     = new Inspector_Label().setText("Untrusted").setColor(COLORS._main_value_negative)
+			trust_label     = new Inspector_Label("Untrusted", f_p3, COLORS._main_text)
 				.setBorder(COLORS._main_value_negative).setVisible(false);
 		}
 		

@@ -37,3 +37,13 @@ function URL_open(url) {
     __url_open(url);
     array_push(NETWORK_LOG, new notification(NOTI_TYPE.internal, $"Open {url}"));
 }
+
+function URL_get_domain(_url) {
+    var _urll = string_replace(_url, "://", "»");
+    var _splt = string_split(_urll, "/");
+    
+    _urll = _splt[0];
+    _urll = string_replace(_urll, "»", "://");
+    
+    return _urll;
+}

@@ -68,7 +68,13 @@ function Project() constructor {
 	readonly    = false;
 	safeMode    = false;
 	online      = false;
-	trusted     = false;            static setTrust = function(t) /*=>*/ { trusted = t; return self; }
+	trusted     = false;            
+	
+	static setTrust = function(t) /*=>*/ { 
+		trusted = t; 
+		if(!trusted && PREFERENCES.untrust_safe) safeMode = true;
+		return self; 
+	}
 	
 	allNodes    = [];
 	nodes	    = [];
@@ -446,7 +452,7 @@ function Project() constructor {
 		
 		try {
 			array_foreach(allNodes, function(n,_) /*=>*/ { 
-				if(!n.active) return false; 
+				if(!n.active || !n.renderActive) return false; 
 				if(n.step != undefined) n.step();
 				return false;
 			});

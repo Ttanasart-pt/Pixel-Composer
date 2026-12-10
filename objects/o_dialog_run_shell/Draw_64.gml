@@ -60,9 +60,9 @@ DIALOG_DRAW_BG
 	var bx0 = bx1 - bw;
 	var by0 = by1 - bh;
 	
-	draw_set_text(f_p1, fa_center, fa_center, COLORS._main_text);
+	draw_set_text(f_p2, fa_center, fa_center, COLORS._main_text);
 	var b = buttonInstant(THEME.button_def, bx0, by0, bw, bh, mouse_ui, sHOVER, sFOCUS);
-	draw_text_add(bx0 + bw / 2, by0 + bh / 2, __txt("Cancel"));
+	draw_text_add(bx0 + bw / 2, by0 + bh / 2, __txt("Reject"));
 	if(b == 2) {
 		node.renderActive = false;
 		node.onPermissionDenied();
@@ -81,10 +81,15 @@ DIALOG_DRAW_BG
 	switch(node.permission_type) {
 		case PERM_TYPE.http  : 
 			bx0 -= bw + bpad;
-			var b = buttonInstant(THEME.button_def, bx0, by0, bw, bh, mouse_ui, sHOVER, sFOCUS);
+			var _dom = URL_get_domain(cmd);
+			var b = buttonInstant(noone, bx0, by0, bw, bh, mouse_ui, sHOVER, sFOCUS);
+			
+			draw_set_color(b? COLORS._main_text : COLORS._main_text_sub);
 			draw_text_add(bx0 + bw / 2, by0 + bh / 2, __txt("Whitelist Domain"));
+			
+			if(b) setTOOLTIP(_dom);
 			if(b == 2) {
-				array_push(PREFERENCES.whitelist_domain, cmd);
+				array_push(PREFERENCES.whitelist_domain, _dom);
 				PREF_SAVE();
 				
 				node.triggerRender();
@@ -96,8 +101,11 @@ DIALOG_DRAW_BG
 		case PERM_TYPE.file_write : 
 			bx0 -= bw + bpad;
 			var _dir = filename_dir(cmd);
-			var b = buttonInstant(THEME.button_def, bx0, by0, bw, bh, mouse_ui, sHOVER, sFOCUS);
+			var b = buttonInstant(noone, bx0, by0, bw, bh, mouse_ui, sHOVER, sFOCUS);
+			
+			draw_set_color(b? COLORS._main_text : COLORS._main_text_sub);
 			draw_text_add(bx0 + bw / 2, by0 + bh / 2, __txt("Whitelist Folder"));
+			
 			if(b) setTOOLTIP(_dir);
 			if(b == 2) {
 				array_push(PREFERENCES.whitelist_directory, _dir);

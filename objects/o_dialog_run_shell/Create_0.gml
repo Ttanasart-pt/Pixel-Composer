@@ -32,7 +32,7 @@ event_inherited();
 				title    = "Connecting to the Internet";
 				subtitle = $"Do you want the [{node.name}] node to connect to:"; 
 				desc     = $"Connecting to the internet can leads to security issues. Make sure you trust the author of the node before running it.";
-				action   = "Connect Once";
+				action   = "Connect this Session";
 				break;
 				
 			case PERM_TYPE.monitor  : 
@@ -46,14 +46,14 @@ event_inherited();
 				title    = "File Read Permission";
 				subtitle = $"Do you want the [{node.name}] node to read file from:"; 
 				desc     = $"";
-				action   = "Allow Once";
+				action   = "Allow this Session";
 				break;
 				
 			case PERM_TYPE.file_write  : 
 				title    = "File Write Permission";
 				subtitle = $"Do you want the [{node.name}] node to write file to:"; 
 				desc     = $"";
-				action   = "Allow Once";
+				action   = "Allow this Session";
 				break;
 				
 		}

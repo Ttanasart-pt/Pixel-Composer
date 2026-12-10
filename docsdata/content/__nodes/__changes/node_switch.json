@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.111",
+    "changes": [
+      {
+        "date": "2026-12-10T07:50:36.831Z",
+        "node": "",
+        "commit": "**Switch**: Update to array processor."
+      }
+    ]
+  },
+  {
     "version": "1.22.3.001",
     "changes": [
       {
