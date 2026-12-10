@@ -11,6 +11,11 @@
         "date": "2026-12-10T04:13:39.017Z",
         "node": "Http/ Http Download",
         "commit": "**Http/ Http Download**: Add confirmation dialog before making a request when loading node from Steam Workshop."
+      },
+      {
+        "date": "2026-12-10T04:25:21.778Z",
+        "node": "",
+        "commit": "**Monitor Capture**: Add screen recoding confirmation dialog."
       }
     ]
   },

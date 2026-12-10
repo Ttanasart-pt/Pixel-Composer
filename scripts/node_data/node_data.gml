@@ -532,6 +532,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 		enum PERM_TYPE {
 			shell,
 			http, 
+			monitor,
 		}
 		
 		static requirePermission = function(_type) {
@@ -540,7 +541,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 			trust_label = new Inspector_Label(trusted? "Trusted" : "Untrusted");
 		}
 		
-		static permissionCheck = function(_cmd) {
+		static permissionCheck = function(_cmd = "") {
 			trust_label.setText(trusted? "Trusted" : "Untrusted").setBorder(trusted? undefined : COLORS._main_value_negative);
 			
 			if(!trusted) { 
@@ -550,6 +551,8 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 			
 			return trusted;
 		}
+		
+		static onPermissionDenied = function() {}
 	#endregion
 	
 	////- NAME

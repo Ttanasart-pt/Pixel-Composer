@@ -24,18 +24,20 @@ DIALOG_DRAW_BG
 	draw_text_ext(_dialog_x + ui(24), py, subtitle, -1, dialog_w - ui(48));
 	py += string_height_ext(subtitle, -1, dialog_w - ui(48)) + ui(16);
 	
-	draw_set_text(f_code, fa_left, fa_top, COLORS._main_text);
-	var _hh = string_height_ext_override(cmd, -1, dialog_w - ui(64), true);
-	draw_sprite_stretched(THEME.ui_panel_bg, 1, _dialog_x + ui(24), py - ui(8), dialog_w - ui(48), _hh + ui(16));
+	if(cmd != "") {
+		draw_set_text(f_code, fa_left, fa_top, COLORS._main_text);
+		var _hh = string_height_ext_override(cmd, -1, dialog_w - ui(64), true);
+		draw_sprite_stretched(THEME.ui_panel_bg, 1, _dialog_x + ui(24), py - ui(8), dialog_w - ui(48), _hh + ui(16));
 	
-	var bs = ui(28);
-	var bx = _dialog_x + dialog_w - ui(24 + 4) - bs;
-	var by = py - ui(4);
-	if(buttonInstant(THEME.button_hide, bx, by, bs, bs, mouse_ui, sHOVER, sFOCUS, __txt("Copy"), THEME.copy) == 2)
-		clipboard_set_text(cmd);
-	
-	draw_text_line(_dialog_x + ui(32), py, cmd, -1, dialog_w - ui(64), true);
-	py += _hh + ui(16);
+		var bs = ui(28);
+		var bx = _dialog_x + dialog_w - ui(24 + 4) - bs;
+		var by = py - ui(4);
+		if(buttonInstant(THEME.button_hide, bx, by, bs, bs, mouse_ui, sHOVER, sFOCUS, __txt("Copy"), THEME.copy) == 2)
+			clipboard_set_text(cmd);
+		
+		draw_text_line(_dialog_x + ui(32), py, cmd, -1, dialog_w - ui(64), true);
+		py += _hh + ui(16);
+	}
 	
 	draw_set_text(f_p1, fa_left, fa_top, COLORS._main_text_sub);
 	draw_text_ext(_dialog_x + ui(24), py, desc, -1, dialog_w - ui(48));
@@ -53,8 +55,10 @@ DIALOG_DRAW_BG
 	draw_set_text(f_p1, fa_center, fa_center, COLORS._main_text);
 	var b = buttonInstant(THEME.button_def, bx0, by0, bw, bh, mouse_ui, sHOVER, sFOCUS);
 	draw_text_add(bx0 + bw / 2, by0 + bh / 2, __txt("Cancel"));
-	if(b == 2) 
+	if(b == 2) {
+		node.onPermissionDenied();
 		instance_destroy();
+	}
 	
 	bx0 -= bw + bpad;
 	var b = buttonInstant(THEME.button_def, bx0, by0, bw, bh, mouse_ui, sHOVER, sFOCUS);

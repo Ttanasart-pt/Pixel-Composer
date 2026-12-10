@@ -33,6 +33,13 @@ event_inherited();
 				desc     = $"Connecting to the internet can leads to security issues. Make sure you trust the author of the node before running it.";
 				action   = "Connect";
 				break;
+				
+			case PERM_TYPE.monitor  : 
+				title    = "Recording Monitor";
+				subtitle = $"Do you want the [{node.name}] node to record monitor(s)"; 
+				desc     = $"";
+				action   = "Allow";
+				break;
 		}
 		
 		
@@ -45,7 +52,7 @@ event_inherited();
 		draw_set_font(f_p0);
 			_hh += string_height_ext(desc, -1, dialog_w - ui(48));
 		
-		dialog_h = _hh + ui(124);
+		dialog_h = _hh + ui(16) + BUTTON_HEIGHT;
 		dialog_y = WIN_H / 2 - dialog_h / 2;
 	}
 #endregion
