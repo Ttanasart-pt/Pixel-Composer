@@ -1,5 +1,9 @@
 #region global
 	FN_NODE_TOOL_INVOKE {
+		hotkeyCustom("Node_Grid_Warp", "Edit Area",        "A");
+		hotkeyCustom("Node_Grid_Warp", "Split Edge",       "K");
+		hotkeyCustom("Node_Grid_Warp", "Collapse Edge",    "C");
+		
 		hotkeyCustom("Node_Grid_Warp", "Move Points",      "G");
 		hotkeyCustom("Node_Grid_Warp", "Rotate Points",    "R");
 		hotkeyCustom("Node_Grid_Warp", "Scale Points",     "S");
@@ -352,11 +356,14 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 	
 	////- =Mesh
 	newInput( 4, nodeValue_Area(  "Area",       DEF_AREA_REF )).useUnit();
-	newInput( 2, nodeValue_IVec2( "Grid",       [2,2]        )).setTooltip("Amount of grid subdivision. Higher number means more grid, detail.").rejectArray();
-	newInput( 3, nodeValue_Int(   "Subdivision", 4           ));
-	newInput( 5, nodeValue_Bool(  "Bezier",     true         ));
-	newInput( 6, nodeValue_Bool(  "Inverted",   false        ));
-	// 7
+	newInput( 2, nodeValue_IVec2( "Grid",       [2,2]   )).setTooltip("Amount of grid subdivision. Higher number means more grid, detail.").rejectArray();
+	newInput( 3, nodeValue_Int(   "Subdivision", 4      ));
+	newInput( 5, nodeValue_Bool(  "Bezier",     true    ));
+	
+	////- =Rendering
+	newInput( 6, nodeValue_Bool(  "Inverted",     false ));
+	newInput( 7, nodeValue_Bool(  "Output Array", false ));
+	// 8
 	
 	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	
@@ -365,8 +372,9 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 	b_reset = button(function() /*=>*/ {return resetInput(true)}).setIcon(THEME.refresh_16, 0, COLORS._main_value_negative).setTooltip(__txt("Reset All"));
 	
 	input_display_list = [ 1, 0, 
-		[ "Mesh",    false ],  4,  2,  3,  5,  6, 
-		[ "Anchors",  true, noone, b_reset ], 
+		[ "Mesh",      false ],  4,  2,  3,  5,  
+		[ "Rendering", false ],  6,  7, 
+		[ "Anchors",    true, noone, b_reset ], 
 	];
 	
 	function createNewInput() {
@@ -497,11 +505,14 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 		var mx = (_mx - _x) / _s;
 		var my = (_my - _y) / _s;
 		
-		var _surf  = getInputData( 0);
+		var _split = getInputData( 7, 0, 0);
+		var _pind  = _split? 0 : preview_index;
 		
-		var _area  = getInputData( 4);
-		var _grid  = getInputData( 2);
-		var _bezr  = getInputData( 5);
+		var _surf  = getInputData( 0, 0, _pind);
+		
+		var _area  = getInputData( 4, 0, _pind);
+		var _grid  = getInputData( 2, 0, _pind);
+		var _bezr  = getInputData( 5, 0, _pind);
 		
 		var _gridW = round(_grid[0]);
 		var _gridH = round(_grid[1]);
@@ -520,7 +531,7 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 			for( var i = input_fix_len, n = array_length(inputs); i < n; i++ ) {
 				var _i = i - input_fix_len;
 				
-				var _rawVal = getInputData(i);
+				var _rawVal = getInputData(i, 0, _pind);
 				_an[_i][0] = _x + _rawVal[0] * _s;
 				_an[_i][1] = _y + _rawVal[1] * _s;
 			}
@@ -904,7 +915,7 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 			hoverGroup = dragging_group;
 				
 		for( var i = input_fix_len, n = array_length(inputs); i < n; i++ ) {
-			var anc/*:GRID_ANCHOR*/ = getInputData(i);
+			var anc/*:GRID_ANCHOR*/ = getInputData(i, 0, _pind);
 			
 			var ind = i - input_fix_len;
 			var row = floor(ind / gw);
@@ -994,7 +1005,7 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 			w_hovering = true;
 			
 			if(DOUBLE_CLICK) {
-				var anc/*:GRID_ANCHOR*/ = getInputData(hoverIndex);
+				var anc/*:GRID_ANCHOR*/ = getInputData(hoverIndex, 0, _pind);
 				
 				var cx = _area[2] * 2 / _gridW / 3;
 				var cy = _area[3] * 2 / _gridH / 3;
@@ -1014,7 +1025,7 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 				inputs[hoverIndex].setValue(anc);
 				
 			} else if(mouse_lpress(active)) {
-				var anc/*:GRID_ANCHOR*/ = getInputData(hoverIndex);
+				var anc/*:GRID_ANCHOR*/ = getInputData(hoverIndex, 0, _pind);
 				
 				dragging_anchor = hoverIndex;
 				dragging_type   = hoverType;
@@ -1062,7 +1073,7 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 						var _a = anchor_select[i];
 						if(_a == dragging_anchor) continue;
 						
-						var _val/*:GRID_ANCHOR*/ = getInputData(_a);
+						var _val/*:GRID_ANCHOR*/ = getInputData(_a, 0, _pind);
 						_val[@GRID_ANCHOR.x] += dx;
 						_val[@GRID_ANCHOR.y] += dy;
 						
@@ -1110,7 +1121,7 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 						var _a = anchor_select[i];
 						if(_a == dragging_anchor) continue;
 						
-						var _val/*:GRID_ANCHOR*/ = getInputData(_a);
+						var _val/*:GRID_ANCHOR*/ = getInputData(_a, 0, _pind);
 						_val[@GRID_ANCHOR.tx] += dx; 
 						_val[@GRID_ANCHOR.ty] += dy;
 						
@@ -1171,7 +1182,7 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 						var _a = anchor_select[i];
 						if(_a == dragging_anchor) continue;
 						
-						var _val/*:GRID_ANCHOR*/ = getInputData(_a);
+						var _val/*:GRID_ANCHOR*/ = getInputData(_a, 0, _pind);
 						_val[@GRID_ANCHOR.lx] += dx; 
 						_val[@GRID_ANCHOR.ly] += dy;
 						
@@ -1232,7 +1243,7 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 						var _a = anchor_select[i];
 						if(_a == dragging_anchor) continue;
 						
-						var _val/*:GRID_ANCHOR*/ = getInputData(_a);
+						var _val/*:GRID_ANCHOR*/ = getInputData(_a, 0, _pind);
 						_val[@GRID_ANCHOR.bx] += dx; 
 						_val[@GRID_ANCHOR.by] += dy;
 						
@@ -1293,7 +1304,7 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 						var _a = anchor_select[i];
 						if(_a == dragging_anchor) continue;
 						
-						var _val/*:GRID_ANCHOR*/ = getInputData(_a);
+						var _val/*:GRID_ANCHOR*/ = getInputData(_a, 0, _pind);
 						_val[@GRID_ANCHOR.rx] += dx; 
 						_val[@GRID_ANCHOR.ry] += dy;
 						
@@ -1360,7 +1371,7 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 					anchor_select_map[anchor_select[i]] = 1;
 				
 				for( var i = input_fix_len, n = array_length(inputs); i < n; i++ ) {
-					var _anc = getInputData(i);
+					var _anc = getInputData(i, 0, _pind);
 					
 					if(point_in_rectangle(_anc[0], _anc[1], sx0, sy0, sx1, sy1)) 
 						anchor_select_map[i] = 1;
@@ -1377,7 +1388,7 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 			
 			for( var i = 0, n = array_length(anchor_select); i < n; i++ ) {
 				var _a   = anchor_select[i];
-				var _anc = getInputData(_a);
+				var _anc = getInputData(_a, 0, _pind);
 				
 				var ax = _x + _anc[0] * _s;
 				var ay = _y + _anc[1] * _s;
@@ -1411,7 +1422,9 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 			var _grid  = _data[ 2];
 			var _subd  = _data[ 3];
 			var _bezr  = _data[ 5];
+			
 			var _invt  = _data[ 6];
+			var _oarr  = _data[ 7];
 			
 			var _gridW = round(_grid[0]);
 			var _gridH = round(_grid[1]);
@@ -1432,108 +1445,137 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 		var u1 = (_area[0] + _area[2]) / sw;
 		var v1 = (_area[1] + _area[3]) / sh;
 		
-		surface_set_target(_outSurf);
+		if(_oarr) { if(is_surface(_outSurf)) surface_free_safe(_outSurf);  _outSurf = array_verify(_outSurf, _gridW * _gridH);    }
+		else      { if(is_array(_outSurf))   surface_array_free(_outSurf); _outSurf = surface_verify(_outSurf, _dim[0], _dim[1]); }
+		
+		if(!_oarr) {
+			surface_set_target(_outSurf);
 			DRAW_CLEAR
 			BLEND_OVERRIDE
 			draw_set_color_alpha(c_white, 1);
 			gpu_set_tex_filter(attributes.interpolate > 1);
 			
 			draw_primitive_begin_texture(pr_trianglelist, surface_get_texture(_surf));
-			var _itr = 0;
-			var ix0, ix1, iy0, iy1;
-			var aa0, aa1, aa2, aa3;
+		}
 			
-			for( var i = 0; i < _gridH; i++ )
-			for( var j = 0; j < _gridW; j++ ) {
-				var _a0/*:GRID_ANCHOR*/ = _data[input_fix_len + (i  ) * (_gridW+1) + (j  )];
-				var _a1/*:GRID_ANCHOR*/ = _data[input_fix_len + (i  ) * (_gridW+1) + (j+1)];
-				var _a2/*:GRID_ANCHOR*/ = _data[input_fix_len + (i+1) * (_gridW+1) + (j  )];
-				var _a3/*:GRID_ANCHOR*/ = _data[input_fix_len + (i+1) * (_gridW+1) + (j+1)];
+		var _itr = 0;
+		var ix0, ix1, iy0, iy1;
+		var aa0, aa1, aa2, aa3;
+		
+		for( var i = 0; i < _gridH; i++ )
+		for( var j = 0; j < _gridW; j++ ) {
+			var _a0/*:GRID_ANCHOR*/ = _data[input_fix_len + (i  ) * (_gridW+1) + (j  )];
+			var _a1/*:GRID_ANCHOR*/ = _data[input_fix_len + (i  ) * (_gridW+1) + (j+1)];
+			var _a2/*:GRID_ANCHOR*/ = _data[input_fix_len + (i+1) * (_gridW+1) + (j  )];
+			var _a3/*:GRID_ANCHOR*/ = _data[input_fix_len + (i+1) * (_gridW+1) + (j+1)];
+			
+			var _a0x  = _a0[GRID_ANCHOR.x],  _a0y  = _a0[GRID_ANCHOR.y];
+			var _a0rx = _a0[GRID_ANCHOR.rx], _a0ry = _a0[GRID_ANCHOR.ry];
+			var _a0bx = _a0[GRID_ANCHOR.bx], _a0by = _a0[GRID_ANCHOR.by];
+			
+			var _a1x  = _a1[GRID_ANCHOR.x],  _a1y  = _a1[GRID_ANCHOR.y];
+			var _a1lx = _a1[GRID_ANCHOR.lx], _a1ly = _a1[GRID_ANCHOR.ly];
+			var _a1bx = _a1[GRID_ANCHOR.bx], _a1by = _a1[GRID_ANCHOR.by];
+			
+			var _a2x  = _a2[GRID_ANCHOR.x],  _a2y  = _a2[GRID_ANCHOR.y];
+			var _a2rx = _a2[GRID_ANCHOR.rx], _a2ry = _a2[GRID_ANCHOR.ry];
+			var _a2tx = _a2[GRID_ANCHOR.tx], _a2ty = _a2[GRID_ANCHOR.ty];
+			
+			var _a3x  = _a3[GRID_ANCHOR.x],  _a3y  = _a3[GRID_ANCHOR.y];
+			var _a3lx = _a3[GRID_ANCHOR.lx], _a3ly = _a3[GRID_ANCHOR.ly];
+			var _a3tx = _a3[GRID_ANCHOR.tx], _a3ty = _a3[GRID_ANCHOR.ty];
+			
+			var _u0 = lerp(u0, u1,  j    * _stW);
+			var _u1 = lerp(u0, u1, (j+1) * _stW);
+			var _v0 = lerp(v0, v1,  i    * _stH);
+			var _v1 = lerp(v0, v1, (i+1) * _stH);
+			
+			var xx = 0, yy = 0;
+			
+			if(_oarr) {
+				var _oind  = i * _gridW + j;
+				_outSurf[_oind] = surface_verify(_outSurf[_oind], _dim[0], _dim[1]);
 				
-				var _a0x  = _a0[GRID_ANCHOR.x],  _a0y  = _a0[GRID_ANCHOR.y];
-				var _a0rx = _a0[GRID_ANCHOR.rx], _a0ry = _a0[GRID_ANCHOR.ry];
-				var _a0bx = _a0[GRID_ANCHOR.bx], _a0by = _a0[GRID_ANCHOR.by];
+				surface_set_target(_outSurf[_oind]);
+				DRAW_CLEAR
+				BLEND_OVERRIDE
+				draw_set_color_alpha(c_white, 1);
+				gpu_set_tex_filter(attributes.interpolate > 1);
 				
-				var _a1x  = _a1[GRID_ANCHOR.x],  _a1y  = _a1[GRID_ANCHOR.y];
-				var _a1lx = _a1[GRID_ANCHOR.lx], _a1ly = _a1[GRID_ANCHOR.ly];
-				var _a1bx = _a1[GRID_ANCHOR.bx], _a1by = _a1[GRID_ANCHOR.by];
+				draw_primitive_begin_texture(pr_trianglelist, surface_get_texture(_surf));
+			}
 				
-				var _a2x  = _a2[GRID_ANCHOR.x],  _a2y  = _a2[GRID_ANCHOR.y];
-				var _a2rx = _a2[GRID_ANCHOR.rx], _a2ry = _a2[GRID_ANCHOR.ry];
-				var _a2tx = _a2[GRID_ANCHOR.tx], _a2ty = _a2[GRID_ANCHOR.ty];
-				
-				var _a3x  = _a3[GRID_ANCHOR.x],  _a3y  = _a3[GRID_ANCHOR.y];
-				var _a3lx = _a3[GRID_ANCHOR.lx], _a3ly = _a3[GRID_ANCHOR.ly];
-				var _a3tx = _a3[GRID_ANCHOR.tx], _a3ty = _a3[GRID_ANCHOR.ty];
-				
-				var _u0 = lerp(u0, u1,  j    * _stW);
-				var _u1 = lerp(u0, u1, (j+1) * _stW);
-				var _v0 = lerp(v0, v1,  i    * _stH);
-				var _v1 = lerp(v0, v1, (i+1) * _stH);
-				
-				var xx = 0, yy = 0;
-				
+			repeat( _subd ) {
+				xx = 0;
 				repeat( _subd ) {
-					xx = 0;
-					repeat( _subd ) {
-						iy0 = yy  * _imp;
-						iy1 = iy0 + _imp;
+					iy0 = yy  * _imp;
+					iy1 = iy0 + _imp;
+					
+					ix0 = xx  * _imp;
+					ix1 = ix0 + _imp;
+					
+					if(_bezr) {
+						var a01  = eval_bezier(ix0, _a0x, _a0y, _a1x, _a1y, _a0x+_a0rx, _a0y+_a0ry, _a1x+_a1lx, _a1y+_a1ly);
+						var a23  = eval_bezier(ix0, _a2x, _a2y, _a3x, _a3y, _a2x+_a2rx, _a2y+_a2ry, _a3x+_a3lx, _a3y+_a3ly);
 						
-						ix0 = xx  * _imp;
-						ix1 = ix0 + _imp;
+						var a01b = eval_bezier(ix0, _a0bx, _a0by, _a1bx, _a1by, _a0bx+_a0rx, _a0by+_a0ry, _a1bx+_a1lx, _a1by+_a1ly);
+						var a23t = eval_bezier(ix0, _a2tx, _a2ty, _a3tx, _a3ty, _a2tx+_a2rx, _a2ty+_a0ry, _a3tx+_a3lx, _a3ty+_a3ly);
 						
-						if(_bezr) {
-							var a01  = eval_bezier(ix0, _a0x, _a0y, _a1x, _a1y, _a0x+_a0rx, _a0y+_a0ry, _a1x+_a1lx, _a1y+_a1ly);
-							var a23  = eval_bezier(ix0, _a2x, _a2y, _a3x, _a3y, _a2x+_a2rx, _a2y+_a2ry, _a3x+_a3lx, _a3y+_a3ly);
-							
-							var a01b = eval_bezier(ix0, _a0bx, _a0by, _a1bx, _a1by, _a0bx+_a0rx, _a0by+_a0ry, _a1bx+_a1lx, _a1by+_a1ly);
-							var a23t = eval_bezier(ix0, _a2tx, _a2ty, _a3tx, _a3ty, _a2tx+_a2rx, _a2ty+_a0ry, _a3tx+_a3lx, _a3ty+_a3ly);
-							
-							aa0 = eval_bezier(iy0, a01[0], a01[1], a23[0], a23[1], a01[0]+a01b[0], a01[1]+a01b[1], a23[0]+a23t[0], a23[1]+a23t[1]);
-							aa2 = eval_bezier(iy1, a01[0], a01[1], a23[0], a23[1], a01[0]+a01b[0], a01[1]+a01b[1], a23[0]+a23t[0], a23[1]+a23t[1]);
-							
-							var b01  = eval_bezier(ix1, _a0x, _a0y, _a1x, _a1y, _a0x+_a0rx, _a0y+_a0ry, _a1x+_a1lx, _a1y+_a1ly);
-							var b23  = eval_bezier(ix1, _a2x, _a2y, _a3x, _a3y, _a2x+_a2rx, _a2y+_a2ry, _a3x+_a3lx, _a3y+_a3ly);
-							
-							var b01b = eval_bezier(ix1, _a0bx, _a0by, _a1bx, _a1by, _a0bx+_a0rx, _a0by+_a0ry, _a1bx+_a1lx, _a1by+_a1ly);
-							var b23t = eval_bezier(ix1, _a2tx, _a2ty, _a3tx, _a3ty, _a2tx+_a2rx, _a2ty+_a0ry, _a3tx+_a3lx, _a3ty+_a3ly);
-							
-							aa1 = eval_bezier(iy0, b01[0], b01[1], b23[0], b23[1], b01[0]+b01b[0], b01[1]+b01b[1], b23[0]+b23t[0], b23[1]+b23t[1]);
-							aa3 = eval_bezier(iy1, b01[0], b01[1], b23[0], b23[1], b01[0]+b01b[0], b01[1]+b01b[1], b23[0]+b23t[0], b23[1]+b23t[1]);
-							
-						} else {
-							var _aa0x = lerp(lerp(_a0x, _a1x, ix0), lerp(_a2x, _a3x, ix0), iy0);
-							var _aa0y = lerp(lerp(_a0y, _a2y, iy0), lerp(_a1y, _a3y, iy0), ix0);
-							
-							var _aa1x = lerp(lerp(_a0x, _a1x, ix1), lerp(_a2x, _a3x, ix1), iy0);
-							var _aa1y = lerp(lerp(_a0y, _a2y, iy0), lerp(_a1y, _a3y, iy0), ix1);
-							
-							var _aa2x = lerp(lerp(_a0x, _a1x, ix0), lerp(_a2x, _a3x, ix0), iy1);
-							var _aa2y = lerp(lerp(_a0y, _a2y, iy1), lerp(_a1y, _a3y, iy1), ix0);
-							
-							var _aa3x = lerp(lerp(_a0x, _a1x, ix1), lerp(_a2x, _a3x, ix1), iy1);
-							var _aa3y = lerp(lerp(_a0y, _a2y, iy1), lerp(_a1y, _a3y, iy1), ix1);
-							
-							aa0 = [ _aa0x, _aa0y ];
-							aa1 = [ _aa1x, _aa1y ];
-							aa2 = [ _aa2x, _aa2y ];
-							aa3 = [ _aa3x, _aa3y ];
-						}
+						aa0 = eval_bezier(iy0, a01[0], a01[1], a23[0], a23[1], a01[0]+a01b[0], a01[1]+a01b[1], a23[0]+a23t[0], a23[1]+a23t[1]);
+						aa2 = eval_bezier(iy1, a01[0], a01[1], a23[0], a23[1], a01[0]+a01b[0], a01[1]+a01b[1], a23[0]+a23t[0], a23[1]+a23t[1]);
 						
-						var _uu0  = lerp(_u0, _u1, ix0);
-						var _uu1  = lerp(_u0, _u1, ix1);
-						var _vv0  = lerp(_v0, _v1, iy0);
-						var _vv1  = lerp(_v0, _v1, iy1);
+						var b01  = eval_bezier(ix1, _a0x, _a0y, _a1x, _a1y, _a0x+_a0rx, _a0y+_a0ry, _a1x+_a1lx, _a1y+_a1ly);
+						var b23  = eval_bezier(ix1, _a2x, _a2y, _a3x, _a3y, _a2x+_a2rx, _a2y+_a2ry, _a3x+_a3lx, _a3y+_a3ly);
 						
-						if(!_invt) {
-							draw_vertex_texture(aa0[0], aa0[1], _uu0, _vv0);
-							draw_vertex_texture(aa1[0], aa1[1], _uu1, _vv0);
-							draw_vertex_texture(aa2[0], aa2[1], _uu0, _vv1);
+						var b01b = eval_bezier(ix1, _a0bx, _a0by, _a1bx, _a1by, _a0bx+_a0rx, _a0by+_a0ry, _a1bx+_a1lx, _a1by+_a1ly);
+						var b23t = eval_bezier(ix1, _a2tx, _a2ty, _a3tx, _a3ty, _a2tx+_a2rx, _a2ty+_a0ry, _a3tx+_a3lx, _a3ty+_a3ly);
+						
+						aa1 = eval_bezier(iy0, b01[0], b01[1], b23[0], b23[1], b01[0]+b01b[0], b01[1]+b01b[1], b23[0]+b23t[0], b23[1]+b23t[1]);
+						aa3 = eval_bezier(iy1, b01[0], b01[1], b23[0], b23[1], b01[0]+b01b[0], b01[1]+b01b[1], b23[0]+b23t[0], b23[1]+b23t[1]);
+						
+					} else {
+						var _aa0x = lerp(lerp(_a0x, _a1x, ix0), lerp(_a2x, _a3x, ix0), iy0);
+						var _aa0y = lerp(lerp(_a0y, _a2y, iy0), lerp(_a1y, _a3y, iy0), ix0);
+						
+						var _aa1x = lerp(lerp(_a0x, _a1x, ix1), lerp(_a2x, _a3x, ix1), iy0);
+						var _aa1y = lerp(lerp(_a0y, _a2y, iy0), lerp(_a1y, _a3y, iy0), ix1);
+						
+						var _aa2x = lerp(lerp(_a0x, _a1x, ix0), lerp(_a2x, _a3x, ix0), iy1);
+						var _aa2y = lerp(lerp(_a0y, _a2y, iy1), lerp(_a1y, _a3y, iy1), ix0);
+						
+						var _aa3x = lerp(lerp(_a0x, _a1x, ix1), lerp(_a2x, _a3x, ix1), iy1);
+						var _aa3y = lerp(lerp(_a0y, _a2y, iy1), lerp(_a1y, _a3y, iy1), ix1);
+						
+						aa0 = [ _aa0x, _aa0y ];
+						aa1 = [ _aa1x, _aa1y ];
+						aa2 = [ _aa2x, _aa2y ];
+						aa3 = [ _aa3x, _aa3y ];
+					}
+					
+					var _uu0  = lerp(_u0, _u1, ix0);
+					var _uu1  = lerp(_u0, _u1, ix1);
+					var _vv0  = lerp(_v0, _v1, iy0);
+					var _vv1  = lerp(_v0, _v1, iy1);
+					
+					if(!_invt) {
+						draw_vertex_texture(aa0[0], aa0[1], _uu0, _vv0);
+						draw_vertex_texture(aa1[0], aa1[1], _uu1, _vv0);
+						draw_vertex_texture(aa2[0], aa2[1], _uu0, _vv1);
+						
+						draw_vertex_texture(aa1[0], aa1[1], _uu1, _vv0);
+						draw_vertex_texture(aa2[0], aa2[1], _uu0, _vv1);
+						draw_vertex_texture(aa3[0], aa3[1], _uu1, _vv1);
+						
+					} else {
+						if(_oarr) {
+							draw_vertex_texture(ix0*sw, iy0*sh, aa0[0]/sw, aa0[1]/sh);
+							draw_vertex_texture(ix1*sw, iy0*sh, aa1[0]/sw, aa1[1]/sh);
+							draw_vertex_texture(ix0*sw, iy1*sh, aa2[0]/sw, aa2[1]/sh);
 							
-							draw_vertex_texture(aa1[0], aa1[1], _uu1, _vv0);
-							draw_vertex_texture(aa2[0], aa2[1], _uu0, _vv1);
-							draw_vertex_texture(aa3[0], aa3[1], _uu1, _vv1);
-								
+							draw_vertex_texture(ix1*sw, iy0*sh, aa1[0]/sw, aa1[1]/sh);
+							draw_vertex_texture(ix0*sw, iy1*sh, aa2[0]/sw, aa2[1]/sh);
+							draw_vertex_texture(ix1*sw, iy1*sh, aa3[0]/sw, aa3[1]/sh);
+							
 						} else {
 							draw_vertex_texture(_uu0*sw, _vv0*sh, aa0[0]/sw, aa0[1]/sh);
 							draw_vertex_texture(_uu1*sw, _vv0*sh, aa1[0]/sw, aa1[1]/sh);
@@ -1545,21 +1587,31 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 							
 						}
 						
-						if(++_itr > 32) {
-							draw_primitive_end();
-							draw_primitive_begin_texture(pr_trianglelist, surface_get_texture(_surf));
-						}
-						xx++;
 					}
-					yy++;
+					
+					if(++_itr > 32) {
+						draw_primitive_end();
+						draw_primitive_begin_texture(pr_trianglelist, surface_get_texture(_surf));
+					}
+					xx++;
 				}
-				
+				yy++;
 			}
 			
+			if(_oarr) {
+				draw_primitive_end();
+				gpu_set_tex_filter(false);
+				BLEND_NORMAL
+				surface_reset_target();
+			}
+		}
+			
+		if(!_oarr) {
 			draw_primitive_end();
 			gpu_set_tex_filter(false);
 			BLEND_NORMAL
-		surface_reset_target();
+			surface_reset_target();
+		}
 		
 		return _outSurf;
 	}

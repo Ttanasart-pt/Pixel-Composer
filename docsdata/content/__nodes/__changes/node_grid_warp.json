@@ -11,6 +11,11 @@
         "date": "2026-12-10T03:07:27.934Z",
         "node": "Grid Warp",
         "commit": "**Grid Warp**: Add edge split/collapse tools."
+      },
+      {
+        "date": "2026-12-10T03:27:12.740Z",
+        "node": "Grid Warp",
+        "commit": "**Grid Warp**: Add Output Array toggle."
       }
     ]
   },
