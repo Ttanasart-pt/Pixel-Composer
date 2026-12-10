@@ -1,3 +1,13 @@
+function t_to_line(_px, _py, _x0, _y0, _x1, _y1) {
+	var l2 = sqr(_x0 - _x1) + sqr(_y0 - _y1);
+	if (l2 == 0) return 0;
+	
+	var t = ((_px - _x0) * (_x1 - _x0) + (_py - _y0) * (_y1 - _y0)) / l2;
+	    t = clamp(t, 0, 1);
+	return t;
+}
+
+
 function point_to_line(_px, _py, _x0, _y0, _x1, _y1, _p = undefined) {
 	var l2 = sqr(_x0 - _x1) + sqr(_y0 - _y1);
 	if (l2 == 0) return [ _x0, _y0 ];

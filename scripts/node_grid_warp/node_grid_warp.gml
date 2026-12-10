@@ -372,23 +372,30 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 	function createNewInput() {
 		var index = array_length(inputs);
 		var i = index - input_fix_len;
-		
-		newInput( index, nodeValue_Grid_Anchor($"Anchor {i}", array_create(10) )).useUnit();
-		
+		newInput( index, nodeValue_Grid_Anchor($"Anchor {i}", array_create(10) )).useUnit().hideLabel();
 		array_push(input_display_list, index);
-		inputs[index].overlay_draw_text = false;
 		return inputs[index];
 	} setDynamicInput(1, false);
 	
 	////- Nodes
 	
 	#region ---- edit ----
+		tool_area     = new NodeTool( "Edit Area",     THEME.canvas_resize      );
+		tool_knife    = new NodeTool( "Split Edge",    THEME.mesh_tool_knife    );
+		tool_collapse = new NodeTool( "Collapse Edge", THEME.mesh_tool_collapse );
+		
+		tool_pmove    = new NodeTool( "Move Points",   THEME.tools_2d_move   ).setVisible(false).setToolObject(new grid_warp_tool_move(self));
+		tool_protate  = new NodeTool( "Rotate Points", THEME.tools_2d_rotate ).setVisible(false).setToolObject(new grid_warp_tool_rotate(self));
+		tool_pscale   = new NodeTool( "Scale Points",  THEME.tools_2d_scale  ).setVisible(false).setToolObject(new grid_warp_tool_scale(self));
+		
 		tools = [
-			new NodeTool( "Edit Area",     THEME.canvas_resize   ),
+			tool_area,
+			tool_knife, 
+			tool_collapse, 
 			-1,
-			new NodeTool( "Move Points",   THEME.tools_2d_move   ).setVisible(false).setToolObject(new grid_warp_tool_move(self)),
-			new NodeTool( "Rotate Points", THEME.tools_2d_rotate ).setVisible(false).setToolObject(new grid_warp_tool_rotate(self)),
-			new NodeTool( "Scale Points",  THEME.tools_2d_scale  ).setVisible(false).setToolObject(new grid_warp_tool_scale(self)),
+			tool_pmove,
+			tool_protate,
+			tool_pscale,
 		];
 		
 		anchor_select = [];
@@ -518,7 +525,7 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 				_an[_i][1] = _y + _rawVal[1] * _s;
 			}
 			
-			draw_set_color(isUsingTool("Edit Area")? COLORS._main_icon : COLORS._main_accent);
+			draw_set_color(isUsingTool()? COLORS._main_icon : COLORS._main_accent);
 			
 			for( var i = 0; i <  _gridH; i++ )
 			for( var j = 0; j <= _gridW; j++ ) {
@@ -535,8 +542,354 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 			}
 		#endregion
 		
-		if(isUsingTool("Edit Area"))
+		if(isUsingTool(tool_area))
 			return drawOverlayInput(inputs[4].drawOverlay(hover, active, _x, _y, _s, _mx, _my));
+		
+		if(isUsingTool(tool_knife)) {
+			var _hov_row = undefined;
+			var _hov_col = undefined;
+			var _hov_sid = undefined;
+			
+			var _hov_mx   = undefined;
+			var _hov_my   = undefined;
+			var _hov_t    = undefined;
+			
+			var _hov_x0   = undefined;
+			var _hov_y0   = undefined;
+			var _hov_x1   = undefined;
+			var _hov_y1   = undefined;
+			var _hov_dist = infinity;
+			
+			var _hov_in   = false;
+			
+			for( var i = 0; i < _gridH; i++ )
+			for( var j = 0; j < _gridW; j++ ) {
+				var _a00 = _an[(i    ) * (_gridW + 1) + j];
+				var _a01 = _an[(i + 1) * (_gridW + 1) + j];
+				
+				var _a10 = _an[(i    ) * (_gridW + 1) + (j + 1)];
+				var _a11 = _an[(i + 1) * (_gridW + 1) + (j + 1)];
+				
+				if(hover && point_in_rectangle_points(_mx, _my, _a00[0], _a00[1], _a01[0], _a01[1], _a10[0], _a10[1], _a11[0], _a11[1]))
+					_hov_in = true;
+			}
+			
+			if(!_hov_in) return false;
+			
+			for( var i = 0; i <  _gridH; i++ )
+			for( var j = 0; j <= _gridW; j++ ) {
+				var _a0 = _an[(i    ) * (_gridW + 1) + j];
+				var _a1 = _an[(i + 1) * (_gridW + 1) + j];
+				
+				var t    = t_to_line(_mx, _my, _a0[0], _a0[1], _a1[0], _a1[1]);
+				var px   = lerp(_a0[0], _a1[0], t);
+				var py   = lerp(_a0[1], _a1[1], t);
+				
+				var dist = point_distance(_mx, _my, px, py);
+				
+				if(dist < _hov_dist) {
+					_hov_dist = dist;
+					_hov_row = i;
+					_hov_col = j;
+					_hov_sid = 0;
+					
+					_hov_t    = t;
+					_hov_mx   = px;
+					_hov_my   = py;
+
+					_hov_x0   = _a0[0];
+					_hov_y0   = _a0[1];
+					_hov_x1   = _a1[0];
+					_hov_y1   = _a1[1];
+				}
+			}
+			
+			for( var i = 0; i <= _gridH; i++ )
+			for( var j = 0; j <  _gridW; j++ ) {
+				var _a0 = _an[i * (_gridW + 1) + (j    )];
+				var _a1 = _an[i * (_gridW + 1) + (j + 1)];
+				
+				var t    = t_to_line(_mx, _my, _a0[0], _a0[1], _a1[0], _a1[1]);
+				var px   = lerp(_a0[0], _a1[0], t);
+				var py   = lerp(_a0[1], _a1[1], t);
+				
+				var dist = point_distance(_mx, _my, px, py);
+				
+				if(dist < _hov_dist) {
+					_hov_dist = dist;
+					_hov_row = i;
+					_hov_col = j;
+					_hov_sid = 1;
+
+					_hov_t    = t;
+					_hov_mx   = px;
+					_hov_my   = py;
+
+					_hov_x0   = _a0[0];
+					_hov_y0   = _a0[1];
+					_hov_x1   = _a1[0];
+					_hov_y1   = _a1[1];
+				}
+			}
+			
+			if(_hov_sid == undefined) return false;
+			
+			draw_set_color(COLORS._main_accent);
+			draw_line(_hov_x0, _hov_y0, _hov_x1, _hov_y1);
+			
+			if(_hov_sid == 0) {
+				draw_set_color(COLORS._main_accent);
+				var ox, oy, nx, ny;
+				
+				for( var i = 0; i <= _gridW; i++ ) {
+					var _a0 = _an[(_hov_row    ) * (_gridW + 1) + i];
+					var _a1 = _an[(_hov_row + 1) * (_gridW + 1) + i];
+					
+					nx = lerp(_a0[0], _a1[0], _hov_t);
+					ny = lerp(_a0[1], _a1[1], _hov_t);
+					
+					if(i) draw_line_width(ox, oy, nx, ny, ui(3));
+					
+					ox = nx;
+					oy = ny;
+				}
+				
+				if(mouse_lpress(active)) {
+					var dim = getDimension();
+					
+					var ax0 = _area[0] - _area[2];
+					var ay0 = _area[1] - _area[3];
+					var ax1 = _area[0] + _area[2];
+					var ay1 = _area[1] + _area[3];
+					
+					var cx  = (ax1 - ax0) / _gridW / 3 / dim[0];
+					var cy  = (ay1 - ay0) / _gridH / 3 / dim[1];
+					
+					inputs[2].setValue([_gridW,_gridH+1]);
+					
+					var ind = array_length(inputs);
+					for( var i = 0; i <= _gridW; i++ ) {
+						var _a0 = _an[(_hov_row    ) * (_gridW + 1) + i];
+						var _a1 = _an[(_hov_row + 1) * (_gridW + 1) + i];
+						
+						var _pnt = [
+							lerp((_a0[0] - _x) / _s, (_a1[0] - _x) / _s, _hov_t) / dim[0],
+							lerp((_a0[1] - _y) / _s, (_a1[1] - _y) / _s, _hov_t) / dim[1],
+							
+							0, -cy,
+							-cx, 0,
+							
+							0, cy,
+							cx, 0,
+						];
+						
+						var _inp = nodeValue_Grid_Anchor($"Anchor", _pnt).useUnit().hideLabel();
+						array_insert(inputs, input_fix_len + (_hov_row + 1) * (_gridW + 1) + i, _inp);
+					}
+					
+					input_display_list = array_clone(input_display_list_raw, 1);
+					for( var i = input_fix_len, n = array_length(inputs); i < n; i++ ) {
+						inputs[i].setName($"Anchor {i - input_fix_len}");
+						array_push(input_display_list, i);
+					}
+						
+					for( var i = 0, n = array_length(inputs); i < n; i++ )
+						inputs[i].index = i;
+				}
+				
+			} else {
+				draw_set_color(COLORS._main_accent);
+				var ox, oy, nx, ny;
+				
+				for( var i = 0; i <= _gridH; i++ ) {
+					var _a0 = _an[i * (_gridW + 1) + _hov_col    ];
+					var _a1 = _an[i * (_gridW + 1) + _hov_col + 1];
+					
+					nx = lerp(_a0[0], _a1[0], _hov_t);
+					ny = lerp(_a0[1], _a1[1], _hov_t);
+					
+					if(i) draw_line_width(ox, oy, nx, ny, ui(3));
+					
+					ox = nx;
+					oy = ny;
+				}
+				
+				if(mouse_lpress(active)) {
+					var dim = getDimension();
+					
+					var ax0 = _area[0] - _area[2];
+					var ay0 = _area[1] - _area[3];
+					var ax1 = _area[0] + _area[2];
+					var ay1 = _area[1] + _area[3];
+					
+					var cx  = (ax1 - ax0) / _gridW / 3 / dim[0];
+					var cy  = (ay1 - ay0) / _gridH / 3 / dim[1];
+					
+					inputs[2].setValue([_gridW+1,_gridH]);
+					
+					var ind = array_length(inputs);
+					for( var i = 0; i <= _gridH; i++ ) {
+						var _a0 = _an[i * (_gridW + 1) + _hov_col    ];
+						var _a1 = _an[i * (_gridW + 1) + _hov_col + 1];
+						
+						var _pnt = [
+							lerp((_a0[0] - _x) / _s, (_a1[0] - _x) / _s, _hov_t) / dim[0],
+							lerp((_a0[1] - _y) / _s, (_a1[1] - _y) / _s, _hov_t) / dim[1],
+							
+							0, -cy,
+							-cx, 0,
+							
+							0, cy,
+							cx, 0,
+						];
+						
+						var _inp = nodeValue_Grid_Anchor($"Anchor", _pnt).useUnit().hideLabel();
+						array_insert(inputs, input_fix_len + i * (_gridW + 2) + _hov_col + 1, _inp);
+					}
+					
+					input_display_list = array_clone(input_display_list_raw, 1);
+					for( var i = input_fix_len, n = array_length(inputs); i < n; i++ ) {
+						inputs[i].setName($"Anchor {i - input_fix_len}");
+						array_push(input_display_list, i);
+					}
+						
+					for( var i = 0, n = array_length(inputs); i < n; i++ )
+						inputs[i].index = i;
+				}
+			}
+			
+			draw_anchor(0, _hov_mx, _hov_my, ui(10), 2);
+			
+			return true;
+		}
+		
+		if(isUsingTool(tool_collapse)) {
+			var _hov_row = undefined;
+			var _hov_col = undefined;
+			var _hov_sid = undefined;
+			
+			var _hov_dist = infinity;
+			var _hov_in   = false;
+			
+			for( var i = 0; i < _gridH; i++ )
+			for( var j = 0; j < _gridW; j++ ) {
+				var _a00 = _an[(i    ) * (_gridW + 1) + j];
+				var _a01 = _an[(i + 1) * (_gridW + 1) + j];
+				
+				var _a10 = _an[(i    ) * (_gridW + 1) + (j + 1)];
+				var _a11 = _an[(i + 1) * (_gridW + 1) + (j + 1)];
+				
+				if(hover && point_in_rectangle_points(_mx, _my, _a00[0], _a00[1], _a01[0], _a01[1], _a10[0], _a10[1], _a11[0], _a11[1]))
+					_hov_in = true;
+			}
+			
+			if(!_hov_in) return false;
+			
+			for( var i = 1; i <  _gridH; i++ )
+			for( var j = 0; j <  _gridW; j++ ) {
+				var _a0 = _an[i * (_gridW + 1) + j    ];
+				var _a1 = _an[i * (_gridW + 1) + j + 1];
+				
+				var t    = t_to_line(_mx, _my, _a0[0], _a0[1], _a1[0], _a1[1]);
+				var px   = lerp(_a0[0], _a1[0], t);
+				var py   = lerp(_a0[1], _a1[1], t);
+				var dist = point_distance(_mx, _my, px, py);
+				
+				if(dist < _hov_dist) {
+					_hov_dist = dist;
+					_hov_row = i;
+					_hov_col = j;
+					_hov_sid = 0;
+				}
+			}
+			
+			for( var i = 0; i <  _gridH; i++ )
+			for( var j = 1; j <  _gridW; j++ ) {
+				var _a0 = _an[ i      * (_gridW + 1) + j];
+				var _a1 = _an[(i + 1) * (_gridW + 1) + j];
+				
+				var t    = t_to_line(_mx, _my, _a0[0], _a0[1], _a1[0], _a1[1]);
+				var px   = lerp(_a0[0], _a1[0], t);
+				var py   = lerp(_a0[1], _a1[1], t);
+				var dist = point_distance(_mx, _my, px, py);
+				
+				if(dist < _hov_dist) {
+					_hov_dist = dist;
+					_hov_row = i;
+					_hov_col = j;
+					_hov_sid = 1;
+				}
+			}
+			
+			if(_hov_sid == undefined) return false;
+			
+			if(_hov_sid == 0) {
+				draw_set_color(COLORS._main_accent);
+				var ox, oy, nx, ny;
+				
+				for( var i = 0; i <= _gridW; i++ ) {
+					var _a0 = _an[_hov_row * (_gridW + 1) + i];
+					
+					nx = _a0[0];
+					ny = _a0[1];
+					
+					if(i) draw_line_width(ox, oy, nx, ny, ui(3));
+					
+					ox = nx;
+					oy = ny;
+				}
+				
+				if(mouse_lpress(active)) {
+					inputs[2].setValue([_gridW,_gridH-1]);
+					
+					for( var i = _gridW; i >= 0; i-- ) 
+						array_delete(inputs, input_fix_len + _hov_row * (_gridW + 1) + i, 1);
+					
+					input_display_list = array_clone(input_display_list_raw, 1);
+					for( var i = input_fix_len, n = array_length(inputs); i < n; i++ ) {
+						inputs[i].setName($"Anchor {i - input_fix_len}");
+						array_push(input_display_list, i);
+					}
+						
+					for( var i = 0, n = array_length(inputs); i < n; i++ )
+						inputs[i].index = i;
+				}
+				
+			} else {
+				draw_set_color(COLORS._main_accent);
+				var ox, oy, nx, ny;
+				
+				for( var i = 0; i <= _gridH; i++ ) {
+					var _a0 = _an[i * (_gridW + 1) + _hov_col];
+					
+					nx = _a0[0];
+					ny = _a0[1];
+					
+					if(i) draw_line_width(ox, oy, nx, ny, ui(3));
+					
+					ox = nx;
+					oy = ny;
+				}
+				
+				if(mouse_lpress(active)) {
+					inputs[2].setValue([_gridW-1,_gridH]);
+					
+					for( var i = _gridH; i >= 0; i-- ) 
+						array_delete(inputs, input_fix_len + i * (_gridW + 1) + _hov_col, 1);
+					
+					input_display_list = array_clone(input_display_list_raw, 1);
+					for( var i = input_fix_len, n = array_length(inputs); i < n; i++ ) {
+						inputs[i].setName($"Anchor {i - input_fix_len}");
+						array_push(input_display_list, i);
+					}
+						
+					for( var i = 0, n = array_length(inputs); i < n; i++ )
+						inputs[i].index = i;
+				}
+			}
+			
+			return true;
+		}
 		
 		var hoverIndex = undefined;
 		var hoverType  = undefined;
@@ -629,7 +982,7 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 				}
 			}
 			
-			draw_anchor(hvt == 0, ax, ay, ui(10), 1);
+			draw_anchor(hvt == 0, ax, ay, ui(10), 0);
 			
 			if(hvt != undefined) {
 				hoverIndex = i;
@@ -1044,6 +1397,7 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 		
 		var _aamo = (_gridW + 1) * (_gridH + 1);
 		var _iamo = getInputAmount();
+		
 		if(_iamo != _aamo) resetInput();
 	}
 	

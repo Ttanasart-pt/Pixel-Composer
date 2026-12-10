@@ -1,5 +1,4 @@
 #pragma use(sampler_ext)
-
 #region -- sampler_ext -- [1788846724.3057852]
 	uniform int  interpolation;
 	uniform vec2 sampleDimension;

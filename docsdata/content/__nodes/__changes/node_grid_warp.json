@@ -6,6 +6,11 @@
         "date": "2026-12-10T00:31:19.336Z",
         "node": "",
         "commit": "**Preview Panel**: Add \"Preview Original\" button to switch to input surface (remove the same tool from warp, straighten node)"
+      },
+      {
+        "date": "2026-12-10T03:07:27.934Z",
+        "node": "Grid Warp",
+        "commit": "**Grid Warp**: Add edge split/collapse tools."
       }
     ]
   },
