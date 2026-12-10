@@ -127,7 +127,7 @@ function LOAD_PATH(path, readonly = false, safe_mode = false) {
 	var res = LOAD_AT(path, new __loadParams(readonly));
 	if(!res) return false;
 	
-	PROJECT.safeMode = safe_mode;
+	PROJECT.safeMode |= safe_mode;
 	if(!IS_CMD) setFocus(PANEL_GRAPH.panel);
 	
 	if(PROJECT.meta.author_steam_id) {
@@ -176,8 +176,8 @@ function LOAD_AT(path, params = new __loadParams()) {
 	printIf(log, $" > Load struct : {(get_timer() - t1) / 1000} ms");
 	if(content == undefined) { LOADING = false; return; }
 	
-	PROJECT.safeMode = params.safe_mode;
-	PROJECT.readonly = params.readonly;
+	PROJECT.safeMode |= params.safe_mode;
+	PROJECT.readonly  = params.readonly;
 	SET_PATH(PROJECT, path);
 	
 	return instance_create(0, 0, project_loader, { path, content, log, params, t0, t1 });

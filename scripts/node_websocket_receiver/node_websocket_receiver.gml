@@ -1,5 +1,6 @@
 function Node_Websocket_Receiver(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 	name = "Websocket Receiver";
+	requirePermission(PERM_TYPE.http);
 		
 	newActiveInput(1);
 	newInput( 2, nodeValue_EButton( "Mode",  1, [ "Client", "Server" ] ));
@@ -12,7 +13,7 @@ function Node_Websocket_Receiver(_x, _y, _group = noone) : Node(_x, _y, _group) 
 	newOutput(0, nodeValue_Output("Data", VALUE_TYPE.struct, {}));
 	newOutput(1, nodeValue_Output("Receive data", VALUE_TYPE.trigger, false));
 	
-	input_display_list = [ 1, 2,
+	input_display_list = [ trust_label, 1, 2,
 		[ "Connection", false ], 0, 3,
 	];
 	
@@ -30,7 +31,6 @@ function Node_Websocket_Receiver(_x, _y, _group = noone) : Node(_x, _y, _group) 
 		.setIcon(THEME.refresh_icon, 1, COLORS._main_value_positive).iconPad(ui(6)).setBaseSprite(THEME.button_hide_fill);
 	
 	function setPort() {
-		
 		var _port = getInputData(0);
 		var _mode = getInputData(2);
 		var _url  = getInputData(3);
@@ -117,6 +117,8 @@ function Node_Websocket_Receiver(_x, _y, _group = noone) : Node(_x, _y, _group) 
 	
 	static update = function(frame = CURRENT_FRAME) {
 		if(project.online) return false;
+		
+		if(!permissionCheck($"{getInputData(3)}")) return;
 		
 		if(CLONING) return;
 		setPort();

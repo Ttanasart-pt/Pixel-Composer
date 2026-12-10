@@ -7,6 +7,18 @@
 
 	////- Verify
 
+function file_allowed(_pth) {
+	_pth = string_replace_all(_pth, "\\", "/");
+	
+	for( var i = 0, n = array_length(PREFERENCES.whitelist_directory); i < n; i++ ) {
+		var _dir = PREFERENCES.whitelist_directory[i];
+		    _dir = string_replace_all(_dir, "\\", "/");
+		if(string_starts_with(_pth, _dir)) return true;
+	}
+	
+	return false;
+}
+
 function file_exists_empty(path) { return is_string(path) && path != "" && file_exists(path); }
 
 function file_is_graphic(path) {

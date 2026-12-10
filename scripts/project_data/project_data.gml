@@ -45,8 +45,7 @@
 	}
 
 	function __initProject() {
-		PROJECT  = new Project();
-		PROJECT.trusted = true;
+		PROJECT  = new Project().setTrust(PREFERENCES.trust_level <= 1);
 		PROJECTS = [ PROJECT ];
 	}
 #endregion
@@ -69,7 +68,7 @@ function Project() constructor {
 	readonly    = false;
 	safeMode    = false;
 	online      = false;
-	trusted     = false;
+	trusted     = false;            static setTrust = function(t) /*=>*/ { trusted = t; return self; }
 	
 	allNodes    = [];
 	nodes	    = [];

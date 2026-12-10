@@ -1,5 +1,14 @@
 global.HTTP_FILE_CACHE = {};
 
+function http_allowed(_url) {
+	for( var i = 0, n = array_length(PREFERENCES.whitelist_domain); i < n; i++ ) {
+		var _dom = PREFERENCES.whitelist_domain[i];
+		if(string_starts_with(_url, _dom)) return true;
+	}
+	
+	return false;
+}
+
 function http_get_sprite(_path) {
 	if(has(global.HTTP_FILE_CACHE, _path))
 		return global.HTTP_FILE_CACHE[$ _path];

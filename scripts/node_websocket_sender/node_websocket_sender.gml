@@ -1,5 +1,6 @@
 function Node_Websocket_Sender(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 	name = "Websocket Sender";
+	requirePermission(PERM_TYPE.http);
 	
 	////- =Connection
 	newInput( 5, nodeValue_Text( "Target", "127.0.0.1" ));
@@ -13,7 +14,7 @@ function Node_Websocket_Sender(_x, _y, _group = noone) : Node(_x, _y, _group) co
 	newInput( 6, nodeValue_Buffer());
 	// 7
 	
-	input_display_list = [ 
+	input_display_list = [ trust_label,  
 		["Connection", false], 5, 0, 
 		["Data",       false], 1, 2, 3, 4, 6 
 	];
@@ -101,6 +102,8 @@ function Node_Websocket_Sender(_x, _y, _group = noone) : Node(_x, _y, _group) co
 		
 		var _port   = getInputData(0);
 		var _target = getInputData(5);
+		
+		if(!permissionCheck($"{_target}")) return;
 		
 		var _type = getInputData(1);
 		var _buff, res;

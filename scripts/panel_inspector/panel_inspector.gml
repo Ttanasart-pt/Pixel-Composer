@@ -2543,6 +2543,22 @@ function Panel_Inspector() : PanelContent() constructor {
 					        if(pHOVER) draw_sprite_stretched_ext(THEME.box_r2, 0, _px, _py-padd/2, _pw, _ph+padd, COLORS._main_icon, .1);
 			        	}
 			    	#endregion
+			    	
+			    	if(!PROJECT.trusted) {
+		                var _txt = __txt("Untrusted");
+		                var lbx = ui(8);
+		                var lbw = con_w - ui(16);
+		                
+		                draw_set_text(f_p3, fa_left, fa_top, COLORS._main_value_negative);
+		                var _sh = string_height_ext(_txt, -1, lbw - ui(16)) + ui(16);
+		                draw_sprite_stretched_ext(THEME.ui_panel_bg, 1, lbx, yy, lbw, _sh, COLORS._main_icon_light);
+		                
+		                draw_text_ext_add(lbx + ui(8), yy + ui(8), _txt, -1, lbw - ui(16));
+		                draw_sprite_stretched_ext(THEME.ui_panel, 1, lbx, yy, lbw, _sh, COLORS._main_value_negative);
+		                
+		                yy += _sh + padd;
+			        	hh += _sh + padd;
+			    	}
 			        
                     for( var j = 0, mlen = array_length(_edt); j < mlen; j++ ) {
                     	var _edit = _edt[j];

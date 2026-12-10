@@ -29,8 +29,7 @@ function Node_Monitor_Capture(_x, _y, _group = noone) : Node(_x, _y, _group) con
 	}
 	
 	static update = function() {
-		if(!permissionCheck()) 
-			return;
+		if(!permissionCheck()) return;
 		
 		var _mode = getInputData(0);
 		var _moni = getInputData(1);

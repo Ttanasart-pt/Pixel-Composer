@@ -294,7 +294,6 @@
     {"$GMFolder":"","%Name":"debug","folderPath":"folders/nodes/data/misc/debug.yy","name":"debug","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"flow","folderPath":"folders/nodes/data/misc/flow.yy","name":"flow","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"tunnel","folderPath":"folders/nodes/data/misc/flow/tunnel.yy","name":"tunnel","resourceType":"GMFolder","resourceVersion":"2.0",},
-    {"$GMFolder":"","%Name":"network","folderPath":"folders/nodes/data/misc/network.yy","name":"network","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"preview","folderPath":"folders/nodes/data/misc/preview.yy","name":"preview","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"project","folderPath":"folders/nodes/data/misc/project.yy","name":"project","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"MKFX","folderPath":"folders/nodes/data/MKFX.yy","name":"MKFX","resourceType":"GMFolder","resourceVersion":"2.0",},

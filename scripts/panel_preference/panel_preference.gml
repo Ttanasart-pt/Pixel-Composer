@@ -270,6 +270,26 @@ function Panel_Preference() : PanelContent() constructor {
 	    		
     		}
     		
+    	ds_list_add(pref_global, __txt("Permission"));
+    		
+    		ds_list_add(pref_global, new Setting_Item_Pref(
+    			__txt("pref_trust_level", "Trust level"),
+    			"trust_level",
+    			new scrollBox([ "Trust All", "Trust Local", "Trust None" ], function(i) /*=>*/ {return prefSet("trust_level", i)}, false)
+    		));
+    	
+    		ds_list_add(pref_global, new Setting_Item_Pref(
+    			__txt("pref_whitelist_domain", "Whitelisted Directories"),
+    			"whitelist_domain",
+    			new folderArrayBox(PREFERENCES.whitelist_domain, function() /*=>*/ {return PREF_SAVE()}).setFont(f_p2),
+    		));
+    		
+    		ds_list_add(pref_global, new Setting_Item_Pref(
+    			__txt("pref_whitelist_domain", "Whitelisted Domain"),
+    			"whitelist_domain",
+    			new textArrayBox(function() /*=>*/ {return PREFERENCES.whitelist_domain}, []).setAddable().setFont(f_p2),
+    		));
+    		
     	ds_list_add(pref_global, __txt("Save/Load"));
     		
     		ds_list_add(pref_global, new Setting_Item_Pref(
@@ -2360,6 +2380,7 @@ function Panel_Preference() : PanelContent() constructor {
     			
     				 if(is(widg, textBox))         widget_w = widg.input == TEXTBOX_INPUT.text?  ww / 2 : widget_w;
     			else if(is(widg, folderArrayBox))  widget_w = ww / 2;
+    			else if(is(widg, textArrayBox))    widget_w = ww / 2;
     			else if(is(widg, buttonClass))     widget_w = ww / 2;
     			
     			var widget_x = x1 - padx - ui(4) - widget_w;

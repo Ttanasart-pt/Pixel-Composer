@@ -5,7 +5,7 @@ function closeProject(project = PROJECT) {
 	array_remove(PROJECTS, project);
 	
 	if(array_empty(PROJECTS)) {
-		PROJECT  = new Project();
+		PROJECT  = new Project().setTrust(PREFERENCES.trust_level <= 1);
 		PROJECTS = [ PROJECT ];
 	}
 	

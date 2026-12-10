@@ -23,8 +23,7 @@ function Node_Application_Out(_x, _y, _group = noone) : Node(_x, _y, _group) con
 	static step = function() { LIVE_UPDATE = true; }
 	
 	static update = function() {
-		if(!permissionCheck()) 
-			return;
+		if(!permissionCheck()) return;
 		
 		outputs[0].setValue(PRE_APP_SURF);
 	}

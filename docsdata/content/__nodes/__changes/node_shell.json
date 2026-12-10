@@ -6,6 +6,11 @@
         "date": "2026-12-10T04:13:39.026Z",
         "node": "",
         "commit": "**Http/ Http Download**: Add confirmation dialog before making a request when loading node from Steam Workshop."
+      },
+      {
+        "date": "2026-12-10T06:15:29.891Z",
+        "node": "",
+        "commit": "**Preference**: Add trust level settings. (Trust All, Local, None)"
       }
     ]
   },

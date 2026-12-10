@@ -64,10 +64,16 @@ DIALOG_DRAW_BG
 	var b = buttonInstant(THEME.button_def, bx0, by0, bw, bh, mouse_ui, sHOVER, sFOCUS);
 	draw_text_add(bx0 + bw / 2, by0 + bh / 2, __txt(action));
 	if(b == 2) {
-		node.trusted = true;
+		node.trusted_manual = true;
 		node.triggerRender();
 		
 		instance_destroy();
+	}
+	
+	switch(node.permission_type) {
+		case PERM_TYPE.http  : 
+			
+			break;
 	}
 #endregion
 

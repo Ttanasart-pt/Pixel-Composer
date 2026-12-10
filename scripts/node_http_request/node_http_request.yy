@@ -6,7 +6,7 @@
   "name":"node_http_request",
   "parent":{
     "name":"network",
-    "path":"folders/nodes/data/misc/network.yy",
+    "path":"folders/nodes/data/io/network.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

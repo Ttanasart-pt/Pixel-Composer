@@ -220,7 +220,6 @@
 		#endregion
 		
 		#region NODES
-			
 			PREFERENCES.node_add_select        = true;
 			
 			PREFERENCES.node_param_show        = false;
@@ -414,6 +413,12 @@
 			PREFERENCES.video_topics = [];
 			
 			PREFERENCES.annotation   = false;
+		#endregion
+		
+		#region PERMISSION
+			PREFERENCES.trust_level         = 1;
+			PREFERENCES.whitelist_domain    = [];
+			PREFERENCES.whitelist_directory = [];
 		#endregion
 		
 		PREFERENCES_DEF = variable_clone(PREFERENCES);

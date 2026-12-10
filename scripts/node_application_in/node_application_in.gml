@@ -18,8 +18,7 @@ function Node_Application_In(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 	static step = function() { LIVE_UPDATE = true; }
 	
 	static update = function() {
-		if(!permissionCheck()) 
-			return;
+		if(!permissionCheck()) return;
 		
 		var s = inputs[0].getValue();
 		

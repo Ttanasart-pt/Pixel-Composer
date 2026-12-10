@@ -234,7 +234,7 @@ function Patreon_project_item(_file) constructor {
 				if(_subHov) {
 					setTOOLTIP(__txt("Open"));
 					cc = COLORS._main_value_positive;
-					if(mouse_lpress(_focus)) LOAD_PATH(content_fpath, true);
+					if(mouse_lpress(_focus)) LOAD_PATH(content_fpath, true, true);
 				}
 				
 				draw_sprite_ui(THEME.accept_inv_16, 0, _ox, _oy, 1, 1, 0, cc, .8 + _subHov * .2);

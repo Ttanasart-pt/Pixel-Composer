@@ -1,5 +1,5 @@
 function Node_HTTP_Request_File(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
-	name    = "HTTP Download";
+	name = "HTTP Download";
 	requirePermission(PERM_TYPE.http);
 	
 	newInput( 0, nodeValue_Text(    "Address" ));
@@ -31,8 +31,7 @@ function Node_HTTP_Request_File(_x, _y, _group = noone) : Node(_x, _y, _group) c
 		
 		var _addr = getInputData(0);
 		
-		if(!permissionCheck($"{_addr}")) 
-			return;
+		if(!permissionCheck($"{_addr}")) return;
 		
 		downloaded_size = 0;
 		

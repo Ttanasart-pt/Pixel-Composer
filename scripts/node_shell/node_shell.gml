@@ -25,8 +25,7 @@ function Node_Shell(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 		var _scr = getInputData(1);
 		if(_pro == "" && _scr == "") return;
 		
-		if(!permissionCheck($"{_pro} {_scr}")) 
-			return;
+		if(!permissionCheck($"{_pro} {_scr}")) return;
 		
 		shell_execute_async(_pro, _scr);
 		

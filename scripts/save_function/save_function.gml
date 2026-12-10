@@ -5,8 +5,7 @@ IS_SAVING = false;
 function NEW() {
 	CALL("new");
 	
-	PROJECT = new Project();
-	PROJECT.trusted = true;
+	PROJECT = new Project().setTrust(PREFERENCES.trust_level <= 1);
 	array_push(PROJECTS, PROJECT);
 	
 	var graph = new Panel_Graph(PROJECT);
@@ -290,10 +289,12 @@ function SAVE_COLLECTION(_node, _path, save_surface = true, metadata = noone, co
 	_content.version    = SAVE_VERSION;
 	_content.versionStr = VERSION_STRING;
 	
+	if(metadata != noone) 
+		_content.meta  = metadata.serialize();
+	
 	var _nodes = [];
 	SAVE_NODE(_nodes, _node, _node.x, _node.y, true, context);
 	_content.nodes = _nodes;
-	
 	json_save_struct(_path, _content, !PREFERENCES.save_file_minify);
 	
 	if(metadata != noone) {

@@ -533,23 +533,36 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 			shell,
 			http, 
 			monitor,
+			
+			file_read,
+			file_write, 
 		}
 		
 		static requirePermission = function(_type) {
 			permission_type = _type;
-			trusted     = project.trusted;
-			trust_label = new Inspector_Label(trusted? "Trusted" : "Untrusted");
+			trusted_manual  = project.trusted;
+			trusted         = false;
+			
+			trust_label     = new Inspector_Label().setText("Untrusted").setColor(COLORS._main_value_negative)
+				.setBorder(COLORS._main_value_negative).setVisible(false);
 		}
 		
 		static permissionCheck = function(_cmd = "") {
-			trust_label.setText(trusted? "Trusted" : "Untrusted").setBorder(trusted? undefined : COLORS._main_value_negative);
+			switch(permission_type) {
+				case PERM_TYPE.http       : trusted = http_allowed(_cmd); break;
+				case PERM_TYPE.file_read  : trusted = file_allowed(_cmd); break;
+				case PERM_TYPE.file_write : trusted = file_allowed(_cmd); break;
+			}
 			
-			if(!trusted) { 
+			var _trusted = trusted || trusted_manual;
+			
+			trust_label.setVisible(!_trusted);
+			if(!_trusted) { 
 				var dia = dialogCall(o_dialog_run_shell);
 				if(dia) dia.setData(self, _cmd);
-			} 
+			}
 			
-			return trusted;
+			return _trusted;
 		}
 		
 		static onPermissionDenied = function() {}

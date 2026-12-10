@@ -57,6 +57,7 @@ enum NODE_EXPORT_FORMAT {
 
 function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor { 
 	name = "Export";
+	requirePermission(PERM_TYPE.file_write);
 	preview_channel = 0;
 	
 	playing = false;
@@ -239,7 +240,7 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 	
 	libHeader("FFmpeg");
 	
-	input_display_list = [ libLabel, 
+	input_display_list = [ trust_label, libLabel, 
 		[ "Export",       false     ],  0,  1, 20,  2, export_template, 16, 22, 
 		[ "Format",       false     ],  3,  9, 17, 18,  6,  7, 10, 13, 23, 
 		[ "Post-Process", false     ], 19, export_scale_label, 
@@ -877,6 +878,8 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 		var path = getInputData( 1);
 		var fnam = getInputData(20);
 		
+		if(!permissionCheck($"{filename_drive(path)}")) return;
+		
 		var form = getInputData( 3);
 		var rang = getInputData(12);
 		var stps = getInputData(14);
@@ -1023,6 +1026,8 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 		var path = getInputData( 1);
 		if(path == "") { noti_warning("Export: Path is empty"); return; }
 		
+		if(!permissionCheck($"{filename_drive(path)}")) return;
+		
 		var form = getInputData( 3);
 		var extn = getInputData( 9);
 		
@@ -1068,8 +1073,6 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 				region_current  = PROJECT.setRegion(_regName);
 			} 
 		}
-			
-		// print($"==== Start Export region {region_index}: {region_current} ====")
 		
 		update_on_frame = true;
 		playing			= true;
