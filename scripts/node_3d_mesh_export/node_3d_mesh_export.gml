@@ -1,5 +1,6 @@
 function Node_3D_Mesh_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 	name  = "Mesh Export 3D";
+	requirePermission(PERM_TYPE.file_write);
 	
 	newInput(0, nodeValue_D3Mesh( "Mesh"));
 	
@@ -16,7 +17,7 @@ function Node_3D_Mesh_Export(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 	
 	// input 6
 	
-	input_display_list = [ 0, 
+	input_display_list = [ trust_label, 0, 
 		["Export", false], 1, 2, 
 		["Mesh",   false], 3, 5, 4, 
 	];
@@ -35,6 +36,8 @@ function Node_3D_Mesh_Export(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 		var _invv = getInputData(3);
 		var _appl = getInputData(4);
 		var _inv  = getInputData(5);
+		
+		if(!permissionCheck(_path)) return;
 		
 		var _trans = _mesh.transform;
 		if(_transform != noone) 

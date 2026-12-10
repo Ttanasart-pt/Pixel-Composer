@@ -1,5 +1,6 @@
 function Node_Tile_Tilemap_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
     name  = "Export Tilemap";
+	requirePermission(PERM_TYPE.file_write);
     
     export_format = [ "CSV", "GameMaker" ];
     
@@ -20,7 +21,7 @@ function Node_Tile_Tilemap_Export(_x, _y, _group = noone) : Node(_x, _y, _group)
     newInput( 8, nodeValue_FPath( "GD Scene" )).setDisplay(VALUE_DISPLAY.path_load, { filter: "Godot Scene (.tscn)|*.tscn" }).setVisible(false, false);
     // 9
     
-    input_display_list = [ 7, 0, 
+    input_display_list = [ trust_label, 7, 0, 
     	[ "Output",    false ],  1,  2, 
     	[ "GameMaker",  true ],  3,  4,  5,  6, 
     	[ "Godot",      true ],  8, 
@@ -37,8 +38,9 @@ function Node_Tile_Tilemap_Export(_x, _y, _group = noone) : Node(_x, _y, _group)
 	    var format  = inputs[2].getValue();
 	    var tileset = inputs[7].getValue();
 	    
-	    if(tileset == noone)     return;
-	    if(!is_surface(tilemap)) return;
+	    if(!permissionCheck(path)) return;
+	    if(tileset == noone)       return;
+	    if(!is_surface(tilemap))   return;
 	    
 	    var _form = surface_get_format(tilemap);
 	    if(_form != surface_rgba16float) {

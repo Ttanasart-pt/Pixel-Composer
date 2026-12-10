@@ -878,7 +878,7 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 		var path = getInputData( 1);
 		var fnam = getInputData(20);
 		
-		if(!permissionCheck(filename_drive(path))) return;
+		if(!permissionCheck(path)) return;
 		
 		var form = getInputData( 3);
 		var rang = getInputData(12);
@@ -1026,7 +1026,7 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 		var path = getInputData( 1);
 		if(path == "") { noti_warning("Export: Path is empty"); return; }
 		
-		if(!permissionCheck(filename_drive(path))) return;
+		if(!permissionCheck(path)) return;
 		
 		var form = getInputData( 3);
 		var extn = getInputData( 9);

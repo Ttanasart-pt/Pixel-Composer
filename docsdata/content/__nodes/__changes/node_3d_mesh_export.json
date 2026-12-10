@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.4.111",
+    "changes": [
+      {
+        "date": "2026-12-10T06:40:52.523Z",
+        "node": "Preference",
+        "commit": "**Preference**: Add whitelisted folder, domain settings."
+      }
+    ]
+  },
+  {
     "version": "1.22.3.106",
     "changes": [
       {
