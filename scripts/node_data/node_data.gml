@@ -555,7 +555,6 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 			}
 			
 			var _trusted = trusted || trusted_manual;
-			
 			trust_label.setVisible(!_trusted);
 			if(!_trusted) { 
 				var dia = dialogCall(o_dialog_run_shell);

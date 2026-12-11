@@ -45,6 +45,8 @@
 	}
 
 	function __initProject() {
+		refreshDefaultMeta();
+		
 		PROJECT  = new Project().setTrust(PREFERENCES.trust_level <= 1);
 		PROJECTS = [ PROJECT ];
 	}
@@ -68,13 +70,6 @@ function Project() constructor {
 	readonly    = false;
 	safeMode    = false;
 	online      = false;
-	trusted     = false;            
-	
-	static setTrust = function(t) /*=>*/ { 
-		trusted = t; 
-		if(!trusted && PREFERENCES.untrust_safe) safeMode = true;
-		return self; 
-	}
 	
 	allNodes    = [];
 	nodes	    = [];
@@ -463,6 +458,24 @@ function Project() constructor {
 	}
 	
 	static postStep = function() { slideShowPostStep(); }
+	
+	////- Trust
+	
+	trusted     = false;            
+	
+	static setTrust = function(t) /*=>*/ { 
+		trusted = t; 
+		if(!trusted && PREFERENCES.untrust_safe) safeMode = true;
+		return self; 
+	}
+	
+	static evalTrust = function(t) /*=>*/ { 
+		if(trusted && t == false) noti_warning("Trust level reevaluated.");
+		setTrust(t);
+		return self; 
+	}
+	
+	static checkTrust = function() /*=>*/ { setTrust(meta.checkTrust()); }
 	
 	////- Data
 	

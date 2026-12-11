@@ -316,7 +316,7 @@ function Panel_Inspector() : PanelContent() constructor {
         		
     	];
         
-        metadata_buttons = [ button(function() /*=>*/ { json_save_struct(DIRECTORY + "meta.json", PROJECT.meta.serialize()); })
+        metadata_buttons = [ button(function() /*=>*/ { json_save_struct(DIRECTORY + "meta.json", PROJECT.meta.serialize()); refreshDefaultMeta(); })
         	.setIcon(THEME.save,  0, COLORS._main_icon_light, .75)
         	.setTooltip(__txt("panel_inspector_set_default", "Set as default")) ];
         

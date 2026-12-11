@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.5",
+    "changes": [
+      {
+        "date": "2026-12-11T00:43:12.584Z",
+        "node": "",
+        "commit": "Add trusted author list, trust level re-evaluation when loading collection"
+      }
+    ]
+  },
+  {
     "version": "1.22.4.111",
     "changes": [
       {

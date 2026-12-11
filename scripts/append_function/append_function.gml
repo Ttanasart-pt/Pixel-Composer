@@ -37,10 +37,9 @@ function __APPEND_MAP(_map, context = PANEL_GRAPH.getCurrentContext(), appended_
 	} else 
 		version_conflict = true;
 	
-	if(has(_map, "meta") && is_struct(_map.meta)) {
-		var _aid = _map.meta[$ "author_steam_id"];
-		if(_aid != 0 && _aid == STEAM_USER_ID)
-			PROJECT.setTrust(true);
+	if(!CLONING && has(_map, "meta") && is_struct(_map.meta)) {
+		var _meta = new MetaDataManager().deserialize(_map.meta);
+		PROJECT.evalTrust(_meta.checkTrust());
 	}
 	
 	if(!has(_map, "nodes")) return noone;

@@ -1,10 +1,11 @@
 #region tags
-	globalvar META_TAGS; META_TAGS = [ "3D", "Animation", "Disappear", "Effect", "Filter", "Generator", "Transform", "Transition", "Utility" ];
-	globalvar VERSIONS; VERSIONS  = [];
+	globalvar META_TAGS; META_TAGS    = [ "3D", "Animation", "Disappear", "Effect", "Filter", "Generator", "Transform", "Transition", "Utility" ];
+	globalvar DEFAULT_META; DEFAULT_META = undefined;
 	
+	globalvar VERSIONS; VERSIONS  = [];
 	for( var i = 14; i <= VERSION_MAJOR_INT; i++ )
 		array_insert(VERSIONS, 0, i);
-	
+		
 	enum FILE_TYPE {
 		project,
 		collection,
@@ -42,6 +43,29 @@ function MetaDataManager() constructor {
 		[ "Alias",        function(m) /*=>*/ {return m.alias},       1],
 		[ "Tags",         function(m) /*=>*/ {return m.tags},        1],
 	];
+	
+	////- Trust
+	
+	static checkTrust = function() /*=>*/ {
+		var _trusted = false;
+		
+		switch(PREFERENCES.trust_level) {
+			case 0 : _trusted =  true; break;
+			case 2 : _trusted = false; break;
+			case 1 :
+				var _trusted = true;
+				
+				if(author_steam_id != 0 && author_steam_id == STEAM_USER_ID)
+					_trusted = false;
+				
+				if((DEFAULT_META.author != "" && author != DEFAULT_META.author) && !array_exists(PREFERENCES.whitelist_author, author))
+					_trusted = false;
+				
+				break;
+		}
+		
+		return _trusted;
+	}
 	
 	////- Serialize
 	
@@ -286,9 +310,14 @@ function MetaDataManager() constructor {
 function __getdefaultMetaData() {
 	var meta = new MetaDataManager();
 	var path = DIRECTORY + "meta.json";
-	
 	if(!file_exists_empty(path)) return meta;
+	
 	var over = json_load_struct(path);
 	return meta.deserialize(over);
 }
 
+function refreshDefaultMeta() {
+	DEFAULT_META = new MetaDataManager();
+	var path = filename_combine(DIRECTORY, "meta.json");
+	if(file_exists_empty(path)) DEFAULT_META.deserialize(json_load_struct(path));
+}

@@ -5419,7 +5419,9 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
                 nodes_selecting = [];
                 
             	var data = DRAGGING.data;
-                var path = data.path;
+            	if(is(data.meta, MetaDataManager)) PROJECT.evalTrust(data.meta.checkTrust());
+            	
+            	var path = data.path;
                 var app  = APPEND(data.path, getCurrentContext());
             	
                 if(is_array(app)) {
