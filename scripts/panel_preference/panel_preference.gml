@@ -355,7 +355,7 @@ function Panel_Preference() : PanelContent() constructor {
     		ds_list_add(pref_global, new Setting_Item_Pref(
     			__txt("pref_permission_allow", "Allowed Action"),
     			"allowed_premission",
-    			new toggleGroupOrder(function( ) /*=>*/ {return [ "Execute Shell", "Network", "Monitor Capture", "File Read", "File Write", ]}, 
+    			new toggleGroupOrder(function( ) /*=>*/ {return PERMISSION_STRING}, 
     			                     function(i) /*=>*/ {return prefSet("allowed_premission", i)}).setStatic()
     		));
     	

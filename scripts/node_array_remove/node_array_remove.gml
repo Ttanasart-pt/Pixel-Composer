@@ -31,24 +31,23 @@ function Node_Array_Remove(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 			var value = getInputData( 3);
 			var spred = getInputData( 4);
 			
-			var type = inputs[0].getType();
-			var isig = inputs[0].getTypeSignature();
-			
-			inputs[0].setType(type);
-			inputs[0].setTypeSignature(isig);
-			
-			inputs[3].setType(type);
-			
-			outputs[0].setType(type);
-			
 			inputs[2].setVisible(type == 0, type == 0);
 			inputs[3].setVisible(type == 1, type == 1);
+			
+			var _type = inputs[0].getType();
+			var _isig = inputs[0].getTypeSignature();
+			
+			inputs[0].setType(_type);
+			inputs[0].setTypeSignature(_isig);
+			
+			inputs[3].setType(_type);
+			outputs[0].setType(_type);
 			
 			if(!is_array(_arr)) return;
 		#endregion
 			
-		_arr = array_clone(_arr);
-		isig = array_clone(isig);
+		_arr  = array_clone(_arr);
+		_isig = array_clone(_isig);
 		
 		if(type == 0) {
 			if(!is_array(index)) index = [ index ];
@@ -56,8 +55,8 @@ function Node_Array_Remove(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 			
 			for( var i = 0, n = array_length(index); i < n; i++ ) {
 				if(index[i] < 0) index[i] = array_length(_arr) + index[i];
-				array_delete(_arr, index[i], 1);
-				array_delete(isig, index[i], 1);
+				array_delete(_arr,  index[i], 1);
+				array_delete(_isig, index[i], 1);
 			}
 			
 		} else {
@@ -65,12 +64,12 @@ function Node_Array_Remove(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 			
 			for( var i = 0, n = array_length(value); i < n; i++ ) {
 				var ind = array_find(_arr, value[i]);
-				array_delete(_arr, ind, 1);
-				array_delete(isig, ind, 1);
+				array_delete(_arr,  ind, 1);
+				array_delete(_isig, ind, 1);
 			}
 		}
 		
-		outputs[0].setTypeSignature(isig);
+		outputs[0].setTypeSignature(_isig);
 		outputs[0].setValue(_arr);
 	}
 	

@@ -1,5 +1,6 @@
 #region global
 	#macro SHOW_PARAM (attributes.show_preview && attributes.show_parameter)
+	globalvar PERMISSION_STRING; PERMISSION_STRING = [ "Execute Shell", "Network", "Monitor Capture", "File Read", "File Write", ];
 	
 	enum NODE_3D { none, polygon, sdf, custom }
 	
@@ -529,7 +530,6 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 	#endregion
 	
 	#region ---- Permission ----
-		static PERMISSION_STRING = [ "Execute Shell", "Network", "Monitor Capture", "File Read", "File Write", ];
 		enum PERM_TYPE {
 			shell,
 			http,
@@ -1435,6 +1435,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 			input_value_map[$ _inp.internalName] = val;
 			return true;
 		});
+		
 	}
 	
 	////- UPDATE
