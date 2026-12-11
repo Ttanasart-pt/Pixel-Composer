@@ -466,9 +466,11 @@ function Node_Collection(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 	}
 	
 	function getPreviewingNode() {
+		if(array_empty(outputs)) return self;
+		
 		preview_channel = clamp(preview_channel, 0, array_length(outputs) - 1);
 		var _oj = array_safe_get(outputs, preview_channel);
-		if(!is(_oj, NodeValue)) return noone;
+		if(!is(_oj, NodeValue)) return self;
 		
 		switch(_oj.type) {
 			case VALUE_TYPE.d3Mesh   : 
@@ -485,6 +487,7 @@ function Node_Collection(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 	}
 	
 	static getPreviewValues = function() {
+		if(is_surface(thumbnail)) return thumbnail;
 		if(preview_channel < 0 || preview_channel >= array_length(outputs)) return noone;
 		
 		var _type = outputs[preview_channel].type;
