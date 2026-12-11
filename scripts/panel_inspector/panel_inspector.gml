@@ -3065,6 +3065,7 @@ function Panel_Inspector() : PanelContent() constructor {
                 
             } else if(PROJECT.meta.file_id == 0) { // project made locally
                 var s = PANEL_PREVIEW.getNodePreviewSurface();
+                
                 if(!is_surface(s)) {
                 	var _txt = __txt("panel_inspector_workshop_no_thumbnail", "Send node to preview to be use as project thumbnail before uploading.");
                 	buttonInstant(bb, bx, by, bs, bs, m, hov, foc, _txt, THEME.workshop_no_file, 0, c_white);
@@ -3082,7 +3083,7 @@ function Panel_Inspector() : PanelContent() constructor {
                 				steam_ugc_create_project(); 
                 				workshop_uploading = 2; 
                 			}),
-                				
+                			
                 			menuItem("Override Steam Workshop...", function() /*=>*/ { 
                 				dialogPanelCall(new Panel_Steam_Workshop_Selector(function(_f) /*=>*/ {
                 					workshop_uploading = 2; 

@@ -111,6 +111,7 @@ DIALOG_WINDOW_START
 			} else 
 				instance_destroy();
 		}
+		bx -= bs + ui(4);
 	}
 	
 	if(buttonInstant(bb, bx, by, bs, bs, mouse_ui, sHOVER, sFOCUS, "Update Thumbnail", THEME.image_20, 0, COLORS._main_icon) == 2) {
