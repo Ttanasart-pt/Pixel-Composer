@@ -270,38 +270,6 @@ function Panel_Preference() : PanelContent() constructor {
 	    		
     		}
     		
-    	ds_list_add(pref_global, __txt("Permission"));
-    		
-    		ds_list_add(pref_global, new Setting_Item_Pref(
-    			__txt("pref_trust_level", "Trust level"),
-    			"trust_level",
-    			new scrollBox([ "Trust All", "Trust Local", "Trust None" ], function(i) /*=>*/ {return prefSet("trust_level", i)}, false)
-    		));
-    	
-    		ds_list_add(pref_global, new Setting_Item_Pref(
-    			__txt("pref_whitelist_domain", "Trusted Authors"),
-    			"whitelist_author",
-    			new folderArrayBox(PREFERENCES.whitelist_author, function() /*=>*/ {return PREF_SAVE()}).setFont(f_p2),
-    		));
-    		
-    		ds_list_add(pref_global, new Setting_Item_Pref(
-    			__txt("pref_untrust_safemode", "Open untrusted project in safe mode"),
-    			"untrust_safe",
-    			new checkBox(function() /*=>*/ {return prefToggle("untrust_safe")})
-    		));
-    	
-    		ds_list_add(pref_global, new Setting_Item_Pref(
-    			__txt("pref_whitelist_domain", "Whitelisted Directories"),
-    			"whitelist_directory",
-    			new folderArrayBox(PREFERENCES.whitelist_directory, function() /*=>*/ {return PREF_SAVE()}).setFont(f_p2),
-    		));
-    		
-    		ds_list_add(pref_global, new Setting_Item_Pref(
-    			__txt("pref_whitelist_domain", "Whitelisted Domains"),
-    			"whitelist_domain",
-    			new folderArrayBox(PREFERENCES.whitelist_domain, function() /*=>*/ {return PREF_SAVE()}).setFont(f_p2),
-    		));
-    		
     	ds_list_add(pref_global, __txt("Save/Load"));
     		
     		ds_list_add(pref_global, new Setting_Item_Pref(
@@ -362,6 +330,45 @@ function Panel_Preference() : PanelContent() constructor {
     			__txt("pref_save_thumbnail_size", "Thumbnail Size"),
     			"save_thumbnail_size",
     			textBox_Number(function(val) /*=>*/ {return prefSet("save_thumbnail_size", max(32, val))})
+    		));
+    		
+    	ds_list_add(pref_global, __txt("Permission"));
+    		
+    		ds_list_add(pref_global, new Setting_Item_Pref(
+    			__txt("pref_trust_level", "Trust level"),
+    			"trust_level",
+    			new scrollBox([ "Trust All", "Trust Local", "Trust None" ], function(i) /*=>*/ {return prefSet("trust_level", i)}, false)
+    		));
+    	
+    		ds_list_add(pref_global, new Setting_Item_Pref(
+    			__txt("pref_whitelist_domain", "Trusted Authors"),
+    			"whitelist_author",
+    			new folderArrayBox(PREFERENCES.whitelist_author, function() /*=>*/ {return PREF_SAVE()}).setFont(f_p2),
+    		));
+    		
+    		ds_list_add(pref_global, new Setting_Item_Pref(
+    			__txt("pref_untrust_safemode", "Open untrusted project in safe mode"),
+    			"untrust_safe",
+    			new checkBox(function() /*=>*/ {return prefToggle("untrust_safe")})
+    		));
+    		
+    		ds_list_add(pref_global, new Setting_Item_Pref(
+    			__txt("pref_permission_allow", "Allowed Action"),
+    			"allowed_premission",
+    			new toggleGroupOrder(function( ) /*=>*/ {return [ "Execute Shell", "Network", "Monitor Capture", "File Read", "File Write", ]}, 
+    			                     function(i) /*=>*/ {return prefSet("allowed_premission", i)}).setStatic()
+    		));
+    	
+    		ds_list_add(pref_global, new Setting_Item_Pref(
+    			__txt("pref_whitelist_domain", "Whitelisted Directories"),
+    			"whitelist_directory",
+    			new folderArrayBox(PREFERENCES.whitelist_directory, function() /*=>*/ {return PREF_SAVE()}).setFont(f_p2),
+    		));
+    		
+    		ds_list_add(pref_global, new Setting_Item_Pref(
+    			__txt("pref_whitelist_domain", "Whitelisted Domains"),
+    			"whitelist_domain",
+    			new folderArrayBox(PREFERENCES.whitelist_domain, function() /*=>*/ {return PREF_SAVE()}).setFont(f_p2),
     		));
     		
 		if(OS == os_windows) {

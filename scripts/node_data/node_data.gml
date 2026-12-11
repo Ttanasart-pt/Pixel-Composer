@@ -529,13 +529,13 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 	#endregion
 	
 	#region ---- Permission ----
+		static PERMISSION_STRING = [ "Execute Shell", "Network", "Monitor Capture", "File Read", "File Write", ];
 		enum PERM_TYPE {
 			shell,
-			http, 
+			http,
 			monitor,
-			
 			file_read,
-			file_write, 
+			file_write,
 		}
 		
 		static requirePermission = function(_type) {
@@ -548,13 +548,15 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 		}
 		
 		static permissionCheck = function(_cmd = "") {
+			var _allows = array_exists(PREFERENCES.allowed_premission, PERMISSION_STRING[permission_type]);
+			
 			switch(permission_type) {
 				case PERM_TYPE.http       : trusted = http_allowed(_cmd); break;
 				case PERM_TYPE.file_read  : trusted = file_allowed(_cmd); break;
 				case PERM_TYPE.file_write : trusted = file_allowed(_cmd); break;
 			}
 			
-			var _trusted = trusted || trusted_manual;
+			var _trusted = _allows || trusted || trusted_manual;
 			trust_label.setVisible(!_trusted);
 			if(!_trusted) { 
 				var dia = dialogCall(o_dialog_run_shell);

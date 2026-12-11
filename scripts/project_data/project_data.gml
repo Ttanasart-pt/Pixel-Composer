@@ -470,7 +470,7 @@ function Project() constructor {
 	}
 	
 	static evalTrust = function(t) /*=>*/ { 
-		if(trusted && t == false) noti_warning("Trust level reevaluated.");
+		if(trusted && t == false) noti_warning("Trust level re-evaluated.");
 		setTrust(t);
 		return self; 
 	}

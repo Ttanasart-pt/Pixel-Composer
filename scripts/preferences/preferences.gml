@@ -418,6 +418,7 @@
 		#region PERMISSION
 			PREFERENCES.trust_level         = 1;
 			PREFERENCES.untrust_safe        = false;
+			PREFERENCES.allowed_premission  = [];
 			PREFERENCES.whitelist_author    = [];
 			PREFERENCES.whitelist_domain    = [];
 			PREFERENCES.whitelist_directory = [];

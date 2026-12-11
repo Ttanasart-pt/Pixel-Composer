@@ -6,6 +6,11 @@
         "date": "2026-12-11T00:43:12.584Z",
         "node": "",
         "commit": "Add trusted author list, trust level re-evaluation when loading collection"
+      },
+      {
+        "date": "2026-12-11T01:01:29.045Z",
+        "node": "",
+        "commit": "add action-level permission bypass"
       }
     ]
   },

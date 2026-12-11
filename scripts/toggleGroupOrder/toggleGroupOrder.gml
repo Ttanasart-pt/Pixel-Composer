@@ -2,8 +2,9 @@ function toggleGroupOrder(_data, _onModify = noone) : widget() constructor {
 	dataGet  = _data;
 	data     = [];
 	
-	onModify = _onModify;
-	padding  = ui(4);
+	orderable = true;
+	onModify  = _onModify;
+	padding   = ui(4);
 	
 	toggling = undefined;
 	
@@ -11,6 +12,12 @@ function toggleGroupOrder(_data, _onModify = noone) : widget() constructor {
 	dragItem    = undefined;
 	dragOrd     = 0;
 	dragging_my = 0;
+	
+	////- Set
+	
+	static setStatic = function() /*=>*/ { orderable = false; return self; }
+	
+	////- Draw
 	
 	static fetchHeight = function(params) { 
 		data = dataGet();
@@ -84,32 +91,34 @@ function toggleGroupOrder(_data, _onModify = noone) : widget() constructor {
 			draw_set_text(font, fa_left, fa_center, COLORS._main_text);
 			draw_text_add(lx, ly, _dat);
 			
-			if(dragging == 0 || dragItem == _dat) {
-				var hx = tx + tw - hg;
-				var hy = ty;
-				
-				var hHov = hover && point_in_rectangle(_m[0], _m[1], hx, hy, hx + hg, hy + hg);
-				var cc   = dragging == _dat? COLORS._main_accent : (hHov? COLORS._main_icon_light : COLORS._main_icon);
-				var aa   = hHov || dragging == _dat? 1 : .5; 
-				draw_sprite_ui_uniform(THEME.hamburger_s, 0, hx + hg / 2, hy + hg / 2, .75, cc, aa);
-				
-				if(hHov && mouse_lpress(active)) {
-					dragging = 1;
-					dragItem = _dat;
+			if(orderable) {
+				if(dragging == 0 || dragItem == _dat) {
+					var hx = tx + tw - hg;
+					var hy = ty;
 					
-					dragging_my = _m[1];
+					var hHov = hover && point_in_rectangle(_m[0], _m[1], hx, hy, hx + hg, hy + hg);
+					var cc   = dragging == _dat? COLORS._main_accent : (hHov? COLORS._main_icon_light : COLORS._main_icon);
+					var aa   = hHov || dragging == _dat? 1 : .5; 
+					draw_sprite_ui_uniform(THEME.hamburger_s, 0, hx + hg / 2, hy + hg / 2, .75, cc, aa);
+					
+					if(hHov && mouse_lpress(active)) {
+						dragging = 1;
+						dragItem = _dat;
+						
+						dragging_my = _m[1];
+					}
 				}
-			}
-			
-			if(_m[1] > ty && _m[1] <= ty + th && dragging == 2) {
-				if(_m[1] < ty + hg / 2) {
-					hovI = i;
-					hovY = ty;
-					
-				} else {
-					hovI = i + 1;
-					hovY = ty + hg;
-					
+				
+				if(_m[1] > ty && _m[1] <= ty + th && dragging == 2) {
+					if(_m[1] < ty + hg / 2) {
+						hovI = i;
+						hovY = ty;
+						
+					} else {
+						hovI = i + 1;
+						hovY = ty + hg;
+						
+					}
 				}
 			}
 			
