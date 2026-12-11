@@ -26,25 +26,19 @@ uniform vec2  scale;
 float pmod(float _t, float _n) { return mod(mod(_t, _n) + _n, _n); }
 
 void main() {
-	vec2  uv   = v_vTexcoord;
 	vec2  pos  = position / dimension;
 	float ang  = radians(rotation);
 	float pamo = float(paletteAmount);
 	gl_FragColor = vec4(0.);
 	
-	uv -= .5;
-	uv *= mat2(cos(ang), -sin(ang), sin(ang), cos(ang));
-	uv /= scale;
-	uv += .5;
-	uv -= pos - .5;
-	
+	vec2 uv = (v_vTexcoord - pos) * mat2(cos(ang), -sin(ang), sin(ang), cos(ang)) / scale + .5;
 	float pval = 0.;
 	
 	if(pattern == 0) {
 		pval = uv.x;
 		
 	} else if(pattern == 1) {
-		float dist = distance(uv, pos) * 2.;
+		float dist = distance(uv, vec2(.5)) * 2.;
 		pval = dist;
 		
 	} else if(pattern == 2) {
@@ -54,7 +48,7 @@ void main() {
 		pval = angl;
 		
 	} else if(pattern == 3) {
-		float dist = (abs(uv.x - pos.x) + abs(uv.y - pos.y)) * 1.;
+		float dist = abs(uv.x - .5) + abs(uv.y - .5);
 		pval = dist;
 		
 	} 
