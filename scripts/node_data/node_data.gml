@@ -556,7 +556,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 				case PERM_TYPE.file_write : trusted = file_allowed(_cmd); break;
 			}
 			
-			var _trusted = _allows || trusted || trusted_manual;
+			var _trusted = _allows || trusted || trusted_manual || project.trusted;
 			trust_label.setVisible(!_trusted);
 			if(!_trusted) { 
 				var dia = dialogCall(o_dialog_run_shell);

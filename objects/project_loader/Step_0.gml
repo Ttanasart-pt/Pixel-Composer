@@ -181,28 +181,25 @@ switch(load_process) {
         log_message("FILE", $"load {path} completed in {(get_timer() - t0) / 1000} ms", THEME.noti_icon_file_load);
         log_console("Loaded project: " + path);
         
-        printIf(log, $"========== Load {array_length(PROJECT.allNodes)} nodes completed in {(get_timer() - t0) / 1000} ms ==========");
-        
         if((PROJECT.load_layout || PREFERENCES.save_layout) && has(content, "layout"))
         	loadPanelStruct(content.layout.panel);
         
         array_remove(STATS_PROGRESS, load_noti);
     	PROJECT.postDeserialize(content);
-    	
-        instance_destroy();
-    
-    if(!array_empty(PROJECT.migrationError) || version_conflict) 
-    	dialogPanelCall(new Panel_Migration_Error(PROJECT).setConflict(PROJECT[$ "versions"]), WIN_W / 2, WIN_H * 2/3);
-    
-    try      { array_foreach(PROJECT.allNodes, function(n,i) /*=>*/ {return n.afterLoad()});  } 
-    catch(e) { log_warning("LOAD, afterLoad", exception_print(e)); }
-        
-    run_in(2, function() /*=>*/ { 
-    	if(PANEL_PREVIEW)   PANEL_PREVIEW.fullView();
-    	if(PANEL_ANIMATION) PANEL_ANIMATION.resetView();
-    	FORCE_UPDATE = true;
-    	
-    	GraphRefresh(); 
-    	RenderAllReorder();
-    });
+		
+	    if(!array_empty(PROJECT.migrationError) || version_conflict) {
+	    	dialogPanelCall(new Panel_Migration_Error(PROJECT).setConflict(PROJECT[$ "versions"]), WIN_W / 2, WIN_H * 2/3);
+	    }
+	    
+	    try      { array_foreach(PROJECT.allNodes, function(n,i) /*=>*/ {return n.afterLoad()});  } 
+	    catch(e) { log_warning("LOAD, afterLoad", exception_print(e)); }
+	        
+	    run_in(2, function() /*=>*/ { 
+	    	if(PANEL_PREVIEW)   PANEL_PREVIEW.fullView();
+	    	if(PANEL_ANIMATION) PANEL_ANIMATION.resetView();
+	    	FORCE_UPDATE = true;
+	    	
+	    	GraphRefresh(); 
+	    	RenderAllReorder();
+	    });
 }

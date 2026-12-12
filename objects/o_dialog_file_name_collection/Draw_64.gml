@@ -21,7 +21,7 @@ DIALOG_WINDOW_START
 #region draw TB
 	var th = ui(24);
 	var tx = ui(64);
-	var tw = dialog_w - tx - padding - (th + ui(4)) * (3 - meta_expand);
+	var tw = dialog_w - tx - padding - (th + ui(4)) * 3;
 	
 	draw_set_text(font, fa_left, fa_center, COLORS._main_icon);
 	draw_text_add(_dialog_x + ui(12), _dialog_y + padding + th / 2, __txt("Name"));
@@ -129,13 +129,6 @@ DIALOG_WINDOW_START
 		
 	}
 	bx -= bs + ui(4);
-	
-	if(!meta_expand) {
-		bx -= bs + ui(4);
-		var txt = __txt("new_collection_meta_edit", "Edit Metadata");
-		if(buttonInstant(THEME.button_hide_fill, bx, by, bs, bs, mouse_ui, sHOVER, sFOCUS, txt, THEME.arrow, meta_expand? 3 : 0) == 2)
-			doExpand();
-	}
 #endregion
 
 #region display

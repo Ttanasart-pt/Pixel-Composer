@@ -2403,7 +2403,7 @@ function Panel_Inspector() : PanelContent() constructor {
                 _x1 = con_w - (_bw + ui(4)) * array_length(_butts) + ui(4);
             
             /// Section
-            var lbhh = metadata_section_h[$ _txt] ?? lbh;
+            var lbhh = metadata_section_h[$ _tag] ?? lbh;
             var sgh  = !_col && segExp? lbhh : lbh;
         	var sgw  = segExp? con_w : _x1;
         	
@@ -2967,7 +2967,7 @@ function Panel_Inspector() : PanelContent() constructor {
             		break;
             }
             
-            metadata_section_h[$ _txt] = yy - _y1;
+            metadata_section_h[$ _tag] = yy - _y1;
             
             // yy += ui(2);
             // hh += ui(2);

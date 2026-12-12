@@ -28,7 +28,8 @@ event_inherited();
 	ugc_loading = false;
 	
 	KEYBOARD_RESET
-	tb_name  = textBox_Text(  function(str) /*=>*/ { meta.name        = filename_name_validate(str); });
+	tb_name  = textBox_Text(  function(str) /*=>*/ { meta.name        = filename_name_validate(str); })
+		.setSideButton(button(function() /*=>*/ {return doExpand()}).setIcon(THEME.arrow, function() /*=>*/ {return meta_expand * 3}, COLORS._main_icon).iconPad(ui(8)));
 	
 	t_update = textArea_Text( function(str) /*=>*/ { update_note      = str; }).setAutoUpdate();
 	t_desc   = textArea_Text( function(str) /*=>*/ { meta.description = str; }).setAutoUpdate();
@@ -56,6 +57,10 @@ function doExpand() {
 	meta_expand = true;
 	padding     = ui(12)
 	
+	var _h   = dialog_h;
 	dialog_w = dialog_w_expand;
-		dialog_h = dialog_h_expand;
+	dialog_h = dialog_h_expand;
+	
+	dialog_y = min(dialog_y, WIN_H - dialog_h); 
+	tb_name.side_button = noone;
 }

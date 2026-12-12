@@ -88,7 +88,7 @@ function Panel_Migration_Error(_project) : PanelContent() constructor {
 	});
 	
 	function drawContent(panel) {
-		if(!project.active || array_empty(project.migrationError)) { close(); return; }
+		if(!project.active) { close(); return; }
 		draw_clear_alpha(COLORS.panel_bg_clear, 0);
 		
 		var px = padding;

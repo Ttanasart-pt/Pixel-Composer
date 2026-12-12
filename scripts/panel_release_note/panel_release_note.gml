@@ -170,7 +170,8 @@ function Panel_Release_Note() : PanelContent() constructor {
 		
 		if(fname == "") fname = $"PixelComposer {verObj.version}.zip";
 		
-		var _path = get_save_filename_compat("Any", fname, "", "Download location");
+		var _path = get_save_filename_compat("Any", fname, "Download location");
+		    _path = filename_ext_verify(_path, ".zip");
 		var _dir  = filename_dir(_path);
 		if(_dir == "") return;
 		
