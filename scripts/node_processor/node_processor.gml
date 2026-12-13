@@ -87,7 +87,7 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 		__dimUpdate = false;
 		if(dimension_index >= 0 && dimension_index < array_length(inputs))  {
 			var _dimInput = inputs[dimension_index];
-			__dimUpdate   = !project.animator.is_playing || _dimInput.isDynamic();
+			__dimUpdate   = !project.animator.is_playing || _dimInput.isDynamic(false);
 		}
 		
 		array_foreach(inputs, function(_in, i) /*=>*/ {
@@ -185,7 +185,6 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 				var _ind = inpUnit[i];
 				_dat[_ind] = inputs[_ind].unit.convertPixel(_dat[_ind], _dim);
 			}
-			
 		}
 		
 	}

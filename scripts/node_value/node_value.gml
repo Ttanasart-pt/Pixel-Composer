@@ -1800,9 +1800,15 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 	force_dynamic = true;
 	__value_from  = noone;
 	
-	static isDynamic = function() { 
-		if(force_dynamic)              { force_dynamic = false;      return true; }
-		if(value_from != __value_from) { __value_from  = value_from; return true; }
+	static resetDynamic = function() { 
+		force_dynamic = false;
+		__value_from  = value_from;	
+		return self;
+	}
+	
+	static isDynamic = function(_reset = true) { 
+		if(force_dynamic)              { if(_reset) force_dynamic = false;      return true; }
+		if(value_from != __value_from) { if(_reset) __value_from  = value_from; return true; }
 		
 		if(value_from != noone) return true;
 		if(node.instanceBase && !attributes.override_instance) return getInstance().isDynamic();
