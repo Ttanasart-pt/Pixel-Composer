@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.5.1",
+    "changes": [
+      {
+        "date": "2026-12-13T02:40:55.567Z",
+        "node": "Group",
+        "commit": "**Group**: Fix node moved when entering with on-node button."
+      }
+    ]
+  },
+  {
     "version": "1.22.5",
     "changes": [
       {

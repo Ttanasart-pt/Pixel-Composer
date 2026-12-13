@@ -601,6 +601,7 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
         node_drag_anchor_gs  = 0;
         
         node_dragging        = noone;
+        node_drag_stat       = 0;
         node_drag_type       = 0;
         node_drag_mx         = 0;
         node_drag_my         = 0;
@@ -1844,161 +1845,170 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
         var _mgy = mouse_graph_y;
         var _grd = project.graphGrid.size;
         
-        if(node_dragging)
-    	switch(node_drag_type) {
-    		case 0 : // DRAG
-	            setHOTKEY("Drag Node", [ Key(,MOD_KEY.ctrl), "Disable Snapping" ], [ Key(,MOD_KEY.shift), "Snap Axis" ]);
-	            refreshDraw(2);
-        		
+        if(node_dragging) {
+        	if(node_drag_stat == 0) {
                 var dx = _mgx - node_drag_mx;
                 var dy = _mgy - node_drag_my;
-                
-	            var snGrid = !key_mod_press(KCONTROL) && project.graphGrid.snap;
-	            var snNode = project.graphGrid.snap_node;
-	            
-	            if(key_mod_press(SHIFT)) {
-	            	if(abs(dx) > abs(dy)) dy = 0;
-	            	else                  dx = 0;
-	            }
-	            
-                if(snNode) {
-                	var snapTarget_x = [node_drag_bbox[0], node_drag_bbox[2]];
-                	var snapTarget_y = [node_drag_bbox[1], node_drag_bbox[3]];
-                	var snapLine_x   = [];
-                	var snapLine_y   = [];
-                	
-                	var minDx = project.graphGrid.snap_dist;
-                	var minDy = project.graphGrid.snap_dist;
-                	
-                	var snpx  = 0;
-                	var snpy  = 0;
-                	
-                	var snapX = false;
-                	var snapY = false;
-                	
-	                for( var i = 0, n = array_length(nodes_selecting); i < n; i++ ) {
-	                    var _node = nodes_selecting[i];
-	                    if(!is(_node, Node)) continue;
-				        
-			            var nw  = _node.w;
-			            var nh  = _node.h + _node.showMeta() * 16;
-			            
-			            var nx0 = _node.__drag_sx;
-			            var ny0 = _node.__drag_sy;
-			            
-			            var nx1 = nx0 + nw;
-			            var ny1 = ny0 + nh;
-			            
-	                    array_push(snapTarget_x, nx0, nx1);
-	                    array_push(snapTarget_y, ny0, ny1);
-	                }
-	                
-                	for( var i = 0, n = array_length(node_drag_anchor_x); i < n; i++ ) {
-                		var _ax = node_drag_anchor_x[i];
-                		
-                		for( var j = 0, m = array_length(snapTarget_x); j < m; j++ ) {
-                			var _stx = snapTarget_x[j];
-                			
-	                		var _dx = abs(_stx + dx - _ax);
-	                		if(_dx <= minDx) {
-	                			if(_dx < minDx) snapLine_x = [];
-	                			
-	                			minDx = _dx;
-	                			snpx  = _ax - _stx;
-	                			snapX = true;
-	                			
-	                			array_push(snapLine_x, _ax);
-	                		}
-                		}
-                	}
-		                	
-                	for( var i = 0, n = array_length(node_drag_anchor_y); i < n; i++ ) {
-                		var _ay = node_drag_anchor_y[i];
-                		
-                		for( var j = 0, m = array_length(snapTarget_y); j < m; j++ ) {
-                			var _sty = snapTarget_y[j];
-                				
-	                		var _dy = abs(_sty + dy - _ay);
-	                		if(_dy <= minDy) {
-	                			if(_dy < minDy) snapLine_y = [];
-	                			
-	                			minDy = _dy;
-	                			snpy  = _ay - _sty;
-	                			snapY = true;
-	                			
-	                			array_push(snapLine_y, _ay);
-	                		}
-	                		
-                		}
-                	}
-                	
-                	if(snapX) dx = snpx;
-                	if(snapY) dy = snpy;
-                	
-                	snapLine_x = array_unique(snapLine_x);
-                	snapLine_y = array_unique(snapLine_y);
-                	
-                	draw_set_color_alpha(COLORS._main_icon, .35);
-                	for( var i = 0, n = array_length(snapLine_x); i < n; i++ ) {
-                		var _line = snapLine_x[i];
-            			var lx = (graph_x + _line) * graph_s;
-            			draw_line(lx, 0, lx, h);
-                	}
-                	
-                	for( var i = 0, n = array_length(snapLine_y); i < n; i++ ) {
-                		var _line = snapLine_y[i];
-            			var ly = (graph_y + _line) * graph_s;
-            			draw_line(0, ly, w, ly);
-                	}
-                	draw_set_alpha(1);
-                }
-                
-                for( var i = 0, n = array_length(nodes_selecting); i < n; i++ ) {
-                    var _node = nodes_selecting[i];
-                    if(!is(_node, Node) || !has(_node, "__drag_sx")) continue;
-                    
-                    var _nx = _node.__drag_sx + dx;
-                    var _ny = _node.__drag_sy + dy;
-                    
-                    if(snGrid) {
-		                _nx = value_snap(_nx, _grd);
-		                _ny = value_snap(_ny, _grd);
-		            }
-                    
-                    if(!_node.moved) _node.move(_nx, _ny);
-                }
-                
-	            if(!key_mod_press(SHIFT)) array_foreach(frame_draggings, function(f,_) /*=>*/ {return f.reFrame()});
-	            
-	            if(!node_drag_add && mouse_lrelease()) {
-	            	node_dragging   = noone;
-	            	frame_draggings = [];
-	            	dragNodeEnd();
-	            }
-    			break;
-    		
-    		case 1 : // RESIZE
-	            setHOTKEY("Resize Node", [ Key(,MOD_KEY.ctrl), "Disable snapping" ]);
-	            refreshDraw(2);
+                if(point_distance(node_drag_mx, node_drag_my, _mgx, _mgy) > ui(4))
+                	node_drag_stat = 1;
         		
-	            var  nw  = node_drag_sw + (_mgx - node_drag_mx);
-	            var  nh  = node_drag_sh + (_mgy - node_drag_my);
-	            var  sn  = !key_mod_press(KCONTROL) && project.graphGrid.snap;
-	            if(sn) { nw = value_snap(nw, _grd); nh = value_snap(nh, _grd); }
-	            
-	            if(node_dragging.attributes.show_parameter)
-	            	 node_dragging.attributes.node_param_width = nw;
-	            else node_dragging.attributes.node_width       = nw;
-	            
-	            node_dragging.attributes.node_height      = nh;
-	            node_dragging.attributes.preview_size     = nh;
-	            node_dragging.attributes.resizeManual     = true;
-	            node_dragging.setHeight();
-	            
-	            if(mouse_lrelease())
-	            	node_dragging   = noone;
-    			break;
-    	}
+        	} else if(node_drag_stat == 1) {
+		    	switch(node_drag_type) {
+		    		case 0 : // DRAG
+			            setHOTKEY("Drag Node", [ Key(,MOD_KEY.ctrl), "Disable Snapping" ], [ Key(,MOD_KEY.shift), "Snap Axis" ]);
+			            refreshDraw(2);
+		        		
+		                var dx = _mgx - node_drag_mx;
+		                var dy = _mgy - node_drag_my;
+		                
+			            var snGrid = !key_mod_press(KCONTROL) && project.graphGrid.snap;
+			            var snNode = project.graphGrid.snap_node;
+			            
+			            if(key_mod_press(SHIFT)) {
+			            	if(abs(dx) > abs(dy)) dy = 0;
+			            	else                  dx = 0;
+			            }
+			            
+		                if(snNode) {
+		                	var snapTarget_x = [node_drag_bbox[0], node_drag_bbox[2]];
+		                	var snapTarget_y = [node_drag_bbox[1], node_drag_bbox[3]];
+		                	var snapLine_x   = [];
+		                	var snapLine_y   = [];
+		                	
+		                	var minDx = project.graphGrid.snap_dist;
+		                	var minDy = project.graphGrid.snap_dist;
+		                	
+		                	var snpx  = 0;
+		                	var snpy  = 0;
+		                	
+		                	var snapX = false;
+		                	var snapY = false;
+		                	
+			                for( var i = 0, n = array_length(nodes_selecting); i < n; i++ ) {
+			                    var _node = nodes_selecting[i];
+			                    if(!is(_node, Node)) continue;
+						        
+					            var nw  = _node.w;
+					            var nh  = _node.h + _node.showMeta() * 16;
+					            
+					            var nx0 = _node.__drag_sx;
+					            var ny0 = _node.__drag_sy;
+					            
+					            var nx1 = nx0 + nw;
+					            var ny1 = ny0 + nh;
+					            
+			                    array_push(snapTarget_x, nx0, nx1);
+			                    array_push(snapTarget_y, ny0, ny1);
+			                }
+			                
+		                	for( var i = 0, n = array_length(node_drag_anchor_x); i < n; i++ ) {
+		                		var _ax = node_drag_anchor_x[i];
+		                		
+		                		for( var j = 0, m = array_length(snapTarget_x); j < m; j++ ) {
+		                			var _stx = snapTarget_x[j];
+		                			
+			                		var _dx = abs(_stx + dx - _ax);
+			                		if(_dx <= minDx) {
+			                			if(_dx < minDx) snapLine_x = [];
+			                			
+			                			minDx = _dx;
+			                			snpx  = _ax - _stx;
+			                			snapX = true;
+			                			
+			                			array_push(snapLine_x, _ax);
+			                		}
+		                		}
+		                	}
+				                	
+		                	for( var i = 0, n = array_length(node_drag_anchor_y); i < n; i++ ) {
+		                		var _ay = node_drag_anchor_y[i];
+		                		
+		                		for( var j = 0, m = array_length(snapTarget_y); j < m; j++ ) {
+		                			var _sty = snapTarget_y[j];
+		                				
+			                		var _dy = abs(_sty + dy - _ay);
+			                		if(_dy <= minDy) {
+			                			if(_dy < minDy) snapLine_y = [];
+			                			
+			                			minDy = _dy;
+			                			snpy  = _ay - _sty;
+			                			snapY = true;
+			                			
+			                			array_push(snapLine_y, _ay);
+			                		}
+			                		
+		                		}
+		                	}
+		                	
+		                	if(snapX) dx = snpx;
+		                	if(snapY) dy = snpy;
+		                	
+		                	snapLine_x = array_unique(snapLine_x);
+		                	snapLine_y = array_unique(snapLine_y);
+		                	
+		                	draw_set_color_alpha(COLORS._main_icon, .35);
+		                	for( var i = 0, n = array_length(snapLine_x); i < n; i++ ) {
+		                		var _line = snapLine_x[i];
+		            			var lx = (graph_x + _line) * graph_s;
+		            			draw_line(lx, 0, lx, h);
+		                	}
+		                	
+		                	for( var i = 0, n = array_length(snapLine_y); i < n; i++ ) {
+		                		var _line = snapLine_y[i];
+		            			var ly = (graph_y + _line) * graph_s;
+		            			draw_line(0, ly, w, ly);
+		                	}
+		                	draw_set_alpha(1);
+		                }
+		                
+		                for( var i = 0, n = array_length(nodes_selecting); i < n; i++ ) {
+		                    var _node = nodes_selecting[i];
+		                    if(!is(_node, Node) || !has(_node, "__drag_sx")) continue;
+		                    
+		                    var _nx = _node.__drag_sx + dx;
+		                    var _ny = _node.__drag_sy + dy;
+		                    
+		                    if(snGrid) {
+				                _nx = value_snap(_nx, _grd);
+				                _ny = value_snap(_ny, _grd);
+				            }
+		                    
+		                    if(!_node.moved) _node.move(_nx, _ny);
+		                }
+		                
+			            if(!key_mod_press(SHIFT)) array_foreach(frame_draggings, function(f,_) /*=>*/ {return f.reFrame()});
+			            
+			            if(!node_drag_add && mouse_lrelease()) {
+			            	node_dragging   = noone;
+			            	frame_draggings = [];
+			            	dragNodeEnd();
+			            }
+		    			break;
+		    		
+		    		case 1 : // RESIZE
+			            setHOTKEY("Resize Node", [ Key(,MOD_KEY.ctrl), "Disable snapping" ]);
+			            refreshDraw(2);
+		        		
+			            var  nw  = node_drag_sw + (_mgx - node_drag_mx);
+			            var  nh  = node_drag_sh + (_mgy - node_drag_my);
+			            var  sn  = !key_mod_press(KCONTROL) && project.graphGrid.snap;
+			            if(sn) { nw = value_snap(nw, _grd); nh = value_snap(nh, _grd); }
+			            
+			            if(node_dragging.attributes.show_parameter)
+			            	 node_dragging.attributes.node_param_width = nw;
+			            else node_dragging.attributes.node_width       = nw;
+			            
+			            node_dragging.attributes.node_height      = nh;
+			            node_dragging.attributes.preview_size     = nh;
+			            node_dragging.attributes.resizeManual     = true;
+			            node_dragging.setHeight();
+			            
+			            if(mouse_lrelease())
+			            	node_dragging   = noone;
+		    			break;
+		    	}
+        	}
+        }
         
         ////- =Start Drag
         
@@ -2013,6 +2023,7 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
         if(mouse_lpress()) {
         	node_drag_type  = node_hover_type;
             frame_draggings = frame_hoverings;
+            node_drag_stat  = 0;
             
 	        node_drag_sw  = _node.w;
 	        node_drag_sh  = _node.h;
