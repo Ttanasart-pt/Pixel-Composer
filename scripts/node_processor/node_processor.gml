@@ -40,7 +40,7 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 	static getOutputData = function(index, def = 0, _arr = preview_index) { return outputs_data_array != undefined? array_safe_get_fast(outputs_data_array[_arr], index, def) : outputs[index].getValue(); }
 	
 	static getDimension = function(arr = 0) { 
-		if(dimension_index == -1 || inputs_data_array == undefined) return PROJ_SURF;
+		if(dimension_index < 0 || dimension_index >= array_length(inputs) || inputs_data_array == undefined) return PROJ_SURF;
 		
 		var _ip = array_safe_get(inputs, dimension_index, noone);
 		var _dt = inputs_data_array[arr][dimension_index];

@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.5.1",
+    "changes": [
+      {
+        "date": "2026-12-13T02:42:35.811Z",
+        "node": "",
+        "commit": "Fix crash creating node with no inputs."
+      }
+    ]
+  },
+  {
     "version": "1.22.5.001",
     "changes": [
       {
