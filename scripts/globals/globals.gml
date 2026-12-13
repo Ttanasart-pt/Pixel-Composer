@@ -30,7 +30,7 @@ gml_pragma("UnityBuild", "true");
 	globalvar SAVE_VERSION; SAVE_VERSION   = 1_22_04_0;    // Store in project file for migration check.
 	globalvar VERSION_STRING; VERSION_STRING = "1.22.5.001"; // Display on menu panel, workshop thumbnail  ALSO for automated build name. // 3-4 level
 	globalvar RELEASE_STRING; RELEASE_STRING = "1.22.5";     // Use for searching release note from github ALSO for automated build folder. // 3 level
-	globalvar BUILD_NUMBER; BUILD_NUMBER   = 1_22_05.001;  // Use for unzipping init files "check_version"
+	globalvar BUILD_NUMBER; BUILD_NUMBER   = 1_22_050.01;  // Use for unzipping init files "check_version"
 	globalvar PREF_VERSION; PREF_VERSION   = "1171";       // Don't change
 	
 	globalvar NEW_VERSION; NEW_VERSION    = false;

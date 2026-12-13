@@ -246,7 +246,7 @@ void main() {
 						buffer_to_start(_abuf);
 						buffer_write(_abuf, buffer_f64, _uVal[0]);
 						buffer_write(_abuf, buffer_f64, _uVal[1]);
-						buffer_write(_abuf, buffer_f64, _uVal[3]);
+						buffer_write(_abuf, buffer_f64, _uVal[2]);
 						GLSL_setUniFArray(  shaderID, _uName, buffer_get_address(_abuf), 3 ); 
 						buffer_delete(_abuf);
 						break;

@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.5.001",
+    "changes": [
+      {
+        "date": "2026-12-13T01:52:58.641Z",
+        "node": "GLSL",
+        "commit": "**GLSL**: Fix error when setting vec3 uniform."
+      }
+    ]
+  },
+  {
     "version": "1.22.4.109",
     "changes": [
       {
