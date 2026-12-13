@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.5.1",
+    "changes": [
+      {
+        "date": "2026-12-13T03:33:15.924Z",
+        "node": "Export",
+        "commit": "**Export**: Mp4 audio export now trim to video length."
+      }
+    ]
+  },
+  {
     "version": "1.22.5.001",
     "changes": [
       {

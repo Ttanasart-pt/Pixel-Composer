@@ -1847,11 +1847,17 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
         
         if(node_dragging) {
         	if(node_drag_stat == 0) {
-                var dx = _mgx - node_drag_mx;
-                var dy = _mgy - node_drag_my;
-                if(point_distance(node_drag_mx, node_drag_my, _mgx, _mgy) > ui(4))
-                	node_drag_stat = 1;
-        		
+        		if(node_drag_add) node_drag_stat = 1;
+        		else {
+	                var dx = _mgx - node_drag_mx;
+	                var dy = _mgy - node_drag_my;
+	                if(point_distance(node_drag_mx, node_drag_my, _mgx, _mgy) > ui(4))
+	                	node_drag_stat = 1;
+	        		    
+		            if(mouse_lrelease())
+		            	node_dragging  = noone;
+        		}
+	            	
         	} else if(node_drag_stat == 1) {
 		    	switch(node_drag_type) {
 		    		case 0 : // DRAG

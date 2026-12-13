@@ -617,9 +617,6 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 		temp_path   = string_trim(temp_path, ["*.png"]) + "%05d.png";
 		target_path = string_replace_all(target_path, "/", "\\");
 		
-		// -hide_banner -loglevel quiet -framerate 30 -y -i ".\%05d.png" -i "./beep_boop.wav" 
-		// -c:v libx264 -pix_fmt yuv420p -crf 23 -af "adelay=500|500,volume=0.5" -shortest -map 0:v:0 -map 1:a:0 ".\videoaudio.mp4"
-		
 		var	shell_cmd     = $"-hide_banner -loglevel quiet -framerate {framerate} -y -i \"{temp_path}\" ";
 		var shell_filters = "";
 		var audio_count   = 0;
@@ -650,8 +647,8 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 		    for(var i = 0; i < audio_count; i++)
 		        _filter_output += $"[a{i}]";
 		    
-		    shell_filters += $"{_filter_output}amix=inputs={audio_count}:duration=longest[a]";
-		    shell_cmd     += $"-filter_complex \"{shell_filters}\" -map 0:v:0 -map \"[a]\" -c:a aac ";
+		    shell_filters += $"{_filter_output}amix=inputs={audio_count}:duration=longest,apad[a]";
+		    shell_cmd     += $"-filter_complex \"{shell_filters}\" -map 0:v:0 -map \"[a]\" -c:a aac -shortest ";
 		    
 		} 
 		
