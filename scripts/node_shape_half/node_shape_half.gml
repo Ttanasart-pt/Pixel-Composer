@@ -101,14 +101,13 @@ function Node_Shape_Half(_x, _y, _group = noone) : Node_Processor(_x, _y, _group
 			shader_set_i( "useMask",   is_surface(_mask) );
 			shader_set_s( "mask",      _mask   );
 			
-			shader_set_i( "useBgSurf", is_surface(_bgSurf) );
-			shader_set_s( "bgSurf",    _bgSurf );
-			shader_set_c( "bgColor",   _bgCol  );
-			
 			shader_set_2( "position",  _pos    );
 			shader_set_2( "scale",     _sca    );
 			shader_set_f( "rotation",  _rot    );
 			
+			shader_set_i( "useBgSurf", is_surface(_bgSurf) );
+			shader_set_s( "bgSurf",    _bgSurf );
+			shader_set_c( "bgColor",   _bgCol  );
 			shader_set_c( "color",     _colr   );
 			
 			draw_empty();

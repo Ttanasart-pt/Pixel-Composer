@@ -791,7 +791,6 @@
 			
 			var  d = array_safe_get(vers, 0);
 			var _v = floor(d[$ "buildNumber"] ?? 0);
-			print(_v, BUILD_NUMBER)
 			NEW_VERSION = _v > BUILD_NUMBER;
         });
     }

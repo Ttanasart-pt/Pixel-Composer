@@ -6,6 +6,11 @@
         "date": "2026-12-13T02:02:51.990Z",
         "node": "1,1",
         "commit": "**1,1**: ."
+      },
+      {
+        "date": "2026-12-13T02:29:03.196Z",
+        "node": "",
+        "commit": "Fix some array processor apply unit repeatedly on animation."
       }
     ]
   },

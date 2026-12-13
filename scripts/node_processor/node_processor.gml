@@ -156,10 +156,7 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 			var _dat = inputs_data_array[pid];
 			
 			for( var i = 0; i < _inpLen; i++ ) {
-				if(!inputs_is_array[i]) {
-					_dat[i] = inputs_data[i];
-					continue;
-				}
+				if(!inputs_is_array[i]) { _dat[i] = inputs_data[i]; continue; }
 				
 				var _index = 0;
 				switch(attributes.array_process) {   
@@ -190,19 +187,23 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 	}
 	
 	static getInputsSimple = function(frame) {
-		var _inpLen = array_length(inputs);
-		inputs_data = array_verify(inputs_data, _inpLen);
+		var _inpLen     = array_length(inputs);
+		inputs_data     = array_verify(inputs_data, _inpLen);
+		inputs_data_raw = array_verify(inputs_data_raw, _inpLen);
 		
 		for( var i = 0; i < _inpLen; i++ ) {
 			var _inp = inputs[i];
-			if(!project.animator.is_playing || _inp.isDynamic()) inputs_data[i] = _inp.getValue(frame, is(_inp, __NodeValue_Dimension));
-			if(_inp.bypass_use) _inp.getBypassJunc().setValue(inputs_data[i]);
+			if(!project.animator.is_playing || _inp.isDynamic()) 
+				inputs_data_raw[i] = _inp.getValue(frame, is(_inp, __NodeValue_Dimension));
+			if(_inp.bypass_use) _inp.getBypassJunc().setValue(inputs_data_raw[i]);
 		}
 		
 		var _dim = getDimension();
 		for( var i = 0; i < _inpLen; i++ ) {
+			inputs_data[i] = inputs_data_raw[i];
+			
 			if(inputs[i].unit.mode == VALUE_UNIT.reference)
-				inputs_data[i] = inputs[i].unit.convertPixel(inputs_data[i], _dim);
+				inputs_data[i] = inputs[i].unit.convertPixel(inputs_data_raw[i], _dim);
 		}
 		
 		inputs_data_array = [inputs_data];
