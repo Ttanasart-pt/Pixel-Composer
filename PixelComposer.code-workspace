@@ -7,7 +7,7 @@
 			"path": "../PROMOTIONAL MATERIALS/site"
 		},
 		{
-			"path": "extensions/runtimeGlsl"
+			"path": "extensions/libCli"
 		}
 	],
 	"settings": {

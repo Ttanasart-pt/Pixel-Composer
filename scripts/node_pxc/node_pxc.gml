@@ -150,6 +150,11 @@ function Node_PXC(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { }
 	
+	static onPermissionAccepted = function() { 
+		updatePaths();
+		triggerRender(); 
+	}
+	
 	static updatePaths = function(_path, _force = false) {
 		if(filename_ext(_path) != ".pxc") return;
 		if(!_force && curr_path == _path) return;

@@ -879,6 +879,7 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 		var path = getInputData( 1);
 		var fnam = getInputData(20);
 		
+		onPermissionAccepted = function() /*=>*/ {return exportFrame()};
 		if(!permissionCheck(path)) return;
 		
 		var form = getInputData( 3);
@@ -1027,6 +1028,7 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 		var path = getInputData( 1);
 		if(path == "") { noti_warning("Export: Path is empty"); return; }
 		
+		onPermissionAccepted = function() /*=>*/ {return doExport()};
 		if(!permissionCheck(path)) return;
 		
 		var form = getInputData( 3);

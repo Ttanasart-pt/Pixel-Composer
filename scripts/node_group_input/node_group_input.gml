@@ -1,28 +1,20 @@
-globalvar GROUP_IO_TYPE_NAME, GROUP_IO_TYPE_MAP, GROUP_IO_DISPLAY;
-
 #region data
-	GROUP_IO_TYPE_NAME = [	"Integer",				"Float",				"Boolean",				"Color",				"Surface", 
-							"File Path",			"Curve",				"Text",					"Object",				"Node", 
-							-1,						"Any",					"Path",					"Particle", 			"Rigidbody Object", 
-							"Domain",				"Struct",				"Strands",				"Mesh",					"Trigger",
+	globalvar GROUP_IO_TYPE_MAP; GROUP_IO_TYPE_MAP  = [	
+		VALUE_TYPE.integer,		VALUE_TYPE.float,		VALUE_TYPE.boolean,		VALUE_TYPE.color,		VALUE_TYPE.surface, 
+		VALUE_TYPE.path,		VALUE_TYPE.curve,		VALUE_TYPE.text,		VALUE_TYPE.object,		VALUE_TYPE.node, 
+		noone,					VALUE_TYPE.any,			VALUE_TYPE.pathnode,	VALUE_TYPE.particle,	VALUE_TYPE.rigid, 
+		VALUE_TYPE.sdomain,		VALUE_TYPE.struct,		VALUE_TYPE.strands,		VALUE_TYPE.mesh,		VALUE_TYPE.trigger,
 							
-							-1,						"3D Mesh",				"3D Light",				"3D Camera",			"3D Scene",	
-							"3D Material",  		-1,						"PCX",					"Audio",				"Fluid Domain", 
-							"SDF",                  "Gradient", 
-						 ];
+		noone,					VALUE_TYPE.d3Mesh,		VALUE_TYPE.d3Light,		VALUE_TYPE.d3Camera,	VALUE_TYPE.d3Scene,	
+		VALUE_TYPE.d3Material,  noone,					VALUE_TYPE.PCXnode,		VALUE_TYPE.audioBit,	VALUE_TYPE.fdomain,
+		VALUE_TYPE.sdf,         VALUE_TYPE.gradient,    VALUE_TYPE.font,        VALUE_TYPE.tileset,
+	];
 	
-	GROUP_IO_TYPE_MAP  = [	VALUE_TYPE.integer,		VALUE_TYPE.float,		VALUE_TYPE.boolean,		VALUE_TYPE.color,		VALUE_TYPE.surface, 
-							VALUE_TYPE.path,		VALUE_TYPE.curve,		VALUE_TYPE.text,		VALUE_TYPE.object,		VALUE_TYPE.node, 
-							noone,					VALUE_TYPE.any,			VALUE_TYPE.pathnode,	VALUE_TYPE.particle,	VALUE_TYPE.rigid, 
-							VALUE_TYPE.sdomain,		VALUE_TYPE.struct,		VALUE_TYPE.strands,		VALUE_TYPE.mesh,		VALUE_TYPE.trigger,
-							
-							noone,					VALUE_TYPE.d3Mesh,		VALUE_TYPE.d3Light,		VALUE_TYPE.d3Camera,	VALUE_TYPE.d3Scene,		
-							VALUE_TYPE.d3Material,  noone,					VALUE_TYPE.PCXnode,		VALUE_TYPE.audioBit,	VALUE_TYPE.fdomain,
-							VALUE_TYPE.sdf,         VALUE_TYPE.gradient,
-						 ];
+	globalvar GROUP_IO_TYPE_NAME; GROUP_IO_TYPE_NAME = [];
+	for( var i = 0, n = array_length(GROUP_IO_TYPE_MAP); i < n; i++ ) 
+		GROUP_IO_TYPE_NAME[i] = GROUP_IO_TYPE_MAP[i] == noone? -1 : string_title(value_type_to_string(GROUP_IO_TYPE_MAP[i]));
 	
-	GROUP_IO_DISPLAY = [
-		
+	globalvar GROUP_IO_DISPLAY; GROUP_IO_DISPLAY = [
 	/*Integer*/	    [ "Integer", "Range", "Rotation", "Rotation range", "Slider", "Slider range", "Padding", "Vector", "Vector range", "Area", "Enum button", "Menu scroll", "Seed" ],
 	/*Float*/	    [ "Float",   "Range", "Rotation", "Rotation range", "Slider", "Slider range", "Padding", "Vector", "Vector range", "Area", "Seed" ],
 	/*Boolean*/	    [ "Boolean" ],
@@ -63,6 +55,7 @@ globalvar GROUP_IO_TYPE_NAME, GROUP_IO_TYPE_MAP, GROUP_IO_DISPLAY;
 	
 	/*SDF*/         [ "SDF"      ],
 	/*Gradient*/    [ "Gradient" ],
+	/*Font*/        [ "Font"     ],
 	
 	];
 #endregion

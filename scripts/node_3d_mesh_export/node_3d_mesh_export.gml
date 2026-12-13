@@ -28,6 +28,10 @@ function Node_3D_Mesh_Export(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 	__mat_index   = 0;
 	__mat_texture = {};
 	
+	static onPermissionAccepted = function() { 
+		export();
+	}
+	
 	static serializeMesh = function(_mesh, _transform = noone) {
 		if(!is(_mesh, __3dObject)) return [ "", "" ];
 		

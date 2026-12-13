@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"cli_output",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"cli_output",
+  "parent":{
+    "name":"inputs",
+    "path":"folders/functions/inputs.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

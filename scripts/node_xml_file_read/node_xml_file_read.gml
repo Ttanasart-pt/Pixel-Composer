@@ -62,6 +62,11 @@ function Node_XML_File_Read(_x, _y, _group = noone) : Node(_x, _y, _group) const
 		return false;
 	}
 	
+	static onPermissionAccepted = function() { 
+		updatePaths();
+		triggerRender(); 
+	}
+	
 	function updatePaths(path = path_current) {
 		path = path_get(path);
 		if(!permissionCheck(path)) return noone;

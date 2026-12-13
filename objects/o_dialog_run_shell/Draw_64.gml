@@ -3,12 +3,18 @@ if !ready exit;
 if(!is(node, Node) || !node.active) instance_destroy();
 
 #region dim BG
-	var lowest = true;
+	var isTop = true;
+	with(_p_dialog) {
+		if(id == other.id) continue;
+		if(depth > other.depth) isTop = false;
+	}
 
-	draw_set_color(c_black);
-	draw_set_alpha(0.5);
-	draw_rectangle(0, 0, WIN_W, WIN_H, false);
-	draw_set_alpha(1);
+	if(isTop) {
+		draw_set_color(c_black);
+		draw_set_alpha(0.5);
+		draw_rectangle(0, 0, WIN_W, WIN_H, false);
+		draw_set_alpha(1);
+	}
 #endregion
 
 DIALOG_DRAW_BG
@@ -42,7 +48,9 @@ DIALOG_DRAW_BG
 	draw_set_text(f_p1, fa_left, fa_top, COLORS._main_text_sub);
 	draw_text_ext(_dialog_x + ui(24), py, desc, -1, dialog_w - ui(48));
 	py += string_height_ext(desc, -1, dialog_w - ui(48));
-	
+#endregion
+
+#region buttons	
 	var bpad = ui(THEME_VALUE.dialog_modal_button_spacing);
 	var bamo = 2;
 	
@@ -74,7 +82,7 @@ DIALOG_DRAW_BG
 	draw_text_add(bx0 + bw / 2, by0 + bh / 2, __txt(action));
 	if(b == 2) {
 		node.trusted_manual = true;
-		node.triggerRender();
+		node.onPermissionAccepted();
 		instance_destroy();
 	}
 	

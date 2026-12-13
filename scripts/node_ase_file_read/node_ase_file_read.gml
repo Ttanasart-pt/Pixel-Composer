@@ -411,6 +411,11 @@ function Node_ASE_File_Read(_x, _y, _group = noone) : Node(_x, _y, _group) const
 		PROJECT.regionUpdate();
 	}
 	
+	static onPermissionAccepted = function() { 
+		updatePaths();
+		triggerRender(); 
+	}
+	
 	function updatePaths(path = path_current) { 
 		if(!active)    return false;
 		if(path == -1) return false;

@@ -231,7 +231,7 @@ event_inherited();
 						_lw  = 0;
 						
 					} else {
-						draw_set_color(CDEF.main_mdblack);
+						draw_set_color(COLORS.panel_separator);
 						draw_line_width(_lx + ui(8), _ly + ui(4), _lx + _dw - ui(8), _ly + ui(4), ui(2));
 						
 						_ly += ui(8);
@@ -243,7 +243,7 @@ event_inherited();
 				if(_dw == 0) continue;
 				
 			} else if(_val == -1) {
-				draw_set_color(CDEF.main_mdblack);
+				draw_set_color(COLORS.panel_separator);
 				draw_line_width(ui(8), _ly + ui(3), _dw - ui(8), _ly + ui(3), ui(2));
 				
 				_ly += ui(8);

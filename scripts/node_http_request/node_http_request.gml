@@ -130,6 +130,10 @@ function Node_HTTP_request(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 	array_push(attributeEditors, "HTTP");
 	array_push(attributeEditors, Node_Attribute("Max request size", function() /*=>*/ {return attributes.max_file_size}, function() /*=>*/ {return textBox_Number(function(v) /*=>*/ {return setAttribute("max_file_size", v)})}));
 	
+	static onPermissionAccepted = function() { 
+		request();
+	}
+	
 	static request = function() {
 		if(project.online) return false;
 		

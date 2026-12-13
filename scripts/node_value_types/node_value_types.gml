@@ -511,10 +511,10 @@
 			
 			case VALUE_TYPE.pbBox       : return "pbBox";
 			
-			case VALUE_TYPE.d3Mesh      :   return "d3Mesh";
-			case VALUE_TYPE.d3Light     :   return "d3Light";
-			case VALUE_TYPE.d3Camera    :   return "d3Camera";
-			case VALUE_TYPE.d3Scene     :   return "d3Scene";
+			case VALUE_TYPE.d3Mesh      : return "d3Mesh";
+			case VALUE_TYPE.d3Light     : return "d3Light";
+			case VALUE_TYPE.d3Camera    : return "d3Camera";
+			case VALUE_TYPE.d3Scene     : return "d3Scene";
 			case VALUE_TYPE.d3Material  : return "d3Material";
 			
 			case VALUE_TYPE.dynaSurface : return "dynaSurface";

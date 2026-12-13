@@ -102,6 +102,11 @@ function Node_Image_Animated(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 		return false;
 	}
 	
+	static onPermissionAccepted = function() { 
+		updatePaths();
+		triggerRender(); 
+	}
+	
 	function updatePaths(paths = path_current) {
 		if(!is_array(paths) && ds_exists(paths, ds_type_list))
 			paths = ds_list_to_array(paths);

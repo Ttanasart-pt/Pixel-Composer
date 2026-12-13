@@ -3,13 +3,13 @@ if !ready exit;
 
 #region dim BG
 	if(dim_bg) {
-		var lowest = true;
+		var isTop = true;
 		with(_p_dialog) {
 			if(id == other.id) continue;
-			if(depth > other.depth) lowest = false;
+			if(depth > other.depth) isTop = false;
 		}
 	
-		if(lowest) {
+		if(isTop) {
 			draw_set_color(c_black);
 			draw_set_alpha(0.5);
 			draw_rectangle(0, 0, WIN_W, WIN_H, false);

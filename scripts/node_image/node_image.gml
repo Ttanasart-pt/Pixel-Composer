@@ -63,6 +63,11 @@ function Node_Image(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 		return false;
 	}
 	
+	static onPermissionAccepted = function() { 
+		updatePaths();
+		triggerRender(); 
+	}
+	
 	static createSprite = function(_path) {
 		if(!file_exists(_path))     return noone;
 		if(!permissionCheck(_path)) return noone;
@@ -78,7 +83,7 @@ function Node_Image(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 		return _spr;
 	}
 	
-	static updatePaths = function(_path) {
+	static updatePaths = function(_path = curr_path) {
 		if(sprite_exists(spr)) {
 			if(curr_path == _path && edit_time == file_get_modify_s(_path))
 				return;

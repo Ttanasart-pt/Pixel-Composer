@@ -26,6 +26,10 @@ function Node_HTTP_Request_File(_x, _y, _group = noone) : Node(_x, _y, _group) c
 	insp1button = button(function() /*=>*/ {return request()}).setTooltip(__txt("Download"))
 		.setIcon(THEME.http_request_icon, 0, COLORS._main_value_positive).iconPad(ui(6)).setBaseSprite(THEME.button_hide_fill);
 	
+	static onPermissionAccepted = function() { 
+		request();
+	}
+	
 	static request = function() {
 		if(project.online) return false;
 		

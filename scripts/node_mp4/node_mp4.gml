@@ -106,6 +106,11 @@ function Node_Image_mp4(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 	
 	////- MP4
 	
+	static onPermissionAccepted = function() { 
+		updatePaths();
+		triggerRender(); 
+	}
+	
 	function updatePaths(path = path_current) {
 		if(path == -1) return false;
 		if(!permissionCheck(path)) return noone;

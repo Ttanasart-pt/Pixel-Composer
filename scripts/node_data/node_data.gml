@@ -538,16 +538,18 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 			file_write,
 		}
 		
+		permission_checking = false;
+		
 		static requirePermission = function(_type) {
 			permission_type = _type;
 			trusted_manual  = project.trusted;
 			trusted         = false;
-			
 			trust_label     = new Inspector_Label("Untrusted", f_p3, COLORS._main_text)
 				.setBorder(COLORS._main_value_negative).setVisible(false);
 		}
 		
 		static permissionCheck = function(_cmd = "") {
+			if(permission_checking) return false;
 			var _allows = array_exists(PREFERENCES.allowed_premission, PERMISSION_STRING[permission_type]);
 			
 			switch(permission_type) {
@@ -559,14 +561,16 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 			var _trusted = _allows || trusted || trusted_manual || project.trusted;
 			trust_label.setVisible(!_trusted);
 			if(!_trusted) { 
-				var dia = dialogCall(o_dialog_run_shell);
+				permission_checking = true;
+				var dia = dialogCall(o_dialog_run_shell, noone, noone, {}, true);
 				if(dia) dia.setData(self, _cmd);
 			}
 			
 			return _trusted;
 		}
 		
-		static onPermissionDenied = function() {}
+		static onPermissionAccepted = function() {}
+		static onPermissionDenied   = function() { triggerRender(); }
 	#endregion
 	
 	////- NAME
