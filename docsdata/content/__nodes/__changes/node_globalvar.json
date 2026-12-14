@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.5.101",
+    "changes": [
+      {
+        "date": "2026-12-14T00:52:03.579Z",
+        "node": "Globalvar",
+        "commit": "**Globalvar**: Add toggle to force update every frame."
+      }
+    ]
+  },
+  {
     "version": "1.22.4.109",
     "changes": [
       {

@@ -5,22 +5,24 @@ function Node_Globalvar(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 	setDimension(96, 48);
 	
 	newInput( 0, nodeValue_Text( "Globalvar" ));
-	// 1
+	newInput( 1, nodeValue_Bool( "Update on Frame", false ));
+	// 2
 	
 	newOutput(0, nodeValue_Output("Value", VALUE_TYPE.any, noone));
 	
-	input_display_list = [ 0 ];
+	input_display_list = [ 0, 1 ];
 	
 	////- Nodes
 	
 	static update = function() {
 		var _key = inputs[0].getValue();
-		update_on_frame = false;
+		var _upd = inputs[1].getValue();
+		update_on_frame = _upd;
 		
 		var _globalInput = project.globalNode.getInputKey(_key);
 		if(_globalInput == noone) return;
 		
-		update_on_frame = _globalInput.is_anim;
+		update_on_frame |= _globalInput.is_anim;
 		outputs[0].setType(_globalInput.type);
 		outputs[0].setDisplay(_globalInput.display_type, _globalInput.display_data);
 		
