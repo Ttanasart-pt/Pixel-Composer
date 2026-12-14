@@ -2,8 +2,9 @@ import os
 import re
 import sys
 
-CONFIG_DIR = "D:/Project/MakhamDev/LTS-PixelComposer/PixelComposer/options/"
-GLOBAL_DATA_PATH = r"D:/Project/MakhamDev/LTS-PixelComposer/PixelComposer/scripts/globals/globals.gml"
+CONFIG_DIR        = "D:/Project/MakhamDev/LTS-PixelComposer/PixelComposer/options/"
+GLOBAL_DATA_PATH  = r"D:/Project/MakhamDev/LTS-PixelComposer/PixelComposer/scripts/globals/globals.gml"
+CURR_VERSION_PATH = r"D:/Project/MakhamDev/LTS-PixelComposer/PixelComposer/version.txt"
 
 os_targets = ["windows", "linux", "mac"]
 
@@ -18,6 +19,9 @@ def main():
         else:
             print("Error: VERSION_STRING not found in globals.gml")
             sys.exit(1)
+
+    with open(CURR_VERSION_PATH, 'w') as f:
+        f.write(version_string)
 
     version_split = version_string.split(".")
     while len(version_split) < 4:
