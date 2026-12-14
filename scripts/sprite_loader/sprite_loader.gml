@@ -128,7 +128,7 @@ function loadGraphic(theme = "default") {
 		}
 		
 		if(_meta[$ "version"] < VERSION)
-			noti_warning($"Init Theme: Theme made for older version [{_meta[$ "version"]} < {VERSION}].");
+			noti_status($"Init Theme: Theme made for older version [{_meta[$ "version"]} < {VERSION}].");
 			
 		SPRITE_FALLBACK  = _meta[$ "fallback"] ?? "default"; 
 	}

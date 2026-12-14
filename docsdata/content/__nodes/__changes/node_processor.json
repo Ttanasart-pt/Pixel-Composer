@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.5.101",
+    "changes": [
+      {
+        "date": "2026-12-14T01:27:16.529Z",
+        "node": "",
+        "commit": "**Grid Warp**: Disable `Output Array` in array processing mode."
+      }
+    ]
+  },
+  {
     "version": "1.22.5.1",
     "changes": [
       {

@@ -344,7 +344,6 @@
 			
 		}
 	}
-	
 #endregion
 
 function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) constructor {
@@ -1428,6 +1427,9 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 			
 			var _gridW = round(_grid[0]);
 			var _gridH = round(_grid[1]);
+			
+			inputs[ 7].setVisible(process_amount <= 1);
+			if(process_amount > 1) _oarr = false;
 			
 			if(!is_surface(_surf)) return _outSurf;
 		#endregion
