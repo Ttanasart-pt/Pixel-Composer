@@ -183,7 +183,7 @@ function Node_Tile_Drawer(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
         if(tileset == noone) return;
         
         var hovering = isUsingTool();
-        var _mapSize = current_data[1];
+        var _mapSize = getInputData(1);
     	var _tileSiz = tileset.tileSize;
 	    
 	    canvas_surface = surface_verify(canvas_surface, _mapSize[0], _mapSize[1], surface_rgba16float);

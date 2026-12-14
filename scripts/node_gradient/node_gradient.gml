@@ -209,7 +209,7 @@ function Node_Gradient(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 				
 			default :
 				drawOverlayInput(inputs[ 6].drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my));
-				drawOverlayInput(inputs[16].drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my, current_data[0]));
+				drawOverlayInput(inputs[16].drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my, getInputData(0)));
 				drawOverlayInput(inputs[ 9].drawOverlay(w_hoverable, active, _px, _py, _s, _mx, _my, _pa, _ps, 1));
 				
 				if(typ != 1) drawOverlayInput(inputs[ 3].drawOverlay(w_hoverable, active, _px, _py, _s, _mx, _my));

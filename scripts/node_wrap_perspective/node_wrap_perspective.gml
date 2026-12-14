@@ -33,8 +33,6 @@ function Node_Warp_Perspective(_x, _y, _group = noone) : Node_Processor(_x, _y, 
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
 		PROCESSOR_OVERLAY_CHECK
 		
-		if(array_length(current_data) < array_length(inputs)) return;
-		
 		var _surf = outputs[0].getValue();
 		if(is_array(_surf)) {
 			if(array_length(_surf) == 0) return;
@@ -53,10 +51,10 @@ function Node_Warp_Perspective(_x, _y, _group = noone) : Node_Processor(_x, _y, 
 		
 		var tool = 1;
 		
-		var tl = array_clone(current_data[tool * 4 + 2]);
-		var tr = array_clone(current_data[tool * 4 + 3]);
-		var bl = array_clone(current_data[tool * 4 + 4]);
-		var br = array_clone(current_data[tool * 4 + 5]);
+		var tl = array_clone(getInputData(tool * 4 + 2));
+		var tr = array_clone(getInputData(tool * 4 + 3));
+		var bl = array_clone(getInputData(tool * 4 + 4));
+		var br = array_clone(getInputData(tool * 4 + 5));
 		
 		tl[0] = _x + tl[0] * _s;
 		tr[0] = _x + tr[0] * _s;
@@ -135,7 +133,7 @@ function Node_Warp_Perspective(_x, _y, _group = noone) : Node_Processor(_x, _y, 
 					drag_side = tool * 4 + 2;
 					drag_mx = _mx;
 					drag_my = _my;
-					drag_s = [ current_data[tool * 4 + 2], current_data[tool * 4 + 3] ];
+					drag_s = [ getInputData(tool * 4 + 2), getInputData(tool * 4 + 3) ];
 				}
 			} else if(distance_to_line_infinite(_mx, _my, tl[0], tl[1], bl[0], bl[1]) < 12) {
 				draw_line_width(tl[0], tl[1], bl[0], bl[1], ui(2));
@@ -143,7 +141,7 @@ function Node_Warp_Perspective(_x, _y, _group = noone) : Node_Processor(_x, _y, 
 					drag_side = tool * 4 + 3;
 					drag_mx = _mx;
 					drag_my = _my;
-					drag_s = [ current_data[tool * 4 + 2], current_data[tool * 4 + 4] ];
+					drag_s = [ getInputData(tool * 4 + 2), getInputData(tool * 4 + 4) ];
 				}
 			} else if(distance_to_line_infinite(_mx, _my, br[0], br[1], tr[0], tr[1]) < 12) {
 				draw_line_width(br[0], br[1], tr[0], tr[1], ui(2));
@@ -151,7 +149,7 @@ function Node_Warp_Perspective(_x, _y, _group = noone) : Node_Processor(_x, _y, 
 					drag_side = tool * 4 + 4;
 					drag_mx = _mx;
 					drag_my = _my;
-					drag_s = [ current_data[tool * 4 + 5], current_data[tool * 4 + 3] ];
+					drag_s = [ getInputData(tool * 4 + 5), getInputData(tool * 4 + 3) ];
 				}
 			} else if(distance_to_line_infinite(_mx, _my, br[0], br[1], bl[0], bl[1]) < 12) {
 				draw_line_width(br[0], br[1], bl[0], bl[1], ui(2));
@@ -159,7 +157,7 @@ function Node_Warp_Perspective(_x, _y, _group = noone) : Node_Processor(_x, _y, 
 					drag_side = tool * 4 + 5;
 					drag_mx = _mx;
 					drag_my = _my;
-					drag_s = [ current_data[tool * 4 + 5], current_data[tool * 4 + 4] ];
+					drag_s = [ getInputData(tool * 4 + 5), getInputData(tool * 4 + 4) ];
 				}
 			}
 		}

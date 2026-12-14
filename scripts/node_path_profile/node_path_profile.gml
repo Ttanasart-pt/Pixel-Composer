@@ -51,8 +51,8 @@ function Node_Path_Profile(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 		PROCESSOR_OVERLAY_CHECK
 		
 		var _dim  = getDimension(preview_index);
-		var _side = current_data[3];
-		var _mirr = current_data[4];
+		var _side = getInputData(3);
+		var _mirr = getInputData(4);
 		
 		if(_mirr) {
 			var _x0 = _x;

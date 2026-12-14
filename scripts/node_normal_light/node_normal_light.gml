@@ -77,8 +77,8 @@ function Node_Normal_Light(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 			var _yy = ui(6) + yy + i * lh + lh / 2;
 			
 			var _ind = input_fix_len + i * data_length;
-			var _typ = current_data[_ind + 0];
-			var _col = current_data[_ind + 4];
+			var _typ = getInputData(_ind + 0);
+			var _col = getInputData(_ind + 4);
 			
 			var tc   = i == dynamic_input_inspecting? COLORS._main_text_accent : COLORS._main_icon;
 			var hov  = _hover && point_in_rectangle(_m[0], _m[1], _x0, _yy - lh / 2, _x1, _yy + lh / 2 - 1);
@@ -145,9 +145,9 @@ function Node_Normal_Light(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 		var _ind = input_fix_len + dynamic_input_inspecting * data_length;
 		
 		var dim  = getDimension(preview_index);
-		var typ  = current_data[_ind + 0];
-		var pos  = current_data[_ind + 1];
-		var rad  = current_data[_ind + 2];
+		var typ  = getInputData(_ind + 0);
+		var pos  = getInputData(_ind + 1);
+		var rad  = getInputData(_ind + 2);
 		var px   = _x + pos[0] * _s;
 		var py   = _y + pos[1] * _s;
 		
@@ -161,7 +161,7 @@ function Node_Normal_Light(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 		
 		if(typ == 2 || typ == 3) {
 			if(typ == 2) {
-				var p2  = current_data[_ind + 5];
+				var p2  = getInputData(_ind + 5);
 				var px2 = _x + p2[0] * _s;
 				var py2 = _y + p2[1] * _s;
 				

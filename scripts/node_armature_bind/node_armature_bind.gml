@@ -330,7 +330,6 @@ function Node_Armature_Bind(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 	layer_renderer = new Inspector_Custom_Renderer(function(_x, _y, _w, _m, _hover, _focus) { 
 		surfMap = {};
 		
-		var amo      = min(array_length(inputs) - data_length, array_length(current_data));
 		var _bind    = getInputData(2);
 		var use_data = _bind != noone;
 		var _surfAmo = getInputAmount();
@@ -449,7 +448,6 @@ function Node_Armature_Bind(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 		#endregion
 		
 		var amo = floor((array_length(inputs) - input_fix_len) / data_length);
-		if(array_length(current_data) != array_length(inputs)) return 0;
 		
 		if(use_data) {
 			layer_renderer.h = bh + ui(8);
@@ -477,7 +475,7 @@ function Node_Armature_Bind(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 			for(var i = 0; i < amo; i++) {
 				var _ind   = amo - i - 1;
 				var _inp   = input_fix_len + _ind * data_length;
-				var _surf  = current_data[_inp];
+				var _surf  = getInputData(_inp);
 				var _mesh  = is(_surf, RiggedMeshedSurface); 
 				
 				if(_mesh) _surf = _surf.getSurface();
@@ -829,12 +827,12 @@ function Node_Armature_Bind(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 		
 		if(surf_dragging > -1) {
 			hoveringWid = true;
-			var _surf = current_data[surf_dragging + 0];
-			var _tran = current_data[surf_dragging + 1];
-			var _aang = current_data[surf_dragging + 2];
-			var _pang = current_data[surf_dragging + 3];
-			var _asca = current_data[surf_dragging + 4];
-			var _psca = current_data[surf_dragging + 5];
+			var _surf = getInputData(surf_dragging + 0);
+			var _tran = getInputData(surf_dragging + 1);
+			var _aang = getInputData(surf_dragging + 2);
+			var _pang = getInputData(surf_dragging + 3);
+			var _asca = getInputData(surf_dragging + 4);
+			var _psca = getInputData(surf_dragging + 5);
 			
 			var _sw = surface_get_width_safe(_surf);
 			var _sh = surface_get_height_safe(_surf);
@@ -958,12 +956,12 @@ function Node_Armature_Bind(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 		var _vis = attributes.layer_visible;
 		var _sel = attributes.layer_selectable;
 		
-		var amo = (array_length(inputs) - input_fix_len) / data_length;
+		var amo = getInputAmount();
 		var anchors = array_create(array_length(inputs));
 		
 		for(var i = 0; i < amo; i++) {
 			var index = input_fix_len + i * data_length;
-			var _surf = array_safe_get_fast(current_data, index);
+			var _surf = getInputData(index);
 			
 			if(!array_safe_get_fast(_vis, i)) continue;
 			
@@ -983,11 +981,11 @@ function Node_Armature_Bind(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 			
 			_bone = boneMap[$ _bone];
 			
-			var _tran = current_data[index + 1];
-			var _aang = current_data[index + 2];
-			var _pang = current_data[index + 3];
-			var _asca = current_data[index + 4];
-			var _psca = current_data[index + 5];
+			var _tran = getInputData(index + 1);
+			var _aang = getInputData(index + 2);
+			var _pang = getInputData(index + 3);
+			var _asca = getInputData(index + 4);
+			var _psca = getInputData(index + 5);
 			
 			var _rot  = _aang * (_pang? _bone.pose_angle : _bone.pose_apply_rotate) + _tran[TRANSFORM.rot];
 			var _anc  = _bone.getPoint(0.5);
@@ -1181,9 +1179,9 @@ function Node_Armature_Bind(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 			}
 			
 			if(mouse_lpress(active && hovering_type != noone)) {
-				var _tran = current_data[hovering + 1];
-				var _aang = current_data[hovering + 2];
-				var _asca = current_data[hovering + 3];
+				var _tran = getInputData(hovering + 1);
+				var _aang = getInputData(hovering + 2);
+				var _asca = getInputData(hovering + 3);
 				
 				if(hovering_type == NODE_COMPOSE_DRAG.move) { //move
 					surf_dragging	= hovering;

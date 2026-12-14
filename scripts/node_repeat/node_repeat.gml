@@ -166,7 +166,6 @@ function Node_Repeat(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 		
 		var del_animator = -1;
 		draw_sprite_stretched_ext(THEME.ui_panel_bg, 1, _x, yy, _w, _h, COLORS.node_composite_bg_blend, 1);
-		if(array_length(current_data) != array_length(inputs)) return _h;
 		
 		for(var i = 0; i < amo; i++) {
 			var _x0 = _x + ui(24);
@@ -174,8 +173,8 @@ function Node_Repeat(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 			var _yy = ui(6) + yy + i * lh + lh / 2;
 			
 			var _ind  = input_fix_len + i * data_length;
-			var _dtyp = current_data[_ind + 0];
-			var _styp = current_data[_ind + 1];
+			var _dtyp = getInputData(_ind + 0);
+			var _styp = getInputData(_ind + 1);
 			var cc    = i == dynamic_input_inspecting? COLORS._main_icon : COLORS._main_icon;
 			var tc    = i == dynamic_input_inspecting? COLORS._main_text_accent : COLORS._main_icon;
 			var hov   = _hover && point_in_rectangle(_m[0], _m[1], _x0, _yy - lh / 2, _x1, _yy + lh / 2 - 1);
@@ -298,8 +297,8 @@ function Node_Repeat(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 		var _hov = false;
 		drawOverlayInput(inputs[9].hideLabel().drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my));
 		
-		var _pat  = current_data[3];
-		var _spos = current_data[9];
+		var _pat  = getInputData(3);
+		var _spos = getInputData(9);
 		
 		var px = _x + _spos[0] * _s;
 		var py = _y + _spos[1] * _s;
@@ -308,7 +307,7 @@ function Node_Repeat(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 		
 		switch(_pat) {
 			case 0 : // Linear
-				var _rpos = current_data[4];
+				var _rpos = getInputData(4);
 				var _rx = px + _rpos[0] * _s;
 				var _ry = py + _rpos[1] * _s;
 				
@@ -318,8 +317,8 @@ function Node_Repeat(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 				break;
 				
 			case 1 : // Grid
-				var _rpos = current_data[ 4];
-				var _cls  = current_data[19];
+				var _rpos = getInputData( 4);
+				var _cls  = getInputData(19);
 				var _rx   = px + _rpos[0] * _s;
 				var _ry   = py + _rpos[1] * _s;
 				var _clx  = px + _cls[0] * _s;
@@ -334,8 +333,8 @@ function Node_Repeat(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 				break;
 				
 			case 2 : // Circular
-				var _arad = current_data[ 8];
-				var _srot = current_data[32];
+				var _arad = getInputData( 8);
+				var _srot = getInputData(32);
 				var _rx = px + lengthdir_x(_arad * _s, _srot);
 				var _ry = py + lengthdir_y(_arad * _s, _srot);
 				
@@ -348,7 +347,7 @@ function Node_Repeat(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 				break;
 		}
 		
-		drawOverlayInput(inputs[31].hideLabel().drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my, current_data[1]));
+		drawOverlayInput(inputs[31].hideLabel().drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my, getInputData(1)));
 		drawOverlayInput(inputs[11].hideLabel().drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my, _params));
 		
 		var _ani_amo = getInputAmount();
@@ -357,8 +356,8 @@ function Node_Repeat(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 		dynamic_input_inspecting = clamp(dynamic_input_inspecting, 0, getInputAmount() - 1);
 		var _ind = input_fix_len + dynamic_input_inspecting * data_length;
 		
-		var _prop = current_data[_ind + 0];
-		var _selc = current_data[_ind + 1];
+		var _prop = getInputData(_ind + 0);
+		var _selc = getInputData(_ind + 1);
 		
 		switch(_selc) {
 			case 1 : 
@@ -366,8 +365,8 @@ function Node_Repeat(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 				break;
 				
 			case 2 :
-				var _cpos = current_data[_ind + 16];
-				var _crot = current_data[_ind + 17];
+				var _cpos = getInputData(_ind + 16);
+				var _crot = getInputData(_ind + 17);
 				var cx = _x + _cpos[0] * _s;
 				var cy = _y + _cpos[1] * _s;
 				

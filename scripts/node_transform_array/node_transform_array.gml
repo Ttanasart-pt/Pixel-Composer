@@ -15,7 +15,7 @@ function Node_Transform_Array(_x, _y, _group = noone) : Node_Processor(_x, _y, _
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
 		PROCESSOR_OVERLAY_CHECK
 		
-		var pos = current_data[0];
+		var pos = getInputData(0);
 		var px  = _x + pos[0] * _s;
 		var py  = _y + pos[1] * _s;
 		

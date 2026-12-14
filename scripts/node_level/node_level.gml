@@ -128,15 +128,13 @@ function Node_Level(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 	attribute_surface_depth();
 	
 	static onInspect = function() {
-		if(array_length(current_data) > 0)
-			histogramUpdate(current_data[0]);
+		histogramUpdate(getInputData(0));
 	}
 	
 	static onValueFromUpdate = function(index) {
 		if(index == 0) {
 			doUpdate();
-			if(array_length(current_data) > 0)
-				histogramUpdate(current_data[0]);
+			histogramUpdate(getInputData(0));
 		}
 	}
 	

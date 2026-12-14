@@ -39,8 +39,8 @@ function Node_Dilate(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 		var _cx = _x + _dim[0] / 2 * _s;
 		var _cy = _y + _dim[1] / 2 * _s;
 		
-		var pos = current_data[1];
-		var rad = current_data[3];
+		var pos = getInputData(1);
+		var rad = getInputData(3);
 		var px  = _x + pos[0] * _s;
 		var py  = _y + pos[1] * _s;
 		

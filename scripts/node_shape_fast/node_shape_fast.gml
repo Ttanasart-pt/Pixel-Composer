@@ -103,45 +103,45 @@ function Node_Shape_Fast(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 	static update = function() { 
 		#region data
 			var _amo = array_length(inputs);
-			current_data = array_verify(current_data, _amo);
-			for( var i = 0; i < _amo; i++ ) current_data[i] = inputs[i].getValue();
+			_data = array_verify(_data, _amo);
+			for( var i = 0; i < _amo; i++ ) _data[i] = inputs[i].getValue();
 		
-			var _dim	= current_data[ 0];
-			var _bg		= current_data[ 1];
-			var _shape	= current_data[ 2];
-			var _aa		= current_data[ 6];
-			var _corner = current_data[ 9]; _corner = clamp(_corner, 0, .9);
-			var _color  = current_data[10];
-			var _hegiht = current_data[12];
-			var _bgcol  = _bg? colToVec4(current_data[11]) : [0, 0, 0, 0];
+			var _dim	= _data[ 0];
+			var _bg		= _data[ 1];
+			var _shape	= _data[ 2];
+			var _aa		= _data[ 6];
+			var _corner = _data[ 9]; _corner = clamp(_corner, 0, .9);
+			var _color  = _data[10];
+			var _hegiht = _data[12];
+			var _bgcol  = _bg? colToVec4(_data[11]) : [0, 0, 0, 0];
 			
-			var _posTyp	= current_data[15];
-			var _tile   = current_data[18];
-			var _rotat  = current_data[19];
-			var _level  = current_data[20];
-			var _curve  = current_data[29];
-			var _shpSca = current_data[28];
+			var _posTyp	= _data[15];
+			var _tile   = _data[18];
+			var _rotat  = _data[19];
+			var _level  = _data[20];
+			var _curve  = _data[29];
+			var _shpSca = _data[28];
 			
-			var _crnPro = current_data[36];
-			var _draOpa = current_data[37];
+			var _crnPro = _data[36];
+			var _draOpa = _data[37];
 			
-			var _twst   = current_data[41];
-			var _sher   = current_data[42];
+			var _twst   = _data[41];
+			var _sher   = _data[42];
 			
 			var _center = [ 0, 0 ];
 			var _scale  = [ 0, 0 ];
 			
 			switch(_posTyp) {
 				case 0 :
-					var _area = current_data[3];
+					var _area = _data[3];
 					
 					_center = [     _area[0] / _dim[0],      _area[1] / _dim[1]  ];
 					_scale  = [ abs(_area[2] / _dim[0]), abs(_area[3] / _dim[1]) ];
 					break;
 					
 				case 1 :
-					var _posit = current_data[16];
-					var _scal  = current_data[17];
+					var _posit = _data[16];
+					var _scal  = _data[17];
 					
 					_center = [     _posit[0] / _dim[0],     _posit[1] / _dim[1]  ];
 					_scale  = [  abs(_scal[0] / _dim[0]), abs(_scal[1] / _dim[1]) ];
@@ -226,7 +226,7 @@ function Node_Shape_Fast(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 					inputs[39].setVisible( true);
 					
 					shader_set_i("shape", 11);
-					shader_set_2("trep",  [current_data[38], current_data[39]]);
+					shader_set_2("trep",  [_data[38], _data[39]]);
 					break;
 					
 				case "Parallelogram" :
@@ -234,14 +234,14 @@ function Node_Shape_Fast(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 					inputs[22].setVisible( true);
 					
 					shader_set_i("shape",  12);
-					shader_set_f("parall", current_data[22]);
+					shader_set_f("parall", _data[22]);
 					break;
 					
 				case "Half":
 					inputs[40].setVisible(true);
 					
 					shader_set_i("shape", 21);
-					shader_set_2("point1", current_data[40]);
+					shader_set_2("point1", _data[40]);
 					break;
 				
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -257,15 +257,15 @@ function Node_Shape_Fast(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 					
 					inputs[5].name = "Thickness";
 					
-					var ar = current_data[8];
+					var ar = _data[8];
 					var center =  degtorad(ar[0] + ar[1]) / 2;
 					var range  =  abs(degtorad(ar[0] - ar[1]) / 2);
 					
 					shader_set_i("shape",       4);
-					shader_set_i("endcap",      current_data[30]);
+					shader_set_i("endcap",      _data[30]);
 					shader_set_f("angle",       center);
 					shader_set_f("angle_range", [ sin(range), cos(range) ] );
-					shader_set_f("inner",       current_data[5] / 2);
+					shader_set_f("inner",       _data[5] / 2);
 					break;
 					
 				case "Donut" :
@@ -274,7 +274,7 @@ function Node_Shape_Fast(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 					inputs[ 5].name = "Thickness";
 					
 					shader_set_i("shape", 9);
-					shader_set_f("inner", 1 - current_data[5]);
+					shader_set_f("inner", 1 - _data[5]);
 					break;
 				
 				case "Crescent" :
@@ -286,9 +286,9 @@ function Node_Shape_Fast(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 					inputs[13].name = "Inner circle";
 					
 					shader_set_i("shape", 8);
-					shader_set_f("outer", current_data[5]);
-					shader_set_f("angle", -degtorad(current_data[7]));
-					shader_set_f("inner", current_data[13]);
+					shader_set_f("outer", _data[5]);
+					shader_set_f("angle", -degtorad(_data[7]));
+					shader_set_f("inner", _data[13]);
 					break;
 					
 				case "Disk Segment":
@@ -297,13 +297,13 @@ function Node_Shape_Fast(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 					inputs[13].name = "Segment Size";
 					
 					shader_set_i("shape", 14);
-					shader_set_f("inner", -1 + clamp(current_data[13], 0, 1) * 2.);
+					shader_set_f("inner", -1 + clamp(_data[13], 0, 1) * 2.);
 					break;
 				
 				case "Pie":
 					inputs[ 8].setVisible(true);
 					
-					var ar = current_data[8];
+					var ar = _data[8];
 					var center =  degtorad(ar[0] + ar[1]) / 2;
 					var range  =  abs(degtorad(ar[0] - ar[1]) / 2);
 					
@@ -316,7 +316,7 @@ function Node_Shape_Fast(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 					inputs[31].setVisible(true);
 				
 					shader_set_i("shape", 19);
-					shader_set_f("squircle_factor", abs(current_data[31]));
+					shader_set_f("squircle_factor", abs(_data[31]));
 					break;
 					
 				case "Superellipse" :	
@@ -325,8 +325,8 @@ function Node_Shape_Fast(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 					inputs[31].setVisible(true);
 				
 					shader_set_i("shape", 22);
-					shader_set_f("super_factor", abs(current_data[31]));
-					shader_set_f("super_sides",  current_data[4]);
+					shader_set_f("super_factor", abs(_data[31]));
+					shader_set_f("super_sides",  _data[4]);
 					break;
 					
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -338,8 +338,8 @@ function Node_Shape_Fast(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 					inputs[36].setVisible(true);
 					
 					shader_set_i("shape", 2);
-					shader_set_i("sides", current_data[4]);
-					shader_set_f("angle", degtorad(current_data[7]));
+					shader_set_i("sides", _data[4]);
+					shader_set_f("angle", degtorad(_data[7]));
 					break;
 					
 				case "Star" :
@@ -352,9 +352,9 @@ function Node_Shape_Fast(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 					inputs[5].name = "Inner radius";
 					
 					shader_set_i("shape", 3);
-					shader_set_i("sides", current_data[4]);
-					shader_set_f("angle", degtorad(current_data[7]));
-					shader_set_f("inner", 1 - current_data[5]);
+					shader_set_i("sides", _data[4]);
+					shader_set_f("angle", degtorad(_data[7]));
+					shader_set_f("inner", 1 - _data[5]);
 					break;
 					
 				case "Cross" :
@@ -365,7 +365,7 @@ function Node_Shape_Fast(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 					inputs[13].name = "Outer radius";
 					
 					shader_set_i("shape", 6);
-					shader_set_f("outer", current_data[13]);
+					shader_set_f("outer", _data[13]);
 					break;
 					
 				case "Rounded Cross":
@@ -383,9 +383,9 @@ function Node_Shape_Fast(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 					inputs[36].setVisible(true);
 					
 					shader_set_i("shape", 20);
-					shader_set_2("point1",	  current_data[32]);
-					shader_set_2("point2",	  current_data[33]);
-					shader_set_f("thickness", current_data[34]);
+					shader_set_2("point1",	  _data[32]);
+					shader_set_2("point2",	  _data[33]);
+					shader_set_f("thickness", _data[34]);
 					break;
 					
 				case "Arrow":
@@ -396,12 +396,12 @@ function Node_Shape_Fast(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 					inputs[34].setVisible(true);
 					
 					shader_set_i("shape", 17);
-					shader_set_f("arrow",      current_data[23] * current_data[24]);
-					shader_set_f("arrow_head", 1 / current_data[24]);
+					shader_set_f("arrow",      _data[23] * _data[24]);
+					shader_set_f("arrow_head", 1 / _data[24]);
 					
-					shader_set_2("point1",	   current_data[32]);
-					shader_set_2("point2",	   current_data[33]);
-					shader_set_f("thickness",  current_data[34]);
+					shader_set_2("point1",	   _data[32]);
+					shader_set_2("point2",	   _data[33]);
+					shader_set_f("thickness",  _data[34]);
 					break;
 					
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -414,8 +414,8 @@ function Node_Shape_Fast(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 					inputs[13].name = "Start radius";
 					
 					shader_set_i("shape", 5);
-					shader_set_f("edRad", current_data[ 5]);
-					shader_set_f("stRad", current_data[13]);
+					shader_set_f("edRad", _data[ 5]);
+					shader_set_f("stRad", _data[13]);
 					break;
 					
 				case "Leaf" :
@@ -426,8 +426,8 @@ function Node_Shape_Fast(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 					inputs[13].name = "Outer radius";
 					
 					shader_set_i("shape", 7);
-					shader_set_f("inner", current_data[ 5]);
-					shader_set_f("outer", current_data[13]);
+					shader_set_f("inner", _data[ 5]);
+					shader_set_f("outer", _data[13]);
 					break;
 					
 				case "Heart":
@@ -446,12 +446,12 @@ function Node_Shape_Fast(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 					inputs[13].name = "Inner Radius";
 					
 					shader_set_i("shape", 18);
-					shader_set_f("inner", current_data[13]);
+					shader_set_f("inner", _data[13]);
 					
-					shader_set_i("teeth",		current_data[25]);
-					shader_set_2("teethSize",	current_data[26]);
-					shader_set_f("teethAngle",	current_data[27]);
-					shader_set_f("teethTaper",	current_data[43]);
+					shader_set_i("teeth",		_data[25]);
+					shader_set_2("teethSize",	_data[26]);
+					shader_set_f("teethAngle",	_data[27]);
+					shader_set_f("teethTaper",	_data[43]);
 					break;
 					
 			}

@@ -404,7 +404,7 @@ function Node_Transform(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 		if(isUsingTool("Rotate")) tool_object_rot.drawOverlay(hover, active, _x, _y, _s, _mx, _my);
 		if(isUsingTool("Scale"))  tool_object_sca.drawOverlay(hover, active, _x, _y, _s, _mx, _my);
 		
-		var _surf = current_data[0];
+		var _surf = getInputData( 0);
 		if(is_array(_surf)) { 
 			if(array_empty(_surf)) return;
 			_surf = _surf[preview_index];
@@ -417,16 +417,16 @@ function Node_Transform(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 		}
 		
 		var hovering = false;
-		var __pos = current_data[2];
+		var __pos = getInputData( 2);
 		var pos   = [ __pos[0], __pos[1] ];
 		var _pos  = [ __pos[0], __pos[1] ];
 		
-		var __anc = current_data[3];
+		var __anc = getInputData( 3);
 		var anc   = [ __anc[0], __anc[1] ];
 		var _anc  = [ __anc[0], __anc[1] ];
 		
-		var rot = current_data[5];
-		var sca = current_data[6];
+		var rot = getInputData( 5);
+		var sca = getInputData( 6);
 		
 		var srw = surface_get_width_safe(_surf);
 		var srh = surface_get_height_safe(_surf);

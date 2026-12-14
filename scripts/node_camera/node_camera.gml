@@ -55,8 +55,8 @@ function Node_Camera(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 		for(var i = 0; i < amo; i++) {
 			var ind   = amo - i - 1;
 			var index = input_fix_len + ind * data_length;
-			var _surf = current_data[index + 0];
-			var _pos  = current_data[index + 1];
+			var _surf = getInputData(index + 0);
+			var _pos  = getInputData(index + 1);
 			var _inp  = inputs[index];
 			
 			var _bx = _x + _w - ui(24);

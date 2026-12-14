@@ -57,8 +57,8 @@ function Node_Sprite_Stack(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 		PROCESSOR_OVERLAY_CHECK
 		
 		var dim = getDimension(preview_index)
-		var pos = current_data[4];
-		var sck = current_data[3];
+		var pos = getInputData(4);
+		var sck = getInputData(3);
 		
 		var cx = _x + dim[0] / 2 * _s;
 		var cy = _y + dim[1] / 2 * _s;

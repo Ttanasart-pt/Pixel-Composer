@@ -24,12 +24,12 @@ function Node_Area(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
 		PROCESSOR_OVERLAY_CHECK
 		
-		var _shape = current_data[2];
-		var _type  = current_data[3];
+		var _shape = getInputData(2);
+		var _type  = getInputData(3);
 		
 		if(_type == 0) {
-			var _pos	= current_data[0];
-			var _span	= current_data[1];
+			var _pos	= getInputData(0);
+			var _span	= getInputData(1);
 		
 			var px = _x + _pos[0] * _s;
 			var py = _y + _pos[1] * _s;
@@ -46,8 +46,8 @@ function Node_Area(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 			drawOverlayInput(inputs[1].drawOverlay(w_hoverable, active, px, py, _s, _mx, _my));
 			
 		} else if(_type == 1) {
-			var _v0 = current_data[0];
-			var _v1	= current_data[1];
+			var _v0 = getInputData(0);
+			var _v1	= getInputData(1);
 			
 			var px = _x + _v0[0] * _s;
 			var py = _y + _v0[1] * _s;

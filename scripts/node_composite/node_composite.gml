@@ -519,9 +519,9 @@ function Node_Composite(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 			var ind   = attributes.layer_order[i];
 			var index = input_fix_len + ind * data_length;
 			
-			var _surf = current_data[index + 0];
-			var _pos  = current_data[index + 1];
-			var _dep  = current_data[index + 7];
+			var _surf = getInputData(index + 0);
+			var _pos  = getInputData(index + 1);
+			var _dep  = getInputData(index + 7);
 			var _inp  = inputs[index];
 			var _junc = _inp.value_from? _inp.value_from.node : noone;
 			
@@ -941,25 +941,25 @@ function Node_Composite(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 					if(dragI == 0) {
 						var ind   = attributes.layer_order[dragI];
 						var index = input_fix_len + ind * data_length;
-						var _dep  = current_data[index + 7];
+						var _dep  = getInputData(index + 7);
 							
 						depInput.setValue(_dep + 100);
 						
 					} else if(dragI >= array_length(attributes.layer_order)) {
 						var ind   = attributes.layer_order[dragI - 1];
 						var index = input_fix_len + ind * data_length;
-						var _dep  = current_data[index + 7];
+						var _dep  = getInputData(index + 7);
 						
 						depInput.setValue(_dep - 100);
 						
 					} else {
 						var ind   = attributes.layer_order[dragI - 1];
 						var index = input_fix_len + ind * data_length;
-						var _dep1 = current_data[index + 7];
+						var _dep1 = getInputData(index + 7);
 						
 						var ind   = attributes.layer_order[dragI];
 						var index = input_fix_len + ind * data_length;
-						var _dep2 = current_data[index + 7];
+						var _dep2 = getInputData(index + 7);
 						
 						depInput.setValue((_dep1 + _dep2) / 2);
 					}
@@ -1181,7 +1181,7 @@ function Node_Composite(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 			if(_in.path_point_drag != undefined) return;
 		}
 		
-		var pad   = current_data[0];
+		var pad   = getInputData(0);
 		var outs  = getOutputData(0);
 		var ww    = surface_get_width_safe(outs);
 		var hh    = surface_get_height_safe(outs);
@@ -1227,9 +1227,9 @@ function Node_Composite(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 						if(key_mod_press(ALT)) {
 							var _sind = surf_dragging;
 							
-							var _surf = current_data[_sind + 0];
-							var _sca  = current_data[_sind + 3];
-							var _anc  = current_data[_sind + 6];
+							var _surf = getInputData(_sind + 0);
+							var _sca  = getInputData(_sind + 3);
+							var _anc  = getInputData(_sind + 6);
 							var _sw   = surface_get_width_safe(_surf)  * _sca[0];
 							var _sh   = surface_get_height_safe(_surf) * _sca[1];
 							
@@ -1249,12 +1249,12 @@ function Node_Composite(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 								
 								var bbox = [0, 0, ww, hh];
 								if(i >= 0) {
-									var _isurf = current_data[_indS + 0];
+									var _isurf = getInputData(_indS + 0);
 									if(!is_surface(_isurf)) continue;
 									
-									var _ipos  = current_data[_indS + 1];
-									var _isca  = current_data[_indS + 3];
-									var _ianc  = current_data[_indS + 6];
+									var _ipos  = getInputData(_indS + 1);
+									var _isca  = getInputData(_indS + 3);
+									var _ianc  = getInputData(_indS + 6);
 									
 									var _isw   = surface_get_width_safe(_isurf)  * _isca[0];
 									var _ish   = surface_get_height_safe(_isurf) * _isca[1];
@@ -1338,9 +1338,9 @@ function Node_Composite(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 					setHOTKEY("Composite", [Key(,MOD_KEY.shift), "Uniform Scale"]);
 					
 					if(surf_dragging > -1) {
-						var _surf = current_data[surf_dragging + 0];
-						var _rot  = current_data[surf_dragging + 2];
-						var _anc  = current_data[surf_dragging + 6];
+						var _surf = getInputData(surf_dragging + 0);
+						var _rot  = getInputData(surf_dragging + 2);
+						var _anc  = getInputData(surf_dragging + 6);
 						var _sw   = surface_get_width_safe(_surf);
 						var _sh   = surface_get_height_safe(_surf);
 						
@@ -1389,11 +1389,11 @@ function Node_Composite(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 					break;
 					
 				case NODE_COMPOSE_DRAG.box : 
-					var _surf = current_data[surf_dragging + 0];
-					var _pos  = current_data[surf_dragging + 1];
-					var _rot  = current_data[surf_dragging + 2];
-					var _sca  = current_data[surf_dragging + 3];
-					var _anc  = current_data[surf_dragging + 6];
+					var _surf = getInputData(surf_dragging + 0);
+					var _pos  = getInputData(surf_dragging + 1);
+					var _rot  = getInputData(surf_dragging + 2);
+					var _sca  = getInputData(surf_dragging + 3);
+					var _anc  = getInputData(surf_dragging + 6);
 					var _sw   = surface_get_width_safe(_surf);
 					var _sh   = surface_get_height_safe(_surf);
 					
@@ -1458,11 +1458,11 @@ function Node_Composite(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 					break;
 					
 				case NODE_COMPOSE_DRAG.anchor : 
-					var _surf = current_data[surf_dragging + 0];
-					var _pos  = current_data[surf_dragging + 1];
-					var _rot  = current_data[surf_dragging + 2];
-					var _sca  = current_data[surf_dragging + 3];
-					var _anc  = current_data[surf_dragging + 6];
+					var _surf = getInputData(surf_dragging + 0);
+					var _pos  = getInputData(surf_dragging + 1);
+					var _rot  = getInputData(surf_dragging + 2);
+					var _sca  = getInputData(surf_dragging + 3);
+					var _anc  = getInputData(surf_dragging + 6);
 					var _sw   = surface_get_width_safe(_surf)  * _sca[0];
 					var _sh   = surface_get_height_safe(_surf) * _sca[1];
 					
@@ -1530,14 +1530,14 @@ function Node_Composite(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 			
 			for(var i = 0; i < amo; i++) {
 				var index = input_fix_len + i * data_length;
-				var _surf = current_data[index + 0];
+				var _surf = getInputData(index + 0);
 				
 				if(!is_surface(_surf) || !_vis[i]) continue;
 				
-				var _pos  = current_data[index + 1];
-				var _rot  = current_data[index + 2];
-				var _sca  = current_data[index + 3];
-				var _anc  = current_data[index + 6];
+				var _pos  = getInputData(index + 1);
+				var _rot  = getInputData(index + 2);
+				var _sca  = getInputData(index + 3);
+				var _anc  = getInputData(index + 6);
 				
 				var _ww = surface_get_width_safe(_surf);
 				var _hh = surface_get_height_safe(_surf);

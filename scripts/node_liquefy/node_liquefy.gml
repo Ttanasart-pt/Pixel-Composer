@@ -79,8 +79,6 @@ function Node_Liquefy(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 			triggerRender();
 		}
 		
-		if(array_length(current_data) != array_length(inputs)) return ui(32);
-		
 		var amo = getInputAmount();
 		var lh  = ui(28);
 		var _h  = ui(12) + lh * amo;
@@ -95,7 +93,7 @@ function Node_Liquefy(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 			var _yy = ui(6) + yy + i * lh + lh / 2;
 			
 			var _ind = input_fix_len + i * data_length;
-			var _typ = current_data[_ind + 0];
+			var _typ = getInputData(_ind + 0);
 			var _col = COLORS._main_icon;
 			
 			var tc   = i == dynamic_input_inspecting? COLORS._main_text_accent : COLORS._main_icon;
@@ -160,22 +158,22 @@ function Node_Liquefy(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 		
 		dynamic_input_inspecting = clamp(dynamic_input_inspecting, 0, getInputAmount() - 1);
 		var _ind  = input_fix_len + dynamic_input_inspecting * data_length;
-		var _type = current_data[_ind + 0];
+		var _type = getInputData(_ind + 0);
 		
 		draw_set_circle_precision(64);
 		
-		var pos = current_data[_ind + 1];
-		var rad = current_data[_ind + 3] * _s;
+		var pos = getInputData(_ind + 1);
+		var rad = getInputData(_ind + 3) * _s;
 		var px  = _x + pos[0] * _s;
 		var py  = _y + pos[1] * _s;
 		
 		switch(_type) {
 			case LIQUEFY_TYPE.push :
-				var _path = current_data[_ind +  8];
-				var rad2  = current_data[_ind + 10] * _s;
+				var _path = getInputData(_ind +  8);
+				var rad2  = getInputData(_ind + 10) * _s;
 				
 				if(_path == noone) {
-					var pos2 = current_data[_ind + 2];
+					var pos2 = getInputData(_ind + 2);
 					var qx  = _x + pos2[0] * _s;
 					var qy  = _y + pos2[1] * _s;
 					
@@ -219,7 +217,7 @@ function Node_Liquefy(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 			case LIQUEFY_TYPE.twirl :
 			case LIQUEFY_TYPE.pinch :
 			case LIQUEFY_TYPE.bloat :
-				var fal = current_data[_ind + 5] * _s;
+				var fal = getInputData(_ind + 5) * _s;
 				var fx  = px + rad;
 				
 				if(fal != 0) {

@@ -144,18 +144,23 @@ function Node_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 			_surf = _surf[preview_index];
 		}
 		
-		var _ss = current_data[0];
+		var _ss = getInputData(0);
 		if(!is_surface(_ss)) return;
 		
-		var tlX = _x + current_data[1][0] * _s;
-		var trX = _x + current_data[2][0] * _s;
-		var blX = _x + current_data[3][0] * _s;
-		var brX = _x + current_data[4][0] * _s;
+		var tl  = getInputData(1);
+		var tr  = getInputData(2);
+		var bl  = getInputData(3);
+		var br  = getInputData(4);
 		
-		var tlY = _y + current_data[1][1] * _s;
-		var trY = _y + current_data[2][1] * _s;
-		var blY = _y + current_data[3][1] * _s;
-		var brY = _y + current_data[4][1] * _s;
+		var tlX = _x + tl[0] * _s;
+		var trX = _x + tr[0] * _s;
+		var blX = _x + bl[0] * _s;
+		var brX = _x + br[0] * _s;
+		
+		var tlY = _y + tl[1] * _s;
+		var trY = _y + tr[1] * _s;
+		var blY = _y + bl[1] * _s;
+		var brY = _y + br[1] * _s;
 		
 		draw_set_color(COLORS._main_accent);
 		draw_set_alpha(.5);
@@ -283,7 +288,7 @@ function Node_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 						drag_side = 0;
 						drag_mx   = _mx;
 						drag_my   = _my;
-						drag_s    = [ current_data[1], current_data[2] ];
+						drag_s    = [ getInputData(1), getInputData(2) ];
 					}
 					
 				} else if(distance_to_line_infinite(_mx, _my, tlX, tlY, blX, blY) < 12) {
@@ -294,7 +299,7 @@ function Node_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 						drag_side = 1;
 						drag_mx   = _mx;
 						drag_my   = _my;
-						drag_s    = [ current_data[1], current_data[3] ];
+						drag_s    = [ getInputData(1), getInputData(3) ];
 					}
 					
 				} else if(distance_to_line_infinite(_mx, _my, brX, brY, trX, trY) < 12) {
@@ -305,7 +310,7 @@ function Node_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 						drag_side = 2;
 						drag_mx   = _mx;
 						drag_my   = _my;
-						drag_s    = [ current_data[4], current_data[2] ];
+						drag_s    = [ getInputData(4), getInputData(2) ];
 					}
 					
 				} else if(distance_to_line_infinite(_mx, _my, brX, brY, blX, blY) < 12) {
@@ -316,7 +321,7 @@ function Node_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 						drag_side = 3;
 						drag_mx   = _mx;
 						drag_my   = _my;
-						drag_s    = [ current_data[4], current_data[3] ];
+						drag_s    = [ getInputData(4), getInputData(3) ];
 					}
 					
 				} else if(point_in_rectangle_points(_mx, _my, tlX, tlY, trX, trY, blX, blY, brX, brY)) {
@@ -330,7 +335,7 @@ function Node_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 						drag_side = 4;
 						drag_mx   = _mx;
 						drag_my   = _my;
-						drag_s    = [ current_data[1], current_data[2], current_data[3], current_data[4] ];
+						drag_s    = [ getInputData(1), getInputData(2), getInputData(3), getInputData(4) ];
 					}
 					
 				}
@@ -341,7 +346,7 @@ function Node_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 				drawOverlayInput(_inp.drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my));
 				
 				if(PANEL_INSPECTOR.prop_hover == _inp || PANEL_ANIMATION.value_hovering == _inp) {
-					var p  = current_data[i];
+					var p  = getInputData(i);
 					var xx = _x + p[0] * _s;
 					var yy = _y + p[1] * _s;
 					

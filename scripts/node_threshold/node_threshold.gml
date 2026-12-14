@@ -50,8 +50,8 @@ function Node_Threshold(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
 		PROCESSOR_OVERLAY_CHECK
 		
-		var _b = current_data[1];
-		var _a = current_data[7];
+		var _b = getInputData(1);
+		var _a = getInputData(7);
 		
 		var _dim = getDimension(preview_index);
 		var _cx = _x + _dim[0] / 2 * _s;

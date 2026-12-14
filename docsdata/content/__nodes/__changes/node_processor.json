@@ -11,6 +11,11 @@
         "date": "2026-12-14T01:34:23.554Z",
         "node": "Array Processor",
         "commit": "**Array Processor**: Fix unit convert incorrectly in array mode."
+      },
+      {
+        "date": "2026-12-14T02:04:24.817Z",
+        "node": "",
+        "commit": "Fix migration assistance show up when duplicating node."
       }
     ]
   },

@@ -31,7 +31,7 @@ function Node_3D_Light(_x, _y, _group = noone) : Node_3D_Object(_x, _y, _group) 
 	static onDrawNode = function(xx, yy, _mx, _my, _s, _hover, _focus) {
 		PROCESSOR_OVERLAY_CHECK
 		
-		var _colr = current_data[in_d3d + 1];
+		var _colr = getInputData(in_d3d + 1);
 		var bbox  = draw_bbox;
 		draw_set_color(_colr);
 		

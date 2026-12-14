@@ -5,10 +5,9 @@ enum ARRAY_PROCESS {
 	expand_inv,
 }
 
-#macro PROCESSOR_OVERLAY_CHECK if(array_length(current_data) != array_length(inputs)) return 0;
+#macro PROCESSOR_OVERLAY_CHECK //
 
 function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
-	current_data	   = [];
 	inputs_is_array    = [];
 	inputs_data_raw    = [];
 	inputs_data_array  = undefined;
@@ -236,8 +235,6 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 		}
 		
 		if(process_amount == 1) {
-			current_data = inputs_data_array[0];
-			
 			if(dimension_index > -1) {
 				if(use_depth) surface_depth_disable(false);
 				
@@ -282,7 +279,6 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 		
 		for( var l = 0; l < process_amount; l++ ) {
 			_inputs = inputs_data_array[l];
-			if(l == 0 || l == preview_index) current_data = _inputs;
 			
 			var _outa = array_create(_os);
 				
@@ -359,7 +355,6 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 		
 		var _dim = getDimension();
 		if(use_depth) surface_depth_disable(false);
-		current_data = inputs_data;
 		
 		if(os == 1) {
 			_outputs = outputs[0].getValue(frame);

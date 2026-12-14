@@ -104,12 +104,12 @@ function Node_Plot_Linear(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
 		PROCESSOR_OVERLAY_CHECK
 		
-		var _use_path = current_data[20] != noone;
+		var _use_path = getInputData(20) != noone;
 		if(!_use_path) drawOverlayInput(inputs[4].drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my));
 		
 		drawOverlayInput(inputs[20].drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my, _params));
-		drawOverlayInput(inputs[28].drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my, current_data[0]));
-		drawOverlayInput(inputs[30].drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my, current_data[0]));
+		drawOverlayInput(inputs[28].drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my, getInputData(0)));
+		drawOverlayInput(inputs[30].drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my, getInputData(0)));
 		
 		return w_hovering;
 	}

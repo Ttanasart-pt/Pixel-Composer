@@ -190,9 +190,9 @@ function Node_Shape(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 	newOutput( 3, nodeValue_Output( "UV",      VALUE_TYPE.surface, noone )).setCustomData(global.SURFACE_UV_JUNC);
 	
 	b_dimShape = button(function() /*=>*/ { 
-		var _dim     = current_data[ 0];
-		var _posMode = current_data[15];
-		var _shaSca  = current_data[28];
+		var _dim     = getInputData( 0);
+		var _posMode = getInputData(15);
+		var _shaSca  = getInputData(28);
 		
 		var x0 = 0;
 		var y0 = 0;
@@ -201,7 +201,7 @@ function Node_Shape(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 		
 		switch(_posMode) {
 			case 0 : // area
-				var _ara = current_data[ 3];
+				var _ara = getInputData( 3);
 				x0 = _ara[0] - _ara[2] * _shaSca;
 				y0 = _ara[1] - _ara[3] * _shaSca;
 				
@@ -210,8 +210,8 @@ function Node_Shape(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 				break;
 				
 			case 1 : // center scale
-				var _cen = current_data[16];
-				var _siz = current_data[17];
+				var _cen = getInputData(16);
+				var _siz = getInputData(17);
 				
 				x0 = _cen[0] - _siz[0] * _shaSca;
 				y0 = _cen[1] - _siz[1] * _shaSca;
@@ -345,11 +345,11 @@ function Node_Shape(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 			return true;
 		}
 		
-		var _dim     = current_data[ 0];
-		var _shape   = current_data[ 2];
-		var _posMode = current_data[15];
-		var _rot     = current_data[19];
-		var _shaSca  = current_data[28]; if(!is_numeric(_shaSca)) return;
+		var _dim     = getInputData( 0);
+		var _shape   = getInputData( 2);
+		var _posMode = getInputData(15);
+		var _rot     = getInputData(19);
+		var _shaSca  = getInputData(28); if(!is_numeric(_shaSca)) return;
 		var _pos     = [ 0, 0 ];
 		var _sca     = [ 1, 1 ];
 		
@@ -359,14 +359,25 @@ function Node_Shape(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 		}
 		
 		switch(_posMode) {
-			case 0 : _pos = [ current_data[3][0], current_data[3][1] ];
-				     _sca = [ current_data[3][2], current_data[3][3] ]; break;
+			case 0 : 
+				var _ara = getInputData(3);
 				
-			case 1 : _pos = [ current_data[16][0], current_data[16][1] ];
-				     _sca = [ current_data[17][0], current_data[17][1] ]; break;
+				_pos = [ _ara[0], _ara[1] ];
+				_sca = [ _ara[2], _ara[3] ]; 
+				break;
 				
-			case 2 : _pos = [ _dim[0] / 2, _dim[1] / 2 ];
-				     _sca = [ _dim[0] / 2, _dim[1] / 2 ]; break;
+			case 1 : 
+				var __pos = getInputData(16);
+				var __sca = getInputData(17);
+				
+				_pos = [ __pos[0], __pos[1] ];
+				_sca = [ __sca[0], __sca[1] ];
+				break;
+				
+			case 2 : 
+				_pos = [ _dim[0] / 2, _dim[1] / 2 ];
+				_sca = [ _dim[0] / 2, _dim[1] / 2 ]; 
+				break;
 		}
 		
 		var _rsca = [ _sca[0], _sca[1] ];
@@ -390,9 +401,9 @@ function Node_Shape(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 		switch(_shape) {
 			case "Arrow" :
 			case "Line"	 :
-				var _p0 = current_data[32];
-				var _p1 = current_data[33];
-				var _th = current_data[34];
+				var _p0 = getInputData(32);
+				var _p1 = getInputData(33);
+				var _th = getInputData(34);
 				
 				var _p0x = _x + _p0[0] * _s;
 				var _p0y = _y + _p0[1] * _s;
@@ -403,8 +414,8 @@ function Node_Shape(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 				var _paa = point_direction(_p0x, _p0y, _p1x, _p1y);
 				
 				if(_shape == "Arrow") {
-					var _ars = current_data[23];
-					var _arh = current_data[24];
+					var _ars = getInputData(23);
+					var _arh = getInputData(24);
 					
 					var _pds = _s * _sca[0] * 2;
 					var _phs = _s * _sca[0] * _ars * 2.;
@@ -459,10 +470,10 @@ function Node_Shape(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 				break;
 				
 			case "Quadrilateral" : 
-				var _p0 = current_data[32];
-				var _p1 = current_data[33];
-				var _p2 = current_data[35];
-				var _p3 = current_data[52];
+				var _p0 = getInputData(32);
+				var _p1 = getInputData(33);
+				var _p2 = getInputData(35);
+				var _p3 = getInputData(52);
 				
 				var _p0x = _x + _p0[0] * _s;
 				var _p0y = _y + _p0[1] * _s;
@@ -493,7 +504,7 @@ function Node_Shape(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 				break;
 				
 			case "Arc" : 
-				var _inn = current_data[5];
+				var _inn = getInputData(5);
 				var _ix  = _x1 - _inn * _s * _sca[0];
 				var _iy = _py;
 				
@@ -505,7 +516,7 @@ function Node_Shape(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 				break;
 				
 			case "Donut" : 
-				var _inn = current_data[5];
+				var _inn = getInputData(5);
 				var _ix  = _x1 - _inn * _s * _sca[0];
 				var _iy = _py;
 				
@@ -516,8 +527,8 @@ function Node_Shape(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 				break;
 				
 			case "Crescent" : 
-				var _shf = current_data[ 5];
-				var _inn = current_data[13];
+				var _shf = getInputData( 5);
+				var _inn = getInputData(13);
 				
 				var _ix = _x1 - _shf * _s * _sca[0] * _inn;
 				var _iy = _py - _inn * _sca[1] * _s;
@@ -534,7 +545,7 @@ function Node_Shape(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 				break;
 				
 			case "Squircle" : 
-				var _fact = current_data[31];
+				var _fact = getInputData(31);
 				
 				var _ix = _px + _fact * _s * _sca[0] / 4;
 				
@@ -545,7 +556,7 @@ function Node_Shape(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 				break;
 				
 			case "Regular Polygon" : 
-				var _side = current_data[4];
+				var _side = getInputData(4);
 				
 				var _iy = _py - _side * _s * _sca[1] / 12;
 				
@@ -556,8 +567,8 @@ function Node_Shape(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 				break;
 				
 			case "Star" : 
-				var _side = current_data[4];
-				var _inn  = current_data[5];
+				var _side = getInputData(4);
+				var _inn  = getInputData(5);
 				
 				var _ix = _px + _inn * _s * _sca[0];
 				var _iy = _py;
@@ -577,8 +588,8 @@ function Node_Shape(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 				break;
 				
 			case "Teardrop" : 
-				var _r0 = current_data[ 5];
-				var _r1 = current_data[13];
+				var _r0 = getInputData( 5);
+				var _r1 = getInputData(13);
 				
 				var _ty0 = _py - _sca[1] * _s * .5;
 				var _ty1 = _py + _sca[1] * _s * .5;
@@ -592,8 +603,8 @@ function Node_Shape(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 				break;
 				
 			case "Leaf" : 
-				var _r0 = current_data[ 5];
-				var _r1 = current_data[13];
+				var _r0 = getInputData( 5);
+				var _r1 = getInputData(13);
 				
 				var _ty0 = _py - _sca[1] * _s * .5;
 				var _ty1 = _py + _sca[1] * _s * .5;
@@ -607,8 +618,8 @@ function Node_Shape(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 				break;
 				
 			case "Gear" : 
-				var _inn = current_data[13];
-				var _tam = current_data[25];
+				var _inn = getInputData(13);
+				var _tam = getInputData(25);
 				
 				var _sy = _py - _tam * _s * _sca[1] / 12;
 				var _sx = _px + _inn * _s * _sca[0];
@@ -624,9 +635,9 @@ function Node_Shape(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 				break;
 				
 			case "Triangle" : 
-				var _p0 = current_data[32];
-				var _p1 = current_data[33];
-				var _p2 = current_data[35];
+				var _p0 = getInputData(32);
+				var _p1 = getInputData(33);
+				var _p2 = getInputData(35);
 				
 				var _p0x = _x + _p0[0] * _s;
 				var _p0y = _y + _p0[1] * _s;
@@ -676,7 +687,7 @@ function Node_Shape(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 			draw_anchor(_hv || corner_dragging, cnx, cny, _r, 2);
 			if(_hv && mouse_lpress(active)) {
 				corner_dragging = true;
-				corner_drag_sv  = current_data[9];
+				corner_drag_sv  = getInputData(9);
 				corner_drag_mx  = _mx;
 				corner_drag_my  = _my;
 			}

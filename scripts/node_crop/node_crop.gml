@@ -42,9 +42,9 @@ function Node_Crop(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 		tool_fitw = new NodeTool("Fit Width",      THEME.crop_fit_width)
 						.setToolFn(function() /*=>*/ {
 							var _dim = getDimension(preview_index);
-							var _asp = current_data[3];
-							var _rat = current_data[4];
-							var _cen = current_data[5];
+							var _asp = getInputData(3);
+							var _rat = getInputData(4);
+							var _cen = getInputData(5);
 							
 							var _ratio  = getRatio(_asp, _rat);
 							
@@ -55,9 +55,9 @@ function Node_Crop(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 		tool_fith = new NodeTool("Fit Height",      THEME.crop_fit_height)
 						.setToolFn(function() /*=>*/ {
 							var _dim = getDimension(preview_index);
-							var _asp = current_data[3];
-							var _rat = current_data[4];
-							var _cen = current_data[5];
+							var _asp = getInputData(3);
+							var _rat = getInputData(4);
+							var _cen = getInputData(5);
 							
 							var _ratio  = getRatio(_asp, _rat);
 							
@@ -75,10 +75,10 @@ function Node_Crop(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 		
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, params) {
 		PROCESSOR_OVERLAY_CHECK
-		var _inSurf	= current_data[0];
-		var _spRaw 	= current_data[1];
-		var _asp	= current_data[3];
-		var _fit	= current_data[7];
+		var _inSurf	= getInputData(0);
+		var _spRaw 	= getInputData(1);
+		var _asp	= getInputData(3);
+		var _fit	= getInputData(7);
 		if(!is_surface(_inSurf)) return false;
 		
 		var _splice;
@@ -285,9 +285,9 @@ function Node_Crop(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 		} else if(_fit == 0) {
 			tools = [ tool_fitw, tool_fith ];
 			
-			var _rat   = current_data[4];
-			var _cent  = current_data[5];
-			var _width = abs(current_data[6]);
+			var _rat   = getInputData(4);
+			var _cent  = getInputData(5);
+			var _width = abs(getInputData(6));
 			
 			var _ratio  = getRatio(_asp, _rat);
 			var _height = ceil(_width / _ratio);

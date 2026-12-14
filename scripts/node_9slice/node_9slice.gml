@@ -41,11 +41,12 @@ function Node_9Slice(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
 		PROCESSOR_OVERLAY_CHECK
 		
-		var _dim    = PANEL_PREVIEW.preview_original? surface_get_dimension(getInputData(0)) : current_data[1];
-		var _splice	= array_create(array_length(current_data[2]));
+		var _dim    = PANEL_PREVIEW.preview_original? surface_get_dimension(getInputData(0)) : getInputData(1);
+		var _spl    = getInputData(2);
+		var _splice	= array_create(array_length(_spl));
 		
-		for( var i = 0, n = array_length(current_data[2]); i < n; i++ )
-			_splice[i] = round(current_data[2][i]);
+		for( var i = 0, n = array_length(_spl); i < n; i++ )
+			_splice[i] = round(_spl[i]);
 			
 		var sp_r = _x + (_dim[0] - _splice[0]) * _s;
 		var sp_l = _x + _splice[2] * _s;

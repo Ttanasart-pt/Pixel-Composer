@@ -46,7 +46,7 @@ function Node_Fn(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) constr
 	static onDrawNode = function(xx, yy, _mx, _my, _s, _hover, _focus) {
 		var bbox = draw_bbox;
 		
-		var disp = array_safe_get_fast(current_data, 0);
+		var disp = getInputData(0);
 		var time = CURRENT_FRAME;
 		var total_time = TOTAL_FRAMES;
 		

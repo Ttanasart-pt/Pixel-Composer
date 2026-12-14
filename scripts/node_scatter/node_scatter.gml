@@ -197,7 +197,7 @@ function Node_Scatter(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 		PROCESSOR_OVERLAY_CHECK
 		
 		tools = [];
-		var _distType = current_data[6];
+		var _distType = getInputData(6);
 		
 		var panel = _params[$ "panel"] ?? noone;
 		var msx = (_mx - _x) / _s;
@@ -210,7 +210,7 @@ function Node_Scatter(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 			tools = [ tool_addP, tool_subP ];
 			
 			if(inputs[14].value_from != noone) return w_hovering;
-			var _points = current_data[14];
+			var _points = getInputData(14);
 			
 			var  hv = undefined;
 			var _cx = 0;
@@ -474,7 +474,7 @@ function Node_Scatter(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 			case 4:                 drawOverlayInput(inputs[19].drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my, _params)); break;
 		}
 		
-		drawOverlayInput(inputs[29].drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my, current_data[1]));
+		drawOverlayInput(inputs[29].drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my, getInputData(1)));
 		
 		return w_hovering;
 	}

@@ -83,8 +83,6 @@ function Node_2D_light(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 	newOutput(1, nodeValue_Output( "Light only",  VALUE_TYPE.surface, noone ));
 	
 	lights_renderer = new Inspector_Custom_Renderer(function(_x, _y, _w, _m, _hover, _focus) {
-		if(array_length(current_data) != array_length(inputs)) return 0;
-		
 		var bs = ui(24);
 		var bx = _x + ui(20);
 		var by = _y;
@@ -107,8 +105,8 @@ function Node_2D_light(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 			var _yy = ui(6) + yy + i * lh + lh / 2;
 			
 			var _ind = input_fix_len + i * data_length;
-			var _typ = current_data[_ind + 0];
-			var _col = current_data[_ind + 4];
+			var _typ = getInputData(_ind + 0);
+			var _col = getInputData(_ind + 4);
 			
 			var tc   = i == dynamic_input_inspecting? COLORS._main_text_accent : COLORS._main_icon;
 			var hov  = _hover && point_in_rectangle(_m[0], _m[1], _x0, _yy - lh / 2, _x1, _yy + lh / 2 - 1);
@@ -171,14 +169,14 @@ function Node_2D_light(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 		
 		dynamic_input_inspecting = clamp(dynamic_input_inspecting, 0, getInputAmount() - 1);
 		var _ind   = input_fix_len + dynamic_input_inspecting * data_length;
-		var _shape = current_data[_ind + 0];
+		var _shape = getInputData(_ind + 0);
 		
 		draw_set_circle_precision(64);
 		
 		switch(_shape) {
 			case LIGHT_SHAPE_2D.point :
-				var pos = current_data[_ind + 1];
-				var rad = current_data[_ind + 2];
+				var pos = getInputData(_ind + 1);
+				var rad = getInputData(_ind + 2);
 				
 				var px = _x + pos[0] * _s;
 				var py = _y + pos[1] * _s;
@@ -193,10 +191,10 @@ function Node_2D_light(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 				break;
 			
 			case LIGHT_SHAPE_2D.ellipse :
-				var pos = current_data[_ind +  1];
-				var rdx = current_data[_ind + 15];
-				var rdy = current_data[_ind + 16];
-				var ang = current_data[_ind + 17];
+				var pos = getInputData(_ind +  1);
+				var rdx = getInputData(_ind + 15);
+				var rdy = getInputData(_ind + 16);
+				var ang = getInputData(_ind + 17);
 				
 				var px = _x + pos[0] * _s;
 				var py = _y + pos[1] * _s;
@@ -216,8 +214,8 @@ function Node_2D_light(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 			case LIGHT_SHAPE_2D.line_asym :
 			case LIGHT_SHAPE_2D.spot      :
 			case LIGHT_SHAPE_2D.flame     :
-				var pos0 = current_data[_ind + 5];
-				var pos1 = current_data[_ind + 6];
+				var pos0 = getInputData(_ind + 5);
+				var pos1 = getInputData(_ind + 6);
 				
 				var px0 = _x + pos0[0] * _s;
 				var py0 = _y + pos0[1] * _s;
@@ -238,9 +236,9 @@ function Node_2D_light(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 				drawOverlayInput(inputs[_ind + 5].drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my, 1 ));
 				drawOverlayInput(inputs[_ind + 6].drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my, 1 ));
 				
-				var pos = current_data[_ind +  5];
-				var rad = current_data[_ind +  2];
-				var thk = current_data[_ind + 21];
+				var pos = getInputData(_ind +  5);
+				var rad = getInputData(_ind +  2);
+				var thk = getInputData(_ind + 21);
 				
 				var px = _x + pos[0] * _s;
 				var py = _y + pos[1] * _s;

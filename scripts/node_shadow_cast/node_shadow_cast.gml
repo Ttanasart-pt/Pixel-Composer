@@ -60,8 +60,6 @@ function Node_Shadow_Cast(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	newOutput( 2, nodeValue_Output( "Solid SDF",   VALUE_TYPE.surface, noone));
 	
 	lights_renderer = new Inspector_Custom_Renderer(function(_x, _y, _w, _m, _hover, _focus) {
-		if(array_length(current_data) != array_length(inputs)) return 0;
-		
 		var bs = ui(24);
 		var bx = _x + ui(20);
 		var by = _y;
@@ -84,8 +82,8 @@ function Node_Shadow_Cast(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 			var _yy = ui(6) + yy + i * lh + lh / 2;
 			
 			var _ind = input_fix_len + i * data_length;
-			var _typ = current_data[_ind + 0];
-			var _col = current_data[_ind + 1];
+			var _typ = getInputData(_ind + 0);
+			var _col = getInputData(_ind + 1);
 			
 			var tc   = i == dynamic_input_inspecting? COLORS._main_text_accent : COLORS._main_icon;
 			var hov  = _hover && point_in_rectangle(_m[0], _m[1], _x0, _yy - lh / 2, _x1, _yy + lh / 2 - 1);
@@ -152,9 +150,9 @@ function Node_Shadow_Cast(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 			if(i == dynamic_input_inspecting) continue;
 			
 			var _ind = input_fix_len + i * data_length;
-			var typ = current_data[_ind+0];
-			var col = current_data[_ind+1];
-			var pos = current_data[_ind+3];
+			var typ = getInputData(_ind+0);
+			var col = getInputData(_ind+1);
+			var pos = getInputData(_ind+3);
 			var px = _x + pos[0] * _s;
 			var py = _y + pos[1] * _s;
 			
@@ -181,10 +179,10 @@ function Node_Shadow_Cast(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 		
 		drawOverlayInput(inputs[_ind+3].drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my, 1));
 		
-		var _type = current_data[_ind+0];
+		var _type = getInputData(_ind+0);
 		if(_type == 0) {
-			var pos = current_data[_ind+3];
-			var rad = current_data[_ind+4];
+			var pos = getInputData(_ind+3);
+			var rad = getInputData(_ind+4);
 			var px = _x + pos[0] * _s;
 			var py = _y + pos[1] * _s;
 			var rr = rad * _s;

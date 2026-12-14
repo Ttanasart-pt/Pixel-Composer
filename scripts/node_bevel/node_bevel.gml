@@ -38,7 +38,7 @@ function Node_Bevel(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
 		PROCESSOR_OVERLAY_CHECK
 		
-		var _surf = current_data[0];
+		var _surf = getInputData(0);
 		if(!is_surface(_surf)) return false;
 		
 		var _cx = _x + surface_get_width_safe(_surf)  * _s / 2;

@@ -80,8 +80,8 @@ function Node_Vector2(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 		var _gx  = _x + gz_pos[0] * _s;
 		var _gy  = _y + gz_pos[1] * _s;
 		
-		var _ax = _gx + current_data[0] * gz_factor[0] * _s;
-		var _ay = _gy + current_data[1] * gz_factor[1] * _s;
+		var _ax = _gx + getInputData(0) * gz_factor[0] * _s;
+		var _ay = _gy + getInputData(1) * gz_factor[1] * _s;
 		var _vx, _vy;
 		var _nx, _ny;
 				
@@ -138,8 +138,8 @@ function Node_Vector2(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 			gz_dragging = true;
 			gz_drag_mx  = _mx;
 			gz_drag_my  = _my;
-			gz_drag_sx  = current_data[0];
-			gz_drag_sy  = current_data[1];
+			gz_drag_sx  = getInputData(0);
+			gz_drag_sy  = getInputData(1);
 		}
 		
 		return _hov;

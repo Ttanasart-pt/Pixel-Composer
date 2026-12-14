@@ -32,9 +32,11 @@ function Node_Skew(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 	attribute_interpolation(false, true);
 	
 	static centerAnchor = function() {
-		if(!is_surface(current_data[0])) return;
-		var ww = surface_get_width_safe(current_data[0]);
-		var hh = surface_get_height_safe(current_data[0]);
+		var _surf = getInputData(0);
+		if(!is_surface(_surf)) return;
+		
+		var ww = surface_get_width(_surf);
+		var hh = surface_get_height(_surf);
 		
 		inputs[4].setValue([ww / 2, hh / 2]);
 	}
