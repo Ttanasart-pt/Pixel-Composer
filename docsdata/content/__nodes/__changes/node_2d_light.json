@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.5.2",
+    "changes": [
+      {
+        "date": "2026-12-14T07:58:46.610Z",
+        "node": "Preference",
+        "commit": "**Preference**: Fix crash when trying to edit existing hotkey while adding new key with empty key."
+      }
+    ]
+  },
+  {
     "version": "1.22.5.101",
     "changes": [
       {

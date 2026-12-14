@@ -2154,6 +2154,9 @@ function Panel_Preference() : PanelContent() constructor {
     			}
     			
 				var klen = hotkey.keys == undefined? 0 : array_length(hotkey.keys);
+				var editCan = false;
+				var editApp = false;
+				
 				for( var k = -1; k < klen; k++ ) {
 					draw_set_font(f_hotkey);
 					var _key = k < 0? hotkey.key : hotkey.keys[k];
@@ -2181,10 +2184,8 @@ function Panel_Preference() : PanelContent() constructor {
 	    				draw_sprite_stretched_ext(THEME.box_r5, 1, bx, by, bw, bh, COLORS._main_accent);
 	    				if(hv) {
 	    					sp_hotkey.hover_content = true;
-	    					if(mouse_lpress(pFOCUS)) {
-	    						hk_editing.refresh();
-	    						hk_editing = noone;
-	    					}
+	    					if(mouse_lpress(pFOCUS))
+	    						editCan = true;
 	    				} 
 	    				
 	    			} else if(hv) {
@@ -2192,13 +2193,22 @@ function Panel_Preference() : PanelContent() constructor {
 						sp_hotkey.hover_content = true;
 						if(mouse_lpress(focus)) {
 							_key.modify();
-							if(hk_editing) hk_editing.refresh();
-							hk_editing  = hotkey;
 							hk_edit_key = _key;
+							editApp = true;
 						}
 					} 
 					
 					key_x1 = bx - ui(4);
+				}
+				
+				if(editCan) {
+					hk_editing.refresh();
+					hk_editing = noone;
+				}
+				
+				if(editApp) {
+					if(hk_editing) hk_editing.refresh();
+					hk_editing  = hotkey;
 				}
 				
 				// add key

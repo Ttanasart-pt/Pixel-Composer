@@ -181,7 +181,7 @@ function __APPEND_MAP(_map, context = PANEL_GRAPH.getCurrentContext(), appended_
 	for(var i = 0; i < _append_len; i++)
 		appended_list[i].onValueRefresh();
 	
-    if(!CLONING && !array_empty(PROJECT.migrationError) || version_conflict != undefined) 
+    if(!CLONING && (!array_empty(PROJECT.migrationError) || version_conflict != undefined)) 
     	dialogPanelCall(new Panel_Migration_Error(PROJECT).setConflict(version_conflict), WIN_W / 2, WIN_H * 2/3);
     
 	return node_create;
