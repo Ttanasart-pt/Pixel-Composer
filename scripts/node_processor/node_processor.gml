@@ -177,10 +177,15 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 		var inpUnitAmo = array_length(inpUnit);
 		
 		repeat(process_amount) {
-			var _dim = getDimension(pid++);
+			var _dat = inputs_data_array[pid];
+			var _dim = getDimension(pid);
+			pid++;
+			
 			for( var i = 0; i < inpUnitAmo; i++ ) {
 				var _ind = inpUnit[i];
-				_dat[_ind] = inputs[_ind].unit.convertPixel(_dat[_ind], _dim);
+				var _val = _dat[_ind];
+				
+				_dat[_ind] = inputs[_ind].unit.convertPixel(_val, _dim);
 			}
 		}
 		

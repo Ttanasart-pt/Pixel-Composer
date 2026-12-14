@@ -6,6 +6,11 @@
         "date": "2026-12-14T01:27:16.529Z",
         "node": "",
         "commit": "**Grid Warp**: Disable `Output Array` in array processing mode."
+      },
+      {
+        "date": "2026-12-14T01:34:23.554Z",
+        "node": "Array Processor",
+        "commit": "**Array Processor**: Fix unit convert incorrectly in array mode."
       }
     ]
   },
