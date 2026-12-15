@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.5.201",
+    "changes": [
+      {
+        "date": "2026-12-15T01:38:36.586Z",
+        "node": "",
+        "commit": "**Particle**: Fix dimension value load incorrectly."
+      }
+    ]
+  },
+  {
     "version": "1.22.5.001",
     "changes": [
       {

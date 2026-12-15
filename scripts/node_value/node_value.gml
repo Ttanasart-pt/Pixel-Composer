@@ -3111,7 +3111,7 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 			_map.animators    = _animm;
 		}
 		
-		if(bypass_use)  _map.bypass       = bypass_use;
+		if(bypass_use)        _map.bypass       = bypass_use;
 		if(extendFactor != 1) _map.extendFactor = extendFactor;
 		
 		#region attributes
@@ -3135,14 +3135,21 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 			if(struct_names_count(attri)) _map.attri = attri;
 		#endregion
 		
+		// if(is(self, __NodeValue_Dimension)) print("Par Serialize", _map.attri.use_project_dimension, _map.r)
+		postSerialize(_map);
+		
 		return _map;
 	}
+	
+	static postSerialize = function(_map) {}
 	
 	static applyDeserialize = function(_map, scale = false, preset = false) {
 		force_dynamic = true;
 		if(_map == undefined) return;
 		if(_map == noone)     return;
 		if(!is_struct(_map))  return;
+		
+		// if(is(self, __NodeValue_Dimension)) print("Par Deserialize", _map.attri.use_project_dimension, _map.r)
 		
 		if(!preset) {
 			visible = visible_def;
@@ -3190,13 +3197,8 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 		draw_line_shift_e = _map[$ "shift_e"] ?? draw_line_shift_e;
 		sectionCollapse   = _map[$ "scoll"]   ?? sectionCollapse;
 		
-		#region attributes
-			if(has(attributes, "use_project_dimension") && has(node.load_map, "attri") && has(node.load_map.attri, "use_project_dimension"))
-				attributes.use_project_dimension = node.load_map.attri.use_project_dimension;
-			
-			if(has(_map, "attri"))  struct_append(attributes, _map.attri);
-		#endregion
-			
+		if(has(_map, "attri"))  struct_append(attributes, _map.attri);
+		
 		if(!preset) {
 			con_node  = _map[$ "from_node"]  ?? -1;
 			con_index = _map[$ "from_index"] ?? -1;
@@ -3250,13 +3252,13 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 			node.project.addError($"{toStringS()}: {_txt}", self).setSpr(_spr);
 		}
 		
-		postApplyDeserialize();
+		postApplyDeserialize(_map);
 		attributeApply();
 		
 		if(validateValue && onValidate != undefined) onValidate();
 	}
 	
-	static postApplyDeserialize = function() {}
+	static postApplyDeserialize = function(_map) {}
 	
 	static attributeApply = function() {
 		if(has(attributes, "mapped") && attributes.mapped) 

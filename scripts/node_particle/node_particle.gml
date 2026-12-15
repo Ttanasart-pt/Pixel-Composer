@@ -916,6 +916,8 @@ function Node_Particle(_x, _y, _group = noone) : Node(_x, _y, _group) constructo
 	////- Serialize
 	
 	static postDeserialize = function() {
+		if(LOADING_VERSION >= 1_20_00_0) return;
+		
 		var _len = array_length(load_map.inputs);
 		
 		if(_len > 71) {

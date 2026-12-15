@@ -199,7 +199,12 @@ function __NodeValue_Dimension(_node, value, _name = "Dimension") : __NodeValue_
 	
 	////- DESERIALIZE
 	
-	static postApplyDeserialize = function() {
+	static postSerialize = function(_map) {
+		
+	}
+	
+	static postApplyDeserialize = function(_map) {
+		
 		if(LOADING_VERSION < 1_21_06_0) {
 			var dval = animator.values[0].value;
 			if(PREFERENCES.node_def_dim_unit == 0 && dval[0] == 1 && dval[1] == 1) {

@@ -3572,9 +3572,6 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 		var _attr = attributeSerialize();
 		var attri = struct_append(variable_clone(attributes), _attr); 
 		
-		if(is(panel_custom_data, Panel_Custom_Data))
-			_map.panel_custom_data = panel_custom_data.serialize();
-		
 		#region attribute stripping // TODO : make it an array
 			if(struct_try_get(attri, "color_depth")         == 3)     struct_remove(attri, "color_depth");
 			if(struct_try_get(attri, "interpolate")         == 1)     struct_remove(attri, "interpolate");
@@ -3592,8 +3589,6 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 			if(struct_try_get(attri, "update_graph")        == true)  struct_remove(attri, "update_graph");
 			if(struct_try_get(attri, "show_update_trigger") == false) struct_remove(attri, "show_update_trigger");
 			if(struct_try_get(attri, "array_process")       == 0)     struct_remove(attri, "array_process");
-			
-			if(has(attri, "use_project_dimension"))			  struct_remove(attri, "use_project_dimension");
 			
 			if(SERIALIZE_STRIP) {
 				struct_remove(attri, "show_timeline");
@@ -3614,6 +3609,9 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 			if(struct_names_count(attri)) _map.attri = attri;
 		#endregion	
 		
+		if(is(panel_custom_data, Panel_Custom_Data))
+			_map.panel_custom_data = panel_custom_data.serialize();
+		
 		_map.attriTool = variable_clone(tool_attribute);
 		
 		if(is_dynamic_input) {
@@ -3622,8 +3620,10 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 		}
 		
 		var _inputs = [];
-		for(var i = 0; i < array_length(inputs); i++)
-			array_push(_inputs, inputs[i].serialize(scale, preset));
+		for(var i = 0, n = array_length(inputs); i < n; i++) {
+			var _inDat = inputs[i].serialize(scale, preset);
+			_inputs[i] = _inDat;
+		}
 		_map.inputs = _inputs;
 		
 		var _outputs = [];
@@ -3650,6 +3650,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 		
 		doSerialize(_map);
 		processSerialize(_map);
+		
 		return _map;
 	}
 	
