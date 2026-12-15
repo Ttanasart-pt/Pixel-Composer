@@ -57,7 +57,7 @@ function Node_Blend(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 	newInput(15, nodeValue_Bool(    "Swap",               false        ));
 	newInput(12, nodeValue_Bool(    "Invert mask",        false        ));
 	newInput(13, nodeValue_Slider(  "Mask feather",       1, [1,16,.1] ));
-	newInput( 6, nodeValue_EScroll( "Output dimension",   0, [ "Background", "Forground", "Mask", "Maximum", "Constant" ])).rejectArray();
+	newInput( 6, nodeValue_EScroll( "Output dimension",   0, [ "Background", "Foreground", "Mask", "Maximum", "Constant" ])).rejectArray();
 	newInput( 7, nodeValue_Vec2(    "Constant dimension", PROJ_SURF    ));
 	
 	////- =Blend
@@ -241,7 +241,7 @@ function Node_Blend(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 		var _atlas  = is(_fore, SurfaceAtlas);
 		
 		inputs[5].setVisible(!_atlas);
-		inputs[6].getEditWidget().data_list = _atlas? [ "Background", "Forground" ] : [ "Background", "Forground", "Mask", "Maximum", "Constant" ];
+		inputs[6].getEditWidget().data_list = _atlas? [ "Background", "Foreground" ] : [ "Background", "Foreground", "Mask", "Maximum", "Constant" ];
 		inputs[7].setVisible(_outp == 4);
 		
 		inputs[14].setVisible(_fill == 0 && !_atlas);

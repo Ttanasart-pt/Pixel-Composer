@@ -174,31 +174,39 @@ function eval_curve_segment_x(_y0, ax0, ay0, bx1, by1, _y1, _x, _tolr = 0.0001) 
 	if(_x >= 1) return _y1;
 	if(_y0 == ay0 && _y0 == by1 && _y0 == _y1) return _y0;
 	
-	var st =  0;
-	var ed =  1;
-	var t  = .5;
-	
-	var t = _x;
-	repeat(_binRep) {
-		var _t = 1-t;
-		var ft =  3 * _t * _t * t * ax0 
-			    + 3 * _t *  t * t * bx1
-			    +      t *  t * t;
+	var lo = 0;
+    var hi = 1;
+    var t = _x;
+
+    repeat (_binRep) {
+        var u = 1 - t;
+        var ft = 3 * u * u * t * ax0
+               + 3 * u * t * t * bx1
+               + t * t * t;
 		
-		if(abs(ft - _x) < _tolr) 
-			return eval_curve_segment_t(_y0, ay0, by1, _y1, t);
+             if (ft == _x) break;
+        else if (ft < _x) lo = t;
+        else              hi = t;
+
+        var dfdt = 3 * u * u * ax0
+                 + 6 * u * t * (bx1 - ax0)
+                 + 3 * t * t * (1 - bx1);
 		
-		var dfdt =  3 * _t * _t *  ax0
-				  + 6 * _t *  t * (bx1 - ax0)
-				  + 3 *  t *  t * (1 - bx1);
-		
-		t = t - (ft - _x) / dfdt;
-	}
-	
-	return eval_curve_segment_t(_y0, ay0, by1, _y1, t);
+        var next_t = (lo + hi) * .5;
+        
+        if (abs(dfdt) > 0) {
+            var cc = t - (ft - _x) / dfdt;
+            if (cc > lo && cc < hi)
+                next_t = cc;
+        }
+        
+        t = next_t;
+    }
+
+    return eval_curve_segment_t(_y0, ay0, by1, _y1, t);
 }
 
-function eval_curve_x(_bz, _x, _tolr = 0.0001) {
+function eval_curve_x(_bz, _x, _tolr = 0.0001, _log = false) {
 	static _CURVE_DEF_01 = [0, 1, 0, 0, 0, 0, /**/ 0, 0, 0, 0, 1/3,  1/3, /**/ -1/3, -1/3, 1, 1, 0, 0];
 	static _CURVE_DEF_10 = [0, 1, 0, 0, 0, 0, /**/ 0, 0, 0, 1, 1/3, -1/3, /**/ -1/3,  1/3, 1, 0, 0, 0];
 	static _CURVE_DEF_11 = [0, 1, 0, 0, 0, 0, /**/ 0, 0, 0, 1, 1/3,    0, /**/ -1/3,    0, 1, 1, 0, 0];
@@ -259,7 +267,8 @@ function eval_curve_x(_bz, _x, _tolr = 0.0001) {
 				var bx1 = 1 + dx1 / _rx;
 				var by1 = _y1 + dy1;
 				
-				return lerp(_miny, _maxy, eval_curve_segment_x(_y0, ax0, ay0, bx1, by1, _y1, t, _tolr));
+				var crR = eval_curve_segment_x(_y0, ax0, ay0, bx1, by1, _y1, t, _tolr);
+				return lerp(_miny, _maxy, crR);
 			}
 			break;
 			
