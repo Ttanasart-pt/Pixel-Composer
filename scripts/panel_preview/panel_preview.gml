@@ -5368,7 +5368,7 @@ function Panel_Preview() : PanelContent() constructor {
 					var _ph = surface_get_height_safe(_prev);
 					var _ss = min((nw - ui(4)) / _pw, (nh - ui(4)) / _ph);
 					
-					draw_surface_ext_safe(_prev, dx + nw/2 - _pw * _ss/2, dy + nh/2 - _ph * _ss/2, _ss, _ss, 0, c_white, .8 + .2 * hov);
+					draw_surface_ext_fixed(_prev, dx + nw/2 - _pw * _ss/2, dy + nh/2 - _ph * _ss/2, _ss, _ss, 0, c_white, .8 + .2 * hov);
 				}
 				
 				if(hov) graph_nav_node = _n;
@@ -5494,7 +5494,7 @@ function Panel_Preview() : PanelContent() constructor {
         } else {
         	dragCanvas();
         	
-        	draw_surface_ext_safe(PROJECT.getOutputSurface(), canvas_x, canvas_y, canvas_s, canvas_s); 
+        	draw_surface_ext_fixed(PROJECT.getOutputSurface(), canvas_x, canvas_y, canvas_s, canvas_s); 
         	draw_set_color(COLORS.panel_preview_surface_outline);
             draw_rectangle(canvas_x, canvas_y, canvas_x + DEF_SURF_W * canvas_s - 1, canvas_y + DEF_SURF_H * canvas_s - 1, true);
         }

@@ -73,7 +73,7 @@ function Node_Array_Rearrange(_x, _y, _group = noone) : Node(_x, _y, _group) con
 					var _sy = _ffy  + _fsh / 2 - _sh / 2;
 					
 					draw_sprite_stretched_ext(THEME.ui_panel, 0, _ffcx - _fsh / 2, _ffy, _fsh, _fsh, merge_color(COLORS._main_icon_dark, COLORS.node_composite_bg, 0.25), 1);
-					draw_surface_ext_safe(_val, _sx, _sy, _ss, _ss);
+					draw_surface_ext_fixed(_val, _sx, _sy, _ss, _ss);
 					draw_set_color(COLORS.node_composite_bg);
 					break;
 					

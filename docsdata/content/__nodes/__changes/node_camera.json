@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.5.201",
+    "changes": [
+      {
+        "date": "2026-12-15T02:01:54.667Z",
+        "node": "",
+        "commit": "Fix atlas apply transformation when draw in Composite layer preview, Armature Bind layer preview, SurfaceBox, and MaterialBox."
+      }
+    ]
+  },
+  {
     "version": "1.22.5.2",
     "changes": [
       {

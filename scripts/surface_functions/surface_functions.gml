@@ -72,6 +72,18 @@
 		__channel_pos(surface);
 	}
 
+	function draw_surface_ext_fixed(surface, _x = 0, _y = 0, _xs = 1, _ys = 1, _rot = 0, _col = c_white, _alpha = 1) {
+		INLINE
+		
+		if(is(surface, dynaSurf))      surface = surface.getSurface();
+		if(is(surface, SurfaceAtlas))  surface = surface.getSurface();
+		if(is_array(surface) || !surface_exists(surface)) return;
+	
+		__channel_pre(surface);
+			draw_surface_ext(surface, _x, _y, _xs, _ys, _rot, _col, _alpha);
+		__channel_pos(surface);
+	}
+
 	function draw_surface_ext_safe(surface, _x = 0, _y = 0, _xs = 1, _ys = 1, _rot = 0, _col = c_white, _alpha = 1) {
 		INLINE
 		

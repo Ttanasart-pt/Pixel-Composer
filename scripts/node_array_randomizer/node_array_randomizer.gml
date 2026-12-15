@@ -73,7 +73,7 @@ function Node_Array_Randomizer(_x, _y, _group = noone) : Node(_x, _y, _group) co
 				var ssx = _sx + _ss / 2 - sw * ss / 2;
 				var ssy = _sy + _ss / 2 - sh * ss / 2;
 				
-				draw_surface_ext_safe(_val, ssx, ssy, ss, ss);
+				draw_surface_ext_fixed(_val, ssx, ssy, ss, ss);
 			}
 			
 			draw_sprite_stretched_ext(THEME.box_r2, 1, _sx, _sy, _ss, _ss, COLORS._main_icon, .75);

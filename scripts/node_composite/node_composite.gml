@@ -603,7 +603,7 @@ function Node_Composite(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 					var _ssw = surface_get_width_safe(_surf);
 					var _ssh = surface_get_height_safe(_surf);
 					var _sss = min(ssh / _ssw, ssh / _ssh);
-					draw_surface_ext_safe(_surf, _sx0, _sy0, _sss, _sss, 0, c_white, 1);
+					draw_surface_ext_fixed(_surf, _sx0, _sy0, _sss, _sss, 0, c_white, 1);
 				}				
 				
 				if(dynamic_input_inspecting == ind) draw_sprite_stretched_add(THEME.box_r2, 1, _sx0, _sy0, ssh, ssh, COLORS._main_accent, 1);

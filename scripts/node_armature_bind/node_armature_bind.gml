@@ -395,7 +395,7 @@ function Node_Armature_Bind(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 						var _sh = surface_get_height_safe(_surf);
 						var _ss = (_hh - ui(8)) / _sh;
 							
-						draw_surface_ext_safe(_surf, _sx, _sy, _ss, _ss, 0, c_white, 1);
+						draw_surface_ext_fixed(_surf, _sx, _sy, _ss, _ss, 0, c_white, 1);
 							
 						if(_hover && point_in_rectangle(_m[0], _m[1], _sx, _sy, _sx + _sw * _ss, _sy + _sh * _ss)) {
 							_HIGHLIGHT_PROP = inputs[input_fix_len + _sid * data_length];
@@ -549,7 +549,7 @@ function Node_Armature_Bind(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 				var _sss = min(ssh / _ssw, ssh / _ssh);
 				var _ins = _ind == dynamic_input_inspecting;
 				
-				draw_surface_ext_safe(_surf, _sx0, _sy0, _sss, _sss, 0, c_white, 1);
+				draw_surface_ext_fixed(_surf, _sx0, _sy0, _sss, _sss, 0, c_white, 1);
 				if(_ins) draw_sprite_stretched_add(THEME.box_r2, 1, _sx0, _sy0, ssh, ssh, COLORS._main_text_accent, 1);
 				else     draw_sprite_stretched_add(THEME.box_r2, 1, _sx0, _sy0, ssh, ssh, COLORS._main_icon, .3);
 				

@@ -120,7 +120,7 @@ function surfaceBox(_onModify, _def_path = "") : widget() constructor {
 				var _sx = sx0 + sw / 2 - ss * sfw / 2;
 				var _sy = sy0 + sh / 2 - ss * sfh / 2;
 				
-				draw_surface_ext_safe(_surface, _sx, _sy, ss, ss, 0, c_white, 1);
+				draw_surface_ext_fixed(_surface, _sx, _sy, ss, ss, 0, c_white, 1);
 				
 				if(_arrLen) {
 					var bxw = sx1 - sx0;
