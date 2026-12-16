@@ -127,7 +127,7 @@ function Project() constructor {
 	
 	nodeStoredPosition     = {};
 	
-	#region ===================== TUNNEL ====================
+	#region ===================== TUNNEL =====================
 		tunnels_in  = {};
 		tunnels_out = {};
 		tunnel_keys = [];
@@ -167,7 +167,7 @@ function Project() constructor {
 		}
 	#endregion
 	
-	#region ===================== GLOBAL LAYER ====================
+	#region ================== GLOBAL LAYER ==================
 		globalLayer_surface   = noone;
 		globalLayer_nodes     = [];
 		globalLayer_node_disp = [];
@@ -288,6 +288,8 @@ function Project() constructor {
 		attributes.use_unit_in_connect = true;
 		
 		static setAttribute = function(_k,_v) /*=>*/ {
+			recordAction_variable_change(attributes, _k, variable_clone(attributes[$ _k])).setTrigger(function() /*=>*/ {return RenderAll()});
+			
 			attributes[$ _k]         = _v;
 			PROJECT_ATTRIBUTES[$ _k] = _v;
 			RenderAll(); 
@@ -306,9 +308,10 @@ function Project() constructor {
 			attributeEditor = [
 				[ "Dimension", "surface_dimension", new vectorBox(2, 
 					function(val, index) /*=>*/ { 
-						attributes.surface_dimension[index] = round(val); 
-						PROJECT_ATTRIBUTES.surface_dimension = array_clone(attributes.surface_dimension);
-						RenderAll(); 
+						var _dim = [attributes.surface_dimension[0], attributes.surface_dimension[1]];
+						    _dim[index] = round(val); 
+						
+						setAttribute("surface_dimension", _dim);
 						return true; 
 						
 					}).setSlideInt().setLink(), 
@@ -316,9 +319,8 @@ function Project() constructor {
 					function(junc) /*=>*/ {
 						if(!is(junc, NodeValue)) return;
 						
-						var attr = attributes.surface_dimension;
+						var _res = [ attributes.surface_dimension[0], attributes.surface_dimension[1] ];
 						var _val = junc.getValue();
-						var _res = [ attr[0], attr[1] ];
 						
 						switch(junc.type) {
 							case VALUE_TYPE.float : 
@@ -338,8 +340,7 @@ function Project() constructor {
 								break;
 						}
 						
-						attr[0]  = _res[0];
-						attr[1]  = _res[1];
+						setAttribute("surface_dimension", _res);
 					} 
 				],
 				
@@ -415,7 +416,6 @@ function Project() constructor {
 			}
 			
 			palettes = paletteToArray(attributes.palette); 
-		
 		} setPalette();
 	#endregion
 	

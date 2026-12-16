@@ -713,9 +713,8 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
 		topbar_sett_w  = new Easer_UI();
 		
 		topbar_widget_dim = new vectorBox(2, function(v,i) /*=>*/ { 
-			PROJECT.attributes.surface_dimension[i] = v; 
-			PROJECT_ATTRIBUTES.surface_dimension = array_clone(PROJECT.attributes.surface_dimension);
-			RenderAll(); 
+			var _dim = array_clone(PROJECT.attributes.surface_dimension); _dim[i] = round(v);
+			PROJECT.setAttribute("surface_dimension", _dim);
 		}).setFont(f_p3);
 		
 		topbar_int = new tooltipSelector(__txt("Interpolation"), [ __txt("Pixel"), __txt("Bilinear")  ]);
@@ -2493,16 +2492,10 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
                 }
                 
                 if(key_mod_press(ALT) && node_hover_type == 0 && !array_empty(nodes_selecting)) { // Alt copy
-                	if(node_drag_clone) {
-                		if(mouse_graph_x != node_drag_nx || mouse_graph_y != node_drag_ny) {
-                			node_drag_clone = false;
-                			nodes_selecting = array_clone(nodeClone(nodes_selecting), 1);
-                			dragNodeStart(nodes_selecting[0]);
-                			
-                		}
-                		
-                		if(mouse_release(node_drag_clone))
-                			node_drag_clone = false;
+                	if(node_drag_clone && (mouse_graph_x != node_drag_nx || mouse_graph_y != node_drag_ny)) {
+            			node_drag_clone = false;
+            			nodes_selecting = array_clone(nodeClone(nodes_selecting), 1);
+            			dragNodeStart(nodes_selecting[0]);
                 	}
                 	
                 	if(mouse_lpress(_focus)) {
@@ -2512,6 +2505,9 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
                 	}
                 }
                 
+                if(mouse_release(node_drag_clone))
+        			node_drag_clone = false;
+                			
                 nodes_select_anchor = _anc;
             
             	// Context Menu
