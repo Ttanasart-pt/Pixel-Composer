@@ -1739,7 +1739,9 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
     function dragNodeEnd() {
     	for( var i = 0, n = array_length(nodes_selecting); i < n; i++ ) {
             var _node = nodes_selecting[i];
-            if(!is(_node, Node)) continue;
+            
+            if(!is(_node, Node))         continue;
+            if(!has(_node, "__drag_sx")) continue;
             
             if(_node.__drag_sx != _node.x) recordAction(ACTION_TYPE.var_modify, _node, [ _node.__drag_sx, "x", "node x position" ]);
             if(_node.__drag_sy != _node.y) recordAction(ACTION_TYPE.var_modify, _node, [ _node.__drag_sy, "y", "node y position" ]);
@@ -2018,9 +2020,11 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
         
         ////- =Start Drag
         
-		if(!_focus || !mouse_on_graph)                  return;
-		if(cache_group_edit != noone)                   return;
-		if(value_focus != noone)                        return;
+		if(!_focus || !mouse_on_graph) return;
+		if(cache_group_edit != noone)  return;
+		if(value_focus != noone)       return;
+		if(node_drag_clone)            return;
+		
 		if(key_mod_press(KCONTROL) || key_mod_press(SHIFT)) return;
 		
         var _node = getFocusingNode();
@@ -2493,6 +2497,8 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
                 		if(mouse_graph_x != node_drag_nx || mouse_graph_y != node_drag_ny) {
                 			node_drag_clone = false;
                 			nodes_selecting = array_clone(nodeClone(nodes_selecting), 1);
+                			dragNodeStart(nodes_selecting[0]);
+                			
                 		}
                 		
                 		if(mouse_release(node_drag_clone))

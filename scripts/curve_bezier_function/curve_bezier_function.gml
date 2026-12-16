@@ -178,6 +178,10 @@ function eval_curve_segment_x(_y0, ax0, ay0, bx1, by1, _y1, _x, _tolr = 0.0001) 
     var hi = 1;
     var t = _x;
 
+	var a = 1 - 3 * bx1 + 3 * ax0;
+	var b = 3 * bx1 - 6 * ax0;
+	var c = 3 * ax0;
+		
     repeat (_binRep) {
         var u = 1 - t;
         var ft = 3 * u * u * t * ax0
@@ -187,11 +191,12 @@ function eval_curve_segment_x(_y0, ax0, ay0, bx1, by1, _y1, _x, _tolr = 0.0001) 
              if (ft == _x) break;
         else if (ft < _x) lo = t;
         else              hi = t;
-
-        var dfdt = 3 * u * u * ax0
-                 + 6 * u * t * (bx1 - ax0)
-                 + 3 * t * t * (1 - bx1);
 		
+        // var dfdt = 3 * u * u * ax0
+        //          + 6 * u * t * (bx1 - ax0)
+        //          + 3 * t * t * (1 - bx1);
+                 
+		var dfdt = (3 * a * t + 2 * b) * t + c;
         var next_t = (lo + hi) * .5;
         
         if (abs(dfdt) > 0) {

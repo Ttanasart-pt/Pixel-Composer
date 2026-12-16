@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.5.3",
+    "changes": [
+      {
+        "date": "2026-12-16T00:20:55.526Z",
+        "node": "Graph Panel",
+        "commit": "**Graph Panel**: Fix error when alt duplicate node."
+      }
+    ]
+  },
+  {
     "version": "1.22.5.201",
     "changes": [
       {

@@ -3062,12 +3062,11 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 			if(_panel && _panel.pHOVER && key_mod_press(ALT)) { 
 				var x1 = xx + _ww;
 				var y1 = yy + _hh;
-				var hv = point_in_rectangle(_mx, _my, x1 - 24, y1 - 24, x1 + 24, y1 + 24) && 
-						!point_in_rectangle(_mx, _my, xx, yy, x1, y1);
-				var cc = hv? COLORS._main_accent : COLORS._main_icon;
-				var ss = 1 / THEME_SCALE;
+				var ss = ui(12);
 				
-				draw_sprite_ext(THEME.node_resize_corner, hv, x1 + 8, y1 + 8, ss, ss, 0, cc, 1);
+				var hv = point_in_rectangle(_mx, _my, x1-ss, y1-ss, x1+ss, y1+ss);
+				var cc = hv? COLORS._main_accent : COLORS._main_icon;
+				draw_sprite_ui_uniform(THEME.anchor_scale, 0, x1, y1, 1, cc);
 			}
 			
 			active_draw_anchor = false;
