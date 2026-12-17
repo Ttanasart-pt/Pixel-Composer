@@ -36,6 +36,12 @@ function __3dObject_Edge(_ind0, _ind1) constructor { p0 = _ind0; p1 = _ind1; }
 function __3dInstance() constructor { 
 	transform = new __transform();
 	materials = [];
+	
+	////- Material
+	
+	static getMaterials = function(   ) /*=>*/   {return materials}
+	static setMaterials = function(m  ) /*=>*/ { materials    = m; }
+	static setMaterial  = function(m,i) /*=>*/ { materials[i] = m; }
 }
 
 function __3dObject() : __3dInstance() constructor {
@@ -61,7 +67,6 @@ function __3dObject() : __3dInstance() constructor {
 	
 	custom_shader  = noone;
 	texture_flip   = false;
-	materials      = [];
 	material_index = undefined;
 	blend_mode     = BLEND.normal;
 	
@@ -224,10 +229,6 @@ function __3dObject() : __3dInstance() constructor {
 			EB[e] = _buffer;
 		}
 	}
-	
-	////- Material
-	
-	static getMaterials = function() /*=>*/ {return materials};
 	
 	////- Submit
 	

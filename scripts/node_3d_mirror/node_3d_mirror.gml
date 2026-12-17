@@ -80,8 +80,9 @@ function __3dMirrored(_object = noone) : __3dInstance() constructor {
 	showOriginal   = false;
 	combinedOrigin = [0,0,0];
 	
-	static getCenter = function() { return object.getCenter().add(transform.position); }
+	////- Getters
 	
+	static getCenter = function() { return object.getCenter().add(transform.position); }
 	static getBBOX   = function() {
 		var _b = object.getBBOX().clone();
 		
@@ -94,6 +95,14 @@ function __3dMirrored(_object = noone) : __3dInstance() constructor {
 		return _b;
 	}
 	
+	////- Material
+	
+	static getMaterials = function(   ) /*=>*/ {return object.getMaterials()};
+	static setMaterials = function(m  ) /*=>*/ {return object.setMaterials(m)};
+	static setMaterial  = function(m,i) /*=>*/ {return object.setMaterial(m,i)};
+	
+	////- Submit
+	
 	static submitTran = function() /*=>*/ {
 		transform.submitMatrix();
 		var _c = gpu_get_cullmode();
@@ -102,7 +111,6 @@ function __3dMirrored(_object = noone) : __3dInstance() constructor {
 			case cull_counterclockwise : gpu_set_cullmode(cull_clockwise); break;
 		}
 	}
-	
 	static clearTran = function() /*=>*/ {
 		transform.clearMatrix();
 		var _c = gpu_get_cullmode();

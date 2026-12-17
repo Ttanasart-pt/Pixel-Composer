@@ -77,23 +77,23 @@ function Node_3D_Set_Material(_x, _y, _group = noone) : Node_3D_Modifier(_x, _y,
 				}
 			}
 			
-		} else {
-			var otMatLen = array_length(_obj.materials);
-			var _newMat  = [];
+		} else if(is(_res, __3dInstance)) {
+			var _matold = _obj.getMaterials();
+			var _matamo = array_length(_matold);
+			var _matnew = [];
 			
-			for( var i = 0; i < otMatLen; i++ ) {
-				_newMat[i] = _obj.materials[i];
+			for( var i = 0; i < _matamo; i++ ) {
+				_matnew[i] = _matold[i];
 				
 				switch(_over) {
-					case -1 : _newMat[i] = array_get_random(_mat);                    break;
-					case  0 : _newMat[i] = i < inMatLen? _mat[i] : _obj.materials[i]; break;
-					case  1 : _newMat[i] = _mat[i % inMatLen]                         break;
+					case -1 : _matnew[i] = array_get_random(_mat);             break;
+					case  0 : _matnew[i] = i < inMatLen? _mat[i] : _matold[i]; break;
+					case  1 : _matnew[i] = _mat[i % inMatLen]                  break;
 				}
 			}
 			
-			_res.vertex    = _obj.vertex;
-			_res.VB        = _obj.VB;
-			_res.materials = _newMat;
+			_res.setMaterials(_matnew);
+			
 		}
 		
 		return _res;

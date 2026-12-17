@@ -99,7 +99,9 @@ function __3dTransformed(_object = noone) : __3dInstance() constructor {
 	
 	////- Material
 	
-	static getMaterials = function() /*=>*/ {return object.getMaterials()};
+	static getMaterials = function(   ) /*=>*/ {return object.getMaterials()};
+	static setMaterials = function(m  ) /*=>*/ {return object.setMaterials(m)};
+	static setMaterial  = function(m,i) /*=>*/ {return object.setMaterial(m,i)};
 	
 	////- Submit
 	

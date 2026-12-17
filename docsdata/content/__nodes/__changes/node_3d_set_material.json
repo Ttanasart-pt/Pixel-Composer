@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.5.301",
+    "changes": [
+      {
+        "date": "2026-12-17T03:30:30.568Z",
+        "node": "",
+        "commit": "**Set Material**: Fix error when trying to set material for transformed, mirrored object."
+      }
+    ]
+  },
+  {
     "version": "1.22.4.109",
     "changes": [
       {
