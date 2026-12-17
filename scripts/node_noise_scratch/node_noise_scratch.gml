@@ -26,7 +26,7 @@ function Node_Noise_Scratch(_x, _y, _group = noone) : Node_Shader_Generator(_x, 
 	newInput( 9, nodeValue_Float(    "Octave Scale",    1       )).setShaderProp("octaveScale");
 	// 18
 	
-	input_display_list = [
+	input_display_list = [ 4,
 		[ "Output",     true ],  0,  1,  2,  3, 
 		[ "Transform", false ], 10, 11, 12, 
 		[ "Noise",     false ],  5, 15,  6, 16,  7, 17, 

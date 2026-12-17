@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.5.301",
+    "changes": [
+      {
+        "date": "2026-12-17T02:10:02.716Z",
+        "node": "Scratch Noise",
+        "commit": "**Scratch Noise**: Fix seed property missing."
+      }
+    ]
+  },
+  {
     "version": "1.22.4.109",
     "changes": [
       {
