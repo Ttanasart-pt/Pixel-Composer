@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.5.301",
+    "changes": [
+      {
+        "date": "2026-12-17T02:02:49.579Z",
+        "node": "Region Fill",
+        "commit": "**Region Fill**: All texture types now tilable."
+      }
+    ]
+  },
+  {
     "version": "1.22.4.109",
     "changes": [
       {

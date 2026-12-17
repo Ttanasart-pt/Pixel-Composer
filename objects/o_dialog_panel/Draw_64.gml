@@ -111,14 +111,12 @@ DIALOG_WINDOW_START
 			}
 			by += bs + 1;
 			
-			if(hovRec) {
-		    	var bc = [ COLORS._main_icon, COLORS._main_icon_light ];
-				var b  = buttonInstant_Pad(bb, bx, by, bs, bs, mouse_ui, hov, foc, "", THEME.window_pan_icon, 0, bc, 1, ui(2));
-				if(b == 2) {
-					_cnt.dragSurface = undefined;
-					PANEL_DRAGGING = _cnt;
-					instance_destroy();
-				}
+	    	var bc = [ COLORS._main_icon, COLORS._main_icon_light ];
+			var b  = buttonInstant_Pad(bb, bx, by, bs, bs, mouse_ui, hov, foc, "", THEME.window_pan_icon, 0, bc, 1, ui(2));
+			if(b == 2) {
+				_cnt.dragSurface = undefined;
+				PANEL_DRAGGING = _cnt;
+				instance_destroy();
 			}
 			
 			gpu_set_scissor(_scis);

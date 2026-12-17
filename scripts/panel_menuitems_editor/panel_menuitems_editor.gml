@@ -491,12 +491,19 @@ function Panel_MenuItems_Editor(_menuId, _pie = false) : PanelContent() construc
 			var _hov = false;
 			
 			if(show_type == 0) 
-			     _hov = drawMenu(  hover, focus, _menu, xx, yy, sw, _m, 1 );
+			     _hov = drawMenu( hover, focus, _menu, xx, yy, sw, _m, 1 );
 			else _hov = drawText( hover, focus, _menu, xx, yy, sw, _m );
 			
-			if(_hov == 1 && mouse_lpress(focus)) {
-				dragging  = _menu;
-				drag_type = show_type;
+			if(_hov == 1) {
+				if(DOUBLE_CLICK) {
+					array_push(menu, _menu);
+					PREFERENCES_MENUITEMS[$ menuId] = menu;
+					PREF_SAVE();
+					
+				} else if(mouse_lpress(focus)) {
+					dragging  = _menu;
+					drag_type = show_type;
+				}
 			}	
 		}
 		

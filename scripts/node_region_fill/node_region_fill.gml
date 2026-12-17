@@ -105,7 +105,7 @@ function Node_Region_Fill(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 		var _sh = surface_get_height_safe(_surf)
 		
 		for( var i = 0, n = array_length(temp_surface); i < n; i++ ) {
-			temp_surface[i] = surface_verify(temp_surface[i], _sw, _sh); 
+			temp_surface[i] = surface_verify(temp_surface[i], _sw, _sh, surface_rgba16float); 
 			surface_clear(temp_surface[i]);
 		}
 		
@@ -170,7 +170,6 @@ function Node_Region_Fill(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 					surface_set_shader(temp_surface[base], sh_region_fill_coordinate);
 						draw_surface_safe(temp_surface[!base]);
 					surface_reset_shader();
-				
 					base = !base;
 				}
 				
@@ -178,7 +177,6 @@ function Node_Region_Fill(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 					surface_set_shader(temp_surface[base], sh_region_fill_border);
 						draw_surface_safe(temp_surface[!base]);
 					surface_reset_shader();
-					
 					base = !base;
 				}
 				
@@ -204,7 +202,6 @@ function Node_Region_Fill(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 				surface_set_shader(temp_surface[base], sh_region_fill_coordinate_all);
 					draw_surface_safe(temp_surface[!base]);
 				surface_reset_shader();
-				
 				base = !base;
 			}
 			

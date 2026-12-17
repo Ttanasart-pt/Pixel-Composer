@@ -55,6 +55,8 @@ function Panel_Toolbar() : PanelContent() constructor {
 				continue;
 			} 
 			
+			if(!is(_menu, MenuItem)) continue;
+			
 			var _name = _menu.name;
 			var _spr  = _menu.getSpr();
 			var _pad  = ui(8);

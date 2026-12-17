@@ -67,17 +67,16 @@ function Node_Blur_Slope(_x, _y, _group = noone) : Node_Processor(_x, _y, _group
 		
 		surface_set_shader(_outSurf, sh_blur_slope);
 			shader_set_interpolation(_surf);
-			shader_set_i("sampleMode",	  getAttribute("oversample"));
 			shader_set_uv(_data[12], _data[13]);
+			shader_set_i( "sampleMode", getAttribute("oversample"));
 			
-			shader_set_f("dimension",     _dim);
-			shader_set_f_map("strength",  _strn, _data[ 9], inputs[1], _data[14]);
-			shader_set_f("stepSize",      _step);
+			shader_set_f( "dimension",   _dim  );
+			shader_set_m( "strength",    _strn, _data[ 9], inputs[1], _data[14]);
+			shader_set_f( "stepSize",    _step );
 			
-			shader_set_s("slopeMap",      _slop);
-			shader_set_f("slopeMapDim",   _sdim);
-			
-			shader_set_i("gamma",         _gamm);
+			shader_set_s( "slopeMap",    _slop );
+			shader_set_f( "slopeMapDim", _sdim );
+			shader_set_i( "gamma",       _gamm );
 			
 			draw_surface_safe(_surf);
 		surface_reset_shader();

@@ -115,53 +115,61 @@ void main() {
 	gl_FragColor = c * v_vColour;
 	
 	for( float i = 1.; i < ITERATION; i++ ) {
-		vec2 x = v_vTexcoord + vec2(tx.x * i, 0);
-		     x = getSamplePos(x);
-		if(x.x < 0. || x.y < 0. || x.x > 1. || x.y > 1.) break;
+		vec2 vx = v_vTexcoord + vec2(tx.x * i, 0);
+		vec2 sx = getSamplePos(vx);
+		if(sx.x < 0. || sx.y < 0. || sx.x > 1. || sx.y > 1.) break;
 		
-		vec4 b = sampleTexture( base, x );
+		vec4 b = sampleTexture( base, sx );
 		if(!sameColor(b, ba)) break;
 		
-		vec4 s = sampleTexture( gm_BaseTexture, x );
+		vec4 s = sampleTexture( gm_BaseTexture, sx );
+		if(vx.x > 1.) { s.x += 1.; s.z += 1.; }
+		
 		gl_FragColor.xy = minn( gl_FragColor.xy, s.xy );
 		gl_FragColor.zw = maxx( gl_FragColor.zw, s.zw );
 	}
 	
 	for( float i = 1.; i < ITERATION; i++ ) {
-		vec2 x = v_vTexcoord - vec2(tx.x * i, 0);
-		     x = getSamplePos(x);
-		if(x.x < 0. || x.y < 0. || x.x > 1. || x.y > 1.) break;
+		vec2 vx = v_vTexcoord - vec2(tx.x * i, 0);
+		vec2 sx = getSamplePos(vx);
+		if(sx.x < 0. || sx.y < 0. || sx.x > 1. || sx.y > 1.) break;
 		
-		vec4 b = sampleTexture( base, x );
+		vec4 b = sampleTexture( base, sx );
 		if(!sameColor(b, ba)) break;
 		
-		vec4 s = sampleTexture( gm_BaseTexture, x );
+		vec4 s = sampleTexture( gm_BaseTexture, sx );
+		if(vx.x < 0.) { s.x -= 1.; s.z -= 1.; }
+		
 		gl_FragColor.xy = min( gl_FragColor.xy, s.xy );
 		gl_FragColor.zw = max( gl_FragColor.zw, s.zw );
 	}
 	
 	for( float i = 1.; i < ITERATION; i++ ) {
-		vec2 x = v_vTexcoord + vec2(0, tx.y * i);
-		     x = getSamplePos(x);
-		if(x.x < 0. || x.y < 0. || x.x > 1. || x.y > 1.) break;
+		vec2 vx = v_vTexcoord + vec2(0, tx.y * i);
+		vec2 sx = getSamplePos(vx);
+		if(sx.x < 0. || sx.y < 0. || sx.x > 1. || sx.y > 1.) break;
 		
-		vec4 b = sampleTexture( base, x );
+		vec4 b = sampleTexture( base, sx );
 		if(!sameColor(b, ba)) break;
 		
-		vec4 s = sampleTexture( gm_BaseTexture, x );
+		vec4 s = sampleTexture( gm_BaseTexture, sx );
+		if(vx.y > 1.) { s.y += 1.; s.w += 1.; }
+		
 		gl_FragColor.xy = min( gl_FragColor.xy, s.xy );
 		gl_FragColor.zw = max( gl_FragColor.zw, s.zw );
 	}
 	
 	for( float i = 1.; i < ITERATION; i++ ) {
-		vec2 x = v_vTexcoord - vec2(0, tx.y * i);
-		     x = getSamplePos(x);
-		if(x.x < 0. || x.y < 0. || x.x > 1. || x.y > 1.) break;
+		vec2 vx = v_vTexcoord - vec2(0, tx.y * i);
+		vec2 sx = getSamplePos(vx);
+		if(sx.x < 0. || sx.y < 0. || sx.x > 1. || sx.y > 1.) break;
 		
-		vec4 b = sampleTexture( base, x );
+		vec4 b = sampleTexture( base, sx );
 		if(!sameColor(b, ba)) break;
 		
-		vec4 s = sampleTexture( gm_BaseTexture, x );
+		vec4 s = sampleTexture( gm_BaseTexture, sx );
+		if(vx.y < 0.) { s.y -= 1.; s.w -= 1.; }
+		
 		gl_FragColor.xy = min( gl_FragColor.xy, s.xy );
 		gl_FragColor.zw = max( gl_FragColor.zw, s.zw );
 	}

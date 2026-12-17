@@ -1,5 +1,4 @@
 #pragma use(curve)
-
 #region -- curve -- [1795578670.3667924]
 
     #ifdef _YY_HLSL11_ 
@@ -130,8 +129,8 @@
     }
 
 #endregion -- curve --
-#pragma use(sampler)
 
+#pragma use(sampler)
 #region -- sampler -- [1788846700.1110575]
 	uniform int  interpolation;
 	uniform vec2 sampleDimension;

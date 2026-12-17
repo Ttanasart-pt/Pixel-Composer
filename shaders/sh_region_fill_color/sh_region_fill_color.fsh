@@ -191,11 +191,13 @@ uniform int   colorAmount;
 uniform float gradient_shift;
 
 float pfract(in float f) { return fract(fract(f) + 1.); }
+vec2  pfract(in vec2  f) { return vec2(pfract(f.x), pfract(f.y)); }
+
 float random (in vec2 st) { return fract(sin(dot(st.xy + mod(seed, 100000.) / 10., vec2(12.9898, 78.233))) * 43758.5453123); }
 
 void main() {
     vec4 c = texture2D( gm_BaseTexture, v_vTexcoord );
-    vec2 p = (c.xy + c.zw) / 2.;
+    vec2 p = (pfract(c.xy) + pfract(c.zw)) / 2.;
     
 	gl_FragColor = c;
 	
@@ -208,11 +210,11 @@ void main() {
 	}
 	
 	if(type == 0) {
-		int ind = int(floor(random(c.xy) * float(colorAmount)));
+		int ind = int(floor(random(pfract(c.xy)) * float(colorAmount)));
 		gl_FragColor = colors[ind];
 		
 	} else if(type == 1) {
-		vec4 colr = gradientEval(pfract(random(c.xy) + gradient_shift));
+		vec4 colr = gradientEval(pfract(random(pfract(c.xy)) + gradient_shift));
 		gl_FragColor = colr * v_vColour;
 		
 	}

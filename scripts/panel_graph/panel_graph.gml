@@ -723,7 +723,7 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
 		topbar_buttons = [
 			[ s_attr_interpolate, 
 			  topbar_int, 
-			  function() /*=>*/ {return bool(PROJECT.attributes.interpolate)}, 
+			  function() /*=>*/ {return bool(PROJECT.attributes.interpolate)},
 			  function() /*=>*/ {return PROJECT.setAttribute("interpolate", !PROJECT.attributes.interpolate)} 
 			],
 			[ s_attr_oversample, 

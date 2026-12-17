@@ -4,9 +4,12 @@ varying vec4 v_vColour;
 uniform int    useMask;
 uniform sampler2D mask;
 
+float pfract(in float f) { return fract(fract(f) + 1.); }
+vec2  pfract(in vec2  f) { return vec2(pfract(f.x), pfract(f.y)); }
+
 void main() {
     vec4 c = texture2D( gm_BaseTexture, v_vTexcoord );
-    vec2 p = (c.xy + c.zw) / 2.;
+    vec2 p = (pfract(c.xy) + pfract(c.zw)) / 2.;
     
 	if(c.rgb == vec3(0.)) {
 		gl_FragColor = vec4(0.);
@@ -19,5 +22,5 @@ void main() {
 		if(sel == 0.) { gl_FragColor = vec4(0.); return; }
 	}
 	
-	gl_FragColor = vec4( c.xy, 0., 1. ) * v_vColour;
+	gl_FragColor = vec4( pfract(c.xy), 0., 1. ) * v_vColour;
 }

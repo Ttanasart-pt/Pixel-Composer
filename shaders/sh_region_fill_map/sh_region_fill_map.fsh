@@ -7,9 +7,12 @@ uniform sampler2D colorMap;
 
 uniform vec2   anchor;
 
+float pfract(in float f) { return fract(fract(f) + 1.); }
+vec2  pfract(in vec2  f) { return vec2(pfract(f.x), pfract(f.y)); }
+
 void main() {
     vec4 c = texture2D( gm_BaseTexture, v_vTexcoord );
-    vec2 p = mix(c.xy, c.zw, anchor);
+    vec2 p = mix(pfract(c.xy), pfract(c.zw), anchor);
     
 	gl_FragColor = c;
 	

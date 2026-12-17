@@ -3066,6 +3066,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 				
 				var hv = point_in_rectangle(_mx, _my, x1-ss, y1-ss, x1+ss, y1+ss);
 				var cc = hv? COLORS._main_accent : COLORS._main_icon;
+				
 				draw_sprite_ui_uniform(THEME.anchor_scale, 0, x1, y1, 1, cc);
 			}
 			
