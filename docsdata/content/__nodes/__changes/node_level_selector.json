@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.5.301",
+    "changes": [
+      {
+        "date": "2026-12-17T02:15:52.787Z",
+        "node": "Level Selector",
+        "commit": "**Level Selector**: Fix crash on creation."
+      }
+    ]
+  },
+  {
     "version": "1.22.5.2",
     "changes": [
       {

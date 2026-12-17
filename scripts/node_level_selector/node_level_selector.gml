@@ -17,12 +17,9 @@ function Node_Level_Selector(_x, _y, _group = noone) : Node_Processor(_x, _y, _g
 	
 	////- =Output
 	newInput(11, nodeValue_Bool( "Keep Original", false ));
-	
 	// input 13
-		
-	newOutput(0, nodeValue_Output("Surface Out", VALUE_TYPE.surface, noone));
 	
-	attribute_surface_depth();
+	newOutput(0, nodeValue_Output("Surface Out", VALUE_TYPE.surface, noone));
 	
 	level_renderer = new Inspector_Custom_Renderer(function(_x, _y, _w, _m, _hover, _focus) {
 		var _h = 128;
@@ -69,6 +66,10 @@ function Node_Level_Selector(_x, _y, _group = noone) : Node_Processor(_x, _y, _g
 		["Level",	false],	1, 9, 2, 10, 12, 
 		["Output",	false],	11, 
 	];
+	
+	////- Node
+	
+	attribute_surface_depth();
 	histogramInit();
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
@@ -87,13 +88,6 @@ function Node_Level_Selector(_x, _y, _group = noone) : Node_Processor(_x, _y, _g
 	
 	static onInspect = function() {
 		histogramUpdate(getInputData(0));
-	}
-	
-	static onValueFromUpdate = function(index) {
-		if(index == 0) {
-			update();
-			histogramUpdate(getInputData(0));
-		}
 	}
 	
 	static processData = function(_outSurf, _data, _array_index) {
