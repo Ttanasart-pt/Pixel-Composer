@@ -11,6 +11,11 @@
         "date": "2026-12-17T02:37:34.482Z",
         "node": "Panel Inspector",
         "commit": "**Panel Inspector**: Fix error with unregistered section."
+      },
+      {
+        "date": "2026-12-17T02:53:52.930Z",
+        "node": "Preview Panel",
+        "commit": "**Preview Panel**: Sampling color when using channel view now also show value specific to that channel."
       }
     ]
   },

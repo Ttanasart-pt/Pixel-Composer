@@ -3837,68 +3837,103 @@ function Panel_Preview() : PanelContent() constructor {
             var cw = ui(32);
             var ch = toolbar_size - ui(10);
             
-            var _ty = sample_data.type;
+            var sType = sample_data.type;
             _tw = ui(6);
             
-            if(_ty == "color") {
-            	var _da = sample_data.data;
-            	var _cc = sample_data.color;
-	            drawColor(_cc, cx, cy, cw, ch);
-	            draw_sprite_stretched_add(THEME.box_r2, 1, cx, cy, cw, ch, c_white, 0.3);
-	            _tw += cw + ui(8);
+            switch(sType) {
+	            case "color" :
+	            	var _da = sample_data.data;
+	            	var _cc = sample_data.color;
+		            drawColor(_cc, cx, cy, cw, ch);
+		            draw_sprite_stretched_add(THEME.box_r2, 1, cx, cy, cw, ch, c_white, 0.3);
+		            _tw += cw + ui(8);
+		            
+		            var _shader_data = array_safe_get_fast(preview_shaders, preview_shader);
+		            var _shader_prev = struct_try_get(_shader_data, "data");
+		            var _chan_val    = "";
+		            
+		            var tx = cx + cw + ui(8);
+		            draw_set_text(f_p0, fa_left, fa_center, COLORS._main_text);
+		            
+		            if(is_array(_da)) {
+		            	draw_text(tx, cy + ch / 2, _da);
+		            	_tw += string_width(_da);
+		            	 tx += string_width(_da);
+		            	
+		            	switch(_shader_prev) {
+		            		case sh_channel_R : _chan_val = $"r:{array_safe_get(_da, 0, "")}"; break;
+							case sh_channel_G : _chan_val = $"g:{array_safe_get(_da, 1, "")}"; break;
+							case sh_channel_B : _chan_val = $"b:{array_safe_get(_da, 2, "")}"; break;
+							case sh_channel_A : _chan_val = $"a:{array_safe_get(_da, 3, "")}"; break;
+		            	}
+		            	
+		            } else {
+		            	switch(PROJECT.previewSetting.color_format) {
+		            		case 0 : 
+				                var hx = colorToHex(_cc);
+				                draw_text(tx, cy + ch / 2, hx);
+				            
+				                 tx += string_width(hx) + ui(8);
+				                _tw += string_width(hx) + ui(8);
+				                draw_set_color(COLORS._main_text_sub);
+				                
+				                var _txt = $"({color_get_alpha(_cc)})";
+				                draw_text(tx, cy + ch / 2, _txt);
+				                _tw += string_width(_txt);
+				                 tx += string_width(_txt);
+				                break;
+				                
+			                case 1 : 
+			                	var _r = _color_get_r(_cc) * 100;
+			                	var _g = _color_get_g(_cc) * 100;
+			                	var _b = _color_get_b(_cc) * 100;
+			                	var _a = _color_get_a(_cc) * 100;
+			                	
+			                	var _txt = $"r {_r}%, g {_g}%, b {_b}%, a {_a}%";
+			                	draw_text(tx, cy + ch / 2, _txt);
+			                	_tw += string_width(_txt);
+			                	 tx += string_width(_txt);
+			                	break;
+		            	}
+		            	
+		            	switch(_shader_prev) {
+		            		case sh_channel_R : _chan_val = $"r:{color_get_r(_cc)}"; break;
+							case sh_channel_G : _chan_val = $"g:{color_get_g(_cc)}"; break;
+							case sh_channel_B : _chan_val = $"b:{color_get_b(_cc)}"; break;
+							case sh_channel_A : _chan_val = $"a:{color_get_a(_cc)}"; break;
+		            	}
+		            	
+		            }
+		            
+		            if(_chan_val != "") {
+		            	var _ctxt = $" ({_chan_val})";
+		            	
+		            	_tw += ui(2);
+		            	 tx += ui(2);
+		            	 
+		            	draw_text(tx, cy + ch / 2, _ctxt);
+	                	_tw += string_width(_ctxt);
+		            }
+		            
+		            _tw += ui(6)
+		            break;
 	            
-	            var tx = cx + cw + ui(8);
-	            draw_set_text(f_p0, fa_left, fa_center, COLORS._main_text);
-	            
-	            if(is_array(_da)) {
-	            	draw_text(tx, cy + ch / 2, _da);
-	            	_tw += string_width(_da);
+            	case "tileset":
+	            	cw = ch;
 	            	
-	            } else {
-	            	switch(PROJECT.previewSetting.color_format) {
-	            		case 0 : 
-			                var hx = colorToHex(_cc);
-			                draw_text(tx, cy + ch / 2, hx);
-			            
-			                 tx += string_width(hx) + ui(8);
-			                _tw += string_width(hx) + ui(8);
-			                draw_set_color(COLORS._main_text_sub);
-			                
-			                var _txt = $"({color_get_alpha(_cc)})";
-			                draw_text(tx, cy + ch / 2, _txt);
-			                _tw += string_width(_txt);
-			                break;
-			                
-		                case 1 : 
-		                	var _r = _color_get_r(_cc) * 100;
-		                	var _g = _color_get_g(_cc) * 100;
-		                	var _b = _color_get_b(_cc) * 100;
-		                	var _a = _color_get_a(_cc) * 100;
-		                	
-		                	var _txt = $"r {_r}%, g {_g}%, b {_b}%, a {_a}%";
-		                	draw_text(tx, cy + ch / 2, _txt);
-		                	_tw += string_width(_txt);
-		                	break;
-	            	}
-	            }
-	            
-	            _tw += ui(6)
-	            
-            } else if(_ty == "tileset") {
-            	cw = ch;
-            	
-				var _in = sample_data.index;
-				
-				sample_data.drawFn(_in, cx, cy, cw, ch);
-				draw_sprite_stretched_add(THEME.box_r2, 1, cx, cy, cw, ch, c_white, 0.3);
-				_tw += cw + ui(8);
-				
-				var tx = cx + cw + ui(8);
-				draw_set_text(f_p0, fa_left, fa_center, COLORS._main_text);
-				
-				var _txt = $"Tile {_in}";
-				draw_text(tx, cy + ch / 2, _txt);
-				_tw += string_width(_txt);
+					var _in = sample_data.index;
+					
+					sample_data.drawFn(_in, cx, cy, cw, ch);
+					draw_sprite_stretched_add(THEME.box_r2, 1, cx, cy, cw, ch, c_white, 0.3);
+					_tw += cw + ui(8);
+					
+					var tx = cx + cw + ui(8);
+					draw_set_text(f_p0, fa_left, fa_center, COLORS._main_text);
+					
+					var _txt = $"Tile {_in}";
+					draw_text(tx, cy + ch / 2, _txt);
+					_tw += string_width(_txt);
+					break;
             }
             
         } else {
