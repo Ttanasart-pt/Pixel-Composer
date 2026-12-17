@@ -369,9 +369,9 @@ uniform sampler2D twistSurf;
 
 void main() {
 	vec2 coord;
-	vec2 til   = tile/* * vec2(1., PI * 2.)*/;
-	vec2 _tile = swap == 1? til.yx : til;
-	vec2 cen   = center / dimension;
+	vec2 cen      = center / dimension;
+	vec2 _tile    = swap == 1? tile.yx : tile;
+	     _tile.x *= 2.;
 	
 	float ang = angle.x;
 	if(angleUseSurf == 1) {

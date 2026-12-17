@@ -73,7 +73,7 @@ function Node_Polar(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 		surface_set_shader(_outSurf, sh_polar);
 			shader_set_interpolation( _surf );
 			shader_set_2( "dimension", surface_get_dimension(_surf));
-			shader_set_2( "tile",      _tile );
+			shader_set_2( "tile",      [_tile[0], _tile[1]] );
 			shader_set_2( "center",    _cent );
 			
 			shader_set_i( "invert",    _invt );
