@@ -12,7 +12,14 @@ vec2  pfract(in vec2  f) { return vec2(pfract(f.x), pfract(f.y)); }
 
 void main() {
     vec4 c = texture2D( gm_BaseTexture, v_vTexcoord );
-    vec2 p = mix(pfract(c.xy), pfract(c.zw), anchor);
+    
+    vec2 regSiz = c.zw - c.xy;
+    if(regSiz.x > 1.) c.xz = vec2(0.,1.);
+    if(regSiz.y > 1.) c.yw = vec2(0.,1.);
+    
+    vec2 reg0 = pfract(c.xy);
+    vec2 reg1 = pfract(c.zw);
+    vec2 p = mix(reg0, reg1, anchor);
     
 	gl_FragColor = c;
 	

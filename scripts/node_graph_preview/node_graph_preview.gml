@@ -4,23 +4,31 @@ function Node_Graph_Preview(_x, _y, _group = noone) : Node(_x, _y, _group) const
 	
 	newInput( 0, nodeValue_Surface( "Surface" )).rejectArray();
 	
-	////- =Display
+	////- =Transform
 	newInput( 1, nodeValue_Vec2(   "Position", [0,0] )).rejectArray();
-	newInput( 2, nodeValue_Float(  "Scale",    1     )).rejectArray()
 	newInput( 3, nodeValue_Bool(   "Sticky",   true  )).rejectArray();
+	newInput( 2, nodeValue_Float(  "Scale",    1     )).rejectArray()
+	newInput( 5, nodeValue_Bool(   "Tiled",    false )).rejectArray();
+	
+	////- =Rendering
 	newInput( 4, nodeValue_Slider( "Alpha",    0.5   )).rejectArray();
+	// 6
 	
 	input_display_list = [ 0,
-		[ "Display", false ], 1, 2, 4, 3, 
+		[ "Transform", false ], 1, 3, 2, 5, 
+		[ "Rendering", false ], 4, 
 	];
 	
 	////- Node
 	
 	surf  = noone;
-	stick = true;
+	
 	pos_x = x;
 	pos_y = y;
+	stick = true;
 	sca   = 1;
+	tile  = false;
+	
 	alpha = 1;
 	
 	dragging = noone;
@@ -30,17 +38,23 @@ function Node_Graph_Preview(_x, _y, _group = noone) : Node(_x, _y, _group) const
 	drag_my  = 0;
 	
 	static update = function(frame = CURRENT_FRAME) {
-		var _surf = getInputData(0);
-		var _posi = getInputData(1);
-		var _scal = getInputData(2);
-		var _stck = getInputData(3);
-		var _alph = getInputData(4);
+		var _surf = getInputData( 0);
+		
+		var _posi = getInputData( 1);
+		var _stck = getInputData( 3);
+		var _scal = getInputData( 2);
+		var _tile = getInputData( 5);
+		
+		var _alph = getInputData( 4);
 		
 		surf  = _surf;
+		
 		pos_x = _posi[0];
 		pos_y = _posi[1];
-		sca   = _scal;
 		stick = _stck;
+		sca   = _scal;
+		tile  = _tile;
+		
 		alpha = _alph;
 	}
 	
@@ -53,7 +67,8 @@ function Node_Graph_Preview(_x, _y, _group = noone) : Node(_x, _y, _group) const
 		var yy = stick? pos_y : _y + pos_y * _s;
 		var ss = stick? sca   : sca * _s;
 		
-		draw_surface_ext(surf, xx, yy, ss, ss, 0, c_white, alpha);
+		if(tile) draw_surface_tiled_ext(surf, xx, yy, ss, ss, c_white, alpha);
+		else     draw_surface_ext(surf, xx, yy, ss, ss, 0, c_white, alpha);
 		
 		if(dragging == 1) {
 			var _x0 = stick? drag_sx + (_mx - drag_mx) : drag_sx + (_mx - drag_mx) / _s;

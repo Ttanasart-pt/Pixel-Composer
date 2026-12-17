@@ -9,7 +9,14 @@ vec2  pfract(in vec2  f) { return vec2(pfract(f.x), pfract(f.y)); }
 
 void main() {
     vec4 c = texture2D( gm_BaseTexture, v_vTexcoord );
-    vec2 p = (pfract(c.xy) + pfract(c.zw)) / 2.;
+    
+    vec2 regSiz = c.zw - c.xy;
+    if(regSiz.x > 1.) c.xz = vec2(0.,1.);
+    if(regSiz.y > 1.) c.yw = vec2(0.,1.);
+    
+    vec2 reg0 = pfract(c.xy);
+    vec2 reg1 = pfract(c.zw);
+    vec2 p  = (reg0 + reg1) / 2.;
     
 	if(c.rgb == vec3(0.)) {
 		gl_FragColor = vec4(0.);
@@ -22,5 +29,5 @@ void main() {
 		if(sel == 0.) { gl_FragColor = vec4(0.); return; }
 	}
 	
-	gl_FragColor = vec4( pfract(c.xy), 0., 1. ) * v_vColour;
+	gl_FragColor = vec4( reg0, 0., 1. ) * v_vColour;
 }

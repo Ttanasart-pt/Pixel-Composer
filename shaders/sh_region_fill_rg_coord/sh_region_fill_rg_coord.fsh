@@ -15,7 +15,14 @@ float random (in vec2 st, float seed) { return fract(sin(dot(st.xy + mod(seed, 1
 
 void main() {
     vec4 c = texture2D( gm_BaseTexture, v_vTexcoord );
-    vec2 p = (pfract(c.xy) + pfract(c.zw)) / 2.;
+    
+    vec2 regSiz = c.zw - c.xy;
+    if(regSiz.x > 1.) c.xz = vec2(0.,1.);
+    if(regSiz.y > 1.) c.yw = vec2(0.,1.);
+    
+    vec2 reg0 = pfract(c.xy);
+    vec2 reg1 = pfract(c.zw);
+    vec2 p  = (reg0 + reg1) / 2.;
     
 	if(c.rgb == vec3(0.)) {
 		gl_FragColor = vec4(0.);
@@ -29,7 +36,7 @@ void main() {
 	}
 	
 	vec2  t = (v_vTexcoord - c.xy) / (c.zw - c.xy);
-	float r = mix(rotationRandom.x, rotationRandom.y, random(fract(c.xy), seed));
+	float r = mix(rotationRandom.x, rotationRandom.y, random(reg0, seed));
 	t = (t - .5) * mat2(cos(r), -sin(r), sin(r), cos(r)) + .5;
 	
 	float b = 0.;
