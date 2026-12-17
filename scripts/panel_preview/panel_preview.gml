@@ -2592,14 +2592,14 @@ function Panel_Preview() : PanelContent() constructor {
     			_prev_obj = _node.getPreviewObject();
     		else {
     			var _data = getNodePreviewData();
+    			
     			var _prev = d3_preview_objects[d3_preview_object_index];
     			if(_prev[2] == undefined) _prev[2] = _prev[3]();
     			var _obj = _prev[2];
     			
     			var _mat = d3_preview_material;
-    			if(is(_data, __d3dMaterial))
-    				 _mat = _data;
-    			else _mat.surface = _data;
+    			if(is(_data, __d3dMaterial)) _mat = _data;
+    			else if(is_surface(_data))   _mat.setSurface(_data);
     			
     			for( var i = 0, n = _obj.object_counts; i < n; i++ ) 
     				_obj.materials[i] = _mat;
