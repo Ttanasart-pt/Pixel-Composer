@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"node_cross_section",
   "parent":{
-    "name":"generator",
-    "path":"folders/nodes/data/generator.yy",
+    "name":"analyze",
+    "path":"folders/nodes/data/generator/analyze.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

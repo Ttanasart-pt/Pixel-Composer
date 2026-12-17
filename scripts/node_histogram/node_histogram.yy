@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"node_histogram",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"node_histogram",
+  "parent":{
+    "name":"analyze",
+    "path":"folders/nodes/data/generator/analyze.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

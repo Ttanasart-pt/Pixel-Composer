@@ -1,0 +1,12 @@
+{
+  "$GMShader":"",
+  "%Name":"sh_histogram_cvt",
+  "name":"sh_histogram_cvt",
+  "parent":{
+    "name":"histogram",
+    "path":"folders/nodes/data/generator/analyze/histogram.yy",
+  },
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}

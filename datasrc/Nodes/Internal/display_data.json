@@ -991,6 +991,7 @@
             "Node_Interpret_Number",
             "Node_Interpret_Matrix",
             "Node_Cross_Section",
+            "Node_Histogram",
             { "label": "/Pixel Builder" },
             "Node_Pixel_Builder",
             

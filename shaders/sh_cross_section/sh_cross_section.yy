@@ -3,8 +3,8 @@
   "%Name":"sh_cross_section",
   "name":"sh_cross_section",
   "parent":{
-    "name":"generator",
-    "path":"folders/nodes/data/generator.yy",
+    "name":"analyze",
+    "path":"folders/nodes/data/generator/analyze.yy",
   },
   "resourceType":"GMShader",
   "resourceVersion":"2.0",

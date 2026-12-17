@@ -1,0 +1,6 @@
+{
+    "name":          "Surface Histogram",
+    "spr":           "s_node_histogram",
+    "baseNode":      "Node_Histogram",
+    "pxc_version":    122052,
+}

@@ -3,9 +3,9 @@
   "%Name":"note_cross_section",
   "name":"note_cross_section",
   "parent":{
-    "name":"generator",
-    "path":"folders/nodes/data/generator.yy",
+    "name":"analyze",
+    "path":"folders/nodes/data/generator/analyze.yy",
   },
   "resourceType":"GMNotes",
-  "resourceVersion":"1.1",
+  "resourceVersion":"2.0",
 }
