@@ -6,6 +6,11 @@
         "date": "2026-12-17T02:15:52.787Z",
         "node": "Level Selector",
         "commit": "**Level Selector**: Fix crash on creation."
+      },
+      {
+        "date": "2026-12-17T02:37:34.482Z",
+        "node": "Panel Inspector",
+        "commit": "**Panel Inspector**: Fix error with unregistered section."
       }
     ]
   },

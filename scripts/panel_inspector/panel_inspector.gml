@@ -993,7 +993,8 @@ function Panel_Inspector() : PanelContent() constructor {
             var yy    = _y + hh;
             var _draw = yy + ui(8) < con_h && yy > -ui(8);
             
-            if(currSec != "") _heiMap[$ currSec][1] = max(_heiMap[$ currSec][1], _y + hh + padd);
+            if(currSec != "" && has(_heiMap, currSec)) 
+            	_heiMap[$ currSec][1] = max(_heiMap[$ currSec][1], _y + hh + padd);
             
             if(i < amoIn) { // inputs
                 var _dsl = _inspecting.input_display_list;
@@ -1218,7 +1219,7 @@ function Panel_Inspector() : PanelContent() constructor {
 	                
 	                var togl = array_safe_get_fast(jun, 2, noone);
 	                var righ = array_safe_get_fast(jun, 3, noone);
-	                var heig = _heiMap[$ ikey] ?? [0,segHei];
+	                var heig = _heiMap[$ ikey] ?? [ 0, segHei ];
 	                
 	                var lbhh = heig[1] - heig[0];
 		                

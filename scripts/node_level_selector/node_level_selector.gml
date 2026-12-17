@@ -60,11 +60,11 @@ function Node_Level_Selector(_x, _y, _group = noone) : Node_Processor(_x, _y, _g
 		return _h;
 	});
 	
-	input_display_list = [ 5, 6, 
+	input_display_list = [  5,  6, 
 		level_renderer,
-		["Surfaces", true],	0, 3, 4, 7, 8, 
-		["Level",	false],	1, 9, 2, 10, 12, 
-		["Output",	false],	11, 
+		[ "Surfaces", true ],  0,  3,  4,  7,  8, 
+		[ "Level",   false ],  1,  9,  2, 10, 12, 
+		[ "Output",  false ], 11, 
 	];
 	
 	////- Node
@@ -86,24 +86,25 @@ function Node_Level_Selector(_x, _y, _group = noone) : Node_Processor(_x, _y, _g
 		return w_hovering;
 	}
 	
-	static onInspect = function() {
-		histogramUpdate(getInputData(0));
-	}
-	
 	static processData = function(_outSurf, _data, _array_index) {
+		#region data
+			var _surf = _data[ 0];
+		#endregion
+		
+		histogramUpdate(_surf);
 		
 		surface_set_shader(_outSurf, sh_level_selector);
-			shader_set_f_map("middle", _data[1], _data[ 9], inputs[1]);
-			shader_set_f_map("range" , _data[2], _data[10], inputs[2]);
-			shader_set_f("smoothness", _data[12]);
-			shader_set_i("keep", _data[11]);
+			shader_set_m( "middle",     _data[ 1], _data[ 9], inputs[1] );
+			shader_set_m( "range" ,     _data[ 2], _data[10], inputs[2] );
+			shader_set_f( "smoothness", _data[12] );
+			shader_set_i( "keep",       _data[11] );
 			
-			draw_surface_safe(_data[0]);
+			draw_surface_safe(_surf);
 		surface_reset_shader();
 		
 		__process_mask_modifier(_data);
-		_outSurf = mask_apply_input(_data[0], _outSurf, _data[3], _data[4], inputs[3]);
-		_outSurf = channel_apply(_data[0], _outSurf, _data[6]);
+		_outSurf = mask_apply_input(_surf, _outSurf, _data[3], _data[4], inputs[3]);
+		_outSurf = channel_apply(_surf, _outSurf, _data[6]);
 		
 		return _outSurf;
 	}
