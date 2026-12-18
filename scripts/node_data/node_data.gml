@@ -403,7 +403,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 		preview_hotkeys    = undefined;
 	#endregion
 	
-	#region ---- Rendering ------
+	#region ---- Rendering ----
 		animation_range_update = false;
 		animation_range_start  = undefined;
 		animation_range_end    = undefined;
@@ -431,7 +431,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 		treeItem         = undefined;
 	#endregion
 	
-	#region ---- Timeline ------
+	#region ---- Timeline ----
 		timeline_item    = new timelineItemNode(self);
 		anim_priority    = array_length(project.allNodes);
 		is_anim_timeline = false;
@@ -578,7 +578,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 	static getDisplayName    = function() /*=>*/ {return renamed?                display_name : name};
 	static getInternalName   = function() /*=>*/ {return internalName != ""?     internalName : name};
 	
-	static resetInternalName = function() {
+	static resetInternalName = function() /*=>*/ {
 		var _str = string_replace_all(name, " ", "_");
 			_str = string_replace_all(_str,  "/", "");
 			_str = string_replace_all(_str,  "-", "");

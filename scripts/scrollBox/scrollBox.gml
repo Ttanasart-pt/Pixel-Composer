@@ -91,10 +91,22 @@ function scrollBox(_data, _onModify, _update_hover = true) : widget() constructo
 		var len = array_length(data_list);
 		var ind = curr_val;
 		
-		do ind = safe_mod(ind - dir + len, len);
-		until(data_list[ind] != -1 || ind == curr_val);
-		
-		onModify(ind);
+		if(is_numeric(ind)) {
+			do ind = safe_mod(ind - dir + len, len);
+			until(data_list[ind] != -1 || ind == curr_val);
+			onModify(ind);
+			
+		} else {
+			var nind = array_find(data_list, ind);
+			var sind = curr_val;
+			if(nind < 0) return;
+			
+			do nind = safe_mod(nind - dir + len, len);
+			until(data_list[nind] != -1 || nind == sind);
+			
+			onModify(data_list[nind]);
+			
+		}
 	}
 	
 	static trigger = function() {

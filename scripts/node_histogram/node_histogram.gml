@@ -14,7 +14,7 @@ function Node_Histogram(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 	newInput( 3, nodeValue_Float(   "Sampling", 1             ));
 	
 	newInput( 7, nodeValue_Slider(  "Scale",    1             ));
-	newInput( 8, nodeValue_Bool(    "Invert",   false         ));
+	newInput( 8, nodeValue_Bool(    "Flip",     false         ));
 	
 	////- =Rendering
 	newInput(11, nodeValue_EButton(  "Type",     0, ["Bar", "Curve"] ));

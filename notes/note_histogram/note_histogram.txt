@@ -1,0 +1,22 @@
+Create a histogram of a surface.
+
+## Properties
+
+[proptable]
+Surface
+Surface In|Input Surface.
+Level|Range of brightness to calculate the histogram.
+
+Histogram
+Axis|Histogram axis
+Sampling|Step width in pixel (e.g. 128px width with sampling of 2 will create 64 samples).
+Flip|Flip histogram.
+
+Rendering
+Type|Rendering type.
+
+BG|Whether to draw solid color background.
+BG Color|Background color
+
+Color|Base color
+[/proptable]

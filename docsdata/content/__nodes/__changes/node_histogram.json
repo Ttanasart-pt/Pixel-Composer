@@ -1,0 +1,12 @@
+[
+  {
+    "version": "1.22.5.302",
+    "changes": [
+      {
+        "date": "2026-12-18T01:56:19.526Z",
+        "node": "",
+        "commit": "**ScrollBox**: Fix error when trying to shift+wheel string enum."
+      }
+    ]
+  }
+]

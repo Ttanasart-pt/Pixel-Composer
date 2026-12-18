@@ -1,0 +1,11 @@
+{
+  "$GMNotes":"v1",
+  "%Name":"note_histogram",
+  "name":"note_histogram",
+  "parent":{
+    "name":"analyze",
+    "path":"folders/nodes/data/generator/analyze.yy",
+  },
+  "resourceType":"GMNotes",
+  "resourceVersion":"1.1",
+}
