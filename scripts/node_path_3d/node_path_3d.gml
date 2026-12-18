@@ -1160,6 +1160,7 @@ function Node_Path_3D(_x, _y, _group = noone) : Node(_x, _y, _group) constructor
 		
 		var minx =  99999, miny =  99999, minz =  99999;
 		var maxx = -99999, maxy = -99999, maxz = -99999;
+		var _inst = false;
 				
 		anchor_view = array_verify(anchor_view, array_length(anchors));
 				
@@ -1167,7 +1168,6 @@ function Node_Path_3D(_x, _y, _group = noone) : Node(_x, _y, _group) constructor
 			draw_set_color(COLORS._main_accent);
 			
 			var _v3   = new __vec3();
-			var _inst = false;
 			
 			for( var i = 0, n = array_length(segments); i < n; i++ ) {
 				var _seg = segments[i];
