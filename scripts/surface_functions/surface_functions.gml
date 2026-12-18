@@ -247,6 +247,25 @@
 		return surface_size_to(surf, w, h, format, true);
 	}
 
+	function surface_verify_depth(surf, w, h, format = surface_rgba8unorm) {
+		var _val = is_just_surface(surf);
+		if(_val) {
+			_val &= surface_get_width(surf) == w && surface_get_height(surf) == h && surface_get_format(surf) == format;
+			_val &= surface_has_depth(surf);
+		}
+		
+		if(_val) return surf;
+		
+		surface_free_safe(surf);
+		
+		var _dep = surface_get_depth_disable();
+		surface_depth_disable(false);
+		var _nsurf = surface_create_valid(w, h, format);
+		surface_depth_disable(_dep);
+		
+		return _nsurf;
+	}
+	
 	function surface_valid(surf, w, h, format = surface_rgba8unorm) {
 		INLINE
 		
@@ -534,12 +553,13 @@
 
 #region =================================== CREATE ===================================
 	
-	// #macro surface_create surface_create_log
-	// #macro __surface_create surface_create
-	// function surface_create_log(w, h, format = surface_rgba8unorm) {
-	// 	show_debug_message($"surface_create: {w},{h}");
-	// 	return __surface_create(w, h, format);
-	// }
+	#macro surface_create surface_create_log
+	#macro __surface_create surface_create
+	function surface_create_log(w, h, format = surface_rgba8unorm) {
+		show_debug_message($"surface_create: {w},{h}");
+		printCallStack();
+		return __surface_create(w, h, format);
+	}
 	
 	// #macro surface_resize surface_resize_log
 	// #macro __surface_resize surface_resize

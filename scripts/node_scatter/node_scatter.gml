@@ -16,8 +16,8 @@
 #endregion
 
 function Node_Scatter(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) constructor {
-	name      = "Scatter";
-	use_depth = true;
+	name  = "Scatter";
+	create_surface  = false;
 	dimension_index = 1;
 	
 	newInput(10, nodeValue_Seed());
@@ -736,7 +736,7 @@ function Node_Scatter(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 			var _p = [ 0, 0 ];
 		#endregion
 		
-		var _outSurf = _outData[0];
+		var _outSurf = surface_verify_depth(_outData[0], _dim[0], _dim[1], attrDepth());
 		
 		surface_set_shader(_outSurf, _dyna? sh_sample_shape : sh_sample);
 			shader_set_interpolation(_inSurf, _dim);

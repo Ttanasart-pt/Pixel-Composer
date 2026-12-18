@@ -17,9 +17,9 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 	process_length   = [];
 	process_running  = [];
 	
-	manage_atlas = true;
-	atlas_index  = 0;
-	use_depth    = false;
+	manage_atlas   = true;
+	atlas_index    = 0;
+	create_surface = true;
 	
 	icon = THEME.node_processor_icon;
 	
@@ -235,16 +235,13 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 		}
 		
 		if(process_amount == 1) {
-			if(dimension_index > -1) {
-				if(use_depth) surface_depth_disable(false);
-				
+			if(create_surface && dimension_index > -1) {
 				var _dim = getDimension();
 				for(var i = 0; i < _os; i++) {
 					if(outputs[i].type != VALUE_TYPE.surface || outputs[i].parameters.skip_verify) continue;
 					_out[i] = surface_verify(_out[i], _dim[0], _dim[1], attrDepth());
 				}
 				
-				if(use_depth) surface_depth_disable(true);
 			}
 			
 			if(_os == 1) {
@@ -282,20 +279,15 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 			
 			var _outa = array_create(_os);
 				
-			if(dimension_index > -1) {
+			if(create_surface && dimension_index > -1) {
 				var _dim  = getDimension(l);
 				var i = 0;
 				
-				if(use_depth) surface_depth_disable(false);
-				
 				for(var i = 0; i < _os; i++) {
 					_outa[i] = array_safe_get(_out[i], l);
-					
 					if(outputs[i].type != VALUE_TYPE.surface || outputs[i].parameters.skip_verify) continue;
 					_outa[i] = surface_verify(_outa[i], _dim[0], _dim[1], attrDepth());
 				}
-				
-				if(use_depth) surface_depth_disable(true);
 				
 			} else {
 				var i = 0;
@@ -354,11 +346,10 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 		var os = array_length(outputs);
 		
 		var _dim = getDimension();
-		if(use_depth) surface_depth_disable(false);
 		
 		if(os == 1) {
 			_outputs = outputs[0].getValue(frame);
-			if(outputs[0].type == VALUE_TYPE.surface)
+			if(create_surface && outputs[0].type == VALUE_TYPE.surface)
 				_outputs = surface_verify(_outputs, _dim[0], _dim[1]);
 					
 			__process_signature = outputs[0].type;
@@ -374,7 +365,8 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 			for( var i = 0, n = os; i < n; i++ ) {
 				var _out = outputs[i];
 				_outputs[i] = _out.getValue(frame);
-				if(_out.type == VALUE_TYPE.surface)
+				
+				if(create_surface && _out.type == VALUE_TYPE.surface)
 					_outputs[i] = surface_verify(_outputs[i], _dim[0], _dim[1]);
 			}
 			
@@ -388,8 +380,6 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 			}
 				
 		}
-		
-		if(use_depth) surface_depth_disable(true);
 		
 		if(processData_postbatch != undefined) processData_postbatch(frame);
 		if(postProcess           != undefined) postProcess(frame);

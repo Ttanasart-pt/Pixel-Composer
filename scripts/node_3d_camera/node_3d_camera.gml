@@ -6,9 +6,11 @@
 
 function Node_3D_Camera(_x, _y, _group = noone) : Node_3D_Object(_x, _y, _group) constructor {
 	name = "3D Camera";
-	w = 128;
+	w    = 128;
 	
+	create_surface  = false;
 	dimension_index = in_d3d + 2;
+	
 	object   = new __3dCamera_object();
 	camera   = new __3dCamera();
 	lookat   = new __3dGizmoSphere(0.5, c_ltgray, 1);
@@ -341,8 +343,7 @@ function Node_3D_Camera(_x, _y, _group = noone) : Node_3D_Object(_x, _y, _group)
 		
 		#region submit
 			for( var i = 0, n = array_length(_outData); i < n; i++ ) {
-				if(is_surface(_outData[i]) && !surface_has_depth(_outData[i])) surface_free(_outData[i]);
-				_outData[i] = surface_verify(_outData[i], _dim[0], _dim[1]);
+				_outData[i] = surface_verify_depth(_outData[i], _dim[0], _dim[1]);
 				surface_clear(_outData[i]);
 			}
 			

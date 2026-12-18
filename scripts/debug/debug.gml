@@ -203,5 +203,6 @@ function printCallStack(maxDepth = 32) {
 		}
 	}
 	
-	print(text);
+	// print(text);
+	show_debug_message(text);
 }

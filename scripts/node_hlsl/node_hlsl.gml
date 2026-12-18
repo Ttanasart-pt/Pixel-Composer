@@ -41,6 +41,7 @@
 function Node_HLSL(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) constructor {
 	name   = "HLSL";
 	shader = { vs: -1, fs: -1 };
+	create_surface = false;
 	
 	defHLSL = @"float4 surfaceColor = gm_BaseTextureObject.Sample(gm_BaseTexture, input.uv);
 output.color = surfaceColor;"
