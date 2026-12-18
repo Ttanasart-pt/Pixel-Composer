@@ -6,6 +6,11 @@
         "date": "2026-12-18T06:28:18.817Z",
         "node": "",
         "commit": "**3D Camera**: Fix node create new depth buffer every update."
+      },
+      {
+        "date": "2026-12-18T06:45:27.101Z",
+        "node": "",
+        "commit": "Loading project made in version before version string watermark now use inferred version string instead of displaying the current version string."
       }
     ]
   },

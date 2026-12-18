@@ -967,8 +967,31 @@ function Project() constructor {
 			
 		}
 		
-		version     = _map[$ "version"]     ?? version;
-		versions    = _map[$ "versions"]    ?? versions;
+		#region VERSION
+			version = _map[$ "version"] ?? version;
+			
+			if(has(_map, "versions"))
+				versions = _map[$ "versions"];
+			else {
+				if(version <= 99_999) { // X.XX.XX
+					var _major = floor(version / 10_000); // always 1
+					var _minor = floor((version - _major * 10_000) / 100);
+					var _patch = version % 100;
+					
+					print(version, _major, _minor, _patch)
+					versions = $"{_major}.{_minor}.{_patch}";
+					
+				} else if(version <= 999_999) { // X.XX.XX.X [current]
+					var _major = floor(version / 100_000); // always 1
+					var _minor = floor((version - _major * 100_000) / 1_000);
+					var _beta  = floor((version - _major * 100_000 - _minor * 1_000) / 10);
+					var _patch = version % 10;
+					versions = $"{_major}.{_minor}.{_beta}.{_patch}";
+					
+					
+				}
+			}
+		#endregion
 		
 		readonly    = _map[$ "readonly"]    ?? readonly;
 		usage_timer = _map[$ "usage_timer"] ?? usage_timer;

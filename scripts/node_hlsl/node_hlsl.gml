@@ -269,7 +269,9 @@ struct PixelShaderOutput {
 		if(shader.vs < 0 || !d3d11_shader_exists(shader.vs)) return noone;
 		if(shader.fs < 0 || !d3d11_shader_exists(shader.fs)) return noone;
 		
-		_output = surface_verify(_output, surface_get_width_safe(_surf), surface_get_height_safe(_surf));
+		var sw = surface_get_width_safe(_surf);
+		var sh = surface_get_height_safe(_surf);
+		_output = surface_verify(_output, sw, sh);
 		
 		surface_set_target(_output);
 			DRAW_CLEAR

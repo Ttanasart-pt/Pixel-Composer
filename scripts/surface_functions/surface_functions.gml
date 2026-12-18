@@ -553,13 +553,13 @@
 
 #region =================================== CREATE ===================================
 	
-	#macro surface_create surface_create_log
-	#macro __surface_create surface_create
-	function surface_create_log(w, h, format = surface_rgba8unorm) {
-		show_debug_message($"surface_create: {w},{h}");
-		printCallStack();
-		return __surface_create(w, h, format);
-	}
+	// #macro surface_create surface_create_log
+	// #macro __surface_create surface_create
+	// function surface_create_log(w, h, format = surface_rgba8unorm) {
+	// 	show_debug_message($"surface_create: {w},{h}");
+	// 	printCallStack();
+	// 	return __surface_create(w, h, format);
+	// }
 	
 	// #macro surface_resize surface_resize_log
 	// #macro __surface_resize surface_resize
