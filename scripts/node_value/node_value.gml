@@ -3215,15 +3215,25 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 		if(is_anim) animator.updateKeyMap();
 		
 		if(con_node != -1) unit.mode = def_unit;
-		if(unitUse && !has(_map, "unit") && is_modified) {
-			_map[$ "unit"] = 0;
+		if(unitUse) {
+			var _err = "";
 			
-			node.project.addError($"{toStringS()}: unit unset.", self).setSpr(THEME.unit_ref).setFix(
+			if(!has(_map, "unit") && is_modified) {
+				_map[$ "unit"] = 0;
+				_err = "unit unset.";
+				
+			} else if(!is_modified && _map[$ "unit"] != def_unit) {
+				_err = "unit mismatch.";
+				
+			}
+			
+			if(_err != "") node.project.addError($"{toStringS()}: {_err}", self).setSpr(THEME.unit_ref).setFix(
 				button(function() /*=>*/ { unit.mode = !unit.mode; node.triggerRender(); })
 					.setIcon(THEME.gear).iconPad().setBaseSprite(THEME.button_hide_fill)
 					.setTooltip(__txt("Switch Unit"))
 			);
 		}
+		
 		unit.mode = _map[$ "unit"] ?? unit.mode;
 		
 		setBypass(_map[$ "bypass"] ?? false);

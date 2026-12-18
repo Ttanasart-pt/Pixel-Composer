@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.5.302",
+    "changes": [
+      {
+        "date": "2026-12-18T06:56:56.638Z",
+        "node": "Project Migration",
+        "commit": "**Project Migration**: Add check for non-modified value that has different unit from default unit."
+      }
+    ]
+  },
+  {
     "version": "1.22.5.201",
     "changes": [
       {

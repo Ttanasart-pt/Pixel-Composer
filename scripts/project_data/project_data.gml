@@ -978,7 +978,6 @@ function Project() constructor {
 					var _minor = floor((version - _major * 10_000) / 100);
 					var _patch = version % 100;
 					
-					print(version, _major, _minor, _patch)
 					versions = $"{_major}.{_minor}.{_patch}";
 					
 				} else if(version <= 999_999) { // X.XX.XX.X [current]
@@ -986,6 +985,7 @@ function Project() constructor {
 					var _minor = floor((version - _major * 100_000) / 1_000);
 					var _beta  = floor((version - _major * 100_000 - _minor * 1_000) / 10);
 					var _patch = version % 10;
+					
 					versions = $"{_major}.{_minor}.{_beta}.{_patch}";
 					
 					
