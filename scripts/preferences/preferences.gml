@@ -424,6 +424,10 @@
 			PREFERENCES.whitelist_directory = [];
 		#endregion
 		
+		#region FILE SELECTOR
+			PREFERENCES.fs_grid_size = 104;
+		#endregion
+		
 		PREFERENCES_DEF = variable_clone(PREFERENCES);
 		
 		global.menuItems_pie_add_node = [

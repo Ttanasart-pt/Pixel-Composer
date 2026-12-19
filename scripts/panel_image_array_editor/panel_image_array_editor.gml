@@ -181,12 +181,10 @@ function Panel_Image_Array_Editor(_junction) : PanelContent() constructor {
 		    if(inb_hover == -1) {
 		        menuCall("image_array_edit_menu_empty", [
     				menuItem(__txt("Add") + "...", function() /*=>*/ { 
-    				    var path = get_open_filenames_compat(FILE_SEL_IMAGE, "");
-                		if(path == "") return;
+    				    get_open_filenames_compat(FILE_SEL_IMAGE, "", undefined, undefined, function(_paths) /*=>*/ {
+	    				    array_append(data, _paths); apply();	
+    				    });
                 		
-            			var paths = string_splice(path, "\n");
-            			array_append(data, paths);
-            			apply();
     				}, THEME.add),
     				menuItem(__txt("Sort"), function() /*=>*/ { sortByName(); }, THEME.text)
     			]);
@@ -243,12 +241,9 @@ function Panel_Image_Array_Editor(_junction) : PanelContent() constructor {
 		
 		var bc = COLORS._main_value_positive;
 		if(buttonInstant(bb, bx, by, bs, bs, m, pHOVER, pFOCUS, "Add...", THEME.add, 0, bc, 1, .75) == 2) {
-			var path = get_open_filenames_compat(FILE_SEL_IMAGE, "");
-    		if(path == "") return;
-    		
-			var paths = string_splice(path, "\n");
-			array_append(data, paths);
-			apply();
+			get_open_filenames_compat(FILE_SEL_IMAGE, "", undefined, undefined, function(_paths) /*=>*/ {
+				array_append(data, _paths); apply();
+			});
 		}
 		
 		bx -= bs + ui(2);

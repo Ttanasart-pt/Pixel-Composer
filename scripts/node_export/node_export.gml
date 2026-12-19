@@ -13,16 +13,15 @@ MPEG-4 (.mp4)|*.mp4";
 		var _dir = PROJECT.attributes.export_dir;
 		if(_dir == "") _dir = PREFERENCES.dialog_path;
 		
-		path = get_save_filename_compat(_ext, "export", "Export to", _dir);
-		key_release();
-		
-		var _dirr = filename_dir(path) + "/";
-		var _namm = filename_name_only(path);
-		var _extt = filename_ext(path);
-		
-		node.inputs[ 1].setValue(_dirr);
-		node.inputs[20].setValue(_namm);
-		node.extensionCheck(_extt);
+		get_save_filename_compat(_ext, "export", "Export to", _dir, function(_path, _node) /*=>*/ {
+			var _dirr = filename_dir(_path) + "/";
+			var _namm = filename_name_only(_path);
+			var _extt = filename_ext(_path);
+			
+			_node.inputs[ 1].setValue(_dirr);
+			_node.inputs[20].setValue(_namm);
+			_node.extensionCheck(_extt);
+		}, node);
 	}
 	
 	return node;

@@ -35,13 +35,14 @@ function Node_Processor(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 	
 	////- Getters
 	
-	static getInputData  = function(index, def = 0, _arr = preview_index) { return inputs_data_array  != undefined? array_safe_get_fast(inputs_data_array[min(process_amount-1, _arr)],  index, def) : inputs[index].getValue();  }
-	static getOutputData = function(index, def = 0, _arr = preview_index) { return outputs_data_array != undefined? array_safe_get_fast(outputs_data_array[min(process_amount-1, _arr)], index, def) : outputs[index].getValue(); }
+	static getInputData  = function(index, def = 0, _arr = preview_index) { return process_amount && inputs_data_array  != undefined? array_safe_get_fast(inputs_data_array[ clamp(_arr, 0, process_amount-1)], index, def) : inputs[index].getValue();  }
+	static getOutputData = function(index, def = 0, _arr = preview_index) { return process_amount && outputs_data_array != undefined? array_safe_get_fast(outputs_data_array[clamp(_arr, 0, process_amount-1)], index, def) : outputs[index].getValue(); }
 	
 	static getDimension = function(arr = 0) { 
 		if(dimension_index < 0 || dimension_index >= array_length(inputs) || inputs_data_array == undefined) return PROJ_SURF;
+		if(process_amount == 0) return PROJ_SURF;
 		
-		var _dt = inputs_data_array[min(process_amount-1, arr)][dimension_index];
+		var _dt = inputs_data_array[clamp(arr, 0, process_amount-1)][dimension_index];
 		
 		var _ip = array_safe_get(inputs, dimension_index, noone);
 	    if(is(_ip, __NodeValue_Dimension)) return _dt;

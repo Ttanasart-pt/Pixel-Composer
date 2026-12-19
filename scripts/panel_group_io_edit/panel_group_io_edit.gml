@@ -43,12 +43,12 @@ function Panel_Group_IO_Edit(_node, _type) : PanelContent() constructor {
 	}
 	
 	function addImage() {
-		var _path = get_open_filename_compat("Image (.png)|.png", ""); key_release();
-		if(!file_exists_empty(_path)) return;
-		
-		var _image = new Inspector_Sprite().setPath(_path);
-		array_push(node.attributes.input_display_list, _image);
-		node.sortIO();
+		get_open_filename_compat("Image (.png)|.png", "", undefined, undefined, function(_path) /*=>*/ {
+			if(!file_exists_empty(_path)) return;
+			var _image = new Inspector_Sprite().setPath(_path);
+			array_push(node.attributes.input_display_list, _image);
+			node.sortIO();
+		}); 
 	}
 	
 	sp_content = new scrollPane(w - padding * 2, h - padding * 2, function(_y, _m) {

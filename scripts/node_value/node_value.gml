@@ -1531,12 +1531,21 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 						
 						editWidget.align = fa_left;
 						editWidget.setSideButton(button(function() /*=>*/ { 
-							var path = display_data.filter == "dir"? get_open_directory_compat(PREFERENCES.dialog_path) : get_open_filename_compat(display_data.filter, "");
-							key_release();
-							if(path == "") return noone;
+							if(display_data.filter == "dir") {
+								get_open_directory_compat(display_data.filter, undefined, function(_path) /*=>*/ {
+									if(_path == "") return;
+									if(NOT_LOAD) check_directory_redirector(_pathpath);
+									return setValueInspector(_path);
+								});
+								
+							} else {
+								get_open_filename_compat(display_data.filter, "", undefined, undefined, function(_path) /*=>*/ {
+									if(_path == "") return;
+									if(NOT_LOAD) check_directory_redirector(_pathpath);
+									return setValueInspector(_path);
+								});
+							}
 							
-							if(NOT_LOAD) check_directory_redirector(path);
-							return setValueInspector(path);
 						}).setIcon(THEME.button_path_icon, 0, COLORS._main_icon).setTooltip(__txt("Open Explorer") + "..."));
 						
 						editWidget.setFrontButton(button(function() /*=>*/ { 
@@ -1576,13 +1585,19 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 							
 							if(_dir == "") _dir = PREFERENCES.dialog_path;
 							
-							if(display_data.filter == "dir")
-								 _path = get_open_directory_compat("", _dir);
-							else _path = get_save_filename_compat(display_data.filter, "", "Save as", _dir);
-							key_release();
+							if(display_data.filter == "dir") {
+								get_open_directory_compat("", _dir, undefined, function(_path) /*=>*/ {
+									if(_path == "") return noone;
+									return setValueInspector(_path);		
+								});
+								
+							} else {
+								get_save_filename_compat(display_data.filter, "", "Save as", _dir, function(_path) /*=>*/ {
+									if(_path == "") return noone;
+									return setValueInspector(_path);
+								});
+							}
 							
-							if(_path == "") return noone;
-							return setValueInspector(_path);
 						}).setIcon(THEME.button_path_icon, 0, COLORS._main_icon).setTooltip(__txt("Open Explorer") + "..."));
 						
 						editWidget.setFrontButton(button(function() { 
@@ -3222,10 +3237,8 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 				_map[$ "unit"] = 0;
 				_err = "unit unset.";
 				
-			} else if(!is_modified && _map[$ "unit"] != def_unit) {
+			} else if(!is_modified && _map[$ "unit"] != def_unit)
 				_err = "unit mismatch.";
-				
-			}
 			
 			if(_err != "") node.project.addError($"{toStringS()}: {_err}", self).setSpr(THEME.unit_ref).setFix(
 				button(function() /*=>*/ { unit.mode = !unit.mode; node.triggerRender(); })

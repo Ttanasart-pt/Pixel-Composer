@@ -376,19 +376,21 @@ function Panel_Steam_Workshop(_contentPage = 0, _page = 0) : PanelContent() cons
 		menu_profile_edit = [
 			__txt("Profile image uses data from Steam."), 
 			menuItem(__txt("Set Profile Graph"), function() /*=>*/ {
-				var _path = get_open_filename_compat("Pixel Composer Collection (.pxcc)|*.pxcc", "", "Open", DIRECTORY + "Collections");
-				if(!file_exists_empty(_path)) return;
-				
-				var _str = file_read_all(_path);
-				currentAuthor.profile_graph     = _str;
-				currentAuthor.profile_graph_str = json_try_parse(_str);
-				
-				if(currentAuthor.profile_graph_runner) {
-					currentAuthor.profile_graph_runner.cleanup();
-					currentAuthor.profile_graph_runner = undefined;
-				}
-				
-				currentAuthor.updateData({ profile_graph: currentAuthor.profile_graph });
+				var _pext = "Pixel Composer Collection (.pxcc)|*.pxcc";
+				get_open_filename_compat(_pext, "", "Open", DIRECTORY + "Collections", function(_path) /*=>*/ {
+					if(!file_exists_empty(_path)) return;
+					
+					var _str = file_read_all(_path);
+					currentAuthor.profile_graph     = _str;
+					currentAuthor.profile_graph_str = json_try_parse(_str);
+					
+					if(currentAuthor.profile_graph_runner) {
+						currentAuthor.profile_graph_runner.cleanup();
+						currentAuthor.profile_graph_runner = undefined;
+					}
+					
+					currentAuthor.updateData({ profile_graph: currentAuthor.profile_graph });
+				});
 				
 			}), 
 			menuItem(__txt("Remove Profile Graph"), function() /*=>*/ {

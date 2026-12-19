@@ -136,10 +136,11 @@ function Panel_Capture_Project() : PanelContent() constructor {
 		var by = h - pp - bh;
 		
 		if(buttonInstant(THEME.button_def, bx, by, bw, bh, [ mx, my ], pHOVER, pFOCUS) == 2) {
-			var _p = get_save_filename_compat("GIF|*.gif", string_replace(PROJECT.path, ".pxc", ""));
-			if(!CAPTURING && _p != "") {
-				cap_path  = _p;
-				cap_name  = filename_name_only(_p); 
+			get_save_filename_compat("GIF|*.gif", string_replace(PROJECT.path, ".pxc", ""), undefined, function(_path) /*=>*/ {
+				if(!CAPTURING && _path != "") return;
+				
+				cap_path  = _path;
+				cap_name  = filename_name_only(_path); 
 				CAPTURING = 1;
 				
 				gif_w = gif_d * 2 + gif_scal * (PANEL_PREVIEW.w + PANEL_GRAPH.w);
@@ -147,7 +148,8 @@ function Panel_Capture_Project() : PanelContent() constructor {
 				gif   = gif_open(gif_w, gif_h, 0);
 				
 				run_in(1, function() /*=>*/ {return PROJECT.animator.render()});
-			}
+			
+			});
 		}
 		
 		draw_set_text(f_p2, fa_center, fa_center, COLORS._main_text);

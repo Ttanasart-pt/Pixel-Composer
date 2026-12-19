@@ -5921,42 +5921,42 @@ function Panel_Preview() : PanelContent() constructor {
     }
     
     static saveCurrentFrame = function() {
-        var prevS = getNodePreviewSurface();
+        __prevS   = getNodePreviewSurface();
         var _node = getNodePreview();
-        if(_node == noone || !is_surface(prevS)) return;
+        if(_node == noone || !is_surface(__prevS)) return;
         
         var fname = filename_name_only(PROJECT.path);
-        var path  = get_save_filename_compat("image|*.png;*.jpg", fname, "Save surface as"); 
-        key_release();
+        get_save_filename_compat("image|*.png;*.jpg", fname, "Save surface as", undefined, function(_path) /*=>*/ {
+	        if(_path == "") return;
+        	
+	        _path = filename_ext_verify(_path, ".png");
+	        surface_save_safe(__prevS, _path);
+        }); 
         
-        if(path == "") return;
-        path = filename_ext_verify(path, ".png");
-        surface_save_safe(prevS, path);
     }
     
     static saveAllCurrentFrames = function() {
         var _node = getNodePreview();
-        
         if(_node == noone) return;
         
         var fname = filename_name_only(PROJECT.path);
-        var path  = get_save_filename_compat("image|*.png;*.jpg", fname, "Save surfaces as"); 
-        key_release();
+        get_save_filename_compat("image|*.png;*.jpg", fname, "Save surfaces as", undefined, function(_path) /*=>*/ {
+        	if(_path == "") return;
+        	
+	        var ext  = ".png";
+	        var name = string_replace_all(_path, ext, "");
+	        var ind  = 0;
+	        
+	        var pseq = getNodePreviewSequence();
+	        for(var i = 0; i < array_length(pseq); i++) {
+	            var prev  = pseq[i];
+	            if(!is_surface(prev)) continue;
+	            
+	            surface_save_safe(prev, $"{name}{ind}{ext}");
+	            ind++;
+	        }
+        }); 
         
-        if(path == "") return;
-        
-        var ext = ".png";
-        var name = string_replace_all(path, ext, "");
-        var ind  = 0;
-        
-        var pseq = getNodePreviewSequence();
-        for(var i = 0; i < array_length(pseq); i++) {
-            var prev   = pseq[i];
-            if(!is_surface(prev)) continue;
-            var _name = name + string(ind) + ext;
-            surface_save_safe(prev, _name);
-            ind++;
-        }
     }
     
     static callAddDialog = function() {

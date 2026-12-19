@@ -6,6 +6,11 @@
         "date": "2026-12-18T06:28:18.818Z",
         "node": "",
         "commit": "**3D Camera**: Fix node create new depth buffer every update."
+      },
+      {
+        "date": "2026-12-19T04:35:08.108Z",
+        "node": "",
+        "commit": "Custom file explorer is now part of the main software instead of subprocess call."
       }
     ]
   },

@@ -1,23 +1,16 @@
 function Node_create_3D_Json(_x, _y, _group = noone) {
-	var path = "";
-	if(NODE_NEW_MANUAL) {
-		path = get_open_filename_compat("3d Json (.json)|*.json", "");
-		key_release();
-		if(path == "") return noone;
-	}
-	
 	var node = new Node_3D_Mesh_Json(_x, _y, _group);
-	node.skipDefault();
-	node.setPath(path);
+	if(NODE_NEW_MANUAL)
+		get_open_filename_compat("3D Json (.json)|*.json", "", undefined, undefined, function(_path, node) /*=>*/ {return node.inputs[0].setValue(_path)}, node);
+	
 	return node;
 }
 
-function Node_create_3D_Json_path(_x, _y, path) {
+function Node_create_3D_Json_path(_x, _y, path, _group = PANEL_GRAPH.getCurrentContext()) {
 	if(!file_exists_empty(path)) return noone;
-	
-	var node = new Node_3D_Mesh_Json(_x, _y, PANEL_GRAPH.getCurrentContext());
+	var node = new Node_3D_Mesh_Json(_x, _y, _group);
 	node.skipDefault();
-	node.setPath(path);
+	node.inputs[0].setValue(path);
 	return node;
 }
 

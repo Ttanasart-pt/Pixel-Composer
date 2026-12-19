@@ -159,63 +159,64 @@ function Panel_Locale_Manager() : PanelContent() constructor {
 		static exportMissing = function(_file, _dup = false) {
 			switch(_file) {
 				case "words" :
-					var _path = get_save_filename_compat("JSON|*.json", "words_missing.json");
-					if(_path == "") return;
-					
-					var _missings = {};
-					if(_dup) {
-						for( var i = 0, n = text_total; i < n; i++ ) {
-							var _base_key = base_text_key[i];
-							if(_base_key == "") continue;
+					get_save_filename_compat("JSON|*.json", "words_missing.json", undefined, function(_path) /*=>*/ {
+						if(_path == "") return;
+						var _missings = {};
+						
+						if(_dup) {
+							for( var i = 0, n = text_total; i < n; i++ ) {
+								var _base_key = base_text_key[i];
+								if(_base_key == "") continue;
+								
+								if(!has(data_text, _base_key) || data_text[$ _base_key] == base_text[$ _base_key])
+									_missings[$ _base_key] = base_text[$ _base_key];
+							}
 							
-							if(!has(data_text, _base_key) || data_text[$ _base_key] == base_text[$ _base_key])
+						} else {
+							for( var i = 0, n = text_total; i < n; i++ ) {
+								var _base_key = base_text_key[i];
+								if(_base_key == "" || has(data_text, _base_key)) continue;
+								
 								_missings[$ _base_key] = base_text[$ _base_key];
+							}
 						}
 						
-					} else {
-						for( var i = 0, n = text_total; i < n; i++ ) {
-							var _base_key = base_text_key[i];
-							if(_base_key == "" || has(data_text, _base_key)) continue;
-							
-							_missings[$ _base_key] = base_text[$ _base_key];
-						}
-					}
-					
-					json_save_struct(_path, _missings, true);
+						json_save_struct(_path, _missings, true);
+					});
 					break;
 				
 				case "nodes" :
-					var _path = get_save_filename_compat("JSON|*.json", "nodes_missing.json");
-					if(_path == "") return;
-					
-					var _missings = {};
-					
-					for( var i = 0, n = array_length(base_node_key); i < n; i++ ) {
-						var _nkey = base_node_key[i];
-						var _node = base_node[$ _nkey];
-						var _tran = undefined;
+					get_save_filename_compat("JSON|*.json", "nodes_missing.json", undefined, function(_path) /*=>*/ {
+						if(_path == "") return;
+						var _missings = {};
 						
-						if(has(data_node, _nkey)) {
-							var _binl = array_length(_node.inputs);
-							var _botl = array_length(_node.outputs);
+						for( var i = 0, n = array_length(base_node_key); i < n; i++ ) {
+							var _nkey = base_node_key[i];
+							var _node = base_node[$ _nkey];
+							var _tran = undefined;
 							
-							var _data = data_node[$ _nkey];
-							var _dinl = array_length(_data.inputs);
-							var _dotl = array_length(_data.outputs);
+							if(has(data_node, _nkey)) {
+								var _binl = array_length(_node.inputs);
+								var _botl = array_length(_node.outputs);
+								
+								var _data = data_node[$ _nkey];
+								var _dinl = array_length(_data.inputs);
+								var _dotl = array_length(_data.outputs);
+								
+								if(_dinl == _binl && _dotl == _botl) continue;
+								
+								_tran = {};
+								if(_dinl < _binl) _tran.inputs  = array_clone(_node.inputs);
+								if(_dotl < _botl) _tran.outputs = array_clone(_node.outputs);
+								
+							} else
+								_tran = variable_clone(_node);
 							
-							if(_dinl == _binl && _dotl == _botl) continue;
-							
-							_tran = {};
-							if(_dinl < _binl) _tran.inputs  = array_clone(_node.inputs);
-							if(_dotl < _botl) _tran.outputs = array_clone(_node.outputs);
-							
-						} else
-							_tran = variable_clone(_node);
+							if(_tran != undefined) _missings[$ _nkey] = _tran;
+						}
 						
-						if(_tran != undefined) _missings[$ _nkey] = _tran;
-					}
-					
-					json_save_struct(_path, _missings, true);
+						json_save_struct(_path, _missings, true);
+					});
 					break;
 				
 			}
@@ -224,50 +225,52 @@ function Panel_Locale_Manager() : PanelContent() constructor {
 		static importMissing = function(_file) {
 			switch(_file) {
 				case "words" :
-					var _path = get_open_filename_compat("JSON (.json)|*.json", "words_missing.json");
-					if(_path == "") return;
-					
-					var _str = json_load_struct(_path);
-					struct_append(data_text, _str);
-					
-					var _data_path = $"{DIRECTORY}Locale/{current_local}/words.json";
-					json_save_struct(_data_path, data_text, true);
-					
-					var _text_translated = 0;
-					for( var i = 0, n = text_total; i < n; i++ ) {
-						var _base_key = base_text_key[i];
-						if(_base_key == "" || has(data_text, _base_key))
-							_text_translated++;
-					}
-					current_progress.words         = _text_translated / text_total;
-					current_progress.words_total   = text_total;
-					current_progress.words_current = _text_translated;
+					get_open_filename_compat("JSON (.json)|*.json", "words_missing.json", undefined, undefined, function(_path) /*=>*/ {
+						if(_path == "") return;
+						
+						var _str = json_load_struct(_path);
+						struct_append(data_text, _str);
+						
+						var _data_path = $"{DIRECTORY}Locale/{current_local}/words.json";
+						json_save_struct(_data_path, data_text, true);
+						
+						var _text_translated = 0;
+						for( var i = 0, n = text_total; i < n; i++ ) {
+							var _base_key = base_text_key[i];
+							if(_base_key == "" || has(data_text, _base_key))
+								_text_translated++;
+						}
+						current_progress.words         = _text_translated / text_total;
+						current_progress.words_total   = text_total;
+						current_progress.words_current = _text_translated;
+					});
 					break;
 				
 				case "nodes" :
-					var _path = get_open_filename_compat("JSON (.json)|*.json", "nodes_missing.json");
-					if(_path == "") return;
-					
-					var _str = json_load_struct(_path);
-					struct_append_nested(data_node, _str);
-					
-					var _data_path = $"{DIRECTORY}Locale/{current_local}/nodes.json";
-					json_save_struct(_data_path, data_node, true);
-					
-					var _node_translated = 0;
-					for( var i = 0, n = array_length(base_node_key); i < n; i++ ) {
-						var _node = base_node[$ base_node_key[i]];
-						if(!has(data_node, base_node_key[i])) continue;
+					get_open_filename_compat("JSON (.json)|*.json", "nodes_missing.json", undefined, undefined, function(_path) /*=>*/ {
+						if(_path == "") return;
 						
-						var _data = data_node[$ base_node_key[i]];
-						_node_translated++;
-						_node_translated += array_length(_data.inputs);
-						_node_translated += array_length(_data.outputs);
-					}
-					
-					current_progress.nodes         = _node_translated / node_total;
-					current_progress.nodes_total   = node_total;
-					current_progress.nodes_current = _node_translated;
+						var _str = json_load_struct(_path);
+						struct_append_nested(data_node, _str);
+						
+						var _data_path = $"{DIRECTORY}Locale/{current_local}/nodes.json";
+						json_save_struct(_data_path, data_node, true);
+						
+						var _node_translated = 0;
+						for( var i = 0, n = array_length(base_node_key); i < n; i++ ) {
+							var _node = base_node[$ base_node_key[i]];
+							if(!has(data_node, base_node_key[i])) continue;
+							
+							var _data = data_node[$ base_node_key[i]];
+							_node_translated++;
+							_node_translated += array_length(_data.inputs);
+							_node_translated += array_length(_data.outputs);
+						}
+						
+						current_progress.nodes         = _node_translated / node_total;
+						current_progress.nodes_total   = node_total;
+						current_progress.nodes_current = _node_translated;
+					});
 					break;
 				
 			}

@@ -3,6 +3,18 @@ function draw_sprite_fit(spr, ind, xx, yy, w, h, color = c_white, alpha = 1) {
 	draw_sprite_ext(spr, ind, xx, yy, ss, ss, 0, color, alpha);
 }
 
+function draw_sprite_fit_offset(spr, ind, xx, yy, w, h, color = c_white, alpha = 1) {
+	var pw = sprite_get_width(spr);
+	var ph = sprite_get_height(spr);
+	
+	var ss = min(w / pw, h / ph);
+	
+	var ox = sprite_get_xoffset(spr) - pw / 2;
+	var oy = sprite_get_yoffset(spr) - ph / 2;
+	
+	draw_sprite_ext(spr, ind, xx + ox*ss, yy + oy*ss, ss, ss, 0, color, alpha);
+}
+
 function draw_surface_fit(surf, xx, yy, w, h, color = c_white, alpha = 1) {
 	if(!is_just_surface(surf)) return;
 	var sw = surface_get_width(surf);

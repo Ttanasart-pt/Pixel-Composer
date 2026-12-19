@@ -232,14 +232,15 @@ function Panel_Palette_Mixer(_selector = noone) : PanelContent() constructor {
 				if(_b == 2) {
 					menuCall("", [
 						menuItem("Save palette as...", function() {
-							var _path = get_save_filename_compat("Hex paleete|*.hex", "Palette");
-							if(_path != "") {
+							get_save_filename_compat("Hex paleete|*.hex", "Palette", undefined, function(_path) /*=>*/ {
+								if(_path == "") return;
+								
 								var _str = palette_string_hex(palette, false);
 								file_text_write_all(_path, _str);
 								
 								var noti = log_message("PALETTE", $"Export palette complete.", THEME.noti_icon_tick, COLORS._main_value_positive, false);
 								noti.setOnClick(function(p) /*=>*/ {return shellOpenExplorer(p)}, "Open in explorer", THEME.explorer, _path);
-							}
+							});
 						}), 
 					]);
 					
@@ -511,12 +512,15 @@ function Panel_Palette_Mixer(_selector = noone) : PanelContent() constructor {
 							menuItem("Center view", function() { centerView(); } ),
 							-1,
 							menuItem("Save mixed...", function() { 
-								var _path = get_save_filename_compat("JSON|*.json", "New mixed");
-								if(_path != "") save_palette_mixer(palette_data, _path);
+								get_save_filename_compat("JSON|*.json", "New mixed", undefined, function(_path) /*=>*/ {
+									if(_path != "") save_palette_mixer(palette_data, _path);
+								});
 							}, THEME.save),
 							menuItem("Load mixed...", function() { 
-								var _path = get_open_filename_compat("JSON (.json)|*.json", "");
-								if(_path != "") palette_data = load_palette_mixer(_path);
+								get_open_filename_compat("JSON (.json)|*.json", "", undefined, undefined, function(_path) /*=>*/ {
+									if(_path == "") return;
+									palette_data = load_palette_mixer(_path);
+								});
 							}, THEME.noti_icon_file_load),
 							-1,
 							menuItem("Clear palette", function() { palette_data = { nodes: [], connections: [], blends: [], } }, THEME.cross),

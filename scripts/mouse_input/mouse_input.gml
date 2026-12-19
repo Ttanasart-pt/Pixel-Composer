@@ -294,6 +294,20 @@ function mouse_lock(mx = CURSOR_LOCK_X, my = CURSOR_LOCK_Y) {
 	window_mouse_set(CURSOR_LOCK_X, CURSOR_LOCK_Y);
 }
 
+function mouse_reset() {
+	MOUSE_EVENT.lclick   = false;
+	MOUSE_EVENT.lpress   = false;
+	MOUSE_EVENT.lrelease = false;
+	
+	MOUSE_EVENT.rclick   = false;
+	MOUSE_EVENT.rpress   = false;
+	MOUSE_EVENT.rrelease = false;
+	
+	MOUSE_EVENT.mclick   = false;
+	MOUSE_EVENT.mpress   = false;
+	MOUSE_EVENT.mrelease = false;
+}
+
 	////- Detection
 
 function mouse_click(mouse, focus = true, bypass = false) {

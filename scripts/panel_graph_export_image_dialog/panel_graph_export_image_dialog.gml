@@ -61,12 +61,13 @@ function Panel_Graph_Export_Image(_panel) : PanelContent() constructor {
 	b_export = button(function() /*=>*/ {
 		if(!is_surface(surface)) return;
 		
-		var path = get_save_filename_compat("image|*.png;*.jpg", "Screenshot");
-		if(!is_string(path) || path == "") return;
-		
-		if(filename_ext(path) != ".png") path += ".png";
-		surface_save(surface, path);
-		noti_status($"Graph image exported at {path}");
+		get_save_filename_compat("image|*.png;*.jpg", "Screenshot", undefined, function(_path) /*=>*/ {
+			if(!is_string(_path) || _path == "") return;
+			
+			_path = filename_ext_verify(_path, ".png");
+			surface_save(surface, _path);
+			noti_status($"Graph image exported at {_path}");
+		});
 		
 	}).setText(__txt("Export") + "...").setFont(f_p2);
 	

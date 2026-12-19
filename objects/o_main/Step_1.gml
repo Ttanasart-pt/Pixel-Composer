@@ -177,24 +177,38 @@ if(os_is_paused()) OS_PAUSED = true;
 	DIALOG_DEPTH_HOVER = 0;
 	RANDOMIZER_ACTIVE  = undefined;
 	
-	if(PANEL_MAIN)   PANEL_MAIN.checkMouse();
-	with(_p_dialog)  checkMouse();
-	with(o_pie_menu) checkMouse();
+	if(instance_exists(o_file_selector)) file_selecting = 2;
+	if(file_selecting) {
+		if(instance_exists(o_file_selector)) {
+			with(_p_dialog) checkMouse();
+			with(_p_dialog) checkFocus();
+			with(_p_dialog) checkDepth();
+			with(_p_dialog) doResize();
+			with(_p_dialog) doDrag();
+		}
 		
-	if(PANEL_MAIN)   PANEL_MAIN.checkFocus();
-	with(_p_dialog)  checkFocus();
-	with(o_pie_menu) checkFocus();
-	
-	// print("hover|", typeof(HOVER), instanceof(HOVER), HOVER);
-	if(is(HOVER, PanelContent)) HOVER.panel.checkHover();
-	
-	with(_p_dialog)  checkDepth();
-	with(o_pie_menu) checkDepth();
-	
-	with(_p_dialog)  doResize();
-	with(_p_dialog)  doDrag();
-	
-	if(PANEL_MAIN)   PANEL_MAIN.stepBegin();
+		file_selecting--;
+		
+	} else {
+		if(PANEL_MAIN)   PANEL_MAIN.checkMouse();
+		with(_p_dialog)  checkMouse();
+		with(o_pie_menu) checkMouse();
+			
+		if(PANEL_MAIN)   PANEL_MAIN.checkFocus();
+		with(_p_dialog)  checkFocus();
+		with(o_pie_menu) checkFocus();
+		
+		// print("hover|", typeof(HOVER), instanceof(HOVER), HOVER);
+		if(is(HOVER, PanelContent)) HOVER.panel.checkHover();
+		
+		with(_p_dialog)  checkDepth();
+		with(o_pie_menu) checkDepth();
+		
+		with(_p_dialog)  doResize();
+		with(_p_dialog)  doDrag();
+		
+		if(PANEL_MAIN)   PANEL_MAIN.stepBegin();
+	}
 	
 	 HIGHLIGHT_PROP = _HIGHLIGHT_PROP;
 	_HIGHLIGHT_PROP = undefined;

@@ -1,28 +1,19 @@
 function Node_create_Image_Animated(_x, _y, _group = noone) {
-	var path = "";
 	if(NODE_NEW_MANUAL) {
-		path = get_open_filenames_compat(FILE_SEL_IMAGE, "");
-		key_release();
-		if(path == "") return noone;
+		get_open_filenames_compat(FILE_SEL_IMAGE, "", undefined, undefined, function(_paths, _param) /*=>*/ {
+			Node_create_Image_Animated_path(_param.x, _param.y, _paths, _param.group);
+		}, { x:_x, y:_y, group:_group });
+		return;
 	}
 	
-	var node  = new Node_Image_Animated(_x, _y, _group);
-	node.skipDefault();
-	
-	var paths = string_splice(path, "\n");
-	node.inputs[0].setValue(paths);
-	
-	if(NODE_NEW_MANUAL) node.doUpdate();
-	
+	var node = new Node_Image_Animated(_x, _y, _group);
 	return node;
 }
 
-function Node_create_Image_Animated_path(_x, _y, _path) {
-	var node = new Node_Image_Animated(_x, _y, PANEL_GRAPH.getCurrentContext());
+function Node_create_Image_Animated_path(_x, _y, paths, _group = PANEL_GRAPH.getCurrentContext()) {
+	var node = new Node_Image_Animated(_x, _y, _group);
 	node.skipDefault();
-	node.inputs[0].setValue(_path);
-	node.doUpdate();
-	
+	node.inputs[0].setValue(paths);
 	return node;
 }
 

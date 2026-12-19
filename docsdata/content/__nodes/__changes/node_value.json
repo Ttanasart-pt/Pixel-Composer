@@ -6,6 +6,11 @@
         "date": "2026-12-18T06:56:56.638Z",
         "node": "Project Migration",
         "commit": "**Project Migration**: Add check for non-modified value that has different unit from default unit."
+      },
+      {
+        "date": "2026-12-19T04:35:08.109Z",
+        "node": "",
+        "commit": "Custom file explorer is now part of the main software instead of subprocess call."
       }
     ]
   },

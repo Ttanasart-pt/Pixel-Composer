@@ -138,6 +138,7 @@
 	_cursor_lock    = false;
 	watcher_surface = surface_create(1, 1);
 	windows_focused = true;
+	file_selecting  = 0;
 	
 	PANEL_INIT();
 #endregion

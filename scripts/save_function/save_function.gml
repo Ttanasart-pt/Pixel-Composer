@@ -53,20 +53,21 @@ function SAVE(project = PROJECT) {
 
 function SAVE_AS(project = PROJECT) {
 	if(DEMO) return false;
+	__project = project;
 	
-	var path = get_save_filename_compat("Pixel Composer project (.pxc)|*.pxc|Compressed Pixel Composer project (.cpxc)|*.cpxc", "");
-	
-	key_release();
-	if(path == "") return false;
-	
-	if(!path_is_project(path, false))
-		path = filename_ext_verify_add(path, ".pxc");
-	
-	if(file_exists_empty(path))
-		log_warning("SAVE", "Overrided file : " + path);
-	
-	SAVE_AT(project, path);
-	SET_PATH(project, path);
+	var _pext = "Pixel Composer project (.pxc)|*.pxc|Compressed Pixel Composer project (.cpxc)|*.cpxc";
+	get_save_filename_compat(_pext, "", undefined, undefined, function(_path) /*=>*/ {
+		if(_path == "") return false;
+		
+		if(!path_is_project(_path, false))
+			_path = filename_ext_verify_add(_path, ".pxc");
+		
+		if(file_exists_empty(_path))
+			log_warning("SAVE", "Overrided file : " + _path);
+		
+		SAVE_AT(__project, _path);
+		SET_PATH(__project, _path);
+	});
 	
 	return true;
 }

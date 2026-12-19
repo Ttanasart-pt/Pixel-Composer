@@ -1,5 +1,5 @@
-function gamemakerPathBox(project) : widget() constructor {
-    self.project = project;
+function gamemakerPathBox(_project) : widget() constructor {
+    project = _project;
     
     static trigger = function() { }
 	
@@ -16,11 +16,11 @@ function gamemakerPathBox(project) : widget() constructor {
 		
 		if(project.bind_gamemaker == noone) {
     		if(buttonInstant(THEME.button_def, _x, _y, _w, _h, _m, hover, active) == 2) {
-    		    var path = get_open_filename_compat("GameMaker Project (.yyp)|*.yyp", ""); key_release();
-				if(path == "") return noone;
-				
-				project.attributes.bind_gamemaker_path = path;
-				project.bind_gamemaker = Binder_Gamemaker(project.attributes.bind_gamemaker_path);
+    		    get_open_filename_compat("GameMaker Project (.yyp)|*.yyp", "", undefined, undefined, function(_path) /*=>*/ {
+					if(_path == "") return noone;
+					project.attributes.bind_gamemaker_path = _path;
+					project.bind_gamemaker = Binder_Gamemaker(project.attributes.bind_gamemaker_path);
+    		    });
     		}
     		    
     		draw_sprite_uniform(s_gamemaker, 0, _x + ui(16), _y + _h / 2, 1, COLORS._main_icon, 1);

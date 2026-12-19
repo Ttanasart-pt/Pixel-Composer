@@ -91,155 +91,106 @@ function file_get_create_s(path) {
 
 	////- Open Dialog
 
-// function __file_selector(_mode = "save", _dir = PREFERENCES.dialog_path, _fname = "", _ftype = "", _multi = false) {
-// 	var dia = dialogCall(o_file_selector);
-// 	return "";
-// }
-
-function __file_selector(_mode = "save", _dir = PREFERENCES.dialog_path, _fname = "", _ftype = "", _multi = false) {
-	var _resPath = filepath_resolve(PREFERENCES.temp_path) + "fs_selected.txt"
-	file_delete_safe(_resPath);
-	
-	_ftype = string_replace(_ftype, "All Files|*", ""); // Remove All files because file selector already have all files selection.
-	
-	var _arg = {};
-	_arg[$ "--out"]   = _resPath;
-	_arg[$ "--pref"]  = $"{DIRECTORY}Preferences\\fs.json";
-	_arg[$ "--mode"]  = _mode;
-	_arg[$ "--multi"] = _multi? "true" : "false";
-	_arg[$ "--dir"]   = _dir;
-	_arg[$ "--file"]  = _fname;
-	_arg[$ "--ftype"] = _ftype;
-	_arg[$ "--project"] = PROJECT.path;
-	// _arg[$ "--preview"] = RUN_IDE? "true" : "false";
-	_arg[$ "-x"]      = WIN_X + WIN_W / 2;
-	_arg[$ "-y"]      = WIN_Y + WIN_H / 2;
-	
-	var rep  = $"{APP_LOCATION}fs/fs.exe";
-	if(OS == os_linux) rep = FS_PATH;
-	
-	print("###file_start###");
-	var _out = shell_execute(rep, shellCommandBuilder(_arg), noone, true, false);
-	var _res = undefined;
-	
-	var _lines = string_split(_out, "\n");
-	for( var i = 0, n = array_length(_lines); i < n; i++ ) {
-		var _l = _lines[i];
-		if(!string_starts_with(_l, "result:")) continue;
+function __file_selector(_mode = "save", _caption = "", _dir = PREFERENCES.dialog_path, _fname = "", _ftype = "", _multi = false, 
+	onApply = undefined, onApplyParam = undefined) {
 		
-		var _ll = string_split(_l, "|");
-		var _rs = array_safe_get(_ll, 1);
+	var _dia = dialogCall(o_file_selector).setMode(_mode).setCaption(_caption)
+		.setFileType(_ftype).setDir(_dir).setFileName(_fname).setMulti(_multi)
+		.setApply(onApply, onApplyParam);
 		
-		_res = json_try_parse(_rs, undefined);
-	}
+	return _dia;
 	
-	return _res;
+	// var _resPath = filepath_resolve(PREFERENCES.temp_path) + "fs_selected.txt"
+	// file_delete_safe(_resPath);
+	
+	// _ftype = string_replace(_ftype, "All Files|*", ""); // Remove All files because file selector already have all files selection.
+	
+	// var _arg = {};
+	// _arg[$ "--out"]   = _resPath;
+	// _arg[$ "--pref"]  = $"{DIRECTORY}Preferences\\fs.json";
+	// _arg[$ "--mode"]  = _mode;
+	// _arg[$ "--multi"] = _multi? "true" : "false";
+	// _arg[$ "--dir"]   = _dir;
+	// _arg[$ "--file"]  = _fname;
+	// _arg[$ "--ftype"] = _ftype;
+	// _arg[$ "--project"] = PROJECT.path;
+	// // _arg[$ "--preview"] = RUN_IDE? "true" : "false";
+	// _arg[$ "-x"]      = WIN_X + WIN_W / 2;
+	// _arg[$ "-y"]      = WIN_Y + WIN_H / 2;
+	
+	// var rep  = $"{APP_LOCATION}fs/fs.exe";
+	// if(OS == os_linux) rep = FS_PATH;
+	
+	// print("###file_start###");
+	// var _out = shell_execute(rep, shellCommandBuilder(_arg), noone, true, false);
+	// var _res = undefined;
+	
+	// var _lines = string_split(_out, "\n");
+	// for( var i = 0, n = array_length(_lines); i < n; i++ ) {
+	// 	var _l = _lines[i];
+	// 	if(!string_starts_with(_l, "result:")) continue;
+		
+	// 	var _ll = string_split(_l, "|");
+	// 	var _rs = array_safe_get(_ll, 1);
+		
+	// 	_res = json_try_parse(_rs, undefined);
+	// }
+	
+	// return _res;
 }
 
-function get_open_filenames_compat(ext, fname, caption = "Open", _dir = PREFERENCES.dialog_path) {
-	var _native = true;
-	switch(OS) {
-		case os_windows : _native = PREFERENCES.use_native_file_browser; break;
-		case os_macosx  : _native = true;  break;
-		
-		case os_linux   : return GetOpenFileNames(ext, fname, _dir, caption);
-	}
-	
+function get_open_filenames_compat(ext, fname, caption = "Open", _dir = PREFERENCES.dialog_path, onApply = undefined, onApplyParam = undefined) {
+	var _native = OS == os_windows && PREFERENCES.use_native_file_browser;
 	if(_native) {
-		var pat, w = OS == os_windows;
-		
-		if(w) pat = get_open_filenames_ext(ext, fname, _dir, caption);
-		else  pat = get_open_filename_compat(ext, fname, caption);
-		
+		var path  = get_open_filenames_ext(ext, fname, _dir, caption);
+		var paths = string_splice(path, "\n");
 		key_release();
-		
-		return pat;
+		onApply(paths);
+		return;
 	} 
 	
-	var _res = __file_selector("load", PREFERENCES.dialog_path, fname, ext, true);
-	if(!is_struct(_res)) return "";
-	
-	var path = _res.path;
-	if(path != "") PREFERENCES.dialog_path = filename_dir(path);
-	
-	var _pth   = _res.selected;
-	var _paths = [];
-	for( var i = 0, n = array_length(_pth); i < n; i++ )
-		_paths[i] = _pth[i].path;
-	return _paths;
+	__file_selector("load", caption, PREFERENCES.dialog_path, fname, ext, true, onApply, onApplyParam);
 }
 
-function get_open_filename_compat(ext, fname, caption = "Open", _dir = PREFERENCES.dialog_path) {
-	var _native = true;
-	switch(OS) {
-		case os_windows : _native = PREFERENCES.use_native_file_browser; break;
-		case os_macosx  : _native = true;  break;
-		
-		case os_linux   : return GetOpenFileNames(ext, fname, _dir, caption);
-	}
-	
+function get_open_filename_compat(ext, fname, caption = "Open", _dir = PREFERENCES.dialog_path, onApply = undefined, onApplyParam = undefined) {
+	var _native = OS != os_linux && PREFERENCES.use_native_file_browser;
 	if(_native) {
 		var path = get_open_filename_ext(ext, fname, _dir, caption);
-		    path = string(path);
-		if(path != "") PREFERENCES.dialog_path = filename_dir(path);
-		
-		return path;
+		if(path != "") {
+			PREFERENCES.dialog_path = filename_dir(path);
+			onApply(path);
+		}
+		return;
 	}
 	
-	var _res = __file_selector("load", _dir, fname, ext, false);
-	if(!is_struct(_res)) return "";
-	
-	var path = array_empty(_res.selected)? "" : _res.selected[0].path;
-	if(path != "") PREFERENCES.dialog_path = filename_dir(path);
-	return path;
+	__file_selector("load", caption, _dir, fname, ext, false, onApply, onApplyParam);
 }
 
-function get_open_directory_compat(fname, _dir = PREFERENCES.dialog_path) {
-	var _native = true;
-	switch(OS) {
-		case os_windows : _native = PREFERENCES.use_native_file_browser; break;
-		case os_macosx  : _native = true;  break;
-		
-		case os_linux   : return GetDirectory("Select Directory", filename_combine(_dir, fname)); 
+function get_open_directory_compat(fname, _dir = PREFERENCES.dialog_path, onApply = undefined, onApplyParam = undefined) {
+	var _native = OS != os_linux && PREFERENCES.use_native_file_browser;
+	if(_native) {
+		var _dirr = get_directory(filename_combine(_dir, fname));
+		onApply(_dirr);
+		return;
 	}
 	
-	if(_native) return get_directory(filename_combine(_dir, fname));
-	
-	var _res = __file_selector("load", _dir, fname, "folder", false);
-	if(!is_struct(_res)) return "";
-	
-	var path = _res.path;
-	if(!array_empty(_res.selected))
-		path = _res.selected[0].path;
-	
-	if(path != "") PREFERENCES.dialog_path = filename_dir(path);
-	return path;
+	__file_selector("load", caption, _dir, fname, "folder", false, onApply, onApplyParam);
 }
 
-function get_save_filename_compat(ext, fname, caption = "Save as", _dir = PREFERENCES.dialog_path) {
-	var _native = true;
-	switch(OS) {
-		case os_windows : _native = PREFERENCES.use_native_file_browser; break;
-		case os_macosx  : _native = true;  break;
-		
-		case os_linux   : return GetSaveFileName(ext, fname, _dir, caption);
-	}
-	
+function get_save_filename_compat(ext, fname, caption = "Save as", _dir = PREFERENCES.dialog_path, onApply = undefined, onApplyParam = undefined) {
+	var _native = OS != os_linux && PREFERENCES.use_native_file_browser;
 	if(_native) {
 		var path = get_save_filename_ext(ext, fname, _dir, caption);
 		    path = string(path);
 		    
-		if(path != "") PREFERENCES.dialog_path = filename_dir(path);
-		return path;
+		if(path != "") {
+			PREFERENCES.dialog_path = filename_dir(path);
+			onApply(path);
+		}
+		return;
 	}
 	
-	var _res = __file_selector("save", _dir, fname, ext, false);
-	if(!is_struct(_res)) return "";
-	
-	var path = _res.path;
-	if(path != "") PREFERENCES.dialog_path = filename_dir(path);
-	
-	return path;
+	__file_selector("save", caption, _dir, fname, ext, false, onApply, onApplyParam);
 }
 
 	////- File name
@@ -294,7 +245,12 @@ function filename_name_validate(name) {
 	return name;
 }
 
-function filename_name_only(name)   { name = filename_name(name); return string_replace(name, filename_ext(name), ""); }
+function filename_name_only(name)   { 
+	var _nam = filename_name(name); 
+	var _ext = filename_ext(name);
+	return _nam != _ext? string_replace(_nam, _ext, "") : name; 
+}
+	
 function filename_strip_order(name) { 
 	var _sname = string_split(name, " ", true, 1);
 	return isNumber(_sname[0])? _sname[1] : name;

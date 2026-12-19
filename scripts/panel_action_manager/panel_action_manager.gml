@@ -426,8 +426,9 @@ function Panel_Action_Manager() : PanelContent() constructor {
 			if(_hov) {
 				draw_sprite_stretched_add(THEME.box_r2_clr, 1, _wx, _wy, _ths, _ths, c_white, .3);
 				if(mouse_lpress(pFOCUS)) {
-					var _path = get_open_filename_compat("Image (.png)|.png", ""); key_release();
-					if(file_exists_empty(_path)) {
+					get_open_filename_compat("Image (.png)|.png", "", undefined, undefined, function(_path) /*=>*/ {
+						if(!file_exists_empty(_path)) return;
+						
 						var _fpath = action_selecting.sprPath;
 						if(_fpath == "")
 							_fpath = filename_change_ext(action_selecting.filePath, ".png");
@@ -435,7 +436,7 @@ function Panel_Action_Manager() : PanelContent() constructor {
 						action_selecting.spr     = sprite_add_center(_path, 1, false, false, 0, 0);
 						action_selecting.sprPath = $"./{filename_name(_path)}";
 						action_selecting.save();
-					}
+					});
 				}
 			}
 		}

@@ -199,15 +199,13 @@ DIALOG_WINDOW_START
 		var b = buttonInstant_Pad(bb, bx, by, bs, bs, m, hov, interactable && foc, _txt, THEME.dFile_load);
 		if(b) { mouse_draggable = false; draggable = false; }
 		if(b == 2) {
-			var path = get_open_filename_compat("HEX Palette (.hex)|*.hex", "");
-			key_release();
-			
-			if(isPaletteFile(path)) {
-				palette = loadPalette(path);
+			get_open_filename_compat("HEX Palette (.hex)|*.hex", "", undefined, undefined, function(_path) /*=>*/ {
+				if(!isPaletteFile(_path)) return;
+				palette = loadPalette(_path);
 				refreshPaletteObject();
 				
 				applyPalette(palette);
-			}
+			});
 		}
 		
 		bx -= bs + ui(2);
@@ -215,16 +213,16 @@ DIALOG_WINDOW_START
 		var b = buttonInstant_Pad(bb, bx, by, bs, bs, m, hov, interactable && foc, _txt, THEME.dFile_save);
 		if(b) { mouse_draggable = false; draggable = false; }
 		if(b == 2) {
-			var path = get_save_filename_compat("HEX palette|*.hex", "");
-			key_release();
-			
-			if(path != "") {
-				path = filename_ext_verify(path, ".hex");
-				var file = file_text_open_write(path);
+			get_save_filename_compat("HEX palette|*.hex", "", undefined, function(_path) /*=>*/ {
+				if(_path == "") return;
+				
+				_path = filename_ext_verify(_path, ".hex");
+				var file = file_text_open_write(_path);
 				for(var i = 0; i < array_length(palette); i++)
 					file_text_write_string(file,  $"{colorToHex(palette[i])}\n");
 				file_text_close(file);
-			}
+			
+			});
 		}
 		
 		bx -= ui(4);

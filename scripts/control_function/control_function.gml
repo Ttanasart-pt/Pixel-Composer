@@ -232,6 +232,7 @@
 	}
 	
 	function widget_next() {
+		if(instance_exists(o_file_selector)) return;
 		INLINE
 		
 		if(array_length(WIDGET_ACTIVE) == 0) {
@@ -261,6 +262,7 @@
 	}
 	
 	function widget_previous() {
+		if(instance_exists(o_file_selector)) return;
 		if(array_length(WIDGET_ACTIVE) == 0) {
 			if(WIDGET_CURRENT != undefined) {
 				if(is(WIDGET_CURRENT, widget)) 

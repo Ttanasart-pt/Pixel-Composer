@@ -20,15 +20,16 @@ function Panel_Palette() : PanelContent() constructor {
 	menu_add     = menuItemShelf(__txt("Add"), function(_dat) /*=>*/ {
 		return submenuCall(_dat, [
 			menuItem(__txt("File") + "...", function() /*=>*/ {
-				var _p = get_open_filename_compat("Supported Palette Files (.hex, .gpl)|*.hex;*.gpl|Image (.png)|.png", "palette");
-				if(!file_exists_empty(_p)) return;
-				
-				file_copy(_p, $"{DIRECTORY}Palettes/{filename_name(_p)}");
-				__initPalette();
+				var _pext = "Supported Palette Files (.hex, .gpl)|*.hex;*.gpl|Image (.png)|.png";
+				get_open_filename_compat(_pext, "palette", undefined, undefined, function(_path) /*=>*/ {
+					if(!file_exists_empty(_path)) return;
+					file_copy(_path, $"{DIRECTORY}Palettes/{filename_name(_path)}");
+					__initPalette();
+				});
 			}),
 			
 			menuItem(__txt("Lospec") + "...", function() /*=>*/ {
-				fileNameCall("", "palette", function(txt) /*=>*/ { addPalette_LoSpec(txt); }).setName("Palette")
+				fileNameCall("", "palette", function(txt) /*=>*/ {return addPalette_LoSpec(txt)}).setName("Palette")
 			}),
 		]);
 	});

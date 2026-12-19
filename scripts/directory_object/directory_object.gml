@@ -9,7 +9,8 @@ function FileObject(_path) constructor {
 	ext  = filename_ext_raw(path);
 	type = FILE_TYPE.others;
 	size = file_size(path);
-	content    = undefined;
+	edit = undefined;
+	content = undefined;
 	
 	spr        = -1;
 	spr_data   = undefined;
@@ -64,7 +65,8 @@ function FileObject(_path) constructor {
 			spr_data = [ spr_path, sprite_get_splices(spr_path), true ];
 	}
 	
-	static getName  = function() /*=>*/ {return name};
+	static getName = function() /*=>*/ {return name};
+	static getEdit = function() /*=>*/ { if(edit == undefined) edit = file_get_modify_s(path); return edit; };
 	
 	static getThumbnail = function() {
 		if(!retrive_data) getMetadata();									// Metadata not loaded
@@ -174,8 +176,9 @@ function FileObject(_path) constructor {
 }
 
 function DirectoryObject(_path) constructor {
-	name = filename_name_only(_path);
+	name = filename_name(_path);
 	path = _path;
+	edit = undefined;
 	
 	icon = undefined;
 	icon_custom = false;
@@ -190,6 +193,17 @@ function DirectoryObject(_path) constructor {
 	scanType  = [];
 	
 	static getName = function() /*=>*/ {return name};
+	static getEdit = function() /*=>*/ { if(edit == undefined) edit = file_get_modify_s(path); return edit; };
+	
+	static getSpr = function() { return THEME.folder; }
+	static getContentThumbnail = function() { 
+		if(!scanned) scan([".pxc", ".png", ".jpg"]);
+		for( var i = 0, n = array_length(content); i < n; i++ ) {
+			var _spr = content[i].getSpr();
+			if(sprite_exists(_spr)) return _spr;
+		}
+		return -1; 
+	}
 	
 	static scanDir = function(_node = false) {
 		if(path == "") return;

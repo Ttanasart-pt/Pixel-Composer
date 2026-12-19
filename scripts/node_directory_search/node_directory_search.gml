@@ -1,26 +1,20 @@
 function Node_create_Directory_Search(_x, _y, _group = noone) {
-	var path = "";
 	if(NODE_NEW_MANUAL) {
-		path = get_open_directory_compat("");
-		key_release();
-		if(path == "") return noone;
+		get_open_directory_compat("", undefined, function(_path, _param) /*=>*/ {
+			Node_create_Directory_path(_param.x, _param.y, _path, _param.group);
+		}, { x:_x, y:_y, group:_group });
+		return;
 	}
 	
 	var node = new Node_Directory_Search(_x, _y, _group);
-	node.skipDefault();
-	node.inputs[0].setValue(path);
-	if(NODE_NEW_MANUAL) node.doUpdate();
-	
 	return node;
 }
 
 function Node_create_Directory_path(_x, _y, path) {
 	if(!directory_exists(path)) return noone;
-	
 	var node = new Node_Directory_Search(_x, _y, PANEL_GRAPH.getCurrentContext());
 	node.skipDefault();
 	node.inputs[0].setValue(path);
-	node.doUpdate();
 	return node;	
 }
 

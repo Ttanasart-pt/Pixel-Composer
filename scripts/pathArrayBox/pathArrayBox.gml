@@ -4,15 +4,8 @@ function pathArrayBox(_target, _data, _onClick) : widget() constructor {
 		data    = _data;
 		onClick = _onClick;
 		
-		openPath = button(function() {
-			var path = get_open_filenames_compat(data[0], data[1]);
-			key_release();
-			if(path == "") return noone;
-			
-			var paths = string_splice(path, "\n");
-			onClick(paths);
-			
-		}).setIcon(THEME.button_path_icon, 0, COLORS._main_icon).iconPad();
+		openPath = button(function() /*=>*/ {return get_open_filenames_compat(data[0], data[1], undefined, undefined, function(_paths) /*=>*/ {return onClick(_paths)})})
+			.setIcon(THEME.button_path_icon, 0, COLORS._main_icon).iconPad();
 	#endregion
 		
 	////- Setters

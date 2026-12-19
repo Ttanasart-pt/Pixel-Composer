@@ -1,28 +1,18 @@
-function Node_create_ASE_File_Read(_x, _y, _group = noone) { 
-	var path = "";
-	if(NODE_NEW_MANUAL) {
-		path = get_open_filename_compat("Aseprite File (*.aseprite, *.ase)|*.aseprite;*.ase", "");
-		key_release();
-		if(path == "") return noone;
-	}
+function Node_create_ASE_File_Read(_x, _y, _group = noone) {
+	var node = new Node_ASE_File_Read(_x, _y, _group);
+	if(NODE_NEW_MANUAL)
+		get_open_filename_compat("Aseprite File (*.aseprite, *.ase)|*.aseprite;*.ase", "", undefined, undefined, function(_path, node) /*=>*/ {return node.inputs[0].setValue(_path)}, node);
 	
+	return node;
+}
+
+function Node_create_ASE_File_Read_path(_x, _y, path, _group = PANEL_GRAPH.getCurrentContext()) {
+	if(!file_exists_empty(path)) return noone;
 	var node = new Node_ASE_File_Read(_x, _y, _group);
 	node.skipDefault();
 	node.inputs[0].setValue(path);
-	if(NODE_NEW_MANUAL) node.doUpdate();
-	
 	return node;
-} 
-
-function Node_create_ASE_File_Read_path(_x, _y, path) { 
-	if(!file_exists_empty(path)) return noone;
-	
-	var node = new Node_ASE_File_Read(_x, _y, PANEL_GRAPH.getCurrentContext());
-	node.skipDefault();
-	node.inputs[0].setValue(path);
-	
-	return node;	
-} 
+}
 
 function Node_ASE_File_Read(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 	name = "ASE File In";

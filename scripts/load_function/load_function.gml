@@ -66,15 +66,10 @@ function LOAD_SAFE() { LOAD(true); }
 
 function LOAD(safe = false) {
 	if(DEMO) return false;
+	__safe = safe;
 	
-	var path = get_open_filename_compat("Pixel Composer Project (.pxc)|*.pxc;*.cpxc", "");
-	key_release();
-	if(path == "") return;
-	
-	if(!path_is_project(path)) return;
-				
-	gc_collect();
-	var proj = LOAD_PATH(path, false, safe);
+	var _pext = "Pixel Composer Project (.pxc)|*.pxc;*.cpxc";
+	get_open_filename_compat(_pext, "", undefined, undefined, function(_p) /*=>*/ { if(path_is_project(_p)) LOAD_PATH(_p, false, __safe); } );
 }
 
 function TEST_PATH(path) {
@@ -192,8 +187,12 @@ function LOAD_METADATA(path) {
 }
 
 function __EXPORT_ZIP()	{ exportPortable(PROJECT); }
-function __IMPORT_ZIP() {
-	var _path = get_open_filename_compat("Pixel Composer Portable Project (.zip)|*.zip", "");
+function __IMPORT_ZIP() { 
+	var _pext = "Pixel Composer Portable Project (.zip)|*.zip";
+	get_open_filename_compat(_pext, "", undefined, undefined, function(_path) /*=>*/ {return __IMPORT_ZIP_PATH(_path)});
+}
+	
+function __IMPORT_ZIP_PATH(_path) {
 	if(!file_exists_empty(_path)) return;
 	
 	var _fname = filename_name_only(_path);

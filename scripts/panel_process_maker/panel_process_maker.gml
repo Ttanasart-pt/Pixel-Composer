@@ -1370,16 +1370,16 @@ function Panel_Process_Maker() : PanelContent() constructor {
 			var cc = playing && play_speed == 3? COLORS._main_value_positive : COLORS._main_icon;
 			if(buttonInstant(bb, bx, by, bs, bs, m, pHOVER, pFOCUS, "", THEME.save, 0, cc, 1, .75) == 2) {
 				var tt = PROJECT.trackAnim.title == ""? filename_name_only(PROJECT.path) : PROJECT.trackAnim.title;
-				var path = get_save_filename_compat("Mp4|*.mp4", tt, "Export to", PREFERENCES.process_maker_export_path);
-				if(path != "") {
-					PREFERENCES.process_maker_export_path = filename_dir(path);
+				get_save_filename_compat("Mp4|*.mp4", tt, "Export to", PREFERENCES.process_maker_export_path, function(_path) /*=>*/ {
+					if(_path == "") return;
 					
+					PREFERENCES.process_maker_export_path = filename_dir(_path);
 					play_speed = infinity;
-					export_dir = string_replace(path, ".mp4", "");
+					export_dir = string_replace(_path, ".mp4", "");
 					
 					if(directory_exists(export_dir)) directory_destroy(export_dir);
 					togglePlay(true, 5, true);
-				}
+				});
 			} bx += bs + ui(2);
 			
 			var bw = ui(96);
@@ -1413,11 +1413,11 @@ function Panel_Process_Maker() : PanelContent() constructor {
 			var b  = buttonInstant(bb, bx, by, bs, bs, m, pHOVER, pFOCUS, "Set Audio", THEME.play_sound, ii, cc, 1, .75)
 			if(b == 3) PROJECT.trackAnim.audio_loop = "";
 			if(b == 2) {
-				var _path  = get_open_filename_compat("Audio Files (.wav, .ogg, .mp3)|*.wav;*.ogg;*.mp3", "");
-				if(_path != "") {
+				get_open_filename_compat("Audio Files (.wav, .ogg, .mp3)|*.wav;*.ogg;*.mp3", "", "Open", function(_path) /*=>*/ {
+					if(_path == "") return;
 					PREFERENCES.process_maker_audio_dir = filename_dir(_path);
 					PROJECT.trackAnim.audio_loop = _path;
-				}
+				});
 			} bx += bs + ui(2);
 			
 			if(PROJECT.trackAnim.audio_loop != "") {

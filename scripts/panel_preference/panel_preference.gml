@@ -24,8 +24,12 @@ globalvar PREFERENCE_FUNCTION_INIT; PREFERENCE_FUNCTION_INIT = false;
 			PREFERENCES[$ key] = txt; 
 			libCheck(lib);
 			PREF_SAVE(); 
-		}).setSideButton(button(function() /*=>*/ { PREFERENCES[$ key] = get_open_directory_compat(PREFERENCES[$ key]); PREF_SAVE(); }, 
-				THEME.button_path_icon))
+		}).setSideButton(button(function() /*=>*/ { 
+			get_open_directory_compat(PREFERENCES[$ key], undefined, function(_path) /*=>*/ {
+				PREFERENCES[$ key] = _path;
+				PREF_SAVE();
+			});
+		}, THEME.button_path_icon))
 			.setFont(f_p2)
 			.setEmpty();
 	}
@@ -286,7 +290,9 @@ function Panel_Preference() : PanelContent() constructor {
     			__txt("pref_directory_autosave", "Autosave Folder") + "*",
     			"auto_save_location",
     			textBox_Text(function(txt) /*=>*/ {return prefSet("auto_save_location", txt)})
-    				.setSideButton(button(function() /*=>*/ {return prefSet("auto_save_location", get_open_directory_compat(PREFERENCES.auto_save_location))}, THEME.button_path_icon))
+    				.setSideButton(button(function() /*=>*/ {return get_open_directory_compat(PREFERENCES.auto_save_location, undefined, function(_path) /*=>*/ {
+    					prefSet("auto_save_location", _path);
+    				})}, THEME.button_path_icon))
     				.setFont(f_p2).setEmpty(),
     		));
     	
@@ -423,8 +429,10 @@ function Panel_Preference() : PanelContent() constructor {
     			__txt("pref_directory", "Main directory path") + "*",
     			textBox_Text(function(txt) /*=>*/ { PRESIST_PREF.path = txt; PREF_PERSIST_SAVE(); })
     				.setSideButton(button(function() /*=>*/ { 
-    					PRESIST_PREF.path = get_open_directory_compat(struct_try_get(PRESIST_PREF, "path", ""));
-    					PREF_PERSIST_SAVE();
+    					get_open_directory_compat(struct_try_get(PRESIST_PREF, "path", ""), undefined, function(_path) /*=>*/ {
+    						PRESIST_PREF.path = _path;
+    						PREF_PERSIST_SAVE();
+    					});
     				}, THEME.button_path_icon)).setFont(f_p2).setEmpty(),
     			
     			function(   ) /*=>*/ {return struct_try_get(PRESIST_PREF, "path", "")},
@@ -436,7 +444,12 @@ function Panel_Preference() : PanelContent() constructor {
     			__txt("pref_directory_temp", "Temp directory path") + "*",
     			"temp_path",
     			textBox_Text(function(txt) /*=>*/ {return prefSet("temp_path", txt)})
-    				.setSideButton(button(function() /*=>*/ { PREFERENCES.temp_path = get_open_directory_compat(PREFERENCES.temp_path); PREF_SAVE(); }, THEME.button_path_icon))
+    				.setSideButton(button(function() /*=>*/ { 
+    					get_open_directory_compat(PREFERENCES.temp_path, undefined, function(_path) /*=>*/ {
+	    					PREFERENCES.temp_path = _path; 
+	    					PREF_SAVE();
+    					}); 
+    				}, THEME.button_path_icon))
     				.setFont(f_p2).setEmpty(),
     		));
     	
@@ -626,7 +639,13 @@ function Panel_Preference() : PanelContent() constructor {
     			__txt("pref_ui_font", "Overwrite UI font") + "*",
     			"font_overwrite",
     			textBox_Text(function(txt) /*=>*/ {return prefSet("font_overwrite", txt, true)})
-    				.setSideButton(button(function() /*=>*/ { PREFERENCES.font_overwrite = get_open_filename_compat("Font Files (.ttf, .otf)|*.ttf;*.otf", ""); PREF_SAVE(); }, THEME.button_path_icon))
+    				.setSideButton(button(function() /*=>*/ { 
+    					var _pext = "Font Files (.ttf, .otf)|*.ttf;*.otf";
+    					get_open_filename_compat(_pext, "", undefined, undefined, function(_path) /*=>*/ {
+    						PREFERENCES.font_overwrite = _path;
+    						PREF_SAVE(); 
+    					});
+    				}, THEME.button_path_icon))
     				.setFont(f_p2).setEmpty()
     		));
     		
@@ -2672,25 +2691,27 @@ function Panel_Preference() : PanelContent() constructor {
 	    	by -= bh + ui(4);
 	    	
 	    	if(buttonTextInstant(true, THEME.button_def, bx, by, bw, bh, m, pHOVER, pFOCUS, "", "Save") == 2) {
-	    		var _path = get_save_filename_compat("zip file|.zip", "Preference-backup");
-	    		if(_path != "") {
+	    		get_save_filename_compat("zip file|.zip", "Preference-backup", undefined, function(_path) /*=>*/ {
+	    			if(_path == "") return;
+	    			
 	    			PREF_SAVE();
 	    			
 	    			var _zip = zip_create();
 	    			zip_add_folder(_zip, "", $"{DIRECTORY}Preferences");
 	    			zip_save(_zip, _path);
-	    		}
+	    		});
 	    	}
 	    	
 	    	if(buttonTextInstant(true, THEME.button_def, bx + bw + ui(4), by, bw, bh, m, pHOVER, pFOCUS, "", "Load") == 2) {
-	    		var _path = get_open_filename_compat("Zip File (.zip)|.zip", "Preference-backup");
-	    		if(_path != "") {
+	    		get_open_filename_compat("Zip File (.zip)|.zip", "Preference-backup", undefined, undefined, function(_path) /*=>*/ {
+	    			if(_path == "") return;
+	    			
 	    			directory_clear($"{DIRECTORY}Preferences");
 	    			zip_unzip(_path, $"{DIRECTORY}Preferences");
 	    			
 	    			PREF_LOAD();
 	    			should_restart = true;
-	    		}
+	    		});
 	    	}
 	    	
 	    	by -= ui(8);

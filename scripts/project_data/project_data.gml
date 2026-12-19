@@ -393,8 +393,9 @@ function Project() constructor {
 				
 				[ "Export Directory", "export_dir", textBox_Text(function(str) /*=>*/ { attributes.export_dir = str; return true; })
 					.setSideButton( button(function() /*=>*/ { 
-						var _fpath = get_open_directory_compat(attributes.export_dir); key_release();
-						if(_fpath != "") attributes.export_dir = _fpath;
+						get_open_directory_compat(attributes.export_dir, undefined, function(_path) /*=>*/ {
+							if(_path != "") attributes.export_dir = _path;
+						});
 					}).setIcon(THEME.button_path_icon, 0, COLORS._main_icon)
 					) ],
 				

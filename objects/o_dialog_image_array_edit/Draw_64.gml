@@ -26,18 +26,13 @@ DIALOG_DRAW_BG
 	var by = _dialog_y + ui(18);
 	
 	if(buttonInstant(THEME.button_hide_fill, bx, by, bw, bh, mouse_ui, sHOVER, sFOCUS, __txt("Add") + "...", THEME.add,, COLORS._main_value_positive) == 2) {
-		
-		var path = get_open_filenames_compat(FILE_SEL_IMAGE, "");
-		key_release();
-		
-		if(path != "") {
-			var paths = string_splice(path, "\n");
-			var arr   = target.getValue();
-			array_append(arr, paths);
+		get_open_filenames_compat(FILE_SEL_IMAGE, "", undefined, undefined, function(_paths) /*=>*/ {
+			var arr = target.getValue();
+			array_append(arr, _paths);
 			
 			target.setValue(arr);
 			target.node.triggerRender();
-		}
+		});
 	}
 	
 	bx -= ui(36);

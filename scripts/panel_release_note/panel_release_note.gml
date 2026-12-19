@@ -170,14 +170,15 @@ function Panel_Release_Note() : PanelContent() constructor {
 		
 		if(fname == "") fname = $"PixelComposer {verObj.version}.zip";
 		
-		var _path = get_save_filename_compat("Any", fname, "Download location");
+		get_save_filename_compat("Any", fname, "Download location", undefined, function(_path, _param) /*=>*/ {
 		    _path = filename_ext_verify(_path, ".zip");
-		var _dir  = filename_dir(_path);
-		if(_dir == "") return;
-		
-		verObj.status        = 1;
-		verObj.download_path = _path;
-		asyncCall(http_get_file(link, _path), function(_param, _res) /*=>*/ {return asyncDownloading(_param, _res)}, { verObj: verObj })
+			var _dir = filename_dir(_path);
+			if(_dir == "") return;
+			
+			_param.verObj.status        = 1;
+			_param.verObj.download_path = _path;
+			asyncCall(http_get_file(_param.link, _path), function(_param, _res) /*=>*/ {return asyncDownloading(_param, _res)}, { verObj: _param.verObj })
+		}, {verObj, link});
 	}
 	
 	static asyncDownloading = function(_param, _res) {
@@ -387,9 +388,10 @@ function Panel_Release_Note() : PanelContent() constructor {
 									case os_macosx  : ext = "Application File (.app)|*.app";        break;
 								}
 								
-								var pth = get_open_filename_compat(ext, "PixelComposer");
-								if(file_exists_empty(pth)) PREFERENCES.versions[$ v] = pth;
-								PREF_SAVE();
+								get_open_filename_compat(ext, "PixelComposer", undefined, undefined, function(_path) /*=>*/ {
+									if(file_exists_empty(_path)) PREFERENCES.versions[$ v] = _path;
+									PREF_SAVE();
+								});
 								
 							}).setParam(dl.version),
 							-1,

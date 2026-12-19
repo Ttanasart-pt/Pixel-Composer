@@ -24,9 +24,7 @@ function Panel_Custom_Sprite(_name = "") constructor {
 	
 	spriteTB = textBox_Text( function(t) /*=>*/ {return setPath(t)})
 		.setSideButton(button(function() /*=>*/ { 
-				var _path = get_open_filename_compat("Image (.png)|.png", ""); key_release();
-				if(_path == "") return noone;
-				setPath(_path);
+				get_open_filename_compat("Image (.png)|.png", "", undefined, undefined, function(_path) /*=>*/ { if(_path != "") setPath(_path); });
 			}).setIcon(THEME.button_path_icon, 0, COLORS._main_icon).setTooltip(__txt("Open Explorer") + "...")
 		)
 		
