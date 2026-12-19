@@ -50,12 +50,12 @@ if(os_is_paused()) OS_PAUSED = true;
 	if(winMan_isMinimized()) {
 		exit;
 		
-	} else if(!minimized)
+	} else if(!WINDOW_MINIMIZED)
 		window_preminimize_rect = [ WIN_X, WIN_Y, window_get_width(), window_get_height() ];
 
-	if(minimized) {
+	if(WINDOW_MINIMIZED) {
 		window_set_rectangle(window_preminimize_rect[0], window_preminimize_rect[1], window_preminimize_rect[2], window_preminimize_rect[3]);
-		minimized = false;
+		WINDOW_MINIMIZED = false;
 	}
 #endregion
 	

@@ -114,8 +114,8 @@ if(!LOADING && PROJECT.active && !PROJECT.safeMode) { //node step
 	if(PROJECT.readonly) cap += "[READ ONLY] ";
 	cap += _proj + (PROJECT.modified? "*" : "") + " - Pixel Composer";
 	
-	if(cap != _caption) {
-		_caption = cap;
+	if(cap != WINDOW_CAPTION) {
+		WINDOW_CAPTION = cap;
 		window_set_caption(cap);
 	}
 #endregion

@@ -43,49 +43,49 @@ function Node_RM_Primitive(_x, _y, _group = noone) : Node_RM(_x, _y, _group) con
 	
 	////- =Primitive
 	newInput( 1, nodeValue_EScroll(  "Shape",         1, { data: shape_types_str, horizontal: 1, text_pad: ui(16) } ));
-	newInput(21, nodeValue_Vec3(     "Size",         [1,1,1]                 ));
-	newInput(22, nodeValue_Slider(   "Radius",       .7                      ));
-	newInput(23, nodeValue_Slider(   "Thickness",    .2                      ));
-	newInput(24, nodeValue_Slider(   "Crop",          0, [-1,1,.01]          ));
-	newInput(25, nodeValue_Rotation( "Angle",         30                     ));
-	newInput(26, nodeValue_Slider(   "Height",       .5                      ));
-	newInput(27, nodeValue_SliRange( "Radius Range", [.7,.1]                 ));
-	newInput(28, nodeValue_Slider(   "Uniform Size",  1                      ));
-	newInput(39, nodeValue_Vec4(     "Corner",       [.25,.25,.25,.25]       ));
-	newInput(40, nodeValue_Vec2(     "2D Size",      [.5,.5]                 ));
-	newInput(41, nodeValue_Int(      "Side",          3                      ));
+	newInput(21, nodeValue_Vec3(     "Size",         [1,1,1]             ));
+	newInput(22, nodeValue_Slider(   "Radius",       .7                  ));
+	newInput(23, nodeValue_Slider(   "Thickness",    .2                  ));
+	newInput(24, nodeValue_Slider(   "Crop",          0, [-1,1,.01]      ));
+	newInput(25, nodeValue_Rotation( "Angle",         30                 ));
+	newInput(26, nodeValue_Slider(   "Height",       .5                  ));
+	newInput(27, nodeValue_SliRange( "Radius Range", [.7,.1]             ));
+	newInput(28, nodeValue_Slider(   "Uniform Size",  1                  ));
+	newInput(39, nodeValue_Vec4(     "Corner",       [.25,.25,.25,.25]   ));
+	newInput(40, nodeValue_Vec2(     "2D Size",      [.5,.5]             ));
+	newInput(41, nodeValue_Int(      "Side",          3                  ));
 	
 		////- =/Modify
-	newInput(12, nodeValue_Slider(   "Rounded",       0                      ));
-	newInput(11, nodeValue_Vec3(     "Elongate",     [0,0,0]                 ));
+	newInput(12, nodeValue_Slider(   "Rounded",       0                  ));
+	newInput(11, nodeValue_Vec3(     "Elongate",     [0,0,0]             ));
 	
 		////- =/Deform
-	newInput(15, nodeValue_Vec3(     "Wave Amplitude", [4,4,4]               ));
-	newInput(16, nodeValue_Vec3(     "Wave Intensity", [0,0,0]               ));
-	newInput(17, nodeValue_Vec3(     "Wave Phase",     [0,0,0]               ));
-	newInput(18, nodeValue_EButton(  "Twist Axis",      0, [ "X", "Y", "Z" ] ));
-	newInput(19, nodeValue_Slider(   "Twist Amount",    0, [ 0, 8, 0.1 ]     ));
+	newInput(15, nodeValue_Vec3(     "Wave Amplitude", [4,4,4]           ));
+	newInput(16, nodeValue_Vec3(     "Wave Intensity", [0,0,0]           ));
+	newInput(17, nodeValue_Vec3(     "Wave Phase",     [0,0,0]           ));
+	newInput(18, nodeValue_EButton(  "Twist Axis",      0, ["X","Y","Z"] ));
+	newInput(19, nodeValue_Slider(   "Twist Amount",    0, [ 0, 8, 0.1 ] ));
 	
 	////- =Transform
-	newInput( 2, nodeValue_Vec3(     "Position",      [0,0,0]                ));
-	newInput( 3, nodeValue_Vec3(     "Rotation",      [0,0,0]                ));
-	newInput( 4, nodeValue_Slider(   "Scale",         1, [0,4,.01]           ));
+	newInput( 2, nodeValue_Vec3(     "Position",      [0,0,0]            ));
+	newInput( 3, nodeValue_Vec3(     "Rotation",      [0,0,0]            ));
+	newInput( 4, nodeValue_Slider(   "Scale",         1, [0,4,.01]       ));
 	
 	////- =Tile
-	newInput(45, nodeValue_Bool(     "Tile",           false                 ));
-	newInput(20, nodeValue_Vec3(     "Tile Distance",  [1,1,1]               ));
-	newInput(29, nodeValue_Vec3(     "Tile Amount",    [1,1,1]               ));
-	newInput(46, nodeValue_Vec3(     "Tiled Shift",    [0,0,0]               ));
-	newInput(47, nodeValue_Vec3(     "Tiled Rotation", [0,0,0]               ));
-	newInput(48, nodeValue_Float(    "Tiled Scale",     0                    ));
+	newInput(45, nodeValue_Bool(     "Tile",           false             ));
+	newInput(20, nodeValue_Vec3(     "Tile Distance",  [1,1,1]           ));
+	newInput(29, nodeValue_Vec3(     "Tile Amount",    [1,1,1]           ));
+	newInput(46, nodeValue_Vec3(     "Tiled Shift",    [0,0,0]           ));
+	newInput(47, nodeValue_Vec3(     "Tiled Rotation", [0,0,0]           ));
+	newInput(48, nodeValue_Float(    "Tiled Scale",     0                ));
 	
 	////- =Material
-	newInput( 9, nodeValue_Color(    "Base Color",      ca_white             ));
-	newInput(36, nodeValue_Surface(  "Texture"                               ));
+	newInput( 9, nodeValue_Color(    "Base Color",      ca_white         ));
+	newInput(36, nodeValue_Surface(  "Texture"                           ));
 	
 		////- =/Shader
-	newInput(51, nodeValue_Slider(   "Specular",              0              ));
-	newInput(35, nodeValue_Slider(   "Reflective",            0              ));
+	newInput(51, nodeValue_Slider(   "Specular",              0          ));
+	newInput(35, nodeValue_Slider(   "Reflective",            0          ));
 	
 		////- =/Texture
 	newInput(50, nodeValue_Bool(     "Texture Interpolation", false          ));

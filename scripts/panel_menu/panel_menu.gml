@@ -494,6 +494,8 @@ function Panel_Menu() : PanelContent() constructor {
         var _padd = MAC? 2 : ui(THEME_VALUE.panel_menu_padding);
         var bh;
         
+        var hover_title = false;
+        
         var profile = PREFERENCES.panel_menu_show_profile && os_is_network_connected() && OS != os_macosx;
         
         #region starting position
@@ -1254,7 +1256,8 @@ function Panel_Menu() : PanelContent() constructor {
             var _b = 0;
             if(_hov) {
             	_b = 1;
-            	_draggable = false;
+            	_draggable  = false;
+            	hover_title = true;
             	
             	draw_sprite_stretched_add(THEME.box_r5, 0, tbx0, tby0, tw, th, COLORS.dialog_menubox_highlight, .2);
             	if(mouse_lpress(pFOCUS)) {
@@ -1400,8 +1403,17 @@ function Panel_Menu() : PanelContent() constructor {
         #endregion
         
         #region mouse event
-        	if(pHOVER && mouse_rclick(pFOCUS)) 
-        		menuCall("", context_visible);
+        	if(pHOVER && mouse_rclick(pFOCUS)) {
+        		var _menu = context_visible;
+        		if(hover_title) {
+        			_menu = array_merge([
+        				menuItem(__txt("Copy Project Path"), function() /*=>*/ {return clipboard_set_text(PROJECT.path)}, THEME.copy).setActive(PROJECT.path != ""),
+        				-1, 
+    				], context_visible);
+        		}
+        		
+        		menuCall("", _menu);
+        	}
         
             if(_draggable) {
             	switch(OS) {

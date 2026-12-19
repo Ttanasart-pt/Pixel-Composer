@@ -69,7 +69,7 @@
 	}
 	
 	// TEST
-	// PROGRAM_ARGUMENTS._path = "D:/Project/MakhamDev/LTS-PixelComposer/EXE/1.21.0/project/clibw.pxc";
+	PROGRAM_ARGUMENTS._path = "D:/Project/MakhamDev/LTS-PixelComposer/EXE/1.22.6/project/Holo.pxc";
 	// PROGRAM_ARGUMENTS._cmd  = true;
 	// PROGRAM_ARGUMENTS.in    = "D:/Project/MakhamDev/LTS-PixelComposer/EXE/1.21.0/thumbnail.png";
 	// PROGRAM_ARGUMENTS.out   = "D:/Project/MakhamDev/LTS-PixelComposer/EXE/1.21.0/thumbnailBW.png";
@@ -205,12 +205,6 @@
 	//	var version = "https://gist.githubusercontent.com/Ttanasart-pt/d9eefbda84a78863c122b8b155bc0cda/raw/version.txt";
 	//	version_check = http_get(version);
 	//}
-#endregion
-
-#region parameter
-	minimized = false;
-	_modified = false;
-	_caption  = "";
 #endregion
 
 #region dialog

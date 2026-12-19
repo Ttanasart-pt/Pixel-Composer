@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.5.303",
+    "changes": [
+      {
+        "date": "2026-12-19T23:59:41.300Z",
+        "node": "Menu Panel",
+        "commit": "**Menu Panel**: Add right-click menu to copy current project path."
+      }
+    ]
+  },
+  {
     "version": "1.22.5.302",
     "changes": [
       {

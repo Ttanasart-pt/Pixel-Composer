@@ -1,3 +1,8 @@
+#region global
+	globalvar WINDOW_CAPTION; WINDOW_CAPTION   = "";
+	globalvar WINDOW_MINIMIZED; WINDOW_MINIMIZED = false;
+#endregion
+
 function Program_Close() {
 	PREF_SAVE();
 	game_end();
