@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.5.302",
+    "changes": [
+      {
+        "date": "2026-12-19T05:35:54.746Z",
+        "node": "GLSL",
+        "commit": "**GLSL**: Fix error when submitting invalid vertex shader."
+      }
+    ]
+  },
+  {
     "version": "1.22.5.001",
     "changes": [
       {

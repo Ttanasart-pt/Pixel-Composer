@@ -162,14 +162,17 @@ draggable = false;
 		var splts     = string_split(_ftype, "|");
 		filetypes_str = [];
 		filetype_w    = ui(128);
+		var _ind = 0;
 		
 		for( var i = 0, n = array_length(splts); i < n; i += 2 ) {
 			var _name = splts[i+0];
 			var _exts = splts[i+1];
 			
 			if(_exts == "*") {
-				filetypes[i]     = "";
-				filetypes_map[i] = "All";
+				array_push(filetypes_str, _name);
+				filetypes[_ind]     = "";
+				filetypes_map[_ind] = "All";
+				_ind++;
 				
 			} else {
 				var _filetypes = {};
@@ -180,11 +183,12 @@ draggable = false;
 					    _ext = string_trim_start(_ext, ["*"]);
 					    _ext = string_lower(_ext);
 				    
-				    filetypes[i] = _ext;
+				    filetypes[_ind] = _ext;
 					_filetypes[$ _ext] = 1;
 				}
 				
-				filetypes_map[i] = _filetypes;
+				filetypes_map[_ind] = _filetypes;
+				_ind++;
 			}
 		}
 		
@@ -197,7 +201,7 @@ draggable = false;
 	tb_fname = textBox_Text(function(d) /*=>*/ {return setFileName(d)}).setEmpty().setAutoUpdate();
 	tb_fname.activate();
 	
-	sb_type  = new scrollBox(function() /*=>*/ {return filetypes_str}, function(i) /*=>*/ { filetype = i; setDir(); });
+	sb_type  = new scrollBox(function() /*=>*/ {return filetypes_str}, function(i) /*=>*/ { filetype = i; setDir(); }).setUpdateHover(false);
 #endregion
 
 #region apply 
@@ -651,7 +655,6 @@ draggable = false;
 			
 			var _hov = _hover && point_in_rectangle(_m[0], _m[1], 0, _y, ww, _y + hg - 1);
 			if(_hov) {
-				setTOOLTIP(_dirr);
 				draw_sprite_stretched_ext(THEME.box_r2, 1, ui(4), _y, ww - ui(8), hg, COLORS._main_icon, .75);
 				if(mouse_lpress(_focus)) 
 					setDir(_dirr);

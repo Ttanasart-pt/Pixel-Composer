@@ -92,8 +92,10 @@ void main() {
 		var _warn   = array_safe_get_fast(_cont, 3, "");
 		if(_line == "") return;
 		
-		_line = toNumber(string_digits(string_split(_line, "(")[1]));
+		var _lineSpl = string_split(_line, "(");
+		if(array_length(_lineSpl) < 2) return;
 		
+		_line = toNumber(string_digits(_lineSpl[1]));
 		var _msg = $"[{_code}] Line {_line}: {_warn}";
 		
 		if(string_starts_with(_shader, "Fragment")) {

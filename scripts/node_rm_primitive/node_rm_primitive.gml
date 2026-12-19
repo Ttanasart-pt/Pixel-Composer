@@ -371,7 +371,7 @@ function Node_RM_Primitive(_x, _y, _group = noone) : Node_RM(_x, _y, _group) con
 		
 	}
 	
-	static processData = function(_outSurf, _data, _array_index = 0) {
+	static processData = function(_outData, _data, _array_index = 0) {
 		#region data
 			var _dim  = _data[ 0];
 			
@@ -500,7 +500,7 @@ function Node_RM_Primitive(_x, _y, _group = noone) : Node_RM(_x, _y, _group) con
 			inputs[14].setVisible(_ort == 1);
 		#endregion
 		
-		_outSurf = surface_verify(_outSurf, _dim[0], _dim[1]);
+		var _outSurf = surface_verify(_outData[0], _dim[0], _dim[1]);
 		temp_surface[1] = surface_verify(temp_surface[1], 8192, 8192);
 		
 		var _shape = shape_types[_shp];
@@ -638,7 +638,10 @@ function Node_RM_Primitive(_x, _y, _group = noone) : Node_RM(_x, _y, _group) con
 		} else if(is(_shapeItem, scrollItem))
 			setDrawIcon(s_node_shape_sdf, true, _shapeItem.spr_ind);
 		
-		return [ _outSurf, object ]; 
+		_outData[0] = _outSurf;
+		_outData[1] = object;
+		
+		return _outData; 
 	}
 	
 } 

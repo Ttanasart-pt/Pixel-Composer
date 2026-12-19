@@ -149,6 +149,9 @@ function Node_RM_Combine(_x, _y, _group = noone) : Node_RM(_x, _y, _group) const
 			always_pad     = false; 
 		} else setDrawIcon(-1, true);
 		
-		return [ _outSurf, object ]; 
+		_outData[0] = _outSurf;
+		_outData[1] = object;
+		
+		return _outData; 
 	}
 }

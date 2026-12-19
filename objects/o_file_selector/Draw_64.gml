@@ -49,7 +49,7 @@ var y1 = _dialog_y + dialog_h;
 	tbx0 += bs + ui(2);
 	
 	tbx0 += ui(4)
-	draw_set_text(f_p2, fa_left, fa_center, COLORS._main_text_sub);
+	draw_set_text(f_p2, fa_left, fa_center, COLORS._main_text);
 	draw_text_add(tbx0, tbyc, caption);
 	tbx0 += string_width(caption) + ui(4);
 	
