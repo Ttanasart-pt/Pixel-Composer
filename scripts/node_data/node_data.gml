@@ -3002,7 +3002,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 		preview_my = _my;
 		
 		if(value_validation[VALIDATION.error])
-			draw_sprite_stretched_ext(THEME.node_glow_border, 0, xx - 9, yy - 9, _ww + 18, _hh + 18, COLORS._main_value_negative, 1);
+			draw_sprite_stretched_ext(THEME.node_glow_border, 0, xx-ui(8), yy-ui(8), _ww+ui(16), _hh+ui(16), COLORS._main_value_negative, 1);
 		
 		drawNodeBase(xx, yy, _s);
 		draggable = true;
@@ -3083,6 +3083,9 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 			draw_sprite_stretched_ext(THEME.color_picker_box, 0, _dx, _dy, _dw, _dh, COLORS._main_value_positive, 1);
 			draw_droppable = false;
 		}
+		
+		if(value_validation[VALIDATION.error])
+			draw_sprite_stretched_ext(bg_spr, 2, xx, yy, _ww, _hh, COLORS._main_value_negative, 1);
 		
 		if(drawNodeOverlay) drawNodeOverlay(xx, yy, _mx, _my, _s);
 	}

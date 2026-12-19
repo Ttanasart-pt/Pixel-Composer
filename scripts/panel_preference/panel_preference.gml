@@ -1666,7 +1666,7 @@ function Panel_Preference() : PanelContent() constructor {
     	hotkey_focus_index     = 0;
     	
     	keyboards_display = new KeyboardDisplay();
-    	key_node_index = [];
+    	key_node_index    = [];
     	
     	hotkey_play   = find_hotkey("", "Play/Pause");
     	hotkey_resume = find_hotkey("", "Resume");
@@ -2895,9 +2895,10 @@ function Panel_Preference() : PanelContent() constructor {
     		    [ [ 3, c_control ], [ 4, c_shift ], [ 5, c_alt ] ], 
 		    ];
     		
-    		var _cur_mod  = MOD_KEY.ctrl  * key_mod_press(KCONTROL)
+    		var _cur_mod  = MOD_KEY.ctrl  * key_mod_press(CTRL)
     		              + MOD_KEY.shift * key_mod_press(SHIFT)
     		              + MOD_KEY.alt   * key_mod_press(ALT)
+    		              + MOD_KEY.comm  * key_mod_press(COMM)
     		
     		var _cmod = _cur_mod == MOD_KEY.none? hk_modifiers : _cur_mod;
     		

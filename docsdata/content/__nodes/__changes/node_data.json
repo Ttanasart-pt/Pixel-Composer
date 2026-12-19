@@ -6,6 +6,11 @@
         "date": "2026-12-18T01:56:19.525Z",
         "node": "ScrollBox",
         "commit": "**ScrollBox**: Fix error when trying to shift+wheel string enum."
+      },
+      {
+        "date": "2026-12-19T08:21:55.070Z",
+        "node": "MacOS",
+        "commit": "**MacOS**: Fix hotkey register command key as control."
       }
     ]
   },

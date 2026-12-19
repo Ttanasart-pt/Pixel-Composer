@@ -17,7 +17,7 @@ draggable = false;
 		column_w       : 200, 
 		column_sort    : 0, 
 		
-		bookmark_bar_w : 320,
+		bookmark_bar_w : 240,
 		
 		fav            : [],
 		recents        : [],
@@ -360,7 +360,7 @@ draggable = false;
 			
 			draw_set_font(f_p3);
 			var _grd_height = _grid_height;
-			if(_grid) _grd_height += string_height_ext(_fnax, -1, _grid_width);
+			if(_grid) _grd_height += string_height_ext(_fnax, -1, _grid_width, true);
 			
 			var _draw = _gy0 + _grd_height > 0 && _gy0 < hh;
 			
@@ -413,7 +413,7 @@ draggable = false;
 				
 				if(_grid) {
 					draw_set_text(f_p3, fa_center, fa_top, COLORS._main_text);
-					draw_text_ext_add(round(_gxc), round(_gy1), _fnax, -1, _grid_width);
+					draw_text_ext_add(round(_gxc), round(_gy1), _fnax, -1, _grid_width, 1, true);
 					
 				} else {
 					draw_set_text(f_p3, fa_left, fa_center, COLORS._main_text);

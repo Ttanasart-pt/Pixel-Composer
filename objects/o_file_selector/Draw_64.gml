@@ -45,6 +45,8 @@ var y1 = _dialog_y + dialog_h;
 	var bspr = THEME.button_hide_fill;
 	var bs   = ay1 - ay0 - wpd * 2;
 	
+	if(MAC) tbx0 += bs + ui(2);
+	
 	draw_sprite_ui_uniform(THEME.icon_24, 0, tbx0 + bs / 2, tbyc, 1);
 	tbx0 += bs + ui(2);
 	
@@ -67,17 +69,34 @@ var y1 = _dialog_y + dialog_h;
 	
 	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	
-	var bx   = tbx1 - bs;
-	var by   = tby0;
-	if(buttonInstant_Pad(bspr, bx, by, bs, bs, mouse_ui, sHOVER, sFOCUS, "", THEME.window_exit_icon, 0, c_white, 1, ui(12)) == 2)
-		instance_destroy();
-	tbx1 -= bs + ui(2);
+	if(MAC) {
+		var bx   = ax0 + wpd;
+		var by   = tby0;
+		if(buttonInstant_Pad(bspr, bx, by, bs, bs, mouse_ui, sHOVER, sFOCUS, "", THEME.window_exit_icon, 0, c_white, 1, ui(12)) == 2)
+			instance_destroy();
+		
+	} else {
+		var bx   = tbx1 - bs;
+		var by   = tby0;
+		if(buttonInstant_Pad(bspr, bx, by, bs, bs, mouse_ui, sHOVER, sFOCUS, "", THEME.window_exit_icon, 0, c_white, 1, ui(12)) == 2)
+			instance_destroy();
+		tbx1 -= bs + ui(2);
+		
+	}
 	
-	tbx1 -= ui(2); bx -= ui(2);
-	draw_set_color_alpha(COLORS._main_icon, .75);
-	draw_line_width(tbx1, tby0 + ui(2), tbx1, tby1 - ui(2), ui(1));
-	draw_set_alpha(1);
-	tbx1 -= ui(4); bx -= ui(4);
+	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	
+	if(!MAC) {
+		tbx1 -= ui(2); bx -= ui(2);
+		draw_set_color_alpha(COLORS._main_icon, .75);
+		draw_line_width(tbx1, tby0 + ui(2), tbx1, tby1 - ui(2), ui(1));
+		draw_set_alpha(1);
+		tbx1 -= ui(4); bx -= ui(4);
+	}
+	
+	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	
+	if(MAC) bx = tbx1;
 	
 	bx   -= bs/2 + ui(2);
 	var si = 1 + FSDATA.sort_ascend * 2;

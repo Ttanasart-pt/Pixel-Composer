@@ -80,6 +80,7 @@ void main() {
 	
 	function setWarning(msg) {
 		value_validation[VALIDATION.error] = 1;
+		logNode(msg);
 		
 		var _head = string_split(msg, "\n");
 		if(array_empty(_head)) return;

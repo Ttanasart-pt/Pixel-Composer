@@ -6,6 +6,11 @@
         "date": "2026-12-19T05:35:54.746Z",
         "node": "GLSL",
         "commit": "**GLSL**: Fix error when submitting invalid vertex shader."
+      },
+      {
+        "date": "2026-12-19T08:21:55.071Z",
+        "node": "",
+        "commit": "**MacOS**: Fix hotkey register command key as control."
       }
     ]
   },
