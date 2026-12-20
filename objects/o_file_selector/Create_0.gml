@@ -398,7 +398,7 @@ draggable = false;
 					draw_sprite_fit_offset(_spr, _spri, dx, dy, sw, sh, _scc, _saa);
 				}
 				
-				if(isDir && _grid) {
+				if(isDir && _grid && OS == os_windows) {
 					var _thm = _file.getContentThumbnail();
 					if(sprite_exists(_thm)) {
 						sw = (_gw - spr_pad) * .5;
@@ -548,8 +548,8 @@ draggable = false;
 	}
 	
 	function getLocation() {
-		favourites     = array_unique(FSDATA.fav);
-		recents        = array_unique(FSDATA.recents);
+		favourites     = [];
+		recents        = [];
 		
 		favourites_str = [];
 		recents_str    = [];
@@ -557,13 +557,20 @@ draggable = false;
 		fav_map = {};
 		rec_map = {};
 		
-		for( var i = 0, n = array_length(favourites); i < n; i++ ) {
-			var _fav = string_replace_all(favourites[i], "\\", "/");
-			
+		var fav = array_unique(FSDATA.fav);
+		var rec = array_unique(FSDATA.recents);
+		
+		var _ind = 0;
+		for( var i = 0, n = array_length(fav); i < n; i++ ) {
+			var _fav = string_replace_all(fav[i], "\\", "/");
 			var _nam = filename_name(_fav);
-			favourites_str[i] = _nam;
-			fav_map[$ _nam]   = fav_map[$ _nam] ?? [];
-			array_push(fav_map[$ _nam], i);
+			if(!file_exists_empty(_fav)) continue;
+			
+			favourites[_ind]     = _fav;
+			favourites_str[_ind] = _nam;
+			fav_map[$ _nam]      = fav_map[$ _nam] ?? [];
+			array_push(fav_map[$ _nam], _ind);
+			_ind++;
 		}
 		
 		var _favv = struct_get_names(fav_map);
@@ -594,12 +601,17 @@ draggable = false;
 			} until(_uni);
 		}
 		
-		for( var i = 0, n = array_length(recents); i < n; i++ ) {
-			var _rec = string_replace_all(recents[i], "\\", "/");
+		var _ind = 0;
+		for( var i = 0, n = array_length(rec); i < n; i++ ) {
+			var _rec = string_replace_all(rec[i], "\\", "/");
 			var _nam = filename_name(_rec);
-			recents_str[i]    = _nam;
+			if(!file_exists_empty(_rec)) continue;
+			
+			recents[_ind]     = _rec;
+			recents_str[_ind] = _nam;
 			rec_map[$ _nam]   = rec_map[$ _nam] ?? [];
-			array_push(rec_map[$ _nam], i);
+			array_push(rec_map[$ _nam], _ind);
+			_ind++;
 		}
 		
 		var _recc = struct_get_names(rec_map);
@@ -634,7 +646,7 @@ draggable = false;
 	
 	getLocation();
 	
-	sc_drives = new scrollPane(0, 0, function(_y, _m) {
+	sc_drives = new scrollPane(0, 0, function(_y, _m) { 
 		draw_clear_alpha(COLORS.panel_bg_clear_inner, 0);
 		    _y += ui(4);
 		var _h  = ui(4);
@@ -667,7 +679,7 @@ draggable = false;
 		return _h;
 	});
 	
-	sc_fav    = new scrollPane(0, 0, function(_y, _m) {
+	sc_fav    = new scrollPane(0, 0, function(_y, _m) { 
 		draw_clear_alpha(COLORS.panel_bg_clear_inner, 0);
 		    _y += ui(4);
 		var _h  = ui(4);
@@ -708,7 +720,7 @@ draggable = false;
 		return _h;
 	});
 	
-	sc_recent = new scrollPane(0, 0, function(_y, _m) {
+	sc_recent = new scrollPane(0, 0, function(_y, _m) { 
 		draw_clear_alpha(COLORS.panel_bg_clear_inner, 0);
 		    _y += ui(4);
 		var _h  = ui(4);

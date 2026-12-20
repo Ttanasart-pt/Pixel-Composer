@@ -1,3 +1,4 @@
+
 DIALOG_DRAW_BG
 draw_sprite_stretched_ext( THEME.ui_panel, 0, _dialog_x, _dialog_y, dialog_w, dialog_h, COLORS.bg );
 

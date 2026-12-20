@@ -51,14 +51,14 @@
 		
 		if(string_starts_with(param, "-")) {
 			switch(param) {
-				case "-h"  : case "--headless": PROGRAM_ARGUMENTS._cmd     = true; draw_enable_drawevent(false); break;
-				case "-p"  : case "--persist" : PROGRAM_ARGUMENTS._persist = true;                               break;
-				case "-t"  : case "--trusted" : PROGRAM_ARGUMENTS._trusted = true;                               break;
-				case "-s"  : case "--server"  : PROGRAM_ARGUMENTS._persist = true; useTCP = true;                break;
-				case "-l"  : case "--lua"     : PROGRAM_ARGUMENTS._lua     = true;                               break;
-				case "-v"  : case "--verbose" : PROGRAM_ARGUMENTS._verbose = real(parameter_string(++i));        break;
-				case "-nd" : case "--nodir"   : PROGRAM_ARGUMENTS._nodir   = true;                               break;
-				case "-np" : case "--nopref"  : PREF_SAVABLE = false; PREF_LOADBLE = false;                      break;
+				case "-h"  : case "--headless": PROGRAM_ARGUMENTS._cmd     = true;                        break;
+				case "-p"  : case "--persist" : PROGRAM_ARGUMENTS._persist = true;                        break;
+				case "-t"  : case "--trusted" : PROGRAM_ARGUMENTS._trusted = true;                        break;
+				case "-s"  : case "--server"  : PROGRAM_ARGUMENTS._persist = true; useTCP = true;         break;
+				case "-l"  : case "--lua"     : PROGRAM_ARGUMENTS._lua     = true;                        break;
+				case "-v"  : case "--verbose" : PROGRAM_ARGUMENTS._verbose = real(parameter_string(++i)); break;
+				case "-nd" : case "--nodir"   : PROGRAM_ARGUMENTS._nodir   = true;                        break;
+				case "-np" : case "--nopref"  : PREF_LOADBLE = false;                                     break;
 				default : paramType = string_trim(param, ["-"]); break;
 			}
 			
@@ -83,6 +83,7 @@
 		draw_enable_drawevent(false);
 		log_console($"Running PixelComposer {VERSION_STRING}");
 		PROGRAM_ARGUMENTS._rendering = 1; 
+		PREF_SAVABLE = false;
 	}
 	
 	if(file_exists_empty(PROGRAM_ARGUMENTS._path)) {
