@@ -14,7 +14,7 @@ function Node_3D_Camera(_x, _y, _group = noone) : Node_3D_Object(_x, _y, _group)
 	object   = new __3dCamera_object();
 	camera   = new __3dCamera();
 	lookat   = new __3dGizmoSphere(0.5, c_ltgray, 1);
-	lookLine = noone;
+	lookLine = new __3dGizmoLineDashed(camera.position, camera.focus).setColor(cola(c_gray));
 	lookRad  = new __3dGizmoCircleZ(0.5, c_yellow, 0.5);
 	
 	scene        = new __3dScene(camera, "Camera");
@@ -237,10 +237,7 @@ function Node_3D_Camera(_x, _y, _group = noone) : Node_3D_Object(_x, _y, _group)
 			inputs[i+20].setVisible(_aoEn);
 			
 			inputs[i+24].setVisible(_wire != 2);
-			
 		#endregion
-		
-		surface_depth_disable(false);
 		
 		switch(_posm) { // ++++ camera positioning ++++
 			case 0 :
@@ -260,7 +257,7 @@ function Node_3D_Camera(_x, _y, _group = noone) : Node_3D_Object(_x, _y, _group)
 					
 				lookat.transform.position.set(_look);
 				lookat.transform.applyMatrix();
-				lookLine = new __3dGizmoLineDashed(camera.position, camera.focus, 0.25, c_gray, 1);
+				lookLine.setPoint(camera.position, camera.focus);
 				break;
 				
 			case 2 :
@@ -275,10 +272,10 @@ function Node_3D_Camera(_x, _y, _group = noone) : Node_3D_Object(_x, _y, _group)
 				
 				lookat.transform.position.set(_look);
 				lookat.transform.applyMatrix();
-				lookLine = new __3dGizmoLineDashed(camera.position, camera.focus, 0.25, c_gray, 1);
+				lookLine.setPoint(camera.position, camera.focus);
 				
 				var _camRad = camera.position.subtract(camera.focus);
-				var _rad = point_distance(0, 0, _camRad.x, _camRad.y) * 2;
+				var _rad    = point_distance(0, 0, _camRad.x, _camRad.y) * 2;
 				lookRad.transform.scale.set(_rad, _rad, 1);
 				lookRad.transform.position.set(new __vec3(camera.focus.x, camera.focus.y, camera.position.z));
 				lookRad.transform.applyMatrix();
@@ -434,8 +431,6 @@ function Node_3D_Camera(_x, _y, _group = noone) : Node_3D_Object(_x, _y, _group)
 				surface_reset_shader();	
 			}
 		#endregion
-		
-		surface_depth_disable(true);
 		
 		return _outData;
 	}

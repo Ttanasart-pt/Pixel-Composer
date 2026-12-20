@@ -72,6 +72,10 @@ function __3dObject() : __3dInstance() constructor {
 	
 	log = false;
 	
+	////- Get Set
+	
+	static setColor = function(c) /*=>*/ { color = c; return self; }
+	
 	////- Object
 	
 	static checkParameter = function(params = {}, forceUpdate = false) {
@@ -164,7 +168,6 @@ function __3dObject() : __3dInstance() constructor {
 		}
 		
 		vertex_end(_buffer);
-		
 		return _buffer;
 	}
 	
