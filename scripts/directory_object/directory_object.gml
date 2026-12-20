@@ -197,7 +197,7 @@ function DirectoryObject(_path) constructor {
 	
 	static getSpr = function() { return THEME.folder; }
 	static getContentThumbnail = function() { 
-		if(!scanned) scan([".pxc", ".png", ".jpg"]);
+		if(!scanned) scan([".pxc", ".png", ".jpg"], false);
 		for( var i = 0, n = array_length(content); i < n; i++ ) {
 			var _spr = content[i].getSpr();
 			if(sprite_exists(_spr)) return _spr;
