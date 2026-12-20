@@ -15,12 +15,20 @@
 #endregion
 
 #region arguments
-	#macro IS_CMD PROGRAM_ARGUMENTS._cmd
-	globalvar PROGRAM_ARGUMENTS, CLI_EXPORT_AMOUNT;
-	
+	#macro IS_CMD    PROGRAM_ARGUMENTS._cmd
+	#macro CMD_QUIET (PROGRAM_ARGUMENTS._verbose == CMD_LOG_LEVEL.quiet)
 	alarm[1] = 2;
 	
-	PROGRAM_ARGUMENTS = { 
+	enum CMD_LOG_LEVEL {
+		quiet,
+		warning,
+		all,
+	}
+	
+	globalvar CLI_EXPORT_AMOUNT; CLI_EXPORT_AMOUNT = 0;
+	globalvar CLI_EXPORTED; CLI_EXPORTED      = [];
+	
+	globalvar PROGRAM_ARGUMENTS; PROGRAM_ARGUMENTS = { 
 		_path:       "",
 		_cmd:        false,
 		
@@ -28,13 +36,10 @@
 		_trusted:    false,
 		_lua:        false,
 		_nodir:      false, 
+		_verbose:    CMD_LOG_LEVEL.warning,
 		
 		_rendering:  0,
-		_exporting:  [],
-		
 	};
-	
-	CLI_EXPORT_AMOUNT = 0;
 	
 	var paramCount = parameter_count();
 	var paramType  = "_path";
@@ -47,12 +52,13 @@
 		if(string_starts_with(param, "-")) {
 			switch(param) {
 				case "-h"  : case "--headless": PROGRAM_ARGUMENTS._cmd     = true; draw_enable_drawevent(false); break;
-				case "-p"  : case "--persist" : PROGRAM_ARGUMENTS._persist = true;                break;
-				case "-t"  : case "--trusted" : PROGRAM_ARGUMENTS._trusted = true;                break;
-				case "-s"  : case "--server"  : PROGRAM_ARGUMENTS._persist = true; useTCP = true; break;
-				case "-l"  : case "--lua"     : PROGRAM_ARGUMENTS._lua     = true;                break;
-				case "-nd" : case "--nodir"   : PROGRAM_ARGUMENTS._nodir   = true;                break;
-				case "-np" : case "--nopref"  : PREF_SAVABLE = false; PREF_LOADBLE = false;       break;
+				case "-p"  : case "--persist" : PROGRAM_ARGUMENTS._persist = true;                               break;
+				case "-t"  : case "--trusted" : PROGRAM_ARGUMENTS._trusted = true;                               break;
+				case "-s"  : case "--server"  : PROGRAM_ARGUMENTS._persist = true; useTCP = true;                break;
+				case "-l"  : case "--lua"     : PROGRAM_ARGUMENTS._lua     = true;                               break;
+				case "-v"  : case "--verbose" : PROGRAM_ARGUMENTS._verbose = real(parameter_string(++i));        break;
+				case "-nd" : case "--nodir"   : PROGRAM_ARGUMENTS._nodir   = true;                               break;
+				case "-np" : case "--nopref"  : PREF_SAVABLE = false; PREF_LOADBLE = false;                      break;
 				default : paramType = string_trim(param, ["-"]); break;
 			}
 			
@@ -69,11 +75,9 @@
 	}
 	
 	// TEST
-	PROGRAM_ARGUMENTS._path = "D:/Project/MakhamDev/LTS-PixelComposer/EXE/1.22.6/project/Holo.pxc";
 	// PROGRAM_ARGUMENTS._cmd  = true;
-	// PROGRAM_ARGUMENTS.in    = "D:/Project/MakhamDev/LTS-PixelComposer/EXE/1.21.0/thumbnail.png";
-	// PROGRAM_ARGUMENTS.out   = "D:/Project/MakhamDev/LTS-PixelComposer/EXE/1.21.0/thumbnailBW.png";
-	// var p = "D:/Project/MakhamDev/LTS-PixelComposer/EXE/1.21.0/*.png"; print(p, cmd_path(p));
+	PROGRAM_ARGUMENTS._path = "D:/Project/MakhamDev/LTS-PixelComposer/EXE/1.22.6/project/Holo.pxc";
+	PROGRAM_ARGUMENTS.out   = "D:/Project/MakhamDev/LTS-PixelComposer/EXE/1.22.6/project/Holo.gif";
 	
 	if(IS_CMD) {
 		draw_enable_drawevent(false);
@@ -89,7 +93,7 @@
 		game_end();
 	}
 	
-	if(useTCP && struct_has(PROGRAM_ARGUMENTS, "port")) {
+	if(useTCP && has(PROGRAM_ARGUMENTS, "port")) {
 		TCP_PORT   = PROGRAM_ARGUMENTS.port;
 		TCP_SERVER = network_create_server_raw(network_socket_tcp, TCP_PORT, 32);
 		

@@ -85,6 +85,7 @@
 	}
 	
 	function noti_warning(str, icon = noone, ref = noone) {
+		// if(IS_CMD) log_console(str);
 		if(TEST_ERROR) return {};
 		
 		if(PANEL_MENU) {
@@ -121,6 +122,7 @@
 	}
 	
 	function noti_error(str, icon = noone, ref = noone) {
+		// if(IS_CMD) log_console(str);
 		if(TEST_ERROR) return {};
 		show_debug_message($"ERROR: {str}🠂");
 		

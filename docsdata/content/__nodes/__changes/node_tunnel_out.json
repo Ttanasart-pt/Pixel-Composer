@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.5.303",
+    "changes": [
+      {
+        "date": "2026-12-20T02:05:54.698Z",
+        "node": "",
+        "commit": "**Tunnel Receiver**: New require valid input key."
+      }
+    ]
+  },
+  {
     "version": "1.21.10.001",
     "changes": [
       {

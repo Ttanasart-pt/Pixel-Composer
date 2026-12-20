@@ -74,7 +74,7 @@ function AnimationManager(_project = PROJECT) constructor {
 		frame_progress = _c != current_frame;
 		
 		if(frame_progress) {
-			PANEL_ANIMATION.previous_move = current_frame - _c;
+			if(!IS_CMD) PANEL_ANIMATION.previous_move = current_frame - _c;
 			last_time = 0;
 			RenderAll();
 		}

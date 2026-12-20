@@ -599,7 +599,7 @@
 				var _prf = struct_has(_map, "preferences")? _map.preferences : _map;
 				
 				struct_override(PREFERENCES, _prf);
-				print($"Loaded theme: {PREFERENCES.theme}")
+				if(!IS_CMD) print($"Loaded theme: {PREFERENCES.theme}")
 				
 				if(!directory_exists($"{DIRECTORY}Themes/{PREFERENCES.theme}"))
 					PREFERENCES.theme = "default";

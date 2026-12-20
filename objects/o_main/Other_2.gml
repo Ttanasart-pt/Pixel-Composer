@@ -253,6 +253,8 @@ function INIT_DATA() {
 		
 	printDebug($"-- Initialization complete in {(get_timer()-t0)/1000}ms [{string_byte_format(getMemoryUsage(pid) - _r0)}]");
 	display_set_timing_method(tm_countvsyncs);
+	
+	if(RUN_IDE && !IS_CMD) PXC_HUB_debug();
 }
 
 INIT_DATA();

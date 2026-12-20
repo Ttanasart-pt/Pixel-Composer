@@ -146,28 +146,30 @@ if(os_is_paused()) OS_PAUSED = true;
 #endregion
 
 #region Window & Mouse
-	mouse_step();
-	pen_step();
-	
-	if(_cursor != CURSOR) {
-		window_set_cursor(CURSOR);
-		for( var i = 0, n = array_length(WINWIN_ALL); i < n; i++ ) 
-			winwin_set_cursor(WINWIN_ALL[i], CURSOR);
+	if(!IS_CMD) {
+		mouse_step();
+		pen_step();
 		
-		_cursor = CURSOR;
-	} 
-	CURSOR = cr_default;
-	
-	if(_cursor_lock != CURSOR_LOCK) {
-		window_mouse_set_locked(CURSOR_LOCK);
-		if(!CURSOR_LOCK) window_mouse_set(CURSOR_LOCK_X, CURSOR_LOCK_Y);
+		if(_cursor != CURSOR) {
+			window_set_cursor(CURSOR);
+			for( var i = 0, n = array_length(WINWIN_ALL); i < n; i++ ) 
+				winwin_set_cursor(WINWIN_ALL[i], CURSOR);
+			
+			_cursor = CURSOR;
+		} 
+		CURSOR = cr_default;
+		
+		if(_cursor_lock != CURSOR_LOCK) {
+			window_mouse_set_locked(CURSOR_LOCK);
+			if(!CURSOR_LOCK) window_mouse_set(CURSOR_LOCK_X, CURSOR_LOCK_Y);
+		}
+		
+		_cursor_lock   = CURSOR_LOCK;
+		CURSOR_IS_LOCK = CURSOR_LOCK;
+		CURSOR_LOCK    = false;
+		
+		tabletstuff_perform_event(id, ev_other, ev_user10);
 	}
-	
-	_cursor_lock   = CURSOR_LOCK;
-	CURSOR_IS_LOCK = CURSOR_LOCK;
-	CURSOR_LOCK    = false;
-	
-	if(!IS_CMD) tabletstuff_perform_event(id, ev_other, ev_user10);
 #endregion
 
 #region Hover & Focus
@@ -244,25 +246,51 @@ if(os_is_paused()) OS_PAUSED = true;
 	
 	if(IS_CMD) {
 		if(PROJECT.path == "" || LOADING) exit;
+		
 		switch(PROGRAM_ARGUMENTS._rendering) {
 			case 1 :
 				RenderSync(PROJECT, false);
 				exportAll();
-				PROGRAM_ARGUMENTS._rendering = 2;
+				
+				PROJECT.animator.playback     = ANIMATOR_END.stop;
+				PROJECT.animator.is_rendering = true;
+				PROGRAM_ARGUMENTS._rendering  = 2;
 				break;
 				
-			case 2: 
-				if(array_empty(PROGRAM_ARGUMENTS._exporting)) {
-					log_console($"Export {CLI_EXPORT_AMOUNT} {CLI_EXPORT_AMOUNT > 1? "files" : "file"} completed");
-					
-					if(PROGRAM_ARGUMENTS._persist) {
-						PROGRAM_ARGUMENTS._rendering = false;
-						cli_wait();
-						
-					} else {
-						show_debug_message("Export Complete. Persist mode off, exiting...");
-						game_end();
+			case 2 : 
+				for( var i = 0, n = array_length(CLI_EXPORTED); i < n; i++ ) {
+					var _path = CLI_EXPORTED[i];
+					log_console($"Export {_path}");
+				}
+				CLI_EXPORTED = [];
+				
+				PROJECT.stepBegin();
+				print($"========== Rendering frame {GLOBAL_CURRENT_FRAME} ==========")
+				
+				if(GLOBAL_IS_RENDERING) {
+					PROJECT.animator.is_simulating = false;
+					if(PROJECT.animator.frame_progress) {
+						__addon_preAnim();
+						RenderSync(PROJECT);
+						__addon_postAnim();
 					}
+					
+					PROJECT.animator.frame_progress = false;
+					
+				} else 
+					PROGRAM_ARGUMENTS._rendering = 3;
+				break;
+				
+			case 3 : 
+				log_console($"Export {CLI_EXPORT_AMOUNT} {CLI_EXPORT_AMOUNT > 1? "files" : "file"} completed");
+					
+				if(PROGRAM_ARGUMENTS._persist) {
+					PROGRAM_ARGUMENTS._rendering = 0;
+					cli_wait();
+					
+				} else {
+					log_console("Exiting...");
+					game_end();
 				}
 				break;
 		}

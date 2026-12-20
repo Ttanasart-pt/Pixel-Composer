@@ -1,9 +1,8 @@
 {
-  "spr":"s_node_argument",
-  "pxc_version":11660.0,
-  "baseNode":"Node_Argument",
-  "io":[
-    "any"
-  ],
-  "name":"Argument"
+    "name":          "Argument",
+    "spr":           "s_node_argument",
+    "baseNode":      "Node_Argument",
+    "pxc_version":    11660,
+    "alias":          ["parameter","terminal"],
+    "io":             ["any"],
 }

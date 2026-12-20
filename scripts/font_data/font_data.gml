@@ -1,8 +1,6 @@
-globalvar FONT_MAP;
-globalvar FONT_INTERNAL;
-globalvar FONT_SPRITES;
-
-FONT_SPRITES = ds_map_create();
+globalvar FONT_MAP; FONT_MAP      = {};
+globalvar FONT_INTERNAL; FONT_INTERNAL = [];
+globalvar FONT_SPRITES; FONT_SPRITES  = ds_map_create();
 
 function readFontFolder(dirPath, _log = false) {
 	if(_log) print($"Reading font folder {dirPath}")

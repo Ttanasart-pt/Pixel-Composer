@@ -3668,6 +3668,7 @@
     {"id":{"name":"SnapFromXML","path":"scripts/SnapFromXML/SnapFromXML.yy",},},
     {"id":{"name":"SnapToXML","path":"scripts/SnapToXML/SnapToXML.yy",},},
     {"id":{"name":"sprite_add_functions","path":"scripts/sprite_add_functions/sprite_add_functions.yy",},},
+    {"id":{"name":"sprite_loader_cmd","path":"scripts/sprite_loader_cmd/sprite_loader_cmd.yy",},},
     {"id":{"name":"sprite_loader","path":"scripts/sprite_loader/sprite_loader.yy",},},
     {"id":{"name":"stack_functions","path":"scripts/stack_functions/stack_functions.yy",},},
     {"id":{"name":"steam_profile_function","path":"scripts/steam_profile_function/steam_profile_function.yy",},},

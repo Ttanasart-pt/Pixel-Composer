@@ -57,6 +57,7 @@ function Node_Tunnel_Out(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 	label_scale = 1;
 	label_color = ca_white;
 	label_alpha = 1;
+	hasFrom     = false;
 	
 	__key = noone;
 	__hov = undefined;
@@ -74,6 +75,14 @@ function Node_Tunnel_Out(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 	}).setTooltip(__txt("Goto Sender"))
 		.setIcon(THEME.tunnel, 1, c_white).iconPad(ui(6))
 		.setBaseSprite(THEME.button_hide_fill);
+	
+	static isLeaf     = function() /*=>*/ {return false};
+	static isLeafList = function() /*=>*/ {return false};
+
+	static stepBegin = function() /*=>*/ {
+		var nodeFrom = project.tunnels_in[$ $"{getNodeID(group)}|{__key}"] ?? project.tunnels_in[$ __key];
+		hasFrom = !is(nodeFrom, Node);
+	}
 	
 	static update = function(frame = CURRENT_FRAME) {
 		label_ori   = getInputData(1);
@@ -135,9 +144,15 @@ function Node_Tunnel_Out(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 		
 		var tun   = findPanel("Panel_Tunnels");
 		var hover = isHovering || (tun && tun.tunnel_hover == self);
-		if(!hover) return;
-		
 		var node = project.tunnels_in[$ $"{getNodeID(group)}|{__key}"] ?? project.tunnels_in[$ __key];
+		
+		if(!is(node, Node_Tunnel_In)) {
+			gpu_set_tex_filter(true);
+			draw_sprite_ui(THEME.node_junction_selecting, 0, xx, yy, _s, COLORS._main_value_negative);
+			gpu_set_tex_filter(false);
+		}
+		
+		if(!hover) return;
 		if(is(node, Node_Tunnel_In)) {
 			preview_connecting      = true;
 			node.preview_connecting = true;

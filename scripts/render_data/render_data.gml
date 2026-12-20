@@ -178,6 +178,8 @@ enum RENDER_TYPE {
 			return -9;
 		}
 		
+		if(is(_node, Node_Tunnel_Out))  { if(global.FLAG.render == 1) LOG($"Skip tunnel receiver [{_node.internalName}]"); return -20; }
+		
 		return true;
 	}
 	
@@ -305,6 +307,7 @@ enum RENDER_TYPE {
 						
 						// print($" >>> Rendering: {rendering.name}");
 						// show_debug_message($" >>> Rendering: {rendering.name}");
+						// log_console($" >>> Rendering: {rendering.name}")
 						
 						RENDER_CONTEXT = rendering;
 						rendering.doUpdate(); 

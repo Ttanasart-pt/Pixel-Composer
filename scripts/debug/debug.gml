@@ -48,10 +48,10 @@ function __log(title, str, fname = "log/log.txt") {
 }
 
 function log_console(str, wait = false) {
-	INLINE
+	if(CMD_QUIET) return;
+	
 	show_debug_message($"CLI: {str}"); 
 	if(wait) cli_wait();
-	return;
 }
 
 function cli_wait() { INLINE show_debug_message("WAIT"); return; }

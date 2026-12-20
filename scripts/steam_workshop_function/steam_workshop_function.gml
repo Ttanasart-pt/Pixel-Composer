@@ -16,8 +16,8 @@
 		    PXC_HUB_DATA = resJ;
 		});
 	}
-
-	if(RUN_IDE) {
+	
+	function PXC_HUB_debug() {
 		debug_promodirs  = directory_listdir("D:/Project/MakhamDev/LTS-PixelComposer/PROMOTIONAL MATERIALS/Projects/1.20.0", 0);
 		globalvar debug_promofiles; debug_promofiles = {};
 		
@@ -36,7 +36,6 @@
 			
 			debug_promofiles[$ _d.name] = _d;
 		}
-		
 	}
 	
 	function PXC_Patreon_Update() {

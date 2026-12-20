@@ -263,6 +263,8 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 	
 	////- Paths
 	
+	shell_exe = IS_CMD? shell_execute : shell_execute_async;
+	
 	render_process_id    = [];
 	render_process_batch = [];
 	render_process_batch_merge = "";
@@ -485,7 +487,7 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 			var _d = filename_dir(_path);
 			noti.setOnClick(function(p) /*=>*/ {return shellOpenExplorer(p)}, _t, THEME.explorer, _d);
 		}
-			
+		
 		PANEL_MENU.setNotiIcon(_spr);
 	}
 	
@@ -528,7 +530,7 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 		cmd += "-bgcolor 0,0,0,0 ";
 		cmd += "-o " + string_quote(target_path);
 		
-		array_push(render_process_id, shell_execute_async(webp, cmd, self));
+		array_push(render_process_id, shell_exe(webp, cmd, self));
 		render_type       = "webp";
 		render_target     = target_path;
 	}
@@ -569,7 +571,7 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 				var		 shell_cmd  = $"-delay {framerate} -dispose 2 -loop {loop_str}";
 				if(opti) shell_cmd += $" -fuzz {fuzz * 100}% -layers OptimizeFrame -layers OptimizeTransparency";
 						 shell_cmd += $" {string_quote(temp_batch_path)} -alpha set {string_quote(targ_batch_path)}";
-				var _id = shell_execute_async(converter, shell_cmd, self);
+				var _id = shell_exe(converter, shell_cmd, self);
 				array_push(render_process_batch, _id);
 			}
 			
@@ -581,7 +583,7 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 			if(opti) shell_cmd += $" -fuzz {fuzz * 100}% -layers OptimizeFrame -layers OptimizeTransparency";
 					 shell_cmd += $" {string_quote(temp_path)} -alpha set {string_quote(target_path)}";
 			
-			array_push(render_process_id, shell_execute_async(converter, shell_cmd, self));
+			array_push(render_process_id, shell_exe(converter, shell_cmd, self));
 		}
 		
 		render_type       = "gif";
@@ -654,7 +656,7 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 	    shell_cmd += $"-c:v libx264 -pix_fmt yuv420p -crf {qual} ";
 		shell_cmd += $"{string_quote(target_path)}";
 		
-		array_push(render_process_id, shell_execute_async(ffmpeg, shell_cmd, self));
+		array_push(render_process_id, shell_exe(ffmpeg, shell_cmd, self));
 		render_type       = "mp4";
 		render_target     = target_path;
 	}
@@ -685,7 +687,7 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 		
 		var	shell_cmd  = $"-hide_banner -loglevel quiet -framerate {framerate} -y -i \"{temp_path}\" -c:v libvpx-vp9 -pix_fmt yuva420p -b:v {bitr}M -crf {qual} -deadline good -auto-alt-ref 0 {string_quote(target_path)}";
 		
-		array_push(render_process_id, shell_execute_async(ffmpeg, shell_cmd, self));
+		array_push(render_process_id, shell_exe(ffmpeg, shell_cmd, self));
 		render_type       = "webm";
 		render_target     = target_path;
 	}
@@ -713,7 +715,7 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 		
 		var	shell_cmd  = $"-hide_banner -loglevel quiet -framerate {framerate} -y -i \"{temp_path}\" -plays 0 {string_quote(target_path)}";
 		
-		array_push(render_process_id, shell_execute_async(ffmpeg, shell_cmd, self));
+		array_push(render_process_id, shell_exe(ffmpeg, shell_cmd, self));
 		render_type       = "apng";
 		render_target     = target_path;
 	}
@@ -747,13 +749,13 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 					case 0 : 
 						surface_save_safe(_surf, _pathTemp);
 						var shell_cmd = $"convert {string_quote(_pathTemp)} {string_quote(_pathOut)}";
-						shell_execute_async(magick, shell_cmd, self);
+						shell_exe(magick, shell_cmd, self);
 						break;
 						
 					case 1 : 
 						surface_save_safe(_surf, _pathTemp);
 						var shell_cmd = $"convert {string_quote(_pathTemp)} PNG8:{string_quote(_pathOut)}";
-						shell_execute_async(magick, shell_cmd, self);
+						shell_exe(magick, shell_cmd, self);
 						break;
 						
 					case 2 : 
@@ -765,7 +767,7 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 			case ".webp":
 				surface_save_safe(_surf, _pathTemp);
 				var shell_cmd = $"{string_quote(_pathTemp)} -quality {qual} -define webp:lossless=true {string_quote(_pathOut)}";
-				shell_execute_async(magick, shell_cmd, self);
+				shell_exe(magick, shell_cmd, self);
 				break;
 				
 			case ".exr": surface_exr_encode(_surf, _pathOut); break;
@@ -774,7 +776,7 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 			default: 
 				surface_save_safe(_surf, _pathTemp);
 				var shell_cmd = $"{string_quote(_pathTemp)} -quality {qual} {string_quote(_pathOut)}";
-				shell_execute_async(magick, shell_cmd, self);
+				shell_exe(magick, shell_cmd, self);
 				break;
 		}
 		
@@ -785,6 +787,7 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 		var scal        = getInputData(19);
 		gif_frames      = 0;
 		use_gif_encoder = false;
+		rendering       = true;
 		
 		if(current_format == ".gif") {
 			var _build_in_gif = getInputData(17);
@@ -805,6 +808,8 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 	}
 	
 	static renderCompleted = function() {
+		if(!rendering) return;
+		
 		var surf = getSurface();
 		var path = getInputData( 1);
 		var fnam = getInputData(20);
@@ -812,6 +817,7 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 		var temp_path, target_path;
 		
 		update_on_frame = false;
+		rendering       = false;
 		
 		if(is_array(surf)) {
 			for(var i = 0; i < array_length(surf); i++) {
@@ -829,6 +835,7 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 						
 						gif_save(gif_encoder[i], target_path);
 						notify($"Export gif at {target_path}", true, target_path);
+						if(IS_CMD && file_exists_empty(target_path)) array_push(CLI_EXPORTED, target_path);
 						break;
 						
 					case ".webp" : renderWebp(temp_path, target_path); break;
@@ -850,6 +857,7 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 					
 					gif_save(gif_encoder[0], target_path);
 					notify($"Export gif at {target_path}", true, target_path);
+					if(IS_CMD && file_exists_empty(target_path)) array_push(CLI_EXPORTED, target_path);
 				break;
 				
 				case ".webp" : renderWebp(directory + "/", target_path); break;
@@ -953,6 +961,7 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 				}
 					
 				p = save_surface(_surf, p);
+				if(log && IS_CMD && file_exists_empty(p)) array_push(CLI_EXPORTED, p);
 				
 				if(OS == os_windows) {
 					var _delt = get_seconds() - file_get_modify_s(p);
@@ -1003,6 +1012,7 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 			}
 			
 			var _txt = $"Export image at {p}";
+			if(log && IS_CMD && file_exists_empty(p)) array_push(CLI_EXPORTED, p);
 			
 			if(exportLog && form != NODE_EXPORT_FORMAT.animation) {
 				notify(_txt, true, p);
@@ -1010,7 +1020,8 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 			}
 		}
 		
-		// print($"    >> export frame {CURRENT_FRAME}");
+		printCallStack();
+		log_console($"Export frame {CURRENT_FRAME}");
 	}
 	
 	static doExport = function(_resetRegion = true) {
@@ -1079,12 +1090,11 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 		directory_clear(directory);
 		renderStarted();
 		project.animator.render();
-		
-		if(IS_CMD) array_push(PROGRAM_ARGUMENTS._exporting, node_id);
 	}
 	
 	static exportStep = function() {
 		if(!array_empty(render_process_id)) GraphRefresh();
+		
 		for( var i = array_length(render_process_id) - 1; i >= 0; i-- ) {
 			var pid = render_process_id[i];
 			if(pid == 0) { array_delete(render_process_id, i, 1); continue; }
@@ -1095,13 +1105,15 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 				
 				if(!IS_CMD) {
 					var suc = msg == "";
-					if(suc) notify($"Export {render_type} at {render_target}", true, render_target);
-					else    notify($"Export error: {msg}", false);
+					if(suc) {
+						notify($"Export {render_type} at {render_target}", true, render_target);
+						if(IS_CMD && file_exists_empty(render_target)) array_push(CLI_EXPORTED, render_target);
+						
+					} else notify($"Export error: {msg}", false);
 				}
 				
 				array_delete(render_process_id, i, 1);
 				if(attributes.clear_directory) directory_destroy(directory);
-				if(IS_CMD) array_remove(PROGRAM_ARGUMENTS._exporting, node_id);
 			}
 			
 		}
@@ -1114,10 +1126,11 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 			}
 			
 			if(_completed) {
-				array_push(render_process_id, shell_execute_async(converter, render_process_batch_merge, self));
+				array_push(render_process_id, shell_exe(converter, render_process_batch_merge, self));
 				render_process_batch = [];
 			}
 		}
+		
 	}
 	
 	static exportStop = function() {
@@ -1291,11 +1304,12 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 		if(!PROJECT.animator.is_playing) { playing = false; return; }
 		if(!playing) return;
 		
-		exportFrame();
+		exportFrame(false);
 		
 		if(anim == NODE_EXPORT_FORMAT.animation && IS_LAST_FRAME) {
-			renderCompleted();
+			log_console($"Export complete {CURRENT_FRAME}");
 			
+			renderCompleted();
 			if(render_regions != undefined && region_index < array_length(render_regions) - 1) {
 				region_index++;
 				

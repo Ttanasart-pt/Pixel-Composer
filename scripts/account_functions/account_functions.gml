@@ -5,6 +5,8 @@
 #endregion
 
 function __initAccount() {
+	if(IS_CMD) return;
+	
 	ACCOUNT_ID   = undefined;
 	ACCOUNT_DATA = undefined;
 

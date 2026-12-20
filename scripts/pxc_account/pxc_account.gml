@@ -65,6 +65,8 @@ function UserAccount() constructor {
 }
 
 function __initUser() {
+	if(IS_CMD) return;
+	
 	IS_PATREON = false;
 	var _path = DIRECTORY + "patreon";
 	

@@ -91,6 +91,10 @@ function Node_Tunnel_In(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 	
 	static setRenderActive   = function() /*=>*/ { renderActive = true; return self; }
 	
+	static refreshTunnel = function() /*=>*/ {
+		
+	}
+	
 	static update = function(frame = CURRENT_FRAME) {
 		var _frm = inputs[1].value_from;
 		
