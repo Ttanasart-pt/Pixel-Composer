@@ -625,8 +625,9 @@
 			if(PREFERENCES.move_directory) directory_set_current_working(DIRECTORY);
 			
 			__initProjectAttr();
+			if(IS_CMD) return;
+			
 			hotkey_deserialize();
-			// hotkey_refresh();
 			
 			TESTING = PREFERENCES[$ "test_mode"] ?? false;
 			

@@ -76,8 +76,8 @@
 	
 	// TEST
 	// PROGRAM_ARGUMENTS._cmd  = true;
-	PROGRAM_ARGUMENTS._path = "D:/Project/MakhamDev/LTS-PixelComposer/EXE/1.22.6/project/Holo.pxc";
-	PROGRAM_ARGUMENTS.out   = "D:/Project/MakhamDev/LTS-PixelComposer/EXE/1.22.6/project/Holo.gif";
+	// PROGRAM_ARGUMENTS._path = "D:/Project/MakhamDev/LTS-PixelComposer/EXE/1.22.6/project/Holo.pxc";
+	// PROGRAM_ARGUMENTS.out   = "D:/Project/MakhamDev/LTS-PixelComposer/EXE/1.22.6/project/Holo.gif";
 	
 	if(IS_CMD) {
 		draw_enable_drawevent(false);

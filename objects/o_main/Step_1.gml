@@ -265,7 +265,7 @@ if(os_is_paused()) OS_PAUSED = true;
 				CLI_EXPORTED = [];
 				
 				PROJECT.stepBegin();
-				print($"========== Rendering frame {GLOBAL_CURRENT_FRAME} ==========")
+				// print($"========== Rendering frame {GLOBAL_CURRENT_FRAME} ==========")
 				
 				if(GLOBAL_IS_RENDERING) {
 					PROJECT.animator.is_simulating = false;

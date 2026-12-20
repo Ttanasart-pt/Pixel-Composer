@@ -46,7 +46,6 @@
 
 	function __initProject() {
 		refreshDefaultMeta();
-		
 		PROJECT  = new Project().setTrust(PREFERENCES.trust_level <= 1);
 		PROJECTS = [ PROJECT ];
 	}

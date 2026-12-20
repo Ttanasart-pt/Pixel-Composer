@@ -210,8 +210,7 @@ function INIT_DATA() {
 	__r = getMemoryUsage(pid); 
 	_r0 = __r;
 	
-	printDebug($"- Setup IS_CMD:{IS_CMD}");
-	PREF_INIT(); PREF_LOAD();             printDebug($"- init Preferences   | {__log_tr()}");
+	PREF_INIT(); PREF_LOAD(); if(!IS_CMD) printDebug($"- init Preferences   | {__log_tr()}");
 	if(!IS_CMD) { __initLocale();         printDebug($"- init Locale        | {__log_tr()}"); }
 	if(!IS_CMD) { __initHotKey();         printDebug($"- init Hotkeys       | {__log_tr()}"); }
 	
@@ -223,12 +222,13 @@ function INIT_DATA() {
 	var _lua = !IS_CMD || PROGRAM_ARGUMENTS._lua;
 	__r = getMemoryUsage(pid); 
 	
-				  __initSurfaceFormat();  printDebug($"- init SurfaceFormat | {__log_tr()}"); 
-				  __initUser();           printDebug($"- init User          | {__log_tr()}"); 
-	if(!IS_CMD)   __initTheme(); else __initThemeEmpty(); printDebug($"- init Theme         | {__log_tr()}");
-	if(!IS_CMD) { loadFonts();            printDebug($"- init Font          | {__log_tr()}");  }
-	              __initProject();        printDebug($"- init Project       | {__log_tr()}");
-	if(!IS_CMD) { __fnInit();             printDebug($"- init Functions     | {__log_tr()}");  }
+				  __initSurfaceFormat();  if(!IS_CMD) printDebug($"- init SurfaceFormat | {__log_tr()}"); 
+	if(!IS_CMD) { __initUser();           printDebug($"- init User          | {__log_tr()}"); }
+	if(!IS_CMD) { __initTheme();          printDebug($"- init Theme         | {__log_tr()}"); } else __initThemeEmpty();
+	if(!IS_CMD) { loadFonts();            printDebug($"- init Font          | {__log_tr()}"); }
+	              __initProject();
+	              
+	if(!IS_CMD) { __fnInit();             printDebug($"- init Functions     | {__log_tr()}"); }
 	
 	if(!IS_CMD) { __initCollection();     printDebug($"- init Collection    | {__log_tr()}"); }
 	if(!IS_CMD) { __initAssets();         printDebug($"- init Assets        | {__log_tr()}"); }
@@ -237,7 +237,7 @@ function INIT_DATA() {
 	
 	if(_lua)    { __initLua();            printDebug($"- init Lua           | {__log_tr()}"); }
 	if(!IS_CMD) { __initNodeData();       printDebug($"- init NodeData      | {__log_tr()}"); }
-				  __initNodes();          printDebug($"- init Node Registry | {__log_tr()}");
+	if(!IS_CMD) { __initNodes();          printDebug($"- init Node Registry | {__log_tr()}"); }
 	if(!IS_CMD) { __initSteamUGC();       printDebug($"- init SteamUGC      | {__log_tr()}"); }
 	if(!IS_CMD) { __initPen();            printDebug($"- init Pen           | {__log_tr()}"); }
 	if(!IS_CMD) { __initAddon();          printDebug($"- init Addon         | {__log_tr()}"); }

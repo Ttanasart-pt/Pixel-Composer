@@ -1020,8 +1020,6 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 			}
 		}
 		
-		printCallStack();
-		log_console($"Export frame {CURRENT_FRAME}");
 	}
 	
 	static doExport = function(_resetRegion = true) {
@@ -1307,8 +1305,6 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 		exportFrame(false);
 		
 		if(anim == NODE_EXPORT_FORMAT.animation && IS_LAST_FRAME) {
-			log_console($"Export complete {CURRENT_FRAME}");
-			
 			renderCompleted();
 			if(render_regions != undefined && region_index < array_length(render_regions) - 1) {
 				region_index++;

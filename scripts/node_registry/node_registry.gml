@@ -1,6 +1,7 @@
 #region globalvar
-	globalvar ALL_NODES, NODE_PCX_CATEGORY; ALL_NODES = {};
-	globalvar NODE_CATEGORY, NODE_CATEGORY_MAP;
+	globalvar ALL_NODES; ALL_NODES = {};
+	globalvar NODE_PCX_CATEGORY, NODE_CATEGORY, NODE_CATEGORY_MAP;
+	
 	globalvar NEW_NODES;
 	globalvar CUSTOM_NODES, CUSTOM_NODES_POSITION;
 	
@@ -513,7 +514,7 @@ function __read_node_folder(dir) {
 		return;
 	}
 	
-	if(struct_has(ALL_NODES, _inme))
+	if(has(ALL_NODES, _inme))
 		print($"NODE WARNING: Duplicate node iname {_inme} | {dir}.");
 	
 	// show_debug_message($"Create new node: {_name}, {_base}, {_info}" );
@@ -652,6 +653,7 @@ function __read_node_display_folder(dir) {
 function __initNodes(unzip = true) { 
 	CUSTOM_NODES_POSITION = {};
 	ALL_NODES		      = {};
+	ALL_NODES_IDE	      = {};
 	NODE_CATEGORY_MAP     = {};
 	NODE_CATEGORY	      = [];
 	NODE_PCX_CATEGORY     = [];
@@ -667,8 +669,10 @@ function __initNodes(unzip = true) {
 	
 	////- DATA
 	
-	var root  = $"{DIRECTORY}Nodes";
-	var iroot = $"{root}/Internal";
+	var root   = $"{DIRECTORY}Nodes";
+	var iroot  = $"{root}/Internal";
+	var icache = $"{root}/cache.json";
+	
 	if(unzip) {
 		directory_verify(iroot);
 		
@@ -676,8 +680,8 @@ function __initNodes(unzip = true) {
 			directory_clear(iroot);
 			zip_unzip($"{working_directory}pack/nodes.zip", root);
 		}
+		
 	}
-	
 	__read_node_directory(root);
 	
 	if(IS_CMD) return;
@@ -893,8 +897,13 @@ function nodeBuild(_name, _x, _y, _group = PANEL_GRAPH.getCurrentContext()) {
 		_name = string_replace(string(_name), "ref script ", "");
 	
 	if(!has(ALL_NODES, _name)) {
-		log_warning("LOAD", $"Node type {_name} not found");
-		return noone;
+		var _afn = asset_get_index(_name);
+		if(_afn == -1) {
+			log_warning("LOAD", $"Node type {_name} not found");
+			return noone;
+		}
+		
+		return new _afn(_x, _y, _group);
 	}
 	
 	var _skipc = is(_group, Node_Collection) || is(_group, Node_Collection_Inline);

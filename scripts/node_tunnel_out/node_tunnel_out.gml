@@ -148,7 +148,7 @@ function Node_Tunnel_Out(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 		
 		if(!is(node, Node_Tunnel_In)) {
 			gpu_set_tex_filter(true);
-			draw_sprite_ui(THEME.node_junction_selecting, 0, xx, yy, _s, COLORS._main_value_negative);
+			draw_sprite_ui(THEME.node_junction_selecting, 0, xx, yy, _s, _s, 0, COLORS._main_value_negative);
 			gpu_set_tex_filter(false);
 		}
 		

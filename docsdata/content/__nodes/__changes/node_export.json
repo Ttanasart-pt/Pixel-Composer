@@ -6,6 +6,11 @@
         "date": "2026-12-20T02:05:54.697Z",
         "node": "",
         "commit": "**Tunnel Receiver**: New require valid input key."
+      },
+      {
+        "date": "2026-12-20T02:32:11.373Z",
+        "node": "",
+        "commit": "Fix crash when running in headless mode."
       }
     ]
   },
