@@ -340,7 +340,7 @@ function file_text_open_write_os(_p) { return __file_text_open_write(filename_os
 
 #macro __directory_exists directory_exists
 #macro directory_exists directory_exists_os
-function directory_exists_os(_p) { return __directory_exists(filename_os(_p)); }
+function directory_exists_os(_p) { return _p != "" && __directory_exists(filename_os(_p)); }
 
 #macro __directory_create directory_create
 #macro directory_create directory_create_os

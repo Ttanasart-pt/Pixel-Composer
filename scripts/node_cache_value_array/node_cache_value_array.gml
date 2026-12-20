@@ -3,9 +3,13 @@ function Node_Cache_Value_Array(_x, _y, _group = noone) : Node(_x, _y, _group) c
 	setDimension(96, 48);
 	setDrawIcon();
 	
+	////- =Value
 	newInput( 0, nodeValue(     "Value", self, CONNECT_TYPE.input, VALUE_TYPE.any, noone)).setVisible(true, true);
+	
+	////- =Range
 	newInput( 1, nodeValue_Int( "Start frame", -1, "Frame index to start caching, set to -1 to start at the first frame."));
 	newInput( 2, nodeValue_Int( "Stop frame",  -1, "Frame index to stop caching (inclusive), set to -1 to stop at the last frame."));
+	// 3
 	
 	newOutput(0, nodeValue_Output("Cache array", VALUE_TYPE.any, []));
 	
@@ -13,6 +17,8 @@ function Node_Cache_Value_Array(_x, _y, _group = noone) : Node(_x, _y, _group) c
 		[ "Value",  true ],  0, 
 		[ "Range", false ],  1,  2,
 	];
+	
+	////- Node
 	
 	cache = [];
 	
@@ -23,9 +29,9 @@ function Node_Cache_Value_Array(_x, _y, _group = noone) : Node(_x, _y, _group) c
 		    return;
 		}
 		
-		var val = getInputData(0);
-		var str = getInputData(1);
-		var lst = getInputData(2);
+		var val = getInputData( 0);
+		var str = getInputData( 1);
+		var lst = getInputData( 2);
 		
 		if(str < 0) str = 1;
 		if(lst < 0) lst = TOTAL_FRAMES;
@@ -33,8 +39,11 @@ function Node_Cache_Value_Array(_x, _y, _group = noone) : Node(_x, _y, _group) c
 		str -= 1;
 		lst -= 1;
 		
+		var _len = lst - str + 1;
+		cache = array_verify(cache, _len);
+		
 		if(CURRENT_FRAME >= str && CURRENT_FRAME <= lst)
-	        cache[CURRENT_FRAME] = array_clone(val);
+	        cache[CURRENT_FRAME - str] = array_clone(val);
 	    
 	    inputs[0].setType(inputs[0].value_from.type);    
         outputs[0].setType(inputs[0].value_from.type);

@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.5.303",
+    "changes": [
+      {
+        "date": "2026-12-20T03:54:18.280Z",
+        "node": "Cache Value Array",
+        "commit": "**Cache Value Array**: Fix output array not trim to start/stop range."
+      }
+    ]
+  },
+  {
     "version": "1.21.8.009",
     "changes": [
       {

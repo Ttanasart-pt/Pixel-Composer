@@ -198,7 +198,7 @@ draggable = false;
 		return self;
 	}
 	
-	tb_fname = textBox_Text(function(d) /*=>*/ {return setFileName(d)}).setEmpty().setAutoUpdate();
+	tb_fname = textBox_Text(function(d) /*=>*/ { setFileName(d); apply(); }).setEmpty().setAutoUpdate();
 	tb_fname.activate();
 	
 	sb_type  = new scrollBox(function() /*=>*/ {return filetypes_str}, function(i) /*=>*/ { filetype = i; setDir(); }).setUpdateHover(false);
@@ -564,7 +564,7 @@ draggable = false;
 		for( var i = 0, n = array_length(fav); i < n; i++ ) {
 			var _fav = string_replace_all(fav[i], "\\", "/");
 			var _nam = filename_name(_fav);
-			if(!file_exists_empty(_fav)) continue;
+			if(!directory_exists(_fav)) continue;
 			
 			favourites[_ind]     = _fav;
 			favourites_str[_ind] = _nam;
@@ -605,7 +605,7 @@ draggable = false;
 		for( var i = 0, n = array_length(rec); i < n; i++ ) {
 			var _rec = string_replace_all(rec[i], "\\", "/");
 			var _nam = filename_name(_rec);
-			if(!file_exists_empty(_rec)) continue;
+			if(!directory_exists(_rec)) continue;
 			
 			recents[_ind]     = _rec;
 			recents_str[_ind] = _nam;
