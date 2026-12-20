@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.5.303",
+    "changes": [
+      {
+        "date": "2026-12-20T04:09:29.737Z",
+        "node": "3D Obj",
+        "commit": "**3D Obj**: Fix dragging file set path to the wrong input."
+      }
+    ]
+  },
+  {
     "version": "1.22.5.302",
     "changes": [
       {

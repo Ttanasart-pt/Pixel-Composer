@@ -1,7 +1,7 @@
 function Node_create_3D_Obj(_x, _y, _group = noone) {
 	var node = new Node_3D_Mesh_Obj(_x, _y, _group);
 	if(NODE_NEW_MANUAL)
-		get_open_filename_compat("3D Object (.obj)|*.obj", "", undefined, undefined, function(_path, node) /*=>*/ {return node.inputs[0].setValue(_path)}, node);
+		get_open_filename_compat("3D Object (.obj)|*.obj", "", undefined, undefined, function(_path, node) /*=>*/ {return node.inputs[node.in_mesh + 0].setValue(_path)}, node);
 		
 	return node;
 }
@@ -10,7 +10,7 @@ function Node_create_3D_Obj_path(_x, _y, path, _group = PANEL_GRAPH.getCurrentCo
 	if(!file_exists_empty(path)) return noone;
 	var node = new Node_3D_Mesh_Obj(_x, _y, _group);
 	node.skipDefault();
-	node.inputs[0].setValue(path);
+	node.inputs[node.in_mesh + 0].setValue(path);
 	return node;
 }
 
@@ -165,13 +165,16 @@ function Node_3D_Mesh_Obj(_x, _y, _group = noone) : Node_3D_Mesh(_x, _y, _group)
 			if(obj_raw.mtl_path != "") _pathMtl  = $"{_dir}/{obj_raw.mtl_path}";
 			materials = readMtl(_pathMtl);
 			
-			if(array_length(materials) == array_length(obj_raw.materials)) {
+			var _matLen  = array_length(materials);
+			var _omatLen = array_length(obj_raw.materials);
+			
+			if(_matLen == _omatLen) {
 				materialNames = array_create(array_length(materials));
 				for( var i = 0, n = array_length(materials); i < n; i++ )
 					materialNames[i] = materials[i].name;
 				
 			} else
-				noti_warning("Load mtl error: Material amount defined in .mtl file not match the .obj file.", noone, self);
+				noti_warning($"Load mtl error: Material amount defined in .mtl file ({_matLen}) not match the .obj file ({_omatLen}).", noone, self);
 		}
 			
 		var _overflow = input_fix_len + array_length(materialNames);
