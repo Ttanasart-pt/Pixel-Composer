@@ -42,6 +42,8 @@ function Node_Trigger(_x, _y, _group = noone) : Node(_x, _y, _group) constructor
 		
 		inputs[0].setType(ui_mode? VALUE_TYPE.action : VALUE_TYPE.trigger);
 		outputs[0].setType(ui_mode? VALUE_TYPE.action : VALUE_TYPE.trigger);
+		
+		if(!ui_mode) outputs[0].setValue(_val);
 	}
 	
 	////- Draw

@@ -1,3 +1,4 @@
+if(!ready) { ready = true; exit; }
 
 DIALOG_DRAW_BG
 draw_sprite_stretched_ext( THEME.ui_panel, 0, _dialog_x, _dialog_y, dialog_w, dialog_h, COLORS.bg );
@@ -14,8 +15,10 @@ var y1 = _dialog_y + dialog_h;
 	if(WIDGET_CURRENT == undefined) {
 		if(key_press(vk_escape)) instance_destroy();
 		if(key_press(vk_tab))    tb_fname.activate();
-		if(key_press(vk_enter))  apply();
 	}
+	
+	if(WIDGET_CURRENT == undefined || WIDGET_CURRENT == tb_fname)
+		if(keyboard_check_pressed(vk_enter)) apply();
 #endregion
 
 #region address
@@ -148,7 +151,7 @@ var y1 = _dialog_y + dialog_h;
 	var bbx0 = bx0 + bbpd;
 	var bbx1 = bx1 - bbpd;
 	var bby0 = by0 + bbpd;
-	var bby1 = bby0 + drive_height * (by1 - by0);
+	var bby1 = bby0 + drive_height;
 	
 	/////////// DRIVES ////////////
 	
@@ -165,7 +168,7 @@ var y1 = _dialog_y + dialog_h;
 	////////// BOOKMARKS ///////////
 	
 	var bby0 = bby1 + bbpd;
-	var bby1 = bby0 + fav_height * (by1 - by0);
+	var bby1 = bby0 + fav_height * (by1 - by0 - drive_height);
 	
 	draw_sprite_ui(THEME.bookmark, 0, bbx0 + lbh/2, bby0 + lbh/2, .5, .5, 0, COLORS._main_icon);
 	draw_set_text(f_p3, fa_left, fa_center, COLORS._main_icon);

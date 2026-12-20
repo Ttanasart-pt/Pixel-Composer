@@ -341,7 +341,7 @@
 		switch(i) {
 			case VALUE_TYPE.integer		: return 1 << 0 | 1 << 1;
 			case VALUE_TYPE.float		: return 1 << 2 | 1 << 1;
-			case VALUE_TYPE.boolean		: return 1 << 3 | 1 << 1;
+			case VALUE_TYPE.boolean		: return 1 << 3 | 1 << 1 | 1 << 22;
 			case VALUE_TYPE.color		: return 1 << 4;
 			case VALUE_TYPE.gradient	: return 1 << 25;
 			case VALUE_TYPE.atlas	    : 

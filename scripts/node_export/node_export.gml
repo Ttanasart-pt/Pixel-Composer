@@ -1,8 +1,6 @@
 function Node_create_Export(_x, _y, _group = noone) {
 	var node = new Node_Export(_x, _y, _group);
-	    node.skipDefault();
 	
-	var path = "";
 	if(NODE_NEW_MANUAL) {
 		var _ext = @"Portable Network Graphics (.png)|*.png|
 Joint Photographic Experts Group (.jpg)|*.jpg|
@@ -14,6 +12,8 @@ MPEG-4 (.mp4)|*.mp4";
 		if(_dir == "") _dir = PREFERENCES.dialog_path;
 		
 		get_save_filename_compat(_ext, "export", "Export to", _dir, function(_path, _node) /*=>*/ {
+			if(_path == "") return;
+			
 			var _dirr = filename_dir(_path) + "/";
 			var _namm = filename_name_only(_path);
 			var _extt = filename_ext(_path);

@@ -1,5 +1,6 @@
 event_inherited();
 draggable = false;
+ready = false;
 
 #region PREF
 	FSDATA = { // default
@@ -198,7 +199,7 @@ draggable = false;
 		return self;
 	}
 	
-	tb_fname = textBox_Text(function(d) /*=>*/ { setFileName(d); apply(); }).setEmpty().setAutoUpdate();
+	tb_fname = textBox_Text(function(d) /*=>*/ {return setFileName(d)}).setEmpty().setAutoUpdate();
 	tb_fname.activate();
 	
 	sb_type  = new scrollBox(function() /*=>*/ {return filetypes_str}, function(i) /*=>*/ { filetype = i; setDir(); }).setUpdateHover(false);
@@ -228,7 +229,7 @@ draggable = false;
 			}
 		}
 		
-		PREFERENCES.dialog_path = filename_dir(path_dir);
+		PREFERENCES.dialog_path = path_dir;
 		array_remove(recents, path_dir);
 		array_insert(recents, 0, path_dir);
 		fsPrefSave();
@@ -760,12 +761,11 @@ draggable = false;
 		return _h;
 	});
 	
-	drive_height  = array_length(drives)     * lhg + ui(32);
-	fav_height    = array_length(favourites) * lhg + ui(32);
-	recent_height = array_length(recents)    * lhg + ui(32);
+	drive_height  = min(5, array_length(drives)) * lhg + ui(32);
+	fav_height    = array_length(favourites)     * lhg + ui(32);
+	recent_height = array_length(recents)        * lhg + ui(32);
 	
-	total_height  = drive_height + fav_height + recent_height;
-	drive_height  = drive_height  / total_height;
+	total_height  = fav_height + recent_height;
 	fav_height    = fav_height    / total_height;
 	recent_height = recent_height / total_height;
 #endregion
