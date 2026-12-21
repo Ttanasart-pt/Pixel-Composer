@@ -32,7 +32,7 @@ function Node_Path_Plot(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 	newInput(12, nodeValue_Bool( "3D", false         ));
 	newInput(11, nodeValue_Text( "z(x)"              ));
 	
-	newOutput(0, nodeValue_Output("Path", VALUE_TYPE.pathnode, self));
+	newOutput(0, nodeValue_Output("Path", VALUE_TYPE.pathnode, noone ));
 	
 	input_display_list = [
 		[ "Variable",  false     ],  5,  7,  8,  0, 
@@ -41,212 +41,219 @@ function Node_Path_Plot(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 		[ "3D",        false, 12 ], 11, 
 	];
 	
-	////- Node
-	
-	boundary   = new BoundingBox( 0, 0, 1, 1 );
-	cached_pos = ds_map_create();
-	
-	curr_sca  = 0;
-	curr_coor = 0;
-	curr_eqa  = 0;
-	curr_orig = 0;
-	curr_ran  = 0;
-	curr_iran = 0;
-	curr_shf  = 0;
-	curr_d3d  = 0;
-	
-	curr_usew = 0;
-	curr_wgfn = 0;
-	
-	fn0 = 0;
-	fn1 = 0;
-	fn2 = 0;
-	
-	_a = new PathPoint();
-	_param = { x:0, y:0, t:0, r:0, O:0 };
-	
 	////- Draw
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
-		drawOverlayInput(inputs[5].drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my));
+		drawOverlayInput(inputs[ 5].drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my));
 		drawOverlayInput(outputs[0].drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my));
 		return w_hovering;
 	}
 	
 	////- Path
 	
-	static getLineCount		= function() /*=>*/ {return 1};
-	static getSegmentCount	= function() /*=>*/ {return 1};
-	static getLength		= function() /*=>*/ {return length};
-	static getAccuLength	= function() /*=>*/ {return [ length ]};
-	static getBoundary		= function() /*=>*/ {return boundary};
-	
-	static getPointRatio = function(_rat, ind = 0, out = undefined) {
-		if(!is(out, PathPoint)) out = new PathPoint(); else out.reset();
+	function _pathPlot(_node) : Path(_node) constructor {
+		origin    = [0,0];
+		range_in  = [0,0];
+		shift     = [0,0];
+		scale     = [0,0];
 		
-		_rat = curr_ran[0] + (_rat * (curr_ran[1] - curr_ran[0]));
+		coord     = 0;
+		equat     = 0;
+		range_out = [0,0];
+		is_d3d    = false;
 		
-		switch(curr_coor) {
-			case 0 :
-				switch(curr_eqa) {
-					case 0 : 
-						_param.x = _rat * curr_iran[0] + curr_shf[0];
-						
-						out.x = _rat * curr_iran[0] + curr_shf[0];
-						out.y = fn0.eval(_param);
-						
-						if(curr_usew) {
-							_param.x = _rat;
-							out.w = fnw.eval(_param);
-						}
-						break;
-						
-					case 1 : 
-						_param.y = _rat * curr_iran[1] + curr_shf[1];
-						
-						out.x = fn0.eval(_param);
-						out.y = _rat * curr_iran[1] + curr_shf[1];
-						
-						if(curr_usew) {
-							_param.y = _rat;
-							out.w = fnw.eval(_param);
-						}
-						break;
-						
-					case 2 : 
-						_param.t = _rat * curr_iran[0] + curr_shf[0];
-						out.x = fn0.eval(_param);
-						
-						_param.t = _rat * curr_iran[1] + curr_shf[1];
-						out.y = fn1.eval(_param);
-						
-						if(curr_d3d) {
-							_param.t = _rat;
-							out.z = fn2.eval(_param);
-						}
-						
-						if(curr_usew) {
-							_param.t = _rat;
-							out.w = fnw.eval(_param);
-						}
-						break;
-				}
-				break;
+		useweig   = false;
+		
+		fn0 = undefined;
+		fn1 = undefined;
+		fn2 = undefined;
+		fnw = undefined;
+		
+		_a = new PathPoint();
+		_param = { x:0, y:0, t:0, r:0, O:0 };
+		
+		previewPoints = [];
+		
+		static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) { 
+			var ox, oy, nx, ny;
+			
+			draw_set_color(COLORS._main_icon);
+			for( var i = 0, n = array_length(previewPoints); i < n; i++ ) {
+				nx = _x + previewPoints[i][0] * _s;
+				ny = _y + previewPoints[i][1] * _s;
 				
-			case 1 :
-				var _ax = 0, _ay = 0;
+				if(i) draw_line(ox, oy, nx, ny);
 				
-				switch(curr_eqa) {
-					case 0 : 
-						_param.r = _rat * curr_iran[0] + curr_shf[0];
-						
-						_ax = _rat * curr_iran[0] + curr_shf[0];
-						_ay = fn0.eval(_param);
-						
-						if(curr_usew) {
-							_param.r = _rat;
-							out.w = fnw.eval(_param);
-						}
-						break;
-						
-					case 1 : 
-						_param.O = _rat * curr_iran[1] + curr_shf[1];
-						
-						_ax = fn0.eval(_param);
-						_ay = _rat * curr_iran[1] + curr_shf[1];
-						
-						if(curr_usew) {
-							_param.O = _rat;
-							out.w = fnw.eval(_param);
-						}
-						break;
-						
-					case 2 : 
-						_param.t = _rat * curr_iran[0] + curr_shf[0];
-						_ax = fn0.eval(_param);
-						
-						_param.t = _rat * curr_iran[1] + curr_shf[1];
-						_ay = fn1.eval(_param);
-						
-						if(curr_d3d) {
-							_param.t = _rat;
-							out.z = fn2.eval(_param);
-						}
-						
-						if(curr_usew) {
-							_param.t = _rat;
-							out.w = fnw.eval(_param);
-						}
-						break;
-				}
-				
-				out.x =  cos(_ay) * _ax;
-				out.y = -sin(_ay) * _ax;
-				break;
+				ox = nx;
+				oy = ny;
+			}
 		}
 		
-		out.x =  out.x * curr_sca[0] + curr_orig[0];
-		out.y = -out.y * curr_sca[1] + curr_orig[1];
+		static getLineCount		= function() /*=>*/ {return 1};
+		static getSegmentCount	= function() /*=>*/ {return 1};
+		static getLength		= function() /*=>*/ {return length};
+		static getAccuLength	= function() /*=>*/ {return [ length ]};
+		static getBoundary		= function() /*=>*/ {return boundary};
 		
-		return out;
+		static getPointRatio = function(_rat, ind = 0, out = undefined) {
+			if(!is(out, PathPoint)) out = new PathPoint(); else out.reset();
+			
+			_rat = range_out[0] + (_rat * (range_out[1] - range_out[0]));
+			
+			switch(coord) {
+				case 0 :
+					switch(equat) {
+						case 0 : 
+							_param.x = _rat * range_in[0] + shift[0];
+							
+							out.x = _rat * range_in[0] + shift[0];
+							out.y = fn0.eval(_param);
+							
+							if(useweig) {
+								_param.x = _rat;
+								out.w = fnw.eval(_param);
+							}
+							break;
+							
+						case 1 : 
+							_param.y = _rat * range_in[1] + shift[1];
+							
+							out.x = fn0.eval(_param);
+							out.y = _rat * range_in[1] + shift[1];
+							
+							if(useweig) {
+								_param.y = _rat;
+								out.w = fnw.eval(_param);
+							}
+							break;
+							
+						case 2 : 
+							_param.t = _rat * range_in[0] + shift[0];
+							out.x = fn0.eval(_param);
+							
+							_param.t = _rat * range_in[1] + shift[1];
+							out.y = fn1.eval(_param);
+							
+							if(is_d3d) {
+								_param.t = _rat;
+								out.z = fn2.eval(_param);
+							}
+							
+							if(useweig) {
+								_param.t = _rat;
+								out.w = fnw.eval(_param);
+							}
+							break;
+					}
+					break;
+					
+				case 1 :
+					var _ax = 0, _ay = 0;
+					
+					switch(equat) {
+						case 0 : 
+							_param.r = _rat * range_in[0] + shift[0];
+							
+							_ax = _rat * range_in[0] + shift[0];
+							_ay = fn0.eval(_param);
+							
+							if(useweig) {
+								_param.r = _rat;
+								out.w = fnw.eval(_param);
+							}
+							break;
+							
+						case 1 : 
+							_param.O = _rat * range_in[1] + shift[1];
+							
+							_ax = fn0.eval(_param);
+							_ay = _rat * range_in[1] + shift[1];
+							
+							if(useweig) {
+								_param.O = _rat;
+								out.w = fnw.eval(_param);
+							}
+							break;
+							
+						case 2 : 
+							_param.t = _rat * range_in[0] + shift[0];
+							_ax = fn0.eval(_param);
+							
+							_param.t = _rat * range_in[1] + shift[1];
+							_ay = fn1.eval(_param);
+							
+							if(is_d3d) {
+								_param.t = _rat;
+								out.z = fn2.eval(_param);
+							}
+							
+							if(useweig) {
+								_param.t = _rat;
+								out.w = fnw.eval(_param);
+							}
+							break;
+					}
+					
+					out.x =  cos(_ay) * _ax;
+					out.y = -sin(_ay) * _ax;
+					break;
+			}
+			
+			out.x =  out.x * scale[0] + origin[0];
+			out.y = -out.y * scale[1] + origin[1];
+			
+			return out;
+		}
+		
+		static getPointDistance = function(_dist, ind = 0, out = undefined) { return getPointRatio(_dist / getLength(ind), ind, out); }
+		
+		static updateFn = function() {
+			previewPoints = [];
+			boundary = new BoundingBox(0,0,1,1);
+			length   = 0;
+			
+			var sample = 64;
+			var op, np;
+			
+			for( var i = 0; i <= sample; i++ ) {
+				np = getPointRatio(i / sample);
+				previewPoints[i] = [np.x, np.y];
+				boundary.addPoint(np.x, np.y);
+				if(i) length += point_distance(op.x, op.y, np.x, np.y);
+				
+				op = np;
+			}
+		}
+		
 	}
-	
-	static getPointDistance = function(_dist, ind = 0, out = undefined) { return getPointRatio(_dist / getLength(ind), ind, out); }
 	
 	////- Update
 	
-	static updateBoundary = function() {
-		boundary = new BoundingBox( 0, 0, 1, 1 );
-		length   = 0;
-		
-		var sample = 64;
-		var op, np;
-		
-		for( var i = 0; i <= sample; i++ ) {
-			np = getPointRatio(i / sample);
-			boundary.addPoint(np.x, np.y);
-			
-			if(i) length += point_distance(op.x, op.y, np.x, np.y);
-			
-			op = np;
-		}
-	}
-	
 	static update = function() { 
 		#region data
-			curr_orig = getInputData( 5);
-			curr_iran = getInputData( 7);
-			curr_shf  = getInputData( 8);
-			curr_sca  = getInputData( 0);
+			var _orig = getInputData( 5);
+			var _iran = getInputData( 7);
+			var _shf  = getInputData( 8);
+			var _sca  = getInputData( 0);
 			
-			curr_coor = getInputData( 1);
-			curr_eqa  = getInputData( 2);
+			var _cord = getInputData( 1);
+			var _eqa  = getInputData( 2);
 			var _eq0  = getInputData( 3);
 			var _eq1  = getInputData( 4);
-			curr_ran  = getInputData( 6);
+			var _oran = getInputData( 6);
 			
-			curr_usew = getInputData( 9);
-			curr_wgfn = getInputData(10);
+			var _usew = getInputData( 9);
+			var _wgfn = getInputData(10);
 			
 			var _eq2  = getInputData(11);
-			curr_d3d  = getInputData(12);
-		#endregion
+			var _d3d  = getInputData(12);
 		
-		fn0 = evaluateFunctionList(_eq0);
-		fn1 = evaluateFunctionList(_eq1);
-		fn2 = evaluateFunctionList(_eq2);
-		fnw = evaluateFunctionList(curr_wgfn);
-		
-		updateBoundary();
-		outputs[0].setValue(self);
-		
-		#region display
-			inputs[ 2].getEditWidget().data_list = curr_coor? eq_type_pol : eq_type_car;
-			inputs[ 4].setVisible(curr_eqa == 2);
+			inputs[ 2].getEditWidget().data_list = _cord? eq_type_pol : eq_type_car;
+			inputs[ 4].setVisible(_eqa == 2);
 			
-			switch(curr_coor) {
+			switch(_cord) {
 				case 0 :
-					switch(curr_eqa) {
+					switch(_eqa) {
 						case 0 : 
 							inputs[ 3].name = "f(x) = ";
 							inputs[ 6].name = "x range";
@@ -292,6 +299,31 @@ function Node_Path_Plot(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 					break;
 			}
 		#endregion
+		
+		var _outPath = outputs[0].getValue();
+		if(!is(_outPath, _pathPlot))
+			_outPath = new _pathPlot();
+		
+		_outPath.origin    = _orig;
+		_outPath.range_in  = _iran;
+		_outPath.shift     = _shf;
+		_outPath.scale     = _sca;
+		
+		_outPath.coord     = _cord;
+		_outPath.equat     = _eqa;
+		_outPath.range_out = _oran;
+		
+		_outPath.useweig   = _usew;
+		_outPath.is_d3d    = _d3d;
+		
+		_outPath.fn0 = evaluateFunctionList(_eq0);
+		_outPath.fn1 = evaluateFunctionList(_eq1);
+		_outPath.fn2 = evaluateFunctionList(_eq2);
+		_outPath.fnw = evaluateFunctionList(_wgfn);
+		
+		_outPath.updateFn();
+		outputs[0].setValue(_outPath);
+		
 	}
 	
 }
