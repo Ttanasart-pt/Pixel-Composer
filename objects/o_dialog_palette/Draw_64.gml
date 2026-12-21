@@ -213,7 +213,7 @@ DIALOG_WINDOW_START
 		var b = buttonInstant_Pad(bb, bx, by, bs, bs, m, hov, interactable && foc, _txt, THEME.dFile_save);
 		if(b) { mouse_draggable = false; draggable = false; }
 		if(b == 2) {
-			get_save_filename_compat("HEX palette|*.hex", "", undefined, function(_path) /*=>*/ {
+			get_save_filename_compat("HEX palette|*.hex", "", undefined, undefined, function(_path) /*=>*/ {
 				if(_path == "") return;
 				
 				_path = filename_ext_verify(_path, ".hex");

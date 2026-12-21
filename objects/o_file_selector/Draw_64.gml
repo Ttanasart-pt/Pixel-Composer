@@ -1,4 +1,7 @@
-if(!ready) { ready = true; exit; }
+if(fsready < 0) { 
+	fsready++; 
+	exit; 
+}
 
 DIALOG_DRAW_BG
 draw_sprite_stretched_ext( THEME.ui_panel, 0, _dialog_x, _dialog_y, dialog_w, dialog_h, COLORS.bg );
@@ -18,7 +21,9 @@ var y1 = _dialog_y + dialog_h;
 	}
 	
 	if(WIDGET_CURRENT == undefined || WIDGET_CURRENT == tb_fname)
-		if(keyboard_check_pressed(vk_enter)) apply();
+		if(!enter_pressing && keyboard_check_pressed(vk_enter)) apply();
+		
+	if(keyboard_check_released(vk_enter)) enter_pressing = false;
 #endregion
 
 #region address

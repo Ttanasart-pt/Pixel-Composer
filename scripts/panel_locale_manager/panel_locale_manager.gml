@@ -159,7 +159,7 @@ function Panel_Locale_Manager() : PanelContent() constructor {
 		static exportMissing = function(_file, _dup = false) {
 			switch(_file) {
 				case "words" :
-					get_save_filename_compat("JSON|*.json", "words_missing.json", undefined, function(_path) /*=>*/ {
+					get_save_filename_compat("JSON|*.json", "words_missing.json", undefined, undefined, function(_path) /*=>*/ {
 						if(_path == "") return;
 						var _missings = {};
 						
@@ -186,7 +186,7 @@ function Panel_Locale_Manager() : PanelContent() constructor {
 					break;
 				
 				case "nodes" :
-					get_save_filename_compat("JSON|*.json", "nodes_missing.json", undefined, function(_path) /*=>*/ {
+					get_save_filename_compat("JSON|*.json", "nodes_missing.json", undefined, undefined, function(_path) /*=>*/ {
 						if(_path == "") return;
 						var _missings = {};
 						

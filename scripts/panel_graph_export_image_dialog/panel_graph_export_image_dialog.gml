@@ -61,7 +61,7 @@ function Panel_Graph_Export_Image(_panel) : PanelContent() constructor {
 	b_export = button(function() /*=>*/ {
 		if(!is_surface(surface)) return;
 		
-		get_save_filename_compat("image|*.png;*.jpg", "Screenshot", undefined, function(_path) /*=>*/ {
+		get_save_filename_compat("image|*.png;*.jpg", "Screenshot", undefined, undefined, function(_path) /*=>*/ {
 			if(!is_string(_path) || _path == "") return;
 			
 			_path = filename_ext_verify(_path, ".png");

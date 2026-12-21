@@ -210,14 +210,14 @@ function __EXPORT_HTML(project = PROJECT, _path = "", _fName = "", _pName = "", 
 	file_text_write_all(_path, _project_template);
 }
 
-function __EXPORT_SHOWCASE(project = PROJECT) {
+function __EXPORT_SHOWCASE(_project = PROJECT) {
 	if(DEMO) return false;
 	
-	var _oname = filename_name_only(project.path); 
+	var _oname = filename_name_only(_project.path); 
 	if(string_pos("_", _oname)) _oname = string_split(_oname, "_")[0];
 	_oname = string_replace_all(_oname, "-", " ");
 	
-	get_save_filename_compat("Directory", _oname, undefined, function(_path, _project) /*=>*/ {return __EXPORT_SHOWCASE_PATH(_project, _path)}, _project); 
+	get_save_filename_compat("Directory|dir", _oname, undefined, undefined, function(_path, _project) /*=>*/ {return __EXPORT_SHOWCASE_PATH(_project, _path)}, _project); 
 }
 
 function __EXPORT_SHOWCASE_PATH(project = PROJECT, path) {	

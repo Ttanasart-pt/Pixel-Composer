@@ -1,5 +1,20 @@
 [
   {
+    "version": "1.22.5.304",
+    "changes": [
+      {
+        "date": "2026-12-21T02:18:51.605Z",
+        "node": "Settings Dialog",
+        "commit": "**Settings Dialog**: Fix \"set default\" button not working."
+      },
+      {
+        "date": "2026-12-21T05:33:25.989Z",
+        "node": "Color Selector",
+        "commit": "**Color Selector**: Color picker now pick color from dialog content."
+      }
+    ]
+  },
+  {
     "version": "1.22.5.302",
     "changes": [
       {

@@ -3,6 +3,16 @@ function Panel_Graph_Connection_Setting() : Panel_Linear_Setting() constructor {
 	project         = PANEL_GRAPH.project;
 	graphConnection = project.graphConnection;
 	
+	setting_extends = new Setting_Item(
+		__txt("dialog_connection_extends", "Extends"),
+		textBox_Number(function(str) /*=>*/ { graphConnection.line_extend = max(0, real(str)); }),
+		function( ) /*=>*/   {return graphConnection.line_extend},
+		function(v) /*=>*/ { graphConnection.line_extend = v; },
+		PREFERENCES.project_graphConnection.line_extend,
+		noone,
+		"project_graphConnection.line_extend",
+	);
+	
 	properties = [
 		new Setting_Item(
 			__txt("Type"), 
@@ -16,7 +26,7 @@ function Panel_Graph_Connection_Setting() : Panel_Linear_Setting() constructor {
 		
 		new Setting_Item(
 			__txt("dialog_connection_thickness", "Line thickness"),
-			new textBox(TEXTBOX_INPUT.number, function(str) /*=>*/ { graphConnection.line_width = max(0.5, real(str)); }),
+			textBox_Number(function(str) /*=>*/ { graphConnection.line_width = max(0.5, real(str)); }),
 			function( ) /*=>*/   {return graphConnection.line_width},
 			function(v) /*=>*/ { graphConnection.line_width = v; },
 			PREFERENCES.project_graphConnection.line_width,
@@ -26,7 +36,7 @@ function Panel_Graph_Connection_Setting() : Panel_Linear_Setting() constructor {
 		
 		new Setting_Item(
 			__txt("dialog_connection_radius", "Corner radius"),
-			new textBox(TEXTBOX_INPUT.number, function(str) /*=>*/ { graphConnection.line_corner = max(0, real(str)); }),
+			textBox_Number(function(str) /*=>*/ { graphConnection.line_corner = max(0, real(str)); }),
 			function( ) /*=>*/   {return graphConnection.line_corner},
 			function(v) /*=>*/ { graphConnection.line_corner = v; },
 			PREFERENCES.project_graphConnection.line_corner,
@@ -34,19 +44,11 @@ function Panel_Graph_Connection_Setting() : Panel_Linear_Setting() constructor {
 			"project_graphConnection.line_corner",
 		),
 		
-		new Setting_Item(
-			__txt("dialog_connection_extends", "Extends"),
-			new textBox(TEXTBOX_INPUT.number, function(str) /*=>*/ { graphConnection.line_extend = max(0, real(str)); }),
-			function( ) /*=>*/   {return graphConnection.line_extend},
-			function(v) /*=>*/ { graphConnection.line_extend = v; },
-			PREFERENCES.project_graphConnection.line_extend,
-			noone,
-			"project_graphConnection.line_extend",
-		),
+		setting_extends,
 		
 		new Setting_Item(
 			__txt("pref_connection_quality", "Render quality"),
-			new textBox(TEXTBOX_INPUT.number, function(str) /*=>*/ { graphConnection.line_aa = clamp(real(str), 1, 4); }),
+			textBox_Number(function(str) /*=>*/ { graphConnection.line_aa = clamp(real(str), 1, 4); }),
 			function( ) /*=>*/   {return graphConnection.line_aa},
 			function(v) /*=>*/ { graphConnection.line_aa = v; },
 			PREFERENCES.project_graphConnection.line_aa,
@@ -99,4 +101,9 @@ function Panel_Graph_Connection_Setting() : Panel_Linear_Setting() constructor {
 	];
 	
 	setHeight();
+	
+	static onDraw = function() {
+		setting_extends.active = graphConnection.type == 0;
+	}
+	
 }

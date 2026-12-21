@@ -232,7 +232,7 @@ function Panel_Palette_Mixer(_selector = noone) : PanelContent() constructor {
 				if(_b == 2) {
 					menuCall("", [
 						menuItem("Save palette as...", function() {
-							get_save_filename_compat("Hex paleete|*.hex", "Palette", undefined, function(_path) /*=>*/ {
+							get_save_filename_compat("Hex paleete|*.hex", "Palette", undefined, undefined, function(_path) /*=>*/ {
 								if(_path == "") return;
 								
 								var _str = palette_string_hex(palette, false);
@@ -512,7 +512,7 @@ function Panel_Palette_Mixer(_selector = noone) : PanelContent() constructor {
 							menuItem("Center view", function() { centerView(); } ),
 							-1,
 							menuItem("Save mixed...", function() { 
-								get_save_filename_compat("JSON|*.json", "New mixed", undefined, function(_path) /*=>*/ {
+								get_save_filename_compat("JSON|*.json", "New mixed", undefined, undefined, function(_path) /*=>*/ {
 									if(_path != "") save_palette_mixer(palette_data, _path);
 								});
 							}, THEME.save),

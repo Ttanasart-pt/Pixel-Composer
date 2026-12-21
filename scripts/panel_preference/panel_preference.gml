@@ -2691,7 +2691,7 @@ function Panel_Preference() : PanelContent() constructor {
 	    	by -= bh + ui(4);
 	    	
 	    	if(buttonTextInstant(true, THEME.button_def, bx, by, bw, bh, m, pHOVER, pFOCUS, "", "Save") == 2) {
-	    		get_save_filename_compat("zip file|.zip", "Preference-backup", undefined, function(_path) /*=>*/ {
+	    		get_save_filename_compat("zip file|.zip", "Preference-backup", undefined, undefined, function(_path) /*=>*/ {
 	    			if(_path == "") return;
 	    			
 	    			PREF_SAVE();

@@ -10,7 +10,7 @@ function exportPortable(project = PROJECT) {
 	if(DEMO) return false;
 	__project = project;
 	
-	get_save_filename_compat("Pixel Composer portable project (.zip)|*.zip", "", undefined, function(_path) /*=>*/ {
+	get_save_filename_compat("Pixel Composer portable project (.zip)|*.zip", "", undefined, undefined, function(_path) /*=>*/ {
 		if(_path == "") return false;
 		
 		var raw_name = filename_name_only(_path);

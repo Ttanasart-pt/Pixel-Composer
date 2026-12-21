@@ -615,8 +615,7 @@ event_inherited();
 			
 			if(cat && cat[$ "color"] != undefined) {
 				var cc = merge_color(COLORS._main_icon_dark, cat.color, .5);
-				draw_sprite_stretched_ext(THEME.ui_panel, 0, 0, _y + hh, ui(4), hg, cc, 1);
-				// draw_sprite_stretched_ext(THEME.ui_panel, 1, 0, _y + hh, ww,    hg, cc, 1);
+				draw_sprite_stretched_ext(THEME.box_r5, 0, 0, _y + hh, ui(4), hg, cc, 1);
 			}
 			
 			hh += hg;

@@ -282,7 +282,7 @@ function Panel_Linear_Setting() : PanelContent() constructor {
 						var b  = buttonInstant(noone, _bx, _by, ui(24), _bs, _m, pHOVER, pFOCUS, bt, bs, 0, _cc, .75);
 						
 						if(b == 2) button_pref_set = true;
-						if(b == 1 && button_pref_set) setPreference(_prop.prefKey, _defVal);
+						if(b == 1 && button_pref_set) setPreference(_prop.prefKey, _data);
 					}
 					
 					_bx -= ui(2);

@@ -145,7 +145,7 @@ function get_open_filenames_compat(ext, fname, caption = "Open", _dir = PREFEREN
 		var path  = get_open_filenames_ext(ext, fname, _dir, caption);
 		var paths = string_splice(path, "\n");
 		key_release();
-		onApply(paths);
+		onApply(paths, onApplyParam);
 		return;
 	} 
 	
@@ -158,7 +158,7 @@ function get_open_filename_compat(ext, fname, caption = "Open", _dir = PREFERENC
 		var path = get_open_filename_ext(ext, fname, _dir, caption);
 		if(path != "") {
 			PREFERENCES.dialog_path = filename_dir(path);
-			onApply(path);
+			onApply(path, onApplyParam);
 		}
 		return;
 	}
@@ -170,7 +170,7 @@ function get_open_directory_compat(fname, _dir = PREFERENCES.dialog_path, onAppl
 	var _native = OS != os_linux && PREFERENCES.use_native_file_browser;
 	if(_native) {
 		var _dirr = get_directory(filename_combine(_dir, fname));
-		onApply(_dirr);
+		onApply(_dirr, onApplyParam);
 		return;
 	}
 	
@@ -185,7 +185,7 @@ function get_save_filename_compat(ext, fname, caption = "Save as", _dir = PREFER
 		    
 		if(path != "") {
 			PREFERENCES.dialog_path = filename_dir(path);
-			onApply(path);
+			onApply(path, onApplyParam);
 		}
 		return;
 	}

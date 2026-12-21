@@ -136,7 +136,7 @@ function Panel_Capture_Project() : PanelContent() constructor {
 		var by = h - pp - bh;
 		
 		if(buttonInstant(THEME.button_def, bx, by, bw, bh, [ mx, my ], pHOVER, pFOCUS) == 2) {
-			get_save_filename_compat("GIF|*.gif", string_replace(PROJECT.path, ".pxc", ""), undefined, function(_path) /*=>*/ {
+			get_save_filename_compat("GIF|*.gif", string_replace(PROJECT.path, ".pxc", ""), undefined, undefined, function(_path) /*=>*/ {
 				if(!CAPTURING && _path != "") return;
 				
 				cap_path  = _path;

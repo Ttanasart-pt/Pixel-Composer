@@ -1,4 +1,24 @@
 /// @description tooltip filedrop
+
+if(DROPPER_DROPPING) {
+	surface_reset_target();
+	draw_surface(APP_SURF, 0, 0);
+	
+} else if(APP_SURF_OVERRIDE) {
+	surface_reset_target();
+	draw_surface(POST_APP_SURF, 0, 0);
+	
+	surface_set_target(PRE_APP_SURF);
+		draw_surface(APP_SURF, 0, 0);
+	surface_reset_target();
+	
+	surface_set_target(POST_APP_SURF);
+		draw_surface(APP_SURF, 0, 0);
+	surface_reset_target();
+}
+
+DROPPER_DROPPING = false;
+
 if(IS_CMD) exit;
 if(winMan_isMinimized()) exit;
 

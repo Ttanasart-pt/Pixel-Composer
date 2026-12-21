@@ -2,7 +2,7 @@ function __EXPORT_JSON(project = PROJECT) {
 	if(DEMO) return false;
 	__project = project;
 	
-	get_save_filename_compat("JSON (.json)|*.json", "", undefined, function(_path) /*=>*/ {
+	get_save_filename_compat("JSON (.json)|*.json", "", undefined, undefined, function(_path) /*=>*/ {
 		if(_path == "") return false;
 		
 		var _map = __project.serialize();

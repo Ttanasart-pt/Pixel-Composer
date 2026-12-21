@@ -930,6 +930,8 @@ function Panel_Canvas() : PanelContent() constructor {
 		#endregion
 		
 		#region tool
+			if(DROPPER_DROPPING) return;
+			
 			if(tool_current && !tool_color_selecting) {
 				drawing_surface = surface_verify(drawing_surface, surf_w, surf_h);
 				

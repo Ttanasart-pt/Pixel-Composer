@@ -1,6 +1,6 @@
 event_inherited();
 draggable = false;
-ready = false;
+fsready   = -1;
 
 #region PREF
 	FSDATA = { // default
@@ -53,6 +53,8 @@ ready = false;
 	bookmark_w_drag  = false;
 	bookmark_drag_mx = false;
 	bookmark_drag_sx = false;
+	
+	enter_pressing = keyboard_check(vk_enter);
 #endregion
 
 #region directory
@@ -63,22 +65,25 @@ ready = false;
 	all_files  = [];
 	par_dirs   = [];
 	
-	function setDir(_dir = path_dir) {
+	function setDir(_dir = path_dir) { 
 		if(!directory_exists(_dir)) return self;
+		
 		path_dir   = _dir;
 		selectings = [];
 		
 		var _filetypes = array_safe_get_fast(filetypes_map, filetype, "All");
 		
 		curr_files = [];
-		var _files = directory_listdir(path_dir, fa_none);
-		for( var i = 0, n = array_length(_files); i < n; i++ ) {
-			var _file = _files[i];
-			var _fext = string_lower(filename_ext(_file));
-			if(_filetypes != "All" && !has(_filetypes, _fext))
-				continue;
-				
-			array_push(curr_files, new FileObject(_file));
+		if(_filetypes != "Directory") {
+			var _files = directory_listdir(path_dir, fa_none);
+			for( var i = 0, n = array_length(_files); i < n; i++ ) {
+				var _file = _files[i];
+				var _fext = string_lower(filename_ext(_file));
+				if(_filetypes != "All" && !has(_filetypes, _fext))
+					continue;
+					
+				array_push(curr_files, new FileObject(_file));
+			}
 		}
 		
 		curr_dirs  = [];
@@ -173,6 +178,12 @@ ready = false;
 				array_push(filetypes_str, _name);
 				filetypes[_ind]     = "";
 				filetypes_map[_ind] = "All";
+				_ind++;
+				
+			} else if(_exts == "dir") {
+				array_push(filetypes_str, _name);
+				filetypes[_ind]     = "";
+				filetypes_map[_ind] = "Directory";
 				_ind++;
 				
 			} else {
