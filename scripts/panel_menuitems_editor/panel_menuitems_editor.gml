@@ -125,6 +125,19 @@ function Panel_MenuItems_Editor(_menuId, _pie = false) : PanelContent() construc
 		
 	#endregion
 	
+	#region toolbar
+		toolbar = undefined;
+		
+		tb_tolbar_key = textBox_Text(function(txt) /*=>*/ { 
+			toolbar.key = txt; 
+			menuId = txt;
+			menu   = variable_clone(menuItems_get(menuId), 1);
+			title  = __txt("Editing") + ": " + txt;
+		}).setFont(f_p3);
+		
+		static setToolbar = function(tb) /*=>*/ { toolbar = tb; return self; }
+	#endregion
+	
 	////- Draw
 	
 	function drawGroup(hover, focus, _menu, xx, yy, ww, _m, _cont = false) {
@@ -521,17 +534,29 @@ function Panel_MenuItems_Editor(_menuId, _pie = false) : PanelContent() construc
 		var pw = list_w;
 		var ph = list_h;
 		
+		if(toolbar != undefined) {
+			py     += ui(28);
+			list_h -= ui(28);
+			
+			var tx = px - ui(8);
+			var ty = padding - ui(8);
+			var tw = pw + ui(16);
+			var th = ui(24);
+			
+			tb_tolbar_key.setFocusHover(pFOCUS, pHOVER);
+			tb_tolbar_key.draw(tx, ty, tw, th, toolbar.key, [mx,my]);
+		}
+		
 		draw_sprite_stretched(THEME.ui_panel_bg, 1, px - ui(8), py - ui(8), pw + ui(16), ph + ui(16));
 		sp_current_list.verify(list_w, list_h);
 		sp_current_list.setFocusHover(pFOCUS, pHOVER);
 		sp_current_list.drawOffset(px, py, mx, my);
 		
-		list_h -= ui(28);
 		
 		var px = padding + list_w + padding + ui(8);
 		var py = padding + ui(28);
 		var pw = list_w;
-		var ph = list_h;
+		var ph = list_h - ui(28);
 		
 		draw_sprite_stretched(THEME.ui_panel_bg, 1, px - ui(8), py - ui(8), pw + ui(16), ph + ui(16));
 		sp_all_list.verify(list_w, list_h);

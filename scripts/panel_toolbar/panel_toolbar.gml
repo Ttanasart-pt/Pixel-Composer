@@ -2,21 +2,25 @@ function Panel_Toolbar() : PanelContent() constructor {
 	title    = "Toolbar";
 	auto_pin = true;
 	
-	w = ui(320);
-	h = ui(32);
+	#region dimension
+		w = ui(320);
+		h = ui(32);
+		
+		min_w = ui(16);
+		min_h = ui(16);
+		
+		padding	= ui(2);
+	#endregion
 	
-	min_w = ui(16);
-	min_h = ui(16);
-	
-	padding	= ui(2);
-	
-	key = $"custom_toolbar_{array_length(struct_get_names(PREFERENCES_MENUITEMS))}";
-	
-	scroll    = 0;
-	scroll_to = 0;
-	
-	content_hover = false;
-	icon_size     = ui(28);
+	#region menu
+		key = $"custom_toolbar_{array_length(struct_get_names(PREFERENCES_MENUITEMS))}";
+		
+		scroll    = 0;
+		scroll_to = 0;
+		
+		content_hover = false;
+		icon_size     = ui(28);
+	#endregion
 	
 	function drawContent(panel) {
 		content_hover = false;
@@ -81,15 +85,12 @@ function Panel_Toolbar() : PanelContent() constructor {
 			}
 		}
 		
-		var scroll_max = max(ww - w + ui(16), 0);
+		// var scroll_max = max(ww - w + ui(16), 0);
 		// scroll = lerp_float(scroll, scroll_to, 5);
 		
 		if(pHOVER) {
-			// scroll_to = scroll_to + MOUSE_WHEEL * (bs + ui(2));
-			// scroll_to = clamp(scroll_to, -scroll_max, 0);
-			
 			if(mouse_rpress(pFOCUS)) menuCall("", [ 
-				menuItem(__txt("Edit") + "...", function() /*=>*/ {return menuItemEdit(key)}),
+				menuItem(__txt("Edit") + "...", function() /*=>*/ {return menuItemEdit(key).setToolbar(self)}),
 				-1,
 				menuItem(__txt("Rename Key"),   function() /*=>*/ {return textboxCall(key, function(txt) /*=>*/ { 
 					if(txt == "") return;

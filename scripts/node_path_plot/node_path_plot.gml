@@ -8,10 +8,10 @@ function Node_Path_Plot(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 	eq_type_pol = [ "r function", "O function", "parametric" ];
 	
 	////- =Variable
-	newInput( 5, nodeValue_Vec2( "Origin",       [ PROJ_SURF_W / 2, PROJ_SURF_H / 2 ] )).setHotkey("G");
+	newInput( 5, nodeValue_Vec2( "Origin",       [.5,.5 ] )).setHotkey("G").useUnit();
 	newInput( 7, nodeValue_Vec2( "Input Range",  [ 1, 1 ] ));
 	newInput( 8, nodeValue_Vec2( "Input Shift",  [ 0, 0 ] ));
-	newInput( 0, nodeValue_Vec2( "Output Scale", [ 8, 8 ] ));
+	newInput( 0, nodeValue_Vec2( "Output Scale", [.5,.5 ] )).useUnit();
 	
 	////- =Equation
 	newInput( 1, nodeValue_EScroll( "Coordinate", 0, [ 
@@ -91,8 +91,8 @@ function Node_Path_Plot(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 		
 		static getLineCount		= function() /*=>*/ {return 1};
 		static getSegmentCount	= function() /*=>*/ {return 1};
-		static getLength		= function() /*=>*/ {return length};
-		static getAccuLength	= function() /*=>*/ {return [ length ]};
+		static getLength		= function() /*=>*/  {return length};
+		static getAccuLength	= function() /*=>*/ {return [length]};
 		static getBoundary		= function() /*=>*/ {return boundary};
 		
 		static getPointRatio = function(_rat, ind = 0, out = undefined) {

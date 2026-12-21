@@ -6,6 +6,11 @@
         "date": "2026-12-21T05:58:37.980Z",
         "node": "Path Plot",
         "commit": "**Path Plot**: Fix crash on creation."
+      },
+      {
+        "date": "2026-12-21T06:36:36.080Z",
+        "node": "Toolbar Editor",
+        "commit": "**Toolbar Editor**: Add the ability to set toolbar key."
       }
     ]
   },

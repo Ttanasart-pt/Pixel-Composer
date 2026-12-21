@@ -547,7 +547,7 @@ function __fnInit_Panels() {
         registerFunction("", "Toolbar Panel",             "", n, function() /*=>*/ {
         	var _tol = new Panel_Toolbar();
         	dialogPanelCall(_tol);
-        	menuItemEdit(_tol.key);
+        	menuItemEdit(_tol.key).setToolbar(_tol);
     	}).setMenuAlt("Toolbar", "toolbar_panel")
 	}
 	
