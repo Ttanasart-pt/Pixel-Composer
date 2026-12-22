@@ -434,8 +434,35 @@ function Panel_Animation() : PanelContent() constructor {
         
     	if(pHOVER && point_in_rectangle(mx, my, bar_x, ui(16), bar_x + bar_w, bar_y + bar_h)) {
             var sca = timeline_scale;
+            setHOTKEY("Timeline", [Key(mk_wheel,MOD_KEY.shift), "Pan"], [Key(mk_wheel,MOD_KEY.ctrl), "Scroll Horizontal"], 
+            	[Key(mk_wheel,MOD_KEY.alt), "Scroll Timeline"], [Key(mk_wheel,MOD_KEY.alt|MOD_KEY.shift), "Keyframe Jump"] );
             
-            if(MOUSE_WHEEL != 0) timeline_scale = clamp(timeline_scale + MOUSE_WHEEL, timeline_scale_min, timeline_scale_max);
+            if(MOUSE_WHEEL != 0) {
+            	if(key_mod_press(ALT)) {
+            		if(key_mod_press(SHIFT)) {
+            			if(MOUSE_WHEEL > 0) toPrevKeyframe()
+						else                toNextKeyframe()
+            			
+            		} else if(key_mod_press(CTRL)) {
+            			if(MOUSE_WHEEL > 0) PROJECT.animator.setFrame(0);
+						else                PROJECT.animator.setFrame(GLOBAL_TOTAL_FRAMES - 1);
+            			
+            		} else {
+	            		var rfrm = GLOBAL_CURRENT_FRAME - MOUSE_WHEEL;
+	            		    rfrm = round(rfrm);
+	            		    rfrm = clamp(rfrm, 0, GLOBAL_TOTAL_FRAMES - 1);
+	            		PROJECT.animator.setFrame(rfrm);
+            		}
+            		
+            	} else if(key_mod_press(CTRL)) {
+                	dopesheet_y_to = clamp(dopesheet_y_to + ui(32) * MOUSE_WHEEL, -dopesheet_y_max, 0);
+                	
+            	} else if(key_mod_press(SHIFT)) {
+            		timeline_shift_to = timeline_shift_to + MOUSE_WHEEL * ui(40);
+            		
+            	} else 
+            		timeline_scale = clamp(timeline_scale + MOUSE_WHEEL, timeline_scale_min, timeline_scale_max);
+            }
             
             if(sca != timeline_scale) {
                 var mfb = (mx - bar_x - timeline_shift) / timeline_scale;
