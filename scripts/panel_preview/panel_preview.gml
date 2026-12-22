@@ -318,6 +318,7 @@ function Panel_Preview() : PanelContent() constructor {
         view_zoom_tool      = false;
         
         sample_data         = noone;
+        sample_color_for    = PROJECT.previewSetting.color_format;
         sample_color_raw    = noone;
         sample_color        = noone;
         sample_x            = noone;
@@ -2415,27 +2416,33 @@ function Panel_Preview() : PanelContent() constructor {
                 
             var surf = getNodePreviewSurface();
             
-            if(_sampleable && is_surface(surf)) setHOTKEY("Preview", [ Key(,MOD_KEY.ctrl), "Sample Color" ]);
-            if(_sampleable && (mouse_rpress() || key_mod_press(KCONTROL))) {
-                var _sx = sample_x;
-                var _sy = sample_y;
-                
-                sample_x = floor((mx - canvas_x) / canvas_s);
-                sample_y = floor((my - canvas_y) / canvas_s);
-                
-                if(is_surface(surf)) {
-	                sample_color_raw = surface_getpixel_ext(surf, sample_x, sample_y);
-	                sample_color     = is_array(sample_color_raw)? make_color_rgba(clamp(sample_color_raw[0] * 255, 0, 255), 
-	                															   clamp(sample_color_raw[1] * 255, 0, 255), 
-	                															   clamp(sample_color_raw[2] * 255, 0, 255), 
-	                															   clamp(sample_color_raw[3] * 255, 0, 255)) : sample_color_raw;
-					
-					sample_data = {
-						type:  "color",
-						data:  sample_color_raw,
-						color: sample_color,
-					};
-                }
+            if(_sampleable) {
+            	if(is_surface(surf)) setHOTKEY("Preview", [ Key(,MOD_KEY.ctrl), "Sample Color" ]);
+            	
+            	if(key_mod_down(KCONTROL)) sample_color_for = PROJECT.previewSetting.color_format;
+            	
+            	if(mouse_rpress() || key_mod_press(KCONTROL)) {
+	                sample_x = floor((mx - canvas_x) / canvas_s);
+	                sample_y = floor((my - canvas_y) / canvas_s);
+	                
+	                if(is_surface(surf)) {
+		                sample_color_raw = surface_getpixel_ext(surf, sample_x, sample_y);
+		                sample_color     = is_array(sample_color_raw)? 
+		                	make_color_rgba(clamp(sample_color_raw[0] * 255, 0, 255), 
+		                					clamp(sample_color_raw[1] * 255, 0, 255), 
+		                					clamp(sample_color_raw[2] * 255, 0, 255), 
+		                					clamp(sample_color_raw[3] * 255, 0, 255)) : sample_color_raw;
+						
+						sample_data = {
+							type:  "color",
+							data:  sample_color_raw,
+							color: sample_color,
+						};
+	                }
+	                
+            		setHOTKEY("Preview", [ Key(,MOD_KEY.shift), "Switch Format" ]);
+	                if(key_mod_down(SHIFT)) sample_color_for = (sample_color_for + 1) % 3;
+	            }
             }
         }
         
@@ -3868,7 +3875,9 @@ function Panel_Preview() : PanelContent() constructor {
 		            	}
 		            	
 		            } else {
-		            	switch(PROJECT.previewSetting.color_format) {
+		            	var _txt = "";
+		            	
+		            	switch(sample_color_for) {
 		            		case 0 : 
 				                var hx = colorToHex(_cc);
 				                draw_text(tx, cy + ch / 2, hx);
@@ -3877,10 +3886,7 @@ function Panel_Preview() : PanelContent() constructor {
 				                _tw += string_width(hx) + ui(8);
 				                draw_set_color(COLORS._main_text_sub);
 				                
-				                var _txt = $"({color_get_alpha(_cc)})";
-				                draw_text(tx, cy + ch / 2, _txt);
-				                _tw += string_width(_txt);
-				                 tx += string_width(_txt);
+				                _txt = $"({color_get_alpha(_cc)})";
 				                break;
 				                
 			                case 1 : 
@@ -3889,12 +3895,22 @@ function Panel_Preview() : PanelContent() constructor {
 			                	var _b = _color_get_b(_cc) * 100;
 			                	var _a = _color_get_a(_cc) * 100;
 			                	
-			                	var _txt = $"r {_r}%, g {_g}%, b {_b}%, a {_a}%";
-			                	draw_text(tx, cy + ch / 2, _txt);
-			                	_tw += string_width(_txt);
-			                	 tx += string_width(_txt);
+			                	_txt = $"r {_r}%, g {_g}%, b {_b}%, a {_a}%";
+			                	break;
+			                	
+			                case 2 : 
+			                	var _r = color_get_r(_cc);
+			                	var _g = color_get_g(_cc);
+			                	var _b = color_get_b(_cc);
+			                	var _a = color_get_a(_cc);
+			                	
+			                	_txt = $"r {_r}, g {_g}, b {_b}, a {_a}";
 			                	break;
 		            	}
+		            	
+	                	draw_text(tx, cy + ch / 2, _txt);
+	                	_tw += string_width(_txt);
+	                	 tx += string_width(_txt);
 		            	
 		            	switch(_shader_prev) {
 		            		case sh_channel_R : _chan_val = $"r:{color_get_r(_cc)}"; break;
