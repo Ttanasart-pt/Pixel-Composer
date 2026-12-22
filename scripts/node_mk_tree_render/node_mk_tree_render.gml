@@ -55,6 +55,8 @@ function Node_MK_Tree_Render(_x, _y, _group = noone) : Node_Processor(_x, _y, _g
 	
 	////- Nodes
 	
+	attribute_interpolation(true);
+	
 	drawRoot = false;
 	
 	temp_surface = [ noone, noone, noone ];
@@ -149,9 +151,9 @@ function Node_MK_Tree_Render(_x, _y, _group = noone) : Node_Processor(_x, _y, _g
 			temp_surface[i] = surface_verify(temp_surface[i], _dim[0], _dim[1]);
 			
 		_outSurf = surface_verify(_outSurf, _dim[0], _dim[1]);
-		surface_set_target(_outSurf);
-			DRAW_CLEAR
-			
+		surface_set_shader(_outSurf, sh_sample);
+			shader_set_interpolation();
+				
 			switch(_blnd) {
 				case 0 : BLEND_NORMAL; break;
 				case 1 : BLEND_ADD;    break;
@@ -207,7 +209,7 @@ function Node_MK_Tree_Render(_x, _y, _group = noone) : Node_Processor(_x, _y, _g
 			}
 			
 			BLEND_NORMAL
-		surface_reset_target();
+		surface_reset_shader();
 		
 		return _outSurf;
 	}

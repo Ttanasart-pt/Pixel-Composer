@@ -266,7 +266,7 @@
 		shader_set_f("sampleDimension", surface_get_width_safe(surface), surface_get_height_safe(surface));
 	}
 	
-	function shader_set_interpolation(surface, _dim = noone) {
+	function shader_set_interpolation(surface = noone, _dim = noone) {
 		if(is(surface, Atlas)) surface = surface.getSurface();
 		var intp = getAttribute("interpolate");
 		

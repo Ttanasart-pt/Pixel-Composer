@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.5.305",
+    "changes": [
+      {
+        "date": "2026-12-22T00:49:32.399Z",
+        "node": "MK Tree > Render Tree",
+        "commit": "**MK Tree > Render Tree**: Add interpolation setting."
+      }
+    ]
+  },
+  {
     "version": "1.22.2.008",
     "changes": [
       {
