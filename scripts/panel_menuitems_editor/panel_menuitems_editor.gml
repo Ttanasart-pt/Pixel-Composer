@@ -150,16 +150,11 @@ function Panel_MenuItems_Editor(_menuId, _pie = false) : PanelContent() construc
 		var _item  = _menu.items;
 		var _cat_h = (array_length(_item) + 1) * (hg + ui(4));
 		
-		var sx = xx;
-		var sy = yy - ui(2);
-		var sw = ww - hg * 2;
-		var sh = hg - 1;
-		
 		var _name = _menu.name;
-		var _hov  = _m == infinity || (hover && point_in_rectangle(_m[0], _m[1], sx, sy, sx + sw, sy + sh));
+		var _hov  = _m == infinity || (hover && point_in_rectangle(_m[0], _m[1], xx, yy - ui(1), xx + ww, yy + hg + ui(1)));
 		
 		var _cc = CDEF.cyan;
-		if(_cont) draw_sprite_stretched_ext(THEME.box_r2_clr, 0, sx, yy, ww, _cat_h, _cc, 1);
+		if(_cont) draw_sprite_stretched_ext(THEME.box_r2_clr, 0, xx, yy, ww, _cat_h, _cc, 1);
 		draw_sprite_stretched_ext(THEME.box_r2_clr, 0, xx, yy, ww, hg, _cc, 1);
 		draw_set_text(f_p3, fa_left, fa_center, _cc);
 		if(item_renaming == _menu) {
@@ -180,7 +175,7 @@ function Panel_MenuItems_Editor(_menuId, _pie = false) : PanelContent() construc
 		var _cat_h = (array_length(_item) + 1) * (hg + ui(4));
 		
 		var _cond = is_string(_menu)? _menu : _menu.cond;
-		var _hov  = _m == infinity || (hover && point_in_rectangle(_m[0], _m[1], xx, yy - ui(2), xx + ww, yy + hg + ui(2) - 1));
+		var _hov  = _m == infinity || (hover && point_in_rectangle(_m[0], _m[1], xx, yy - ui(1), xx + ww, yy + hg + ui(1)));
 		
 		var _cc = COLORS._main_accent;
 		if(_cont) draw_sprite_stretched_ext(THEME.box_r2_clr, 0, xx, yy, ww, _cat_h, _cc, 1);
@@ -211,7 +206,7 @@ function Panel_MenuItems_Editor(_menuId, _pie = false) : PanelContent() construc
 			_spr = _mObj.spr;
 		}
 		
-		var _hov = _m == infinity || (hover && point_in_rectangle(_m[0], _m[1], xx, yy - ui(2), xx + ww, yy + hg + ui(2) - 1));
+		var _hov = _m == infinity || (hover && point_in_rectangle(_m[0], _m[1], xx, yy - ui(1), xx + ww, yy + hg + ui(1)));
 		
 		if(_hov) {
 			_hov = 1;
@@ -542,6 +537,12 @@ function Panel_MenuItems_Editor(_menuId, _pie = false) : PanelContent() construc
 			var ty = padding - ui(8);
 			var tw = pw + ui(16);
 			var th = ui(24);
+			
+			draw_set_text(f_p3, fa_left, fa_center, COLORS._main_text_sub);
+			draw_text_add(tx + ui(4), ty + th / 2, __txt("Key"))
+			var ttw = ui(4) + string_width(__txt("Key")) + ui(8);
+			tx += ttw;
+			tw -= ttw;
 			
 			tb_tolbar_key.setFocusHover(pFOCUS, pHOVER);
 			tb_tolbar_key.draw(tx, ty, tw, th, toolbar.key, [mx,my]);

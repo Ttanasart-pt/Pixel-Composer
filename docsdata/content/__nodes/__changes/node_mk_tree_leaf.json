@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.5.305",
+    "changes": [
+      {
+        "date": "2026-12-22T00:43:37.128Z",
+        "node": "MK Tree > Leaves] Add round position render setting. - [MK Tree > Leaves",
+        "commit": "**MK Tree > Leaves] Add round position render setting. - [MK Tree > Leaves**: Add surface anchor control."
+      }
+    ]
+  },
+  {
     "version": "1.22.2.008",
     "changes": [
       {

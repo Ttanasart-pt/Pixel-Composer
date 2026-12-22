@@ -7,6 +7,7 @@ function __MK_Tree_Leaf(_root, _pos, _shp, _x, _y, _dir, _sx, _sy, _span) : __MK
 	x            = _x;
 	y            = _y;
 	gravity      = -90;
+	roundPos     = false;
 	
 	startx       = _x;
 	starty       = _y;
@@ -18,6 +19,8 @@ function __MK_Tree_Leaf(_root, _pos, _shp, _x, _y, _dir, _sx, _sy, _span) : __MK
 	sp           = _span;
 	
 	surface      = noone;
+	surf_ax      = .5;
+	surf_ay      = .5;
 	surf_w       = 1;
 	surf_h       = 1;
 	
@@ -62,6 +65,17 @@ function __MK_Tree_Leaf(_root, _pos, _shp, _x, _y, _dir, _sx, _sy, _span) : __MK
 		
 		var x2 = x + dx * sp * scale;
 		var y2 = y + dy * sp * scale;
+		
+		if(roundPos) {
+			x0 = round(x0);
+			y0 = round(y0);
+			
+			x1 = round(x1);
+			y1 = round(y1);
+			
+			x2 = round(x2);
+			y2 = round(y2);
+		}
 		
 		var _cE   = colorE? colorE : color;
 		var _cTop = colorU? colorU : _cE;
@@ -217,10 +231,22 @@ function __MK_Tree_Leaf(_root, _pos, _shp, _x, _y, _dir, _sx, _sy, _span) : __MK
 				break;
 				
 			case MKLEAF_TYPE.Surface : 
-				var _xx = x + lengthdir_x(surf_h * sy * scale / 2, 90 + dir);
-				var _yy = y + lengthdir_y(surf_h * sy * scale / 2, 90 + dir);
+				var sw = sx * scale;
+				var sh = sy * scale;
 				
-				draw_surface_ext_safe(surface, _xx, _yy, sx * scale, sy * scale, dir, color); 
+				var ax = surf_ax * surf_w * sw;
+				var ay = surf_ay * surf_h * sh;
+				
+				var dc = dcos(-dir);
+				var ds = dsin(-dir);
+				
+				var px = ax * dc - ay * ds;
+				var py = ax * ds + ay * dc;
+				
+				var _xx = x0 - px;
+				var _yy = y0 - py;
+				
+				draw_surface_ext_safe(surface, _xx, _yy, sw, sh, dir, color); 
 				break;
 			
 			case MKLEAF_TYPE.Mesh : 
@@ -273,10 +299,14 @@ function __MK_Tree_Leaf(_root, _pos, _shp, _x, _y, _dir, _sx, _sy, _span) : __MK
 	static copy = function(_l) {
 		branch_ID  = _l.branch_ID;
 		
+		roundPos   = _l.roundPos;
+		
 		gravity    = _l.gravity;
 		surface    = _l.surface;
 		surf_w     = _l.surf_w;
 		surf_h     = _l.surf_h;
+		surf_ax    = _l.surf_ax;
+		surf_ay    = _l.surf_ay;
 		
 		color      = _l.color;
 		colorE     = _l.colorE;
@@ -351,13 +381,15 @@ function Node_MK_Tree_Leaf(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 		.setHistory([ shape_types, 
 			{ cond: function() /*=>*/ {return LOADING_VERSION < 1_20_02_0}, list: [ "Leaf", "Circle", "Surface", "Line" ] }, 
 		]);
+		
+	newInput( 9, nodeValue_Surface(    "Texture",       noone         ));
+	newInput(61, nodeValue_Anchor(     "Anchor",        [0,.5]        ));
+	newInput(59, nodeValue_EButton(    "Array Selection", 0           )).setChoices([ "Ordered", "Random" ]);
+	
 	newInput( 3, nodeValue_Vec2_Range( "Size",          [4,4,2,2]     ))
 		.setCurvable(18, CURVE_DEF_11, "Over Branch",  "curved",         THEME.mk_tree_curve_branch  )
 		.setCurvable(43, CURVE_DEF_11, "Over Whorled", "curved_whorled", THEME.mk_tree_curve_whorled )
 		
-	newInput( 9, nodeValue_Surface(    "Texture",       noone         ));
-	newInput(59, nodeValue_EButton(    "Array Selection", 0           )).setChoices([ "Ordered", "Random" ]);
-	
 	newInput(21, nodeValue_Slider(     "Leaf Span",     .5            ));
 	newInput(39, nodeValue_EButton(    "Geometry Type",  0, [ "Single", "Range" ] ));
 	newInput(29, nodeValue_Curve(      "Geometry",      CURVE_DEF_01  ));
@@ -397,9 +429,12 @@ function Node_MK_Tree_Leaf(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 	newInput(23, nodeValue_EButton(  "Render Top Edge", 0, [ "None", "Override", "Multiply", "Screen" ] ));
 	newInput(24, nodeValue_Gradient( "Top Edge Color",  gra_white )).setMappableConst(26);
 	
+	////- =Rendering
+	newInput(60, nodeValue_Bool( "Round Position",    false ));
+	
 	////- =Growth
 	newInput(22, nodeValue_Range( "Grow Delay", [0,0], true ));
-	// 60
+	// 62
 	
 	newOutput(0, nodeValue_Output("Branches", VALUE_TYPE.struct, noone)).setCustomData(global.MKTREE_JUNC);
 	newOutput(1, nodeValue_Output("Leaves",   VALUE_TYPE.struct, noone)).setCustomData(global.MKTREE_LEAVES_JUNC);
@@ -414,7 +449,11 @@ function Node_MK_Tree_Leaf(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 			[ "/Gravity",    false ], 27, 28, 57, 58, 
 			
 		[ "Grouping",        false ], 15, 36, 32, 33, 54, 
-		[ "Shape",           false ],  8,  3, 18, 43,  9, 59, 21, 39, 29, 38, 31, 37, 44, 40, 45, 46, 48, 49, 50, 41, 30, 
+		[ "Shape",           false ],  8, 
+			/* Surface            */   9, 61, 59, 
+			/* Size               */   3, 18, 43, 
+			/* Geometry           */  21, 39, 29, 38, 31, 37, 44, 40, 45, 46, 48, 49, 50, 
+			/* Mesh               */  41, 30, 
 		
 		[ "Color",           false ], 
 			[ "/per Leaf",   false ],  6, 13, 34, 
@@ -422,6 +461,7 @@ function Node_MK_Tree_Leaf(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 			[ "/Group",      false ], 42, 47, 
 			[ "/Edge",       false ], 14, 11, 25, 23, 24, 26, 
 			
+		[ "Rendering",       false ], 60, 
 		[ "Growth",           true ], 22, 
 	];
 	
@@ -486,34 +526,36 @@ function Node_MK_Tree_Leaf(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 			var _whrC = getInputData(33), curve_whorla = inputs[32].attributes.curved? new curveMap(_whrC)  : undefined;
 			var _whrS = getInputData(54); 
 			
-			var _shap = getInputData( 8);
-			var _siz  = getInputData( 3);
-			var _sizC = getInputData(18), curve_size   = inputs[ 3].attributes.curved?         new curveMap(_sizC)  : undefined;
-			var _sizW = getInputData(43), curve_sizeW  = inputs[ 3].attributes.curved_whorled? new curveMap(_sizW)  : undefined;
+			var _shap     = getInputData( 8);
 			
 			var _tex      = getInputData( 9);
+			var _texAnc   = getInputData(61);
 			var _texArSel = getInputData(59);
 			
-			var _lspn = getInputData(21);
+			var _siz      = getInputData( 3);
+			var _sizC     = getInputData(18), curve_size   = inputs[ 3].attributes.curved?         new curveMap(_sizC)  : undefined;
+			var _sizW     = getInputData(43), curve_sizeW  = inputs[ 3].attributes.curved_whorled? new curveMap(_sizW)  : undefined;
 			
-			var _geoSc = getInputData(39);
-			var _lgeo  = getInputData(29);
-			var _lgeo2 = getInputData(38);
+			var _lspn     = getInputData(21);
 			
-			var _geoG = getInputData(31);
-			var _geGC = getInputData(37), curve_geog   = inputs[31].attributes.curved?         new curveMap(_geGC)  : undefined;
-			var _geGW = getInputData(44), curve_geogW  = inputs[31].attributes.curved_whorled? new curveMap(_geGW)  : undefined;
+			var _geoSc    = getInputData(39);
+			var _lgeo     = getInputData(29);
+			var _lgeo2    = getInputData(38);
 			
-			var _gtws = getInputData(40);
-			var _gtwC = getInputData(45), curve_geot   = inputs[40].attributes.curved?         new curveMap(_gtwC)  : undefined;
-			var _gtwW = getInputData(46), curve_geotW  = inputs[40].attributes.curved_whorled? new curveMap(_gtwW)  : undefined;
+			var _geoG     = getInputData(31);
+			var _geGC     = getInputData(37), curve_geog   = inputs[31].attributes.curved?         new curveMap(_geGC)  : undefined;
+			var _geGW     = getInputData(44), curve_geogW  = inputs[31].attributes.curved_whorled? new curveMap(_geGW)  : undefined;
 			
-			var _gwig = getInputData(48);
-			var _gwgC = getInputData(49), curve_geow   = inputs[48].attributes.curved?         new curveMap(_gwgC)  : undefined;
-			var _gwgL = getInputData(50), curve_geowL  = inputs[48].attributes.curved_length?  new curveMap(_gwgL)  : undefined;
+			var _gtws     = getInputData(40);
+			var _gtwC     = getInputData(45), curve_geot   = inputs[40].attributes.curved?         new curveMap(_gtwC)  : undefined;
+			var _gtwW     = getInputData(46), curve_geotW  = inputs[40].attributes.curved_whorled? new curveMap(_gtwW)  : undefined;
 			
-			var _mesh = getInputData(41); if(!is(_mesh, Mesh)) _mesh = undefined;
-			var _lres = getInputData(30);
+			var _gwig     = getInputData(48);
+			var _gwgC     = getInputData(49), curve_geow   = inputs[48].attributes.curved?         new curveMap(_gwgC)  : undefined;
+			var _gwgL     = getInputData(50), curve_geowL  = inputs[48].attributes.curved_length?  new curveMap(_gwgL)  : undefined;
+			
+			var _mesh     = getInputData(41); if(!is(_mesh, Mesh)) _mesh = undefined;
+			var _lres     = getInputData(30);
 			
 			var _cBra     = getInputData( 4);
 			var _cBraMap  = getInputData(12);
@@ -538,6 +580,8 @@ function Node_MK_Tree_Leaf(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 			var _cEdtMap  = getInputData(26);
 			var _cEdtM    = inputs[24].attributes.mapped && is_surface(_cEdtMap), _cEdtSamp = _cEdtM? new Surface_sampler(_cEdtMap) : undefined;
 			
+			var _rond = getInputData(60);
+			
 			var _grow = getInputData(22);
 			
 			var texArray  = is_array_safe(_tex);
@@ -560,6 +604,7 @@ function Node_MK_Tree_Leaf(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 			inputs[48].setVisible(_shap == MKLEAF_TYPE.Complex_Leaf);
 			
 			inputs[ 9].setVisible(_shap == MKLEAF_TYPE.Surface, _shap == MKLEAF_TYPE.Surface);
+			inputs[61].setVisible(_shap == MKLEAF_TYPE.Surface);
 			inputs[59].setVisible(texArray);
 			inputs[11].setVisible(_shap != MKLEAF_TYPE.Surface && _edg);
 			
@@ -715,6 +760,8 @@ function Node_MK_Tree_Leaf(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 					var _l = new __MK_Tree_Leaf(_br, _rPos, _shap, _llx, _lly, _dr, lsx, lsy, _lspn);
 					    _l.gravity    = _gDir;
 					    _l.surface    =  tex;
+					    _l.surf_ax    =  _texAnc[0];
+					    _l.surf_ay    =  _texAnc[1];
 					    _l.surf_w     =  tw;
 					    _l.surf_h     =  th;
 					    
@@ -728,6 +775,8 @@ function Node_MK_Tree_Leaf(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 					    _l.geoWigg    = _gew;
 					    _l.geoWiggC   = curve_geowL;
 					    _l.mesh       = _mesh;
+					    
+					    _l.roundPos   = _rond;
 					     
 					if(_shap == MKLEAF_TYPE.Complex_Leaf) {
 					    _l.geometry   = _geo;
