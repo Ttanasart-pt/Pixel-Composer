@@ -1,41 +1,41 @@
 function matrixGrid(_type, _onModify, _unit = noone) : widget() constructor {
 	#region data
-		attributes = {
-			linked : false,
-		};
+		attributes = { linked : false };
 		
 		type     = _type;
 		size	 = [1, 1];
 		vsize    = 0;
 		onModify = _onModify;
 		unit	 = _unit;
-		current_data = undefined;
+		current_value = undefined;
 		
 		tb     = [];
-		
 		tbsize = new vectorBox(2, function(v,i) /*=>*/ { 
-			if(current_data == undefined) return;
+			if(current_value == undefined) return;
 			
 			_size    = [size[0], size[1]]; 
 			_size[i] = max(1, v); 
 			setSize(_size); 
 			
-			current_data.setSize(_size);
-			onModify(current_data.raw[0], 0); 
+			current_value.setSize(_size);
+			onModify(current_value.raw[0], 0); 
 		});
 			
 		b_link = button(function() /*=>*/ { attributes.linked = !attributes.linked; }).setIcon(THEME.value_link).iconPad();
 		
 		onModifyIndex = function(val, index) { 
-			var modi = false;
-			
 			if(attributes.linked) {
-				for( var i = 0; i < vsize; i++ ) 
-					modi = onModify(toNumber(val), i) || modi;
+				var modi = false;
+				var cval = current_value.raw[index];
+				
+				for( var i = 0; i < vsize; i++ ) {
+					var v = cval == 0? val : current_value.raw[i] * val / cval;
+					modi  = onModify(v, i) || modi;
+				}
 				return modi;
 			}
 			
-			return onModify(toNumber(val), index); 
+			return onModify(val, index); 
 		}
 		
 		extras = -1;
@@ -120,7 +120,8 @@ function matrixGrid(_type, _onModify, _unit = noone) : widget() constructor {
 		var gridh  = _h * size[1];
 		var resize = display_data[$ "resizeable"] ?? true;
 		    resize = resize && interactable;
-		current_data = _data;
+		current_value = _data;
+		
 		for( var i = 0, n = array_length(tb); i < n; i++ ) tb[i].junction = junction;
 		
 		x = _x;

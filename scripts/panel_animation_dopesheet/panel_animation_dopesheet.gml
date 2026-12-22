@@ -3780,13 +3780,15 @@ function Panel_Animation_Dopesheet() {
 	            if(mouse_rpress(pFOCUS) && key_hover == noone)
 	                keyframe_selecting = [];
 	                
-	            var _ctrl = key_mod_press(KCONTROL);
-	            if(!key_hover) setHOTKEY("Timeline", [ Key(,MOD_KEY.ctrl), "Add Keyframe" ]);
+                var _fr      = round((mx - bar_x - timeline_shift) / timeline_scale) - 1;
+	            var _ctrl    = key_mod_press(KCONTROL);
+	            var _addable = animator_hovering != noone && key_hover == noone && _fr >= 0;
+	            
+	            if(_addable) setHOTKEY("Timeline", [ Key(,MOD_KEY.ctrl), "Add Keyframe" ]);
+	            else         setHOTKEY("Timeline", [ Key(,MOD_KEY.ctrl), "Set Frame"    ]);
 	            
 	            if(_ctrl) {
-	                var _fr = round((mx - bar_x - timeline_shift) / timeline_scale) - 1;
-	                   
-	            	if(animator_hovering != noone && key_hover == noone && _fr >= 0) {
+	            	if(_addable) {
 		                var _kx = (_fr + 1) * timeline_scale + timeline_shift;
 		                var _ky = animator_hovering.y;
 		                draw_sprite_ui_uniform(THEME.add, 0, _kx, _ky, .5, COLORS._main_value_positive, 1);
@@ -3813,7 +3815,6 @@ function Panel_Animation_Dopesheet() {
 	            } 
 	            
 	            if(!_ctrl && mouse_lpress(pFOCUS)) {
-		            
 	                if(_toSel != undefined)  keyframe_selecting = _toSel;
 	                else if(key_hover == noone) {
 	                	if(transform_modes == noone) {

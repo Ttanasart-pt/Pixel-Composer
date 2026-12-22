@@ -1,12 +1,11 @@
 function rangeBox(_onModify) : widget() constructor {
 	#region data
-		attributes = {
-			linked : false,
-		};
+		attributes = { linked : false };
+		onModify   = _onModify;
+		disp_w     =  0;
+		extras     = -1;
 		
-		onModify = _onModify;
-		disp_w   = 0;
-		extras   = -1;
+		current_value = [1,1];
 		
 		rangeDrag = false;
 		rangeDrag_mx = 0;
@@ -18,16 +17,22 @@ function rangeBox(_onModify) : widget() constructor {
 			__txt("widget_range_constant", "Constant"),
 		]);
 		
-		onModifyIndex = function(val, _i) /*=>*/ { 
+		onModifyIndex = function(val, index) /*=>*/ { 
 			var modi = false;
 			
 			if(attributes.linked) {
-				modi = onModify(toNumber(val), 0) || modi;
-				modi = onModify(toNumber(val), 1) || modi;
+				var modi = false;
+				var cval = current_value[index];
+				
+				for( var i = 0; i < 2; i++ ) {
+					var v = cval == 0? val : current_value[i] * val / cval;
+					modi  = onModify(v, i) || modi;
+				}
+				
 				return modi;
 			}
 			
-			return onModify(toNumber(val), _i); 
+			return onModify(val, index); 
 		}
 		
 		labels = [ "min", "max" ];
@@ -69,12 +74,12 @@ function rangeBox(_onModify) : widget() constructor {
 		interactable = _inter;
 		
 		tb[0].interactable = _inter;
-		if(!attributes.linked) tb[1].interactable = _inter;
+		tb[1].interactable = _inter;
 	} 
 	
 	static register = function(_parent = noone) /*=>*/ { 
 		tb[0].register(_parent);
-		if(!attributes.linked) tb[1].register(_parent);
+		tb[1].register(_parent);
 	} 
 	
 	static isHovering = function() /*=>*/ {return tb[0].isHovering() || tb[1].isHovering()};
@@ -98,6 +103,8 @@ function rangeBox(_onModify) : widget() constructor {
 		h = _h;
 		
 		if(array_invalid(_data)) return h;
+		
+		current_value = _data;
 		
 		for( var i = 0, n = array_length(tb); i < n; i++ ) tb[i].junction = junction;
 		tooltip.index = attributes.linked;
@@ -134,15 +141,8 @@ function rangeBox(_onModify) : widget() constructor {
 		
 		if(b == 1 && key_mod_press(SHIFT) && MOUSE_WHEEL != 0) tg = true;
 		if(b == 2) tg = true;
+		if(tg) attributes.linked = !attributes.linked;
 		
-		if(tg) {
-			attributes.linked = !attributes.linked;
-			if(attributes.linked) {
-				onModify(_data[0], 0);
-				onModify(_data[0], 1);
-			}
-		}
-	
 		_x += bs;
 		_w -= bs;
 		
@@ -177,13 +177,7 @@ function rangeBox(_onModify) : widget() constructor {
 			}
 		}
 		
-		if(attributes.linked) {
-			disp_w = _w;
-			tb[0].setFocusHover(active, hover);
-			tb[0].draw(_x, _y, disp_w, _h, _data[0], _m);
-			tb[0].setLabel("");
-			
-		} else if(array_safe_length(_data) >= 2) {
+		if(array_safe_length(_data) >= 2) {
 			disp_w = _w / 2;
 			
 			var bxHover = hover && point_in_rectangle(_m[0], _m[1], x, y, x + w, y + h);

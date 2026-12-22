@@ -15,6 +15,8 @@
 	globalvar  MOUSE_BLOCK;  MOUSE_BLOCK   = false;
 	globalvar _MOUSE_BLOCK; _MOUSE_BLOCK   = false;
 	
+	globalvar DOUBLE_CLICK; DOUBLE_CLICK   = false;
+	
 	globalvar GESTURE_USE; GESTURE_USE    = false;
 	globalvar GESTURE_PAN_X; GESTURE_PAN_X  = 0;
 	globalvar GESTURE_PAN_Y; GESTURE_PAN_Y  = 0;

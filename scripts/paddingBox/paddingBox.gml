@@ -2,23 +2,27 @@ enum PADDING { right, top, left, bottom }
 
 function paddingBox(_onModify, _unit = noone) : widget() constructor {
 	#region data
-		attributes = {
-			linked : false,
-		};
+		attributes = { linked : false };
+		onModify  = _onModify;
+		unit	  = _unit;
+		b_link    = button(function() /*=>*/ { attributes.linked = !attributes.linked; }).setIcon(THEME.value_link).iconPad();
 		
-		onModify = _onModify;
-		unit	 = _unit;
-		
-		b_link = button(function() /*=>*/ { attributes.linked = !attributes.linked; }).setIcon(THEME.value_link).iconPad();
+		current_value = [1,1,1,1];
 		
 		onModifyIndex = function(val, index) { 
 			if(attributes.linked) {
-				for( var i = 0; i < 4; i++ )
-					onModify(toNumber(val), i); 
-				return;
+				var modi = false;
+				var cval = current_value[index];
+				
+				for( var i = 0; i < 4; i++ ) {
+					var v = cval == 0? val : current_value[i] * val / cval;
+					modi  = onModify(v, i) || modi;
+				}
+				
+				return modi;
 			}
 			
-			onModify(toNumber(val), index); 
+			return onModify(val, index); 
 		}
 		
 		onModifySingle[0] = function(val) /*=>*/ { onModifyIndex(val, 0); }
@@ -27,7 +31,7 @@ function paddingBox(_onModify, _unit = noone) : widget() constructor {
 		onModifySingle[3] = function(val) /*=>*/ { onModifyIndex(val, 3); }
 		
 		for(var i = 0; i < 4; i++) {
-			tb[i] = new textBox(TEXTBOX_INPUT.number, onModifySingle[i]);
+			tb[i] = textBox_Number(onModifySingle[i]);
 			tb[i].slidable = true;
 			tb[i].hide     = true;
 		}
@@ -89,6 +93,8 @@ function paddingBox(_onModify, _unit = noone) : widget() constructor {
 		var _bs = min(_h, ui(32));
 		if(hide == 0) draw_sprite_stretched_ext(THEME.textbox, 3, x, y, w, h, boxColor, 1);
 		for( var i = 0, n = array_length(tb); i < n; i++ ) tb[i].junction = junction; 
+		
+		current_value = _data;
 		
 		b_link.setFocusHover(active, hover);
 		b_link.icon_index = attributes.linked;

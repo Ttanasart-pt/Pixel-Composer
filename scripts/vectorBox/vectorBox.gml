@@ -5,13 +5,10 @@ enum DIMENSION {
 
 function vectorBox(_size, _onModify, _unit = noone) : widget() constructor {
 	#region data
-		attributes = {
-			linked : false,
-		};
-		
-		size     = _size;
-		onModify = _onModify;
-		unit	 = _unit;
+		attributes = { linked : false };
+		size       = _size;
+		onModify   = _onModify;
+		unit	   = _unit;
 		
 		linkable      = true;
 		per_line      = false;
@@ -61,9 +58,10 @@ function vectorBox(_size, _onModify, _unit = noone) : widget() constructor {
 		
 		if(attributes.linked) {
 			var modi = false;
+			
 			for( var i = 0; i < size; i++ ) {
-				tb[i]._input_text = v;
-				modi = onModify(v, i) || modi;
+				var v = current_value[index] == 0? val : current_value[i] * val / current_value[index];
+				modi  = onModify(v, i) || modi;
 			}
 			return modi;
 			
@@ -92,9 +90,6 @@ function vectorBox(_size, _onModify, _unit = noone) : widget() constructor {
 	
 	static toggleLink = function() /*=>*/ {
 		attributes.linked = !attributes.linked;
-		if(attributes.linked) 
-		for( var i = 0; i < size; i++ )
-			onModify(current_value[0], i);
 	}
 	
 	////- Draw
@@ -371,7 +366,7 @@ function vectorBox(_size, _onModify, _unit = noone) : widget() constructor {
 				draw_set_alpha(1);
 			}
 			
-			tb[i].postBlend = attributes.linked && i > 0? COLORS._main_text_sub : COLORS._main_text;
+			tb[i].postBlend = COLORS._main_text;
 			tb[i].draw(bx, by, ww - 1, _h, _data[i], _m);
 			tbHover &= !tb[i].isHovering();
 		}

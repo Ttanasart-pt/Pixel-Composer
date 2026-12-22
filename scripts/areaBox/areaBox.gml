@@ -1,15 +1,13 @@
 function areaBox(_onModify, _unit = noone) : widget() constructor {
 	#region data
-		attributes = {
-			linked : false,
-		};
+		attributes = { linked : false };
+		onModify   = _onModify;
+		unit	   = _unit;
 		
-		onModify = _onModify;
-		unit	 = _unit;
+		current_value = [0,0,0,0];
+		adjust_shape  = true;
+		mode          = AREA_MODE.area;
 		
-		current_data = [ 0, 0, 0, 0 ];
-		adjust_shape = true;
-		mode         = AREA_MODE.area;
 		tooltip      = new tooltipSelector("Area type", [
 			__txt("widget_area_center_Span", "Center + Span"),
 			__txt("widget_area_padding",     "Padding"),
@@ -21,20 +19,21 @@ function areaBox(_onModify, _unit = noone) : widget() constructor {
 			var m = onModify(v, 0);
 			
 			if(!attributes.linked) return m;
+			var cval = current_value[0];
 			
 			switch(mode) {
 				case AREA_MODE.area : 
-					m = onModify(v, 1) || m;
+					m = onModify(cval == 0? v : current_value[1] * v / cval, 1) || m;
 					break;
 				
 				case AREA_MODE.two_point : 
-					m = onModify(v, 1) || m;
+					m = onModify(cval == 0? v : current_value[1] * v / cval, 1) || m;
 					break;
 				
 				case AREA_MODE.padding : 
-					m = onModify(v, 1) || m;
-					m = onModify(v, 2) || m;
-					m = onModify(v, 3) || m;
+					m = onModify(cval == 0? v : current_value[1] * v / cval, 1) || m;
+					m = onModify(cval == 0? v : current_value[2] * v / cval, 2) || m;
+					m = onModify(cval == 0? v : current_value[3] * v / cval, 3) || m;
 					break;
 			}
 			
@@ -45,20 +44,21 @@ function areaBox(_onModify, _unit = noone) : widget() constructor {
 			var m = onModify(v, 1);
 			
 			if(!attributes.linked) return m;
+			var cval = current_value[1];
 			
 			switch(mode) {
 				case AREA_MODE.area : 
-					m = onModify(v, 0) || m;
+					m = onModify(cval == 0? v : current_value[0] * v / cval, 0) || m;
 					break;
 				
 				case AREA_MODE.two_point : 
-					m = onModify(v, 0) || m;
+					m = onModify(cval == 0? v : current_value[0] * v / cval, 0) || m;
 					break;
 				
 				case AREA_MODE.padding : 
-					m = onModify(v, 0) || m;
-					m = onModify(v, 2) || m;
-					m = onModify(v, 3) || m;
+					m = onModify(cval == 0? v : current_value[0] * v / cval, 0) || m;
+					m = onModify(cval == 0? v : current_value[2] * v / cval, 2) || m;
+					m = onModify(cval == 0? v : current_value[3] * v / cval, 3) || m;
 					break;
 			}
 			
@@ -69,20 +69,21 @@ function areaBox(_onModify, _unit = noone) : widget() constructor {
 			var m = onModify(v, 2);
 			
 			if(!attributes.linked) return m;
+			var cval = current_value[2];
 			
 			switch(mode) {
 				case AREA_MODE.area : 
-					m = onModify(v, 3) || m;
+					m = onModify(cval == 0? v : current_value[3] * v / cval, 3) || m;
 					break;
 				
 				case AREA_MODE.two_point : 
-					m = onModify(v, 3) || m;
+					m = onModify(cval == 0? v : current_value[3] * v / cval, 3) || m;
 					break;
 				
 				case AREA_MODE.padding : 
-					m = onModify(v, 0) || m;
-					m = onModify(v, 1) || m;
-					m = onModify(v, 3) || m;
+					m = onModify(cval == 0? v : current_value[0] * v / cval, 0) || m;
+					m = onModify(cval == 0? v : current_value[1] * v / cval, 1) || m;
+					m = onModify(cval == 0? v : current_value[3] * v / cval, 3) || m;
 					break;
 			}
 			
@@ -93,20 +94,21 @@ function areaBox(_onModify, _unit = noone) : widget() constructor {
 			var m = onModify(v, 3);
 					
 			if(!attributes.linked) return m;
+			var cval = current_value[3];
 			
 			switch(mode) {
 				case AREA_MODE.area : 
-					m = onModify(v, 2) || m;
+					m = onModify(cval == 0? v : current_value[2] * v / cval, 2) || m;
 					break;
 				
 				case AREA_MODE.two_point : 
-					m = onModify(v, 2) || m;
+					m = onModify(cval == 0? v : current_value[2] * v / cval, 2) || m;
 					break;
 				
 				case AREA_MODE.padding : 
-					m = onModify(v, 0) || m;
-					m = onModify(v, 1) || m;
-					m = onModify(v, 2) || m;
+					m = onModify(cval == 0? v : current_value[0] * v / cval, 0) || m;
+					m = onModify(cval == 0? v : current_value[1] * v / cval, 1) || m;
+					m = onModify(cval == 0? v : current_value[2] * v / cval, 2) || m;
 					break;
 			}
 			
@@ -349,7 +351,7 @@ function areaBox(_onModify, _unit = noone) : widget() constructor {
 		
 		if(hide == 0) draw_sprite_stretched_ext(THEME.textbox, 0, x, y, w, h, boxColor, 0.5 + 0.5 * interactable);	
 		
-		current_data = _data;
+		current_value = _data;
 		
 		var tb_w = _w / 2;
 		var tb_h = _h;

@@ -228,13 +228,23 @@ function key_press(_key, _mod = MOD_KEY.none, _hold = false) {
 			_keyPress = _keyPress ||  keyboard_key == vk_backspace;
 			break;
 		
-		case vk_left  : 
-		case vk_right : 
-		case vk_up    : 
-		case vk_down  : _keyPress = _hold? keyboard_check(_key) : keyboard_check_pressed(_key);  break;
+		case vk_left    : 
+		case vk_right   : 
+		case vk_up      : 
+		case vk_down    : _keyPress = _hold? keyboard_check(_key) : keyboard_check_pressed(_key);  break;
 		
-		case noone    : _keyPress = true; break;
-		default       : _keyPress = _hold? keyboard_check(_key) : keyboard_check_pressed(_key); break;
+		case mk_lclick  : _keyPress = mouse_click(mb_left);   break;
+		case mk_rclick  : _keyPress = mouse_click(mb_right);  break;
+		case mk_mclick  : _keyPress = mouse_click(mb_middle); break;
+		
+		case mk_ldclick : _keyPress = DOUBLE_CLICK;           break;
+		case mk_rdclick : break;
+		case mk_mdclick : break;
+		
+		case mk_wheel   : _keyPress = MOUSE_WHEEL != 0;       break;
+		
+		case noone      : _keyPress = true; break;
+		default         : _keyPress = _hold? keyboard_check(_key) : keyboard_check_pressed(_key); break;
 	}
 	
 	return _keyPress && _modPress;

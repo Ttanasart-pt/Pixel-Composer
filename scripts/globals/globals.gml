@@ -73,8 +73,6 @@ gml_pragma("UnityBuild", "true");
 	globalvar FOCUS_STR; FOCUS_STR	        = "";
 	globalvar FOCUS_STACK; FOCUS_STACK       = ds_stack_create();
 	
-	globalvar DOUBLE_CLICK; DOUBLE_CLICK      = false;
-	
 	globalvar HOVER; HOVER             = noone;
 	globalvar HOVER_WINDOW; HOVER_WINDOW      = undefined;
 	globalvar HOVERING_ELEMENT; HOVERING_ELEMENT  = noone;

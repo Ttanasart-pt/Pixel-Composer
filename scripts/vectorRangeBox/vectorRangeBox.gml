@@ -5,6 +5,8 @@ function vectorRangeBox(_size, _type, _onModify, _unit = noone) : widget() const
 			ranged : false,
 		};
 		
+		current_value = [];
+		
 		size     = _size;
 		dim      = ceil(_size / 2);
 		type     = _type;
@@ -25,20 +27,41 @@ function vectorRangeBox(_size, _type, _onModify, _unit = noone) : widget() const
 			
 			if(!attributes.linked && attributes.ranged) return onModify(v, index);
 			var modi = false;
+			var cval = current_value[index];
 			
 			if(attributes.linked && !attributes.ranged) {
 				for( var i = 0; i < size; i++ ) {
-					var m = onModify(v, i); modi = modi || m;
+					var v0 = cval == 0? v : current_value[i] * v / cval;
+					var m  = onModify(v0, i); modi = modi || m;
 				}
 				
 			} else if(attributes.linked) {
-				if(dim >= 1) { var m = onModify(v, 0 + (index % 2)); modi = modi || m; }
-				if(dim >= 2) { var m = onModify(v, 2 + (index % 2)); modi = modi || m; }
-				if(dim >= 3) { var m = onModify(v, 4 + (index % 2)); modi = modi || m; }
+				if(dim >= 1) { 
+					var ii = 0 + (index % 2);
+					var v0 = cval == 0? v : current_value[ii] * v / cval;
+					var  m = onModify(v0, ii); modi = modi || m; 
+				}
+				
+				if(dim >= 2) { 
+					var ii = 2 + (index % 2);
+					var v0 = cval == 0? v : current_value[ii] * v / cval;
+					var  m = onModify(v0, ii); modi = modi || m; 
+				}
+				
+				if(dim >= 3) { 
+					var ii = 4 + (index % 2);
+					var v0 = cval == 0? v : current_value[ii] * v / cval;
+					var  m = onModify(v0, ii); modi = modi || m; 
+				}
 				
 			} else if(!attributes.ranged) {
-				var m = onModify(v, index + 0); modi = modi || m;
-				var m = onModify(v, index + 1); modi = modi || m;
+				var ind = floor(index / 2) * 2;
+				
+				var v0 = cval == 0? v : current_value[ind + 0] * v / cval;
+				var m  = onModify(v0, ind + 0); modi = modi || m;
+				
+				var v0 = cval == 0? v : current_value[ind + 1] * v / cval;
+				var m  = onModify(v0, ind + 1); modi = modi || m;
 			}
 			
 			return modi;
@@ -104,6 +127,8 @@ function vectorRangeBox(_size, _type, _onModify, _unit = noone) : widget() const
 		w = _w;
 		
 		_data = array_verify(_data, size);
+		current_value = _data;
+		
 		for( var i = 0, n = array_length(tb); i < n; i++ ) tb[i].junction = junction; 
 		
 		h = attributes.ranged? _h * 2 : _h;
@@ -134,15 +159,8 @@ function vectorRangeBox(_size, _type, _onModify, _unit = noone) : widget() const
 		var bc = attributes.linked? COLORS._main_accent : COLORS._main_icon;
 		
 		if(hide == 0) draw_sprite_stretched_ext(THEME.textbox, 3, bx, _y, bs * 2, h, CDEF.main_mdwhite, 1);
-		if(buttonInstant_Pad(THEME.button_hide_fill, bx, by, bs, bs, _m, hover, active, __txt("Link axis"), THEME.value_link, attributes.linked, bc) == 2) {
+		if(buttonInstant_Pad(THEME.button_hide_fill, bx, by, bs, bs, _m, hover, active, __txt("Link axis"), THEME.value_link, attributes.linked, bc) == 2)
 			attributes.linked = !attributes.linked;
-			
-			if(attributes.linked) {
-				if(dim >= 1) { onModifyIndex(_data[0], 0); onModifyIndex(_data[1], 1); }
-				if(dim >= 2) { onModifyIndex(_data[0], 2); onModifyIndex(_data[1], 3); }
-				if(dim >= 3) { onModifyIndex(_data[0], 4); onModifyIndex(_data[1], 5); }
-			}
-		}
 		
 		bx += bs;
 		
@@ -169,9 +187,8 @@ function vectorRangeBox(_size, _type, _onModify, _unit = noone) : widget() const
 		
 		if(hide == 0) draw_sprite_stretched_ext(THEME.textbox, 0, x, y, w, h, boxColor, 0.5 + 0.5 * interactable);	
 		
-		if(attributes.linked) {
+		if(attributes.linked)
 			draw_sprite_stretched_ext(THEME.ui_scrollbar, 0, _x + ww / 2 - ui(2), _y + _h / 2, _w - ww, ui(4), COLORS._main_accent, .2);
-		}
 		
 		if(rangeDrag) {
 			hover = false;
