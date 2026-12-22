@@ -66,8 +66,8 @@ function Node_Maze_Pattern(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 			ww = max(1, ceil(dim[0]));
 			hh = max(1, ceil(dim[1]));
 			
-			ox = clamp(floor(orig[0]), 1, ww - 1);
-			oy = clamp(floor(orig[1]), 1, hh - 1);
+			ox = clamp(floor(orig[0]), 0, ww - 1);
+			oy = clamp(floor(orig[1]), 0, hh - 1);
 			
 			surface_set_target(outSurf);
 			draw_clear(cbg, color_get_alpha(cbg));
@@ -301,8 +301,6 @@ function Node_Maze_Pattern(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 	}
 	
 	static processData = function(_outSurf, _data, _array_index = 0) { 
-		var _incc   = _data[12];
-		insp1button = _incc? b_gen : undefined;
 		
 		#region data
 			var _seed = _data[ 3];
@@ -320,9 +318,16 @@ function Node_Maze_Pattern(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 			var _cwal = _data[ 7]; _cwal.cache();
 			var _cshf = _data[11];
 			var _psca = _data[ 8]; _psca = max(1, _psca);
-		
+			
+			var pxAmo = _dim[0] * _dim[1];
+			var pxInc = pxAmo > 10000;
+			
+			inputs[12].setVisible(pxInc);
 			inputs[10].setVisible(_bias > 0);
 		#endregion
+		
+		var _incc   = pxInc && _data[12];
+		insp1button = _incc? b_gen : undefined;
 		
 		if(_incc && !inc_update)
 			return _outSurf; 

@@ -6,6 +6,11 @@
         "date": "2026-12-22T05:18:39.995Z",
         "node": "Maze Pattern",
         "commit": "**Maze Pattern**: Add incremental generation setting (on by default)."
+      },
+      {
+        "date": "2026-12-22T05:34:35.495Z",
+        "node": "Maze Pattern] Fix origin point stop at [1,1] instead of [0,0",
+        "commit": "**Maze Pattern] Fix origin point stop at [1,1] instead of [0,0**: ."
       }
     ]
   },
