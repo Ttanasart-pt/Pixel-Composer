@@ -100,6 +100,7 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 	newInput(10, nodeValue_Slider(  "Quality",                  23, [ 0, 100, 0.1 ] )).rejectArray();
 	newInput(13, nodeValue_EScroll( "Subformat",                 2, { data: png_format, update_hover: false }));
 	newInput(23, nodeValue_Float(   "Bit Rate (mbps)",           2 )).rejectArray();
+	newInput(29, nodeValue_Bool(    "Merge Icons",           false ));
 	
 	////- =Post-Process
 	newInput(19, nodeValue_Float( "Scale", 1 ));
@@ -125,7 +126,7 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 	newInput(25, nodeValue_Text(    "Export Regions", []    ).setDisplay(VALUE_DISPLAY.text_array, { 
 		data: function() /*=>*/ {return array_create_ext(array_length(PROJECT.animationRegions), function(i) /*=>*/ {return PROJECT.animationRegions[i].label})}
 	}));
-	// 29
+	// 30
 	
 	newOutput(0, nodeValue_Output("Preview", VALUE_TYPE.surface, noone));
 	
@@ -242,7 +243,7 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 	
 	input_display_list = [ trust_label, libLabel, 
 		[ "Export",       false     ],  0,  1, 20,  2, export_template, 16, 22, 
-		[ "Format",       false     ],  3,  9, 17, 18,  6,  7, 10, 13, 23, 
+		[ "Format",       false     ],  3,  9, 17, 18,  6,  7, 10, 13, 23, 29, 
 		[ "Post-Process", false     ], 19, export_scale_label, 
 		[ "Animation",    false     ], 26,  8, 27, export_speed_label,  5, 11, 14, 21, 
 		[ "Audio",        false     ], 28, 
@@ -720,7 +721,7 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 		render_target     = target_path;
 	}
 	
-	static save_surface = function(_surf, _path) {
+	static save_surface = function(_surf, _path, _temp = false) {
 		var form = getInputData( 3);
 		var scal = getInputData(19);
 		
@@ -748,12 +749,16 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 				switch(indx) {
 					case 0 : 
 						surface_save_safe(_surf, _pathTemp);
+						if(_temp) return _pathTemp;
+						
 						var shell_cmd = $"convert {string_quote(_pathTemp)} {string_quote(_pathOut)}";
 						shell_exe(magick, shell_cmd, self);
 						break;
 						
 					case 1 : 
 						surface_save_safe(_surf, _pathTemp);
+						if(_temp) return _pathTemp;
+						
 						var shell_cmd = $"convert {string_quote(_pathTemp)} PNG8:{string_quote(_pathOut)}";
 						shell_exe(magick, shell_cmd, self);
 						break;
@@ -766,6 +771,8 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 				
 			case ".webp":
 				surface_save_safe(_surf, _pathTemp);
+				if(_temp) return _pathTemp;
+				
 				var shell_cmd = $"{string_quote(_pathTemp)} -quality {qual} -define webp:lossless=true {string_quote(_pathOut)}";
 				shell_exe(magick, shell_cmd, self);
 				break;
@@ -775,6 +782,8 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 			
 			default: 
 				surface_save_safe(_surf, _pathTemp);
+				if(_temp) return _pathTemp;
+				
 				var shell_cmd = $"{string_quote(_pathTemp)} -quality {qual} {string_quote(_pathOut)}";
 				shell_exe(magick, shell_cmd, self);
 				break;
@@ -887,10 +896,18 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 		if(!permissionCheck(path)) return;
 		
 		var form = getInputData( 3);
-		var rang = getInputData(12);
-		var stps = getInputData(14);
-		var user = getInputData(15);
+		var extd = getInputData( 9);
+		var qual = getInputData(10);
+		
 		var scal = getInputData(19);
+		var merg = getInputData(29);
+		
+		var user = getInputData(15);
+		var rang = getInputData(12);
+		
+		var stps = getInputData(14);
+		
+		var ext  = array_safe_get_fast(format_image, extd, ".png");
 		
 		if(!user) rang = [ FIRST_FRAME + 1, LAST_FRAME + 1];
 		
@@ -943,9 +960,12 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 		
 		if(is_array(surf)) {
 			var succ = true;
-			var p = "";
+			var fail = "Export failed, unwritable path.";
 			
-			for(var i = 0; i < array_length(surf); i++) {
+			var p     = "";
+			var pOuts = [];
+			
+			for( var i = 0, n = array_length(surf); i < n; i++ ) {
 				var _surf = surf[i];
 				if(!is_surface(_surf)) continue;
 				
@@ -959,27 +979,41 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 					p = pathString(_pathDir, _pathNam, i);
 					CLI_EXPORT_AMOUNT++;
 				}
-					
-				p = save_surface(_surf, p);
-				if(log && IS_CMD && file_exists_empty(p)) array_push(CLI_EXPORTED, p);
 				
-				if(OS == os_windows) {
-					var _delt = get_seconds() - file_get_modify_s(p);
-					if(file_attributes(p, fa_readonly) || _delt > 2) // check if saved file is actually modified (+- 2 seconds)
-						succ = false;
+				if(ext == ".ico" && merg) {
+					var temp = save_surface(_surf, p, true);
+					array_push(pOuts, temp);
+					
+				} else {
+					p = save_surface(_surf, p);
+					if(OS == os_windows) {
+						var _delt = get_seconds() - file_get_modify_s(p);
+						if(file_attributes(p, fa_readonly) || !file_exists_empty(p)) {
+							fail += $"\n{p}";
+							succ  = false;
+						}
+					}
 				}
+					
+				if(log && IS_CMD && file_exists_empty(p)) array_push(CLI_EXPORTED, p);
+			}
+			
+			if(ext == ".ico" && merg) {
+				var shell_cmd = "";
+				for( var i = 0, n = array_length(pOuts); i < n; i++ )
+					shell_cmd += $"{pOuts[i]} ";
+				
+				shell_cmd += $" -quality {qual} {p}";
+				shell_exe(magick, shell_cmd, self);
 			}
 			
 			if(!succ) {
-				if(exportLog)
-					log_warning("EXPORT", $"Export failed, unwritable path.")
-						.setOnClick(function(p) /*=>*/ {return shellOpenExplorer(p)}, "Open in explorer", THEME.explorer, filename_dir(p));
+				if(exportLog) log_warning("EXPORT", fail).setOnClick(function(p) /*=>*/ {return shellOpenExplorer(p)}, "Open in explorer", THEME.explorer, filename_dir(p));
 				return;
 			}
 			
-			var _txt = $"Export {array_length(surf)} images complete.";
-			
 			if(exportLog && form != NODE_EXPORT_FORMAT.animation) {
+				var _txt = $"Export {array_length(surf)} images complete.";
 				notify(_txt, true, p);
 				logNode(_txt); 
 			}
@@ -1004,7 +1038,7 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 			
 			p = save_surface(surf, p);
 			var _delt = get_seconds() - file_get_modify_s(p);
-			if(OS == os_windows && (file_attributes(p, fa_readonly) || _delt > 2)) { // check if saved file is actually modified (+- 2 seconds)
+			if(OS == os_windows && (file_attributes(p, fa_readonly) || !file_exists_empty(p))) { // check if saved file is actually modified (+- 2 seconds)
 				if(exportLog)
 					log_warning("EXPORT", $"Export failed, unwritable path.")
 						.setOnClick(function(p) /*=>*/ {return shellOpenExplorer(p)}, "Open in explorer", THEME.explorer, filename_dir(p));
@@ -1203,6 +1237,7 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 			inputs[10].setVisible(false);
 			inputs[13].setVisible(false);
 			inputs[23].setVisible(false);
+			inputs[29].setVisible(false);
 			
 			inputs[12].getEditWidget().minn = FIRST_FRAME + 1;
 			inputs[12].getEditWidget().maxx = LAST_FRAME  + 1;
@@ -1282,13 +1317,20 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 				inputs[ 9].setChoices(format_image);
 				inputs[13].setVisible(_fmt == ".png");
 				
-				if(_fmt == ".jpg" || _fmt == ".webp") {
-					inputs[10].setName("Quality");
-					inputs[10].tooltip = "Quality of the output.";
+				switch(_fmt) {
+					case ".jpg": 
+					case ".webp":
+						inputs[10].setName("Quality");
+						inputs[10].tooltip = "Quality of the output.";
+						
+						inputs[10].setVisible(true);
+						inputs[10].getEditWidget().minn =   0;
+						inputs[10].getEditWidget().maxx = 100;
+						break;
 					
-					inputs[10].setVisible(true);
-					inputs[10].getEditWidget().minn =   0;
-					inputs[10].getEditWidget().maxx = 100;
+					case ".ico":
+						inputs[29].setVisible(anim == NODE_EXPORT_FORMAT.single);
+						break;
 				}
 			}
 		#endregion

@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.5.305",
+    "changes": [
+      {
+        "date": "2026-12-22T08:19:32.087Z",
+        "node": "Export",
+        "commit": "**Export**: Add option to merge multiple surfaces to one .ico file."
+      }
+    ]
+  },
+  {
     "version": "1.22.5.303",
     "changes": [
       {
