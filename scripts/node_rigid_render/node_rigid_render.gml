@@ -99,9 +99,9 @@ function Node_Rigid_Render(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 			var _outAtlas   = outputs[1].getValue();
 		#endregion
 		
-		if(!IS_PLAYING) return;
+		if(!IS_PLAYING && !inline_context.prerendering) return;
 		
-		if(_simula && IS_PLAYING) {
+		if(_simula && (IS_PLAYING || inline_context.prerendering)) {
 			gmlBox2D_World_Step(worldIndex, _timStp / 1000, _subStp);
 			gmlBox2D_World_Step_Joint(worldIndex);
 		}

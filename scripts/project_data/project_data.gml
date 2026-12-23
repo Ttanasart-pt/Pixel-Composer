@@ -440,6 +440,12 @@ function Project() constructor {
 	
 	static step = function() {
 		usage_timer += DELTA_TIME;
+		
+		if(toCheckAnimation) {
+			checkAnimation();
+			toCheckAnimation = false;
+		}
+		
 		slideShowPreStep();
 			
 		animator.step();
@@ -551,6 +557,20 @@ function Project() constructor {
 	static nodePinRemove = function(_n) /*=>*/ { array_remove(      pinnedNode, _n.node_id ); return self; }
 	
 	////- Render
+	
+	toCheckAnimation = false;
+	static isAnimated = function() /*=>*/ {return animator.isAnimated()};
+	static checkAnimation = function() {
+		var _anim = false;
+		
+		for( var i = 0, n = array_length(allNodes); i < n; i++ ) {
+			var _node = allNodes[i];
+			if(!_node.active) continue;
+			if(_node.isAnimated()) _anim = true;
+		}
+		
+		animator.has_animation = _anim;
+	}
 	
 	static preRender = function() {
 		globalNode.update();
@@ -843,23 +863,15 @@ function Project() constructor {
 
 	static serialize = function(_addon = true, _readonly = readonly) {
 		var _map = {};
-		_map.version    = SAVE_VERSION;
-		_map.versions   = VERSION_STRING;
+		_map.version     = SAVE_VERSION;
+		_map.versions    = VERSION_STRING;
 		
-		_map.is_nightly = NIGHTLY;
-		_map.readonly   = _readonly;
-		_map.freeze     = freeze;
-		_map.usage_timer= usage_timer;
+		_map.is_nightly  = NIGHTLY;
+		_map.readonly    = _readonly;
+		_map.freeze      = freeze;
+		_map.usage_timer = usage_timer;
 		
-		var _anim_map = {};
-		_anim_map.frames_total = animator.frames_total;
-		_anim_map.framerate    = animator.framerate;
-		_anim_map.playback     = animator.playback;
-		
-		_anim_map.frame_range_start  = animator.frame_range_start;
-		_anim_map.frame_range_end    = animator.frame_range_end;
-		
-		_map.animator		   = _anim_map;
+		_map.animator    = animator.serialize();
 		
 		_map.metadata    = meta.serialize();
 		_map.global_node = globalNode.serialize();
@@ -949,24 +961,7 @@ function Project() constructor {
 	
 	static deserialize = function(_map) {
 		if(!is_struct(_map)) return;
-		
-		if(has(_map, "animator")) {
-			var _anim_map = _map.animator;
-			animator.frames_total	= struct_try_get(_anim_map, "frames_total",   30);
-			animator.framerate		= struct_try_get(_anim_map, "framerate",      30);
-			animator.playback   	= struct_try_get(_anim_map, "playback",    ANIMATOR_END.loop);
 			
-			if(has(_anim_map, "frame_range")) {
-				_anim_map.frame_range_start  = _anim_map.frame_range == noone? undefined : _anim_map.frame_range[0];
-				_anim_map.frame_range_end    = _anim_map.frame_range == noone? undefined : _anim_map.frame_range[1];
-				
-			} else {
-				_anim_map.frame_range_start  = animator.frame_range_start;
-				_anim_map.frame_range_end    = animator.frame_range_end;
-			}
-			
-		}
-		
 		#region VERSION
 			version = _map[$ "version"] ?? version;
 			
@@ -987,11 +982,11 @@ function Project() constructor {
 					var _patch = version % 10;
 					
 					versions = $"{_major}.{_minor}.{_beta}.{_patch}";
-					
-					
 				}
 			}
 		#endregion
+		
+		animator.deserialize(_map.animator);
 		
 		readonly    = _map[$ "readonly"]    ?? readonly;
 		usage_timer = _map[$ "usage_timer"] ?? usage_timer;

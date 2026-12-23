@@ -33,12 +33,12 @@ function Node_Rigid_Object_Get_Collision(_x, _y, _group = noone) : Node(_x, _y, 
 	
 	coll_map = {};
 	
-	static update = function() {
+	static update = function(_frame = CURRENT_FRAME) {
 		worldIndex = struct_try_get(inline_context, "worldIndex", undefined);
 		worldScale = struct_try_get(inline_context, "worldScale", 100);
 		if(worldIndex == undefined) return;
 		
-		if(IS_FIRST_FRAME) coll_map = {};
+		if(_frame == FIRST_FRAME) coll_map = {};
 		
 		var objs  = getInputData(0);
 		var filt  = getInputData(1);

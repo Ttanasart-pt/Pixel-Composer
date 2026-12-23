@@ -74,7 +74,7 @@ function Node_Rigid_Object_Spawner(_x, _y, _group = noone) : Node(_x, _y, _group
 		}
 	}
 	
-	static update = function(frame = CURRENT_FRAME) {
+	static update = function(_frame = CURRENT_FRAME) {
 		var _obj = getInputData(0);
 		var _sed = getInputData(7);
 		
@@ -87,7 +87,7 @@ function Node_Rigid_Object_Spawner(_x, _y, _group = noone) : Node(_x, _y, _group
 		inputs[3].setVisible(_typ == 0);
 		inputs[5].setVisible(_typ == 1);
 		
-		if(IS_FIRST_FRAME) {
+		if(_frame == FIRST_FRAME) {
 			spawn_index = 0;
 			objects     = [];
 			outputs[0].setValue(objects);
@@ -98,7 +98,7 @@ function Node_Rigid_Object_Spawner(_x, _y, _group = noone) : Node(_x, _y, _group
 		var _frm = inputs[0].value_from;
 		if(_frm == noone || !has(_frm.node, "spawn")) return;
 		
-		_sed = _sed + frame * _amo * 20;
+		_sed = _sed + _frame * _amo * 20;
 		
 		switch(_typ) {
 			case 0 : if(safe_mod(CURRENT_FRAME, _del) == 0) spawn(_sed); break;

@@ -3998,8 +3998,8 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 		if(!LOADING) project.setModified();
 	}
 	
-	static enable  = function() { INLINE active = true;  timeline_item.active = true;  }
-	static disable = function() { INLINE active = false; timeline_item.active = false; }
+	static enable  = function() { INLINE active = true;  timeline_item.active = true;  project.toCheckAnimation = true; }
+	static disable = function() { INLINE active = false; timeline_item.active = false; project.toCheckAnimation = true; }
 	
 	static onDestroy = undefined
 	static destroy   = function(_merge = false, record = true, _deleteGroup = {}) {

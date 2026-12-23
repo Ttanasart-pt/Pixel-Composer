@@ -90,12 +90,12 @@ function Node_Rigid_Wall(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 		return boxObj;
 	}
 	
-	static update = function() {
+	static update = function(_frame = CURRENT_FRAME) {
 		worldIndex = struct_try_get(inline_context, "worldIndex", undefined);
 		worldScale = struct_try_get(inline_context, "worldScale", 100);
 		if(worldIndex == undefined) return;
 		
-		if(IS_FIRST_FRAME) reset();
+		if(_frame == FIRST_FRAME) reset();
 		outputs[0].setValue(objects);
 	}
 	

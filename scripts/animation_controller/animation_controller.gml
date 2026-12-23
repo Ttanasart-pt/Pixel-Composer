@@ -40,7 +40,10 @@
 #endregion
 
 function AnimationManager(_project = PROJECT) constructor {
-	project = _project;
+	project       = _project;
+	
+	has_animation = false;
+	is_animated   = true;
 	
 	frames_total  = PREFERENCES.project_animation_duration;
 	current_frame = 0;
@@ -65,6 +68,8 @@ function AnimationManager(_project = PROJECT) constructor {
 	__debug_animator_counter = 0;
 	
 	playback  = ANIMATOR_END.loop;
+	
+	static isAnimated = function() /*=>*/ {return has_animation || is_animated};
 	
 	static setFrame = function(_frame, _round = true) {
 		var _c        = current_frame;
@@ -111,6 +116,8 @@ function AnimationManager(_project = PROJECT) constructor {
 	
 	static useRange = function() /*=>*/ {return frame_range_start != undefined && frame_range_end != undefined};
 	
+	////- Playback
+	
 	static toggle = function() {
 		is_playing     = !is_playing;
 		frame_progress = true;
@@ -126,6 +133,8 @@ function AnimationManager(_project = PROJECT) constructor {
 	}
 	
 	static play   = function() {
+		if(!isAnimated()) return;
+		
 		if(is_simulating)	setFrame(0);
 		else				firstFrame();
 		
@@ -140,6 +149,8 @@ function AnimationManager(_project = PROJECT) constructor {
 	}
 	
 	static render = function() {
+		if(!isAnimated()) return;
+		
 		if(is_simulating)	setFrame(0);
 		else				firstFrame();
 		
@@ -222,6 +233,38 @@ function AnimationManager(_project = PROJECT) constructor {
 		}
 	}
 	
+	////- Serialize
+	
+	static serialize = function() {
+		var _map = {};
+		
+		_map.is_animated  = is_animated;
+		_map.frames_total = frames_total;
+		_map.framerate    = framerate;
+		_map.playback     = playback;
+		
+		_map.frame_range_start  = frame_range_start;
+		_map.frame_range_end    = frame_range_end;
+		
+		return _map;
+	}
+
+	static deserialize = function(_map) {
+		is_animated  = _map[$ "is_animated"]  ?? is_animated;
+		frames_total = _map[$ "frames_total"] ?? frames_total;
+		framerate    = _map[$ "framerate"]    ?? framerate;
+		playback     = _map[$ "playback"]     ?? playback;
+		
+		if(has(_map, "frame_range")) {
+			frame_range_start  = _map.frame_range == noone? undefined : _map.frame_range[0];
+			frame_range_end    = _map.frame_range == noone? undefined : _map.frame_range[1];
+			
+		} else {
+			frame_range_start = _map.frame_range_start;
+			frame_range_end   = _map.frame_range_end;
+		}
+	}
+
 	////- Actions
 	
 	static play_pause   = function() /*=>*/ { 

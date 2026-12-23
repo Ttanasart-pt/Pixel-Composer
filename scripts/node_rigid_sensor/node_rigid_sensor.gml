@@ -88,7 +88,7 @@ function Node_Rigid_Sensor(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 		else if(_typ == 1) sensorIndex = gmlBox2D_Sensor_Create_Circle(worldIndex, ax, ay, ar);
 	}
 	
-	static update = function() {
+	static update = function(_frame = CURRENT_FRAME) {
 		worldIndex = struct_try_get(inline_context, "worldIndex", undefined);
 		worldScale = struct_try_get(inline_context, "worldScale", 100);
 		if(worldIndex == undefined) { outputs[0].setValue([]); return; }
@@ -97,7 +97,7 @@ function Node_Rigid_Sensor(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 		inputs[3].setVisible(_type == 0);
 		inputs[4].setVisible(_type == 1);
 		
-		if(IS_FIRST_FRAME) buildSensor();
+		if(_frame == FIRST_FRAME) buildSensor();
 		if(sensorIndex == undefined) { outputs[0].setValue([]); return; }
 		
 		var _objects = getInputData(0);

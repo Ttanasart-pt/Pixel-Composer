@@ -589,7 +589,7 @@ function Node_Rigid_Fracture(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 			return;
 		}
 		
-		if(IS_FIRST_FRAME) {
+		if(_frame == FIRST_FRAME) {
 			objects = [];
 			
 			fracture();

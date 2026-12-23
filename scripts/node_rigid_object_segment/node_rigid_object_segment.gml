@@ -74,12 +74,12 @@ function Node_Rigid_Object_Segment(_x, _y, _group = noone) : Node(_x, _y, _group
 		array_push(objects, boxObj);
 	}
 	
-	static update = function() {
+	static update = function(_frame = CURRENT_FRAME) {
 		worldIndex = struct_try_get(inline_context, "worldIndex", undefined);
 		worldScale = struct_try_get(inline_context, "worldScale", 100);
 		if(worldIndex == undefined) return;
 		
-		if(IS_FIRST_FRAME) buildPath();
+		if(_frame == FIRST_FRAME) buildPath();
 		outputs[0].setValue(objects);
 	}
 	

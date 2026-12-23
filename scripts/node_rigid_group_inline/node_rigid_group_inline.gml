@@ -6,6 +6,7 @@ function Node_Rigid_Group_Inline(_x, _y, _group = noone) : Node_Collection_Inlin
 	update_on_frame    = true;
 	is_simulation      = true;
 	manual_ungroupable = false;
+	prerendering       = false;
 	
 	worldIndex = undefined;
 	worldScale = 100;
@@ -19,6 +20,10 @@ function Node_Rigid_Group_Inline(_x, _y, _group = noone) : Node_Collection_Inlin
 	newInput( 3, nodeValue_Rotation( "Direction", -90    ));
 	newInput( 4, nodeValue_Float(    "Strength",   10    ));
 	
+	////- =Animation
+	newInput(11, nodeValue_Bool(  "Animated",       true ));
+	newInput(12, nodeValue_Float( "Pre-Render",        0 ));
+	
 	////- =Simulation
 	newInput( 2, nodeValue_Float( "Simulation Scale", 50   ));
 	newInput( 5, nodeValue_Bool(  "Sleepable",        true ));
@@ -29,10 +34,11 @@ function Node_Rigid_Group_Inline(_x, _y, _group = noone) : Node_Collection_Inlin
 	newInput( 8, nodeValue_Toggle( "Walls",          0b0010, { data : [ "T", "B", "L", "R" ] } ));
 	newInput( 9, nodeValue_Float(  "Wall Friction",   .2   ));
 	newInput(10, nodeValue_Slider( "Wall Bounciness", .2   ));
-	// inputs 11
+	// 13
 	
 	input_display_list = [ 1, 
 		[ "Gravity",    false    ],  3,  4, 
+		[ "Animation",  false, 11], 12, 
 		[ "Simulation", false    ],  2,  5,  6, 
 		[ "Wall",       false, 7 ],  8,  9, 10, 
 	];
@@ -96,22 +102,49 @@ function Node_Rigid_Group_Inline(_x, _y, _group = noone) : Node_Collection_Inlin
 		return boxObj;
 	}
 	
-	static update = function(frame = CURRENT_FRAME) {
-		dimension   = getInputData(1);
-		worldScale  = getInputData(2);
+	topoList = [];
+	static preRender = function(_frames = 0) {
+		topoList     = NodeListSort(nodes, project);
+		prerendering = true;
 		
-		var _gra    = getInputData(0);
-		var _gradir = getInputData(3);
-		var _grastr = getInputData(4);
-		var _sleep  = getInputData(5);
-		var _conti  = getInputData(6);
+		var _frame = 0;
+		repeat(_frames) {
+			for( var i = 0, n = array_length(topoList); i < n; i++ ) {
+				var node = topoList[i];
+				var _ins = instanceof(node);
+				node.doUpdate(_frame);
+			}
+			
+			_frame++;
+		}
+		
+		prerendering = false;
+	}
+	
+	static update = function(frame = CURRENT_FRAME) {
+		#region data
+			dimension   = getInputData( 1);
+			
+			var _gra    = getInputData( 0);
+			var _gradir = getInputData( 3);
+			var _grastr = getInputData( 4);
+			
+			var _anim   = getInputData(11);
+			var _presim = getInputData(12);
+			
+			worldScale  = getInputData( 2);
+			var _sleep  = getInputData( 5);
+			var _conti  = getInputData( 6);
+			
+			is_simulation   = _anim;
+			update_on_frame = _anim;
+		#endregion
 		
 		if(IS_FIRST_FRAME) {
 			if(worldIndex != undefined)
 				gmlBox2D_World_Destroy(worldIndex);
 			
-			worldIndex = gmlBox2D_World_Create();
-			
+			worldIndex   = gmlBox2D_World_Create();
 			var _useWall = getInputData(7);
 			
 			if(_useWall) {
@@ -130,5 +163,11 @@ function Node_Rigid_Group_Inline(_x, _y, _group = noone) : Node_Collection_Inlin
 		gmlBox2D_World_Set_Gravity(    worldIndex, gx, gy);
 		gmlBox2D_World_Set_Sleeping(   worldIndex, _sleep);
 		gmlBox2D_World_Set_Continuous( worldIndex, _conti);
+		
+		if(IS_FIRST_FRAME && _presim > 0) {
+			preRender(_presim);
+			for( var i = 0, n = array_length(topoList); i < n; i++ )
+				topoList[i].update_on_frame = _anim;
+		}
 	}
 }

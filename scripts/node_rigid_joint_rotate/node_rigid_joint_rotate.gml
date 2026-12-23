@@ -29,7 +29,7 @@ function Node_Rigid_Joint_Rotate(_x, _y, _group = noone) : Node(_x, _y, _group) 
 	
 	static getDimension = function() /*=>*/ {return struct_try_get(inline_context, "dimension", DEF_SURF)};
 	
-	static update = function(frame = CURRENT_FRAME) {
+	static update = function(_frame = CURRENT_FRAME) {
 		worldIndex = struct_try_get(inline_context, "worldIndex", undefined);
 		worldScale = struct_try_get(inline_context, "worldScale", 100);
 		if(worldIndex == undefined) return;
@@ -47,7 +47,7 @@ function Node_Rigid_Joint_Rotate(_x, _y, _group = noone) : Node(_x, _y, _group) 
 		var _p1 = _o1[0].objId;
 		var _p2 = _o2[0].objId;
 		
-		if(IS_FIRST_FRAME) {
+		if(_frame == FIRST_FRAME) {
 			var _ox = _offset[0] / worldScale;
 			var _oy = _offset[1] / worldScale;
 			

@@ -3337,6 +3337,7 @@ function Panel_Animation_Dopesheet() {
     
     function drawDopesheet() { 
     	if(item_dragging != noone) pHOVER = false;
+    	var animActive  = PROJECT.isAnimated();
     	var pad = ui(6);
     	
     	#region Tool width
@@ -4101,45 +4102,49 @@ function Panel_Animation_Dopesheet() {
             }
             
             #region Current frame cursor
-	            draw_set_font(f_p2);
-	            var bar_line_x = (GLOBAL_CURRENT_FRAME + 1) * timeline_scale + timeline_shift;
-	            draw_set_color_alpha(cc, aa);
-	            var fx = (GLOBAL_CURRENT_FRAME+1) * timeline_scale + timeline_shift; draw_line(fx, top_frame_height, fx, dopesheet_h);
-	            draw_set_alpha(1);
+            	if(animActive) {
+	            	var bar_line_x = (GLOBAL_CURRENT_FRAME + 1) * timeline_scale + timeline_shift;
 	            
-	            var cf = string(GLOBAL_CURRENT_FRAME + 1);
-	            var tw = string_width(cf) + ui(4);
-	            var th = top_frame_height - 2;
-	            var tx = bar_line_x - tw / 2;
-	            var ty = 2;
-	            
-	            if(timeline_frame_typing && timeline_stretch == 0) {
-		            draw_sprite_stretched_ext(THEME.timeline_frame_box, 0, tx, ty, tw, th, CDEF.main_dkblack, 1);
-		            draw_sprite_stretched_ext(THEME.timeline_frame_box, 1, tx, ty, tw, th, cc, 1);
+		            draw_set_font(f_p2);
+		            draw_set_color_alpha(cc, aa);
 		            
-		            draw_set_text(f_p2, fa_center, fa_top, cc);
-		            draw_text_add(bar_line_x, PANEL_PAD, cf);
+		            var fx = (GLOBAL_CURRENT_FRAME+1) * timeline_scale + timeline_shift; draw_line(fx, top_frame_height, fx, dopesheet_h);
+		            draw_set_alpha(1);
+            	
+		            var cf = string(GLOBAL_CURRENT_FRAME + 1);
+		            var tw = string_width(cf) + ui(4);
+		            var th = top_frame_height - 2;
+		            var tx = bar_line_x - tw / 2;
+		            var ty = 2;
 		            
-	            } else {
-		            draw_sprite_stretched_ext(THEME.timeline_frame_box, 0, tx, ty, tw, th, cc, 1);
+		            if(timeline_frame_typing && timeline_stretch == 0) {
+			            draw_sprite_stretched_ext(THEME.timeline_frame_box, 0, tx, ty, tw, th, CDEF.main_dkblack, 1);
+			            draw_sprite_stretched_ext(THEME.timeline_frame_box, 1, tx, ty, tw, th, cc, 1);
+			            
+			            draw_set_text(f_p2, fa_center, fa_top, cc);
+			            draw_text_add(bar_line_x, PANEL_PAD, cf);
+			            
+		            } else {
+			            draw_sprite_stretched_ext(THEME.timeline_frame_box, 0, tx, ty, tw, th, cc, 1);
+			            
+			            draw_set_text(f_p2, fa_center, fa_top, colorMultiply(cc, COLORS.panel_animation_dopesheet_frame_number));
+			            draw_text_add(bar_line_x, PANEL_PAD, cf);
+		            }
 		            
-		            draw_set_text(f_p2, fa_center, fa_top, colorMultiply(cc, COLORS.panel_animation_dopesheet_frame_number));
-		            draw_text_add(bar_line_x, PANEL_PAD, cf);
-	            }
-	            
-	            if(timeline_frame_typing && timeline_stretch) {
-	            	var bar_end_x = GLOBAL_TOTAL_FRAMES * timeline_scale + timeline_shift;
-	            	var cc = COLORS._main_value_positive;
-	            	var cf = string(GLOBAL_TOTAL_FRAMES);
-	            	var tw = string_width(cf) + ui(4);
-	            	var tx = bar_end_x - tw / 2;
-	            	
-	            	draw_sprite_stretched_ext(THEME.timeline_frame_box, 0, tx, ty, tw, th, CDEF.main_dkblack, 1);
-		            draw_sprite_stretched_ext(THEME.timeline_frame_box, 1, tx, ty, tw, th, cc, 1);
-		            
-		            draw_set_text(f_p2, fa_center, fa_top, cc);
-		            draw_text_add(bar_end_x, PANEL_PAD, cf);
-	            }
+		            if(timeline_frame_typing && timeline_stretch) {
+		            	var bar_end_x = GLOBAL_TOTAL_FRAMES * timeline_scale + timeline_shift;
+		            	var cc = COLORS._main_value_positive;
+		            	var cf = string(GLOBAL_TOTAL_FRAMES);
+		            	var tw = string_width(cf) + ui(4);
+		            	var tx = bar_end_x - tw / 2;
+		            	
+		            	draw_sprite_stretched_ext(THEME.timeline_frame_box, 0, tx, ty, tw, th, CDEF.main_dkblack, 1);
+			            draw_sprite_stretched_ext(THEME.timeline_frame_box, 1, tx, ty, tw, th, cc, 1);
+			            
+			            draw_set_text(f_p2, fa_center, fa_top, cc);
+			            draw_text_add(bar_end_x, PANEL_PAD, cf);
+		            }
+    			}
 	        #endregion
 	            
 			#region Markers
@@ -4245,14 +4250,15 @@ function Panel_Animation_Dopesheet() {
     	
         drawDopesheet_Label();
         var pd = pad;
+        var aa = .5 + animActive * .5;
+        var cc = animActive? c_white : COLORS._main_icon;
         
         draw_sprite_stretched_ext( THEME.ui_panel_bg,        1, pd, pd, tool_width, dopesheet_h);
         draw_sprite_stretched_ext( THEME.ui_panel_bg_header, 0, pd, pd, tool_width, topbar_height, CDEF.main_mdwhite );
-        draw_surface_safe(dopesheet_name_surface, pd, pd + topbar_height);
-        // draw_sprite_stretched_ext( THEME.ui_panel,           1, pd, pd, tool_width, dopesheet_h,      COLORS.panel_frame_inner );
+        draw_surface_ext_safe(dopesheet_name_surface, pd, pd + topbar_height, 1, 1, 0, cc, aa);
         
         draw_sprite_stretched(     THEME.ui_panel_bg, 1, bar_x, pd, bar_w, dopesheet_h );
-        draw_surface_safe(dopesheet_surface, bar_x, pd);
+        draw_surface_ext_safe(dopesheet_surface, bar_x, pd, 1, 1, 0, cc, aa);
         draw_sprite_stretched_ext( THEME.ui_panel,    1, bar_x, pd, bar_w, dopesheet_h, COLORS.panel_frame_inner );
         
         draw_sprite_stretched(THEME.ui_panel_bg_cover, 1, bar_x, pd, bar_w, dopesheet_h);
@@ -4321,6 +4327,28 @@ function Panel_Animation_Dopesheet() {
     			_dx -= ui(8);
     			_dy -= ui(8);
         	}
+        }
+        
+        if(!animActive && dopesheet_h > ui(64)) {
+        	var cx = bar_x + bar_w / 2;
+        	var cy = pd + dopesheet_h / 2;
+        	
+        	draw_set_text(f_p2, fa_center, fa_bottom, COLORS._main_text_sub, .75);
+        	draw_text_add(cx, cy - ui(0), __txt("No Animation"))
+        	draw_set_alpha(1);
+        	
+        	draw_set_text(f_p3, fa_center, fa_center, COLORS._main_text_sub);
+        	var bt = __txt("Enable Animation");
+        	var bw = string_width(bt) + ui(24);
+        	var bh = string_height(bt) + ui(12);
+        	
+        	var bx = cx - bw / 2;
+        	var by = cy + ui(2);
+        	var bb = buttonInstant(THEME.button_hide_fill, bx, by, bw, bh, [mx,my], pHOVER, pFOCUS)
+        	
+        	if(bb == 2) PROJECT.animator.is_animated = true;
+        	draw_set_color(bb? COLORS._main_text_accent : COLORS._main_text_sub);
+			draw_text_add(cx, by + bh / 2, bt);
         }
     }
     

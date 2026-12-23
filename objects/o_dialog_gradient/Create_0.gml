@@ -58,7 +58,7 @@ GRADIENTS_FOLDER.forEach(function(f) /*=>*/ { if(f.content == undefined) f.conte
 		}
 		
 		gradient = grad;
-		if(array_empty(gradient.keys)) return;
+		if(array_empty(grad.keys)) return;
 		
 		key_selecting = gradient.keys[0];
 		selector.setColor(key_selecting.value, false);

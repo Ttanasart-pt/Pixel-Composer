@@ -639,7 +639,7 @@ function Node_Rigid_Object(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 		worldScale = struct_try_get(inline_context, "worldScale", 100);
 		if(worldIndex == undefined) return;
 		
-		if(IS_FIRST_FRAME) objects = [];
+		if(_frame == FIRST_FRAME) objects = [];
 		outputs[0].setValue(objects);
 		
 		if(!_spwn) return;

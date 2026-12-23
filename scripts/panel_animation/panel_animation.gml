@@ -668,6 +668,7 @@ function Panel_Animation() : PanelContent() constructor {
     function drawTimeline() {
         var bar_total_w = GLOBAL_TOTAL_FRAMES * timeline_scale;
         var inspecting  = PANEL_INSPECTOR.getInspecting();
+        var animActive  = PROJECT.isAnimated();
         
         var msx = mx - bar_x;
         var msy = my - bar_y;
@@ -841,19 +842,21 @@ function Panel_Animation() : PanelContent() constructor {
         #endregion
         
         #region Current Frame
-            var bar_line_x = (GLOBAL_CURRENT_FRAME + 1) * timeline_scale + timeline_shift;
-            var cc = PROJECT.animator.is_playing? COLORS._main_value_positive : COLORS._main_accent;
-            
-            draw_set_color(cc);
-            draw_set_alpha((GLOBAL_CURRENT_FRAME >= 0 && GLOBAL_CURRENT_FRAME < GLOBAL_TOTAL_FRAMES) * .5 + .5);
-            draw_line(bar_line_x, ui(15), bar_line_x, bar_h - PANEL_PAD);
-            draw_set_alpha(1);
-            
-            draw_set_text(f_p2, fa_center, fa_bottom, cc);
-            var cf = string(GLOBAL_CURRENT_FRAME + 1);
-        	var tx = string_width(cf) + ui(4);
-        	
-            draw_text_add(bar_line_x, ui(16), cf);
+        	if(animActive) {
+	            var bar_line_x = (GLOBAL_CURRENT_FRAME + 1) * timeline_scale + timeline_shift;
+	            var cc = PROJECT.animator.is_playing? COLORS._main_value_positive : COLORS._main_accent;
+	            
+	            draw_set_color(cc);
+	            draw_set_alpha((GLOBAL_CURRENT_FRAME >= 0 && GLOBAL_CURRENT_FRAME < GLOBAL_TOTAL_FRAMES) * .5 + .5);
+	            draw_line(bar_line_x, ui(15), bar_line_x, bar_h - PANEL_PAD);
+	            draw_set_alpha(1);
+	            
+	            draw_set_text(f_p2, fa_center, fa_bottom, cc);
+	            var cf = string(GLOBAL_CURRENT_FRAME + 1);
+	        	var tx = string_width(cf) + ui(4);
+	        	
+	            draw_text_add(bar_line_x, ui(16), cf);
+        	}
         #endregion
         
         if(inspecting && inspecting.drawAnimationTimeline != undefined) 
@@ -874,7 +877,10 @@ function Panel_Animation() : PanelContent() constructor {
         BLEND_NORMAL
         surface_reset_target();
         
-        draw_surface_safe(timeline_surface, bar_x, bar_y);
+        var aa = .5 + animActive * .5;
+        var cc = animActive? c_white : COLORS._main_icon;
+        
+        draw_surface_ext_safe(timeline_surface, bar_x, bar_y, 1, 1, 0, cc, aa);
         draw_sprite_stretched_ext( THEME.ui_panel, 1, bar_x, bar_y, bar_w, bar_h, CDEF.black );
         
         draw_sprite_stretched_ext(THEME.ui_panel, 1, bar_x, bar_y, bar_w, bar_h, COLORS.panel_frame_inner);
@@ -885,6 +891,7 @@ function Panel_Animation() : PanelContent() constructor {
     function drawFrames() {
         var bar_total_w = GLOBAL_TOTAL_FRAMES * timeline_scale;
         var inspecting  = PANEL_INSPECTOR.getInspecting();
+        var animActive  = PROJECT.isAnimated();
         
         var msx = mx - bar_x;
         var msy = my - bar_y;
@@ -922,7 +929,7 @@ function Panel_Animation() : PanelContent() constructor {
     		var hov = pHOVER && point_in_rectangle(msx, msy, _x0, 0, _x0 + size - 1, bar_h);
     		var hig = (fram + 1) % timeline_separate == 0;
     		var cc  = hig? COLORS._main_icon_light : COLORS._main_icon;
-    		var ii  = 1 + (hig || fram == GLOBAL_CURRENT_FRAME);
+    		var ii  = 1 + (hig || (animActive && fram == GLOBAL_CURRENT_FRAME));
     		
     		if(fram >= 0 && fram < GLOBAL_TOTAL_FRAMES) {
 	    		ta = 1;
@@ -938,7 +945,7 @@ function Panel_Animation() : PanelContent() constructor {
 		        }
     		} 
     		
-    		if(fram == GLOBAL_CURRENT_FRAME) 
+    		if(animActive && fram == GLOBAL_CURRENT_FRAME) 
     			    draw_sprite_stretched_ext(THEME.box_r2, ii, _x0, _y0, _ww, _hh, COLORS._main_accent, 1);
     		if(hov) draw_sprite_stretched_add(THEME.box_r2, ii, _x0, _y0, _ww, _hh, c_white, ta * .3);
     		
@@ -962,7 +969,10 @@ function Panel_Animation() : PanelContent() constructor {
         BLEND_NORMAL
         surface_reset_target();
         
-        draw_surface_safe(timeline_surface, bar_x, bar_y);
+        var aa = .5 + animActive * .5;
+        var cc = animActive? c_white : COLORS._main_icon;
+        
+        draw_surface_ext_safe(timeline_surface, bar_x, bar_y, 1, 1, 0, cc, aa);
         draw_sprite_stretched_ext(THEME.ui_panel, 1, bar_x, bar_y, timeline_w, timeline_h, COLORS.panel_frame_inner);
         if(IS_RENDERING)
 	        draw_sprite_stretched_add( THEME.ui_panel, 1, bar_x, bar_y, bar_w, bar_h, COLORS._main_value_positive, .75);
@@ -1167,6 +1177,7 @@ function Panel_Animation() : PanelContent() constructor {
         	drawAnimationSettings();
         }
         
+        var animActive  = PROJECT.isAnimated();
         drawAnimationControl();
         
         if(timeline_show_time != undefined) {

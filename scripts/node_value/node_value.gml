@@ -1115,6 +1115,7 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 			parameters.map_grad_index.setAnim(anim);
 		
 		node.refreshTimeline();
+		node.project.toCheckAnimation = true;
 		if(NOT_LOAD && node.group) node.group.checkPureFunction();
 		
 		if(onSetAnim != undefined) onSetAnim();

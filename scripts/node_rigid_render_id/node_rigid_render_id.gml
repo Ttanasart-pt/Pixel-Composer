@@ -60,7 +60,7 @@ function Node_Rigid_Render_ID(_x, _y, _group = noone) : Node(_x, _y, _group) con
 		    _outSurf    = surface_verify(_outSurf, _dim[0], _dim[1], _norm? surface_rgba8unorm : surface_r16float);
 		outputs[0].setValue(_outSurf);
 		
-		if(_simula && IS_PLAYING) {
+		if(_simula && (IS_PLAYING || inline_context.prerendering)) {
 			gmlBox2D_World_Step(worldIndex, _timStp / 1000, _subStp);
 			gmlBox2D_World_Step_Joint(worldIndex);
 		}
