@@ -111,7 +111,8 @@ function Node_Rigid_Group_Inline(_x, _y, _group = noone) : Node_Collection_Inlin
 		repeat(_frames) {
 			for( var i = 0, n = array_length(topoList); i < n; i++ ) {
 				var node = topoList[i];
-				var _ins = instanceof(node);
+				if(!node.active) continue;
+				
 				node.doUpdate(_frame);
 			}
 			
@@ -140,6 +141,10 @@ function Node_Rigid_Group_Inline(_x, _y, _group = noone) : Node_Collection_Inlin
 			update_on_frame = _anim;
 		#endregion
 		
+		for( var i = 0, n = array_length(nodes); i < n; i++ )
+			nodes[i].update_on_frame = _anim;
+		if(_anim) _presim++;
+				
 		if(IS_FIRST_FRAME) {
 			if(worldIndex != undefined)
 				gmlBox2D_World_Destroy(worldIndex);
@@ -164,10 +169,7 @@ function Node_Rigid_Group_Inline(_x, _y, _group = noone) : Node_Collection_Inlin
 		gmlBox2D_World_Set_Sleeping(   worldIndex, _sleep);
 		gmlBox2D_World_Set_Continuous( worldIndex, _conti);
 		
-		if(IS_FIRST_FRAME && _presim > 0) {
+		if(IS_FIRST_FRAME && _presim > 0)
 			preRender(_presim);
-			for( var i = 0, n = array_length(topoList); i < n; i++ )
-				topoList[i].update_on_frame = _anim;
-		}
 	}
 }

@@ -43,7 +43,7 @@ function AnimationManager(_project = PROJECT) constructor {
 	project       = _project;
 	
 	has_animation = false;
-	is_animated   = true;
+	is_animated   = false;
 	
 	frames_total  = PREFERENCES.project_animation_duration;
 	current_frame = 0;

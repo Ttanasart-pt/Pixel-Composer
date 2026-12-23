@@ -3994,6 +3994,8 @@ function Panel_Animation_Dopesheet() {
         
         #region Overlay 
             var cc = PROJECT.animator.is_playing? COLORS._main_value_positive : COLORS._main_accent;
+            if(!animActive) cc = COLORS._main_icon_light;
+            
             var aa = (GLOBAL_CURRENT_FRAME >= 0 && GLOBAL_CURRENT_FRAME < GLOBAL_TOTAL_FRAMES) * .5 + .5;
             
             var _phover = pHOVER && msy > topbar_height;
@@ -4102,49 +4104,47 @@ function Panel_Animation_Dopesheet() {
             }
             
             #region Current frame cursor
-            	if(animActive) {
-	            	var bar_line_x = (GLOBAL_CURRENT_FRAME + 1) * timeline_scale + timeline_shift;
+            	var bar_line_x = (GLOBAL_CURRENT_FRAME + 1) * timeline_scale + timeline_shift;
+            
+	            draw_set_font(f_p2);
+	            draw_set_color_alpha(cc, aa);
 	            
-		            draw_set_font(f_p2);
-		            draw_set_color_alpha(cc, aa);
+	            var fx = (GLOBAL_CURRENT_FRAME+1) * timeline_scale + timeline_shift; draw_line(fx, top_frame_height, fx, dopesheet_h);
+	            draw_set_alpha(1);
+        	
+	            var cf = string(GLOBAL_CURRENT_FRAME + 1);
+	            var tw = string_width(cf) + ui(4);
+	            var th = top_frame_height - 2;
+	            var tx = bar_line_x - tw / 2;
+	            var ty = 2;
+	            
+	            if(timeline_frame_typing && timeline_stretch == 0) {
+		            draw_sprite_stretched_ext(THEME.timeline_frame_box, 0, tx, ty, tw, th, CDEF.main_dkblack, 1);
+		            draw_sprite_stretched_ext(THEME.timeline_frame_box, 1, tx, ty, tw, th, cc, 1);
 		            
-		            var fx = (GLOBAL_CURRENT_FRAME+1) * timeline_scale + timeline_shift; draw_line(fx, top_frame_height, fx, dopesheet_h);
-		            draw_set_alpha(1);
-            	
-		            var cf = string(GLOBAL_CURRENT_FRAME + 1);
-		            var tw = string_width(cf) + ui(4);
-		            var th = top_frame_height - 2;
-		            var tx = bar_line_x - tw / 2;
-		            var ty = 2;
+		            draw_set_text(f_p2, fa_center, fa_top, cc);
+		            draw_text_add(bar_line_x, PANEL_PAD, cf);
 		            
-		            if(timeline_frame_typing && timeline_stretch == 0) {
-			            draw_sprite_stretched_ext(THEME.timeline_frame_box, 0, tx, ty, tw, th, CDEF.main_dkblack, 1);
-			            draw_sprite_stretched_ext(THEME.timeline_frame_box, 1, tx, ty, tw, th, cc, 1);
-			            
-			            draw_set_text(f_p2, fa_center, fa_top, cc);
-			            draw_text_add(bar_line_x, PANEL_PAD, cf);
-			            
-		            } else {
-			            draw_sprite_stretched_ext(THEME.timeline_frame_box, 0, tx, ty, tw, th, cc, 1);
-			            
-			            draw_set_text(f_p2, fa_center, fa_top, colorMultiply(cc, COLORS.panel_animation_dopesheet_frame_number));
-			            draw_text_add(bar_line_x, PANEL_PAD, cf);
-		            }
+	            } else {
+		            draw_sprite_stretched_ext(THEME.timeline_frame_box, 0, tx, ty, tw, th, cc, 1);
 		            
-		            if(timeline_frame_typing && timeline_stretch) {
-		            	var bar_end_x = GLOBAL_TOTAL_FRAMES * timeline_scale + timeline_shift;
-		            	var cc = COLORS._main_value_positive;
-		            	var cf = string(GLOBAL_TOTAL_FRAMES);
-		            	var tw = string_width(cf) + ui(4);
-		            	var tx = bar_end_x - tw / 2;
-		            	
-		            	draw_sprite_stretched_ext(THEME.timeline_frame_box, 0, tx, ty, tw, th, CDEF.main_dkblack, 1);
-			            draw_sprite_stretched_ext(THEME.timeline_frame_box, 1, tx, ty, tw, th, cc, 1);
-			            
-			            draw_set_text(f_p2, fa_center, fa_top, cc);
-			            draw_text_add(bar_end_x, PANEL_PAD, cf);
-		            }
-    			}
+		            draw_set_text(f_p2, fa_center, fa_top, colorMultiply(cc, COLORS.panel_animation_dopesheet_frame_number));
+		            draw_text_add(bar_line_x, PANEL_PAD, cf);
+	            }
+	            
+	            if(timeline_frame_typing && timeline_stretch) {
+	            	var bar_end_x = GLOBAL_TOTAL_FRAMES * timeline_scale + timeline_shift;
+	            	var cc = COLORS._main_value_positive;
+	            	var cf = string(GLOBAL_TOTAL_FRAMES);
+	            	var tw = string_width(cf) + ui(4);
+	            	var tx = bar_end_x - tw / 2;
+	            	
+	            	draw_sprite_stretched_ext(THEME.timeline_frame_box, 0, tx, ty, tw, th, CDEF.main_dkblack, 1);
+		            draw_sprite_stretched_ext(THEME.timeline_frame_box, 1, tx, ty, tw, th, cc, 1);
+		            
+		            draw_set_text(f_p2, fa_center, fa_top, cc);
+		            draw_text_add(bar_end_x, PANEL_PAD, cf);
+	            }
 	        #endregion
 	            
 			#region Markers

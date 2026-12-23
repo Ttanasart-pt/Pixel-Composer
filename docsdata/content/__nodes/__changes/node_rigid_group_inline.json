@@ -6,6 +6,11 @@
         "date": "2026-12-23T06:53:15.223Z",
         "node": "",
         "commit": "**Rigidsim**: Add animation toggle, pre-render control."
+      },
+      {
+        "date": "2026-12-23T07:47:45.977Z",
+        "node": "",
+        "commit": "**Animation Panel**: Now detect if a project does not have animating property."
       }
     ]
   },

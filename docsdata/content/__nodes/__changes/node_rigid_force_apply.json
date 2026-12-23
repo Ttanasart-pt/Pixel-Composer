@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.5.306",
+    "changes": [
+      {
+        "date": "2026-12-23T07:47:45.976Z",
+        "node": "Animation Panel",
+        "commit": "**Animation Panel**: Now detect if a project does not have animating property."
+      }
+    ]
+  },
+  {
     "version": "1.22.4.109",
     "changes": [
       {
