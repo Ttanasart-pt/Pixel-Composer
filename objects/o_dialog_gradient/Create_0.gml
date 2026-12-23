@@ -50,15 +50,17 @@ GRADIENTS_FOLDER.forEach(function(f) /*=>*/ { if(f.content == undefined) f.conte
 	}
 	
 	setGradient = function(grad, _record = true) { 
+		grad = variable_clone(grad);
+		
 		if(_record && gradient != noone && !undo_holding) {
 			array_push(undo_event_frame, { type: "gradient", select: key_selecting, value: variable_clone(gradient) });
 			if(mouse_lclick()) undo_holding = true;
 		}
 		
 		gradient = grad;
-		if(array_empty(grad.keys)) return;
+		if(array_empty(gradient.keys)) return;
 		
-		key_selecting = grad.keys[0];
+		key_selecting = gradient.keys[0];
 		selector.setColor(key_selecting.value, false);
 	}
 	

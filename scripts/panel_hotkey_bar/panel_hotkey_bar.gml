@@ -51,10 +51,15 @@ function drawGlobalHotkeys() {
 			
 			var _kstr = _key;
 			var _pres = false;
+			var _pressing = 0;
 			
 			if(is(_key, KeyCombination)) {
 				_kstr = _key.getKeyName();
 				_pres = _key.isPressing(true);
+				
+				if(_pres) _key.pressing = 2;
+				else      _key.pressing = lerp_float(_key.pressing, 0, 5, .001);
+				_pressing = min(1, _key.pressing);
 			}
 			
 			var w0 = string_width(_kstr);
@@ -64,11 +69,10 @@ function drawGlobalHotkeys() {
 			var ly = _ty - lh / 2;
 			var lw = ui(6) + w0 + ui(8) + w1 + ui(6);
 			
-			draw_sprite_stretched_add(           THEME.box_r2, 0, lx, ly, lw, lh, COLORS._main_icon_dark, .5);
-			// if(_pres) draw_sprite_stretched_ext( THEME.box_r2, 1, lx, ly, lw, lh, COLORS._main_accent,     1);
+			draw_sprite_stretched_add(THEME.box_r2, 0, lx, ly, lw, lh, COLORS._main_icon_dark, .5);
 			
 			_tx += ui(6);
-			draw_set_color(_pres? COLORS._main_text_accent : COLORS._main_text_sub);
+			draw_set_color(merge_color(COLORS._main_text_sub, COLORS._main_text_accent, _pressing));
 			draw_text_add(_tx, _ty, _kstr);
 			_tx += w0 + ui(8);
 			

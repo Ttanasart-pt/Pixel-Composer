@@ -1,4 +1,6 @@
 globalvar HOTKEYS_DATA, HOTKEYS_CUSTOM, HOTKEY_MAP;
+globalvar HOTKEY_POOL; HOTKEY_POOL = {};
+
 #macro FN_NODE_TOOL_INVOKE if(!variable_global_exists("__FN_NODE_TOOL") || variable_global_get("__FN_NODE_TOOL") == undefined) variable_global_set("__FN_NODE_TOOL", []); \
 array_push(global.__FN_NODE_TOOL, function()
 	
@@ -16,10 +18,19 @@ function __initHotKey() {
 
 	////- Classes
 
-function Key(_key = "", _modi = MOD_KEY.none) { return new KeyCombination(_key, _modi); }
+function Key(_key = "", _modi = MOD_KEY.none) { 
+	var _kk = key_get_name(key_get_index(_key), _modi);
+	if(has(HOTKEY_POOL, _kk)) return HOTKEY_POOL[$ _kk];
+	
+	var _kc = new KeyCombination(_key, _modi); 
+	HOTKEY_POOL[$ _kk] = _kc;
+	return _kc; 
+}
+
 function KeyCombination(_key = "", _modi = MOD_KEY.none) constructor {
 	_K  = key_get_index(_key);
 	_M  = _modi;
+	pressing = 0;
 	
 	static isPressing = function(hold = false) /*=>*/ {return hasKey()? key_press(_K, _M, hold) : false};
 	static toString   = function() /*=>*/ {return key_get_name(_K, _M)};

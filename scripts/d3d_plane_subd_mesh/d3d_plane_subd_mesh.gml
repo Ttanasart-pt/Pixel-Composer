@@ -1,4 +1,4 @@
-function __3dPlane_Sub(_normal = 0, _two_side = false) : __3dObject() constructor {
+function __3dPlane_Sub(_normal = 2, _two_side = false) : __3dObject() constructor {
 	VF = global.VF_POS_NORM_TEX_COL;
 	render_type = pr_trianglelist;
 	
@@ -8,7 +8,6 @@ function __3dPlane_Sub(_normal = 0, _two_side = false) : __3dObject() constructo
 	
 	static initModel = function() {
 		object_counts = 1 + two_side;
-		
 		var nx = 0, ny = 0, nz = 0;
 		var vx = 0, vy = 0, vz = 0;
 		
@@ -16,21 +15,14 @@ function __3dPlane_Sub(_normal = 0, _two_side = false) : __3dObject() constructo
 		var subh = subdivision[1];
 		
 		switch(normal) {
-			case 0 : 
-				nx = 1; ny = 0; nz = 0;
-				vx = 0; vy = 1; vz = 1;
-				break;
+			case 0 : nx = 1; ny = 0; nz = 0;
+				     vx = 0; vy = 1; vz = 1; break;
 			
-			case 1 : 
-				nx = 0; ny = 1; nz = 0;
-				vx = 1; vy = 0; vz = 1;
-				break;
+			case 1 : nx = 0; ny = 1; nz = 0;
+				     vx = 1; vy = 0; vz = 1; break;
 			
-			case 2 : 
-				nx = 0; ny = 0; nz = 1;
-				vx = 1; vy = 1; vz = 0;
-				break;
-				
+			case 2 : nx = 0; ny = 0; nz = 1;
+				     vx = 1; vy = 1; vz = 0; break;
 		}
 		
 		var _vt = array_create(subw * subh * 6);
