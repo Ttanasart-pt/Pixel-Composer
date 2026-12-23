@@ -6,6 +6,11 @@
         "date": "2026-12-23T06:53:15.222Z",
         "node": "Rigidsim",
         "commit": "**Rigidsim**: Add animation toggle, pre-render control."
+      },
+      {
+        "date": "2026-12-23T09:12:21.766Z",
+        "node": "MK IsoCube",
+        "commit": "**MK IsoCube**: Fix setting size to zero create default surface with a single pixel."
       }
     ]
   },

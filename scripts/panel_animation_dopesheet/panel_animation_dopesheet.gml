@@ -4329,27 +4329,27 @@ function Panel_Animation_Dopesheet() {
         	}
         }
         
-        if(!animActive && dopesheet_h > ui(64)) {
-        	var cx = bar_x + bar_w / 2;
-        	var cy = pd + dopesheet_h / 2;
-        	
-        	draw_set_text(f_p2, fa_center, fa_bottom, COLORS._main_text_sub, .75);
-        	draw_text_add(cx, cy - ui(0), __txt("No Animation"))
-        	draw_set_alpha(1);
-        	
-        	draw_set_text(f_p3, fa_center, fa_center, COLORS._main_text_sub);
-        	var bt = __txt("Enable Animation");
-        	var bw = string_width(bt) + ui(24);
-        	var bh = string_height(bt) + ui(12);
-        	
-        	var bx = cx - bw / 2;
-        	var by = cy + ui(2);
-        	var bb = buttonInstant(THEME.button_hide_fill, bx, by, bw, bh, [mx,my], pHOVER, pFOCUS)
-        	
-        	if(bb == 2) PROJECT.animator.is_animated = true;
-        	draw_set_color(bb? COLORS._main_text_accent : COLORS._main_text_sub);
-			draw_text_add(cx, by + bh / 2, bt);
-        }
+        // if(!animActive && dopesheet_h > ui(64)) {
+        // 	var cx = bar_x + bar_w / 2;
+        // 	var cy = pd + dopesheet_h / 2;
+        // 	
+        // 	draw_set_text(f_p2, fa_center, fa_bottom, COLORS._main_text_sub, .75);
+        // 	draw_text_add(cx, cy - ui(0), __txt("No Animation"))
+        // 	draw_set_alpha(1);
+        // 	
+        // 	draw_set_text(f_p3, fa_center, fa_center, COLORS._main_text_sub);
+        // 	var bt = __txt("Enable Animation");
+        // 	var bw = string_width(bt) + ui(24);
+        // 	var bh = string_height(bt) + ui(12);
+        // 	
+        // 	var bx = cx - bw / 2;
+        // 	var by = cy + ui(2);
+        // 	var bb = buttonInstant(THEME.button_hide_fill, bx, by, bw, bh, [mx,my], pHOVER, pFOCUS)
+        // 	
+        // 	if(bb == 2) PROJECT.animator.is_animated = true;
+        // 	draw_set_color(bb? COLORS._main_text_accent : COLORS._main_text_sub);
+		// 	draw_text_add(cx, by + bh / 2, bt);
+        // }
     }
     
     function setActionTooltip(txt, time = 1) { tooltip_action = txt; tooltip_action_time = time; return self; }

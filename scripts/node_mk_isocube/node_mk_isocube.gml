@@ -410,6 +410,9 @@ function Node_MK_IsoCube(_x, _y, _group = noone) : Node_Processor(_x, _y, _group
 				
 		}
 		
+		ssw = max(1, ssw);
+		ssh = max(1, ssh);
+		
 		view_offset = [ox,oy];
 		_outData[0] = surface_verify(_outData[0], ssw, ssh);
 		_outData[1] = surface_verify(_outData[1], ssw, ssh);

@@ -133,7 +133,7 @@ function AnimationManager(_project = PROJECT) constructor {
 	}
 	
 	static play   = function() {
-		if(!isAnimated()) return;
+		// if(!isAnimated()) return;
 		
 		if(is_simulating)	setFrame(0);
 		else				firstFrame();
@@ -149,7 +149,7 @@ function AnimationManager(_project = PROJECT) constructor {
 	}
 	
 	static render = function() {
-		if(!isAnimated()) return;
+		// if(!isAnimated()) return;
 		
 		if(is_simulating)	setFrame(0);
 		else				firstFrame();

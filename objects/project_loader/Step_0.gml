@@ -193,6 +193,8 @@ switch(load_process) {
 	    
 	    try      { array_foreach(PROJECT.allNodes, function(n,i) /*=>*/ {return n.afterLoad()});  } 
 	    catch(e) { log_warning("LOAD, afterLoad", exception_print(e)); }
+	    
+	    PROJECT.toCheckAnimation = true;
 	        
 	    run_in(2, function() /*=>*/ { 
 	    	if(PANEL_PREVIEW)   PANEL_PREVIEW.fullView();
