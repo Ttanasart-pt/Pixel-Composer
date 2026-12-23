@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"d3d_plane_mesh",
   "parent":{
-    "name":"primitive",
-    "path":"folders/nodes/data/3D/d3d_mesh/primitive.yy",
+    "name":"plane",
+    "path":"folders/nodes/data/3D/d3d_mesh/primitive/plane.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

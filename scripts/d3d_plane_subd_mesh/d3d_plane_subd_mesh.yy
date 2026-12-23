@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"d3d_plane_subd_mesh",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"d3d_plane_subd_mesh",
+  "parent":{
+    "name":"plane",
+    "path":"folders/nodes/data/3D/d3d_mesh/primitive/plane.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

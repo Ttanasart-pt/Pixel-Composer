@@ -434,7 +434,7 @@ function Panel_Animation() : PanelContent() constructor {
         
     	if(pHOVER && point_in_rectangle(mx, my, bar_x, ui(16), bar_x + bar_w, bar_y + bar_h)) {
             var sca = timeline_scale;
-            setHOTKEY("Timeline", [Key(mk_wheel,MOD_KEY.shift), "Pan"], [Key(mk_wheel,MOD_KEY.ctrl), "Scroll Horizontal"], 
+            setHOTKEY("Timeline", [Key(mk_wheel,MOD_KEY.shift), "Scroll Horizontal"], [Key(mk_wheel,MOD_KEY.ctrl), "Scroll Vertical"], 
             	[Key(mk_wheel,MOD_KEY.alt), "Scroll Frame"], [Key(mk_wheel,MOD_KEY.alt|MOD_KEY.shift), "Keyframe Jump"] );
             
             if(MOUSE_WHEEL != 0) {

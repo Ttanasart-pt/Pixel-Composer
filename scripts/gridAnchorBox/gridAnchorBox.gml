@@ -1,15 +1,18 @@
 function gridAnchorBox(_onModify, _unit) : widget() constructor {
+	onModify = _onModify;
+	
 	tbx = textBox_Number( function(val) /*=>*/ {return onModify(toNumber(val), GRID_ANCHOR.x )}).setHide(1).setLabel("x");
 	tby = textBox_Number( function(val) /*=>*/ {return onModify(toNumber(val), GRID_ANCHOR.y )}).setHide(1).setLabel("y");
 	
 	unit      = _unit;
-	
 	widgets   = [tbx, tby];
 	widgetLen = array_length(widgets);
 	
 	static setInteract = function(n = noone) /*=>*/ { interactable = n; for( var i = 0; i < widgetLen; i++ ) widgets[i].setInteract(n); }
 	static register    = function(p = noone) /*=>*/ {                   for( var i = 0; i < widgetLen; i++ ) widgets[i].register(p);    }
 	static isHovering  = function() /*=>*/ {return array_any(widgets, function(w,i) /*=>*/ {return w.isHovering()})};
+	
+	////- Draw
 	
 	static fetchHeight = function(params) { return params.h; }
 	static drawParam   = function(params) {
