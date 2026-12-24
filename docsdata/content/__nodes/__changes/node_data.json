@@ -11,6 +11,11 @@
         "date": "2026-12-23T09:12:21.766Z",
         "node": "MK IsoCube",
         "commit": "**MK IsoCube**: Fix setting size to zero create default surface with a single pixel."
+      },
+      {
+        "date": "2026-12-24T07:35:41.172Z",
+        "node": "any",
+        "commit": "Introduced"
       }
     ]
   },

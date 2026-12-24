@@ -29,14 +29,14 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 	#endregion
 	
 	#region ---- Main & Active ----
+		x = _x;
+		y = _y;
+		
 		project      = PROJECT;
 		itype        = noone;
 		active       = true;
 		renderActive = true;
 		reqpass      = true;
-		
-		x = _x;
-		y = _y;
 		
 		node_id              = UUID_generate();
 		internalSeed         = seed_random(5);

@@ -199,7 +199,7 @@ function string_partial_match_array(strArray, keyArray, _arr = [0,[]]) {
 		var matchAny  = false;
 		var foundAll  = false;
 		
-		// print("i",i)
+		// print($"i: {i}, w: {weight}")
 			
 		for( var j = 0; j < lenBase && keyInd < lenKey; j++ ) {
 			var ind = (i + j) % lenBase;
@@ -214,6 +214,7 @@ function string_partial_match_array(strArray, keyArray, _arr = [0,[]]) {
 				}
 				
 				weight += wordStart * 10 + (ind == 0) * 10;
+				weight += (ind == keyInd) * 10;
 				
 				var textWrap = i > 0 && ind == 0;
 				weight -= textWrap  * 10;

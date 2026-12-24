@@ -940,6 +940,24 @@ function textBox(_input, _onModify) : textInput(_input, _onModify) constructor {
 			}
 			
 			if(sliding == 2) {
+				var xc = _x + _w / 2;
+				var yc = _y + _h / 2;
+				var dv = slider_cur_val - slider_def_val;
+				
+				var spac = ui(24);
+				var lamo = ceil(_w / spac);
+				var scis = gpu_get_scissor();
+				
+				gpu_set_scissor(_x, _y, _w, _h);
+				draw_set_color(COLORS._main_accent);
+				for( var i = -lamo; i < lamo; i++ ) {
+					var lx = xc + spac * i + (dv % spac);
+					draw_line(lx, _y,    lx, _y    + ui(4));
+					draw_line(lx, _y+_h, lx, _y+_h - ui(4));
+				}
+				draw_set_alpha(1);
+				gpu_set_scissor(scis);
+				
 				if(slider_object) {
 					slider_object.x = rx + _x;
 					slider_object.y = ry + _y;
@@ -995,7 +1013,6 @@ function textBox(_input, _onModify) : textInput(_input, _onModify) constructor {
 					if(slide_int)      _val = round(_val);
 					
 					_input_text  = string_real(_val);
-					
 					if(apply()) UNDO_HOLDING = true;
 				}
 				

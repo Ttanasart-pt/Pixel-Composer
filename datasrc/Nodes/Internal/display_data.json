@@ -1519,6 +1519,7 @@
             { "label": "/Create" },
             "Node_Gradient_Out",
             "Node_Gradient_Palette",
+            "Node_Gradient_Combine",
             { "label": "/Modifier" },
             "Node_Gradient_Shift",
             "Node_Gradient_Replace_Color",

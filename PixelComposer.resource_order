@@ -2203,6 +2203,7 @@
     {"name":"node_glow","order":35,"path":"scripts/node_glow/node_glow.yy",},
     {"name":"node_glsl","order":4,"path":"scripts/node_glsl/node_glsl.yy",},
     {"name":"node_gm_room","order":4,"path":"scripts/node_gm_room/node_gm_room.yy",},
+    {"name":"node_gradient_combine","order":17,"path":"scripts/node_gradient_combine/node_gradient_combine.yy",},
     {"name":"node_gradient_cos","order":3,"path":"scripts/node_gradient_cos/node_gradient_cos.yy",},
     {"name":"node_gradient_cube","order":12,"path":"scripts/node_gradient_cube/node_gradient_cube.yy",},
     {"name":"node_gradient_extract","order":8,"path":"scripts/node_gradient_extract/node_gradient_extract.yy",},

@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"node_gradient_combine",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"node_gradient_combine",
+  "parent":{
+    "name":"gradient",
+    "path":"folders/nodes/data/value/gradient.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
