@@ -963,7 +963,7 @@ function textBox(_input, _onModify) : textInput(_input, _onModify) constructor {
 					slider_cur_del = 0;
 				}
 				
-				if(mouse_rpress()) { //cancel
+				if(mouse_rpress()) { // Cancel
 					_input_text = string_real(slider_def_val);
 					sliding = 0;
 					apply();
@@ -975,22 +975,26 @@ function textBox(_input, _onModify) : textInput(_input, _onModify) constructor {
 					MOUSE_BLOCK = true;
 					var _sc  = power(10, slider_mulp);
 					var _sli = slide_speed * _sc * PREFERENCES.textbox_slide_speed;
+					var _upd = false;
 					
 					if(!mlock && is_array(slide_range)) _sli = (slide_range[1] - slide_range[0]) / _w * _sc;
+					if(key_mod_press(KCONTROL)) _sli *= 10;
+					if(key_mod_press(ALT))      _sli /= 10;
 					
 					if(abs(dx) > abs(dy)) {
 						slider_dx      += dx / w;
 						slider_cur_del += dx;
-						slider_cur_val  = slider_def_val + slider_cur_del * _sli;
-						
-						if(slide_range != noone) slider_cur_val = clamp(slider_cur_val, curr_range[0], curr_range[1]);
-						
-						var _val = slider_cur_val;
-						if(slide_snap > 0) _val = value_snap(_val, _sc / 100);
-						if(slide_int)      _val = round(_val);
-						
-						_input_text  = string_real(_val);
 					}
+					
+					slider_cur_val = slider_def_val + slider_cur_del * _sli;
+					if(slide_range != noone) 
+						slider_cur_val = clamp(slider_cur_val, curr_range[0], curr_range[1]);
+					
+					var _val = slider_cur_val;
+					if(slide_snap > 0) _val = value_snap(_val, _sc / 100);
+					if(slide_int)      _val = round(_val);
+					
+					_input_text  = string_real(_val);
 					
 					if(apply()) UNDO_HOLDING = true;
 				}
