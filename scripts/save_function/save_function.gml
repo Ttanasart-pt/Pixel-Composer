@@ -181,7 +181,7 @@ function SAVE_AT(project = PROJECT, path = "", _param = new save_param()) {
 	project.readonly = false;
 	if(_param.mark_modified)
 		project.modified = false;
-	project.path = path;
+	// project.path = path;
 	
 	log_message("FILE", _param.log_prefix + " " + path, THEME.noti_icon_file_save);
 	PANEL_MENU.setNotiIcon(THEME.noti_icon_file_save);

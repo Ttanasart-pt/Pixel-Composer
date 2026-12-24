@@ -1,0 +1,12 @@
+[
+  {
+    "version": "1.22.5.306",
+    "changes": [
+      {
+        "date": "2026-12-24T05:10:15.222Z",
+        "node": "",
+        "commit": "**Verlet Mesh**: Fix error on processing."
+      }
+    ]
+  }
+]

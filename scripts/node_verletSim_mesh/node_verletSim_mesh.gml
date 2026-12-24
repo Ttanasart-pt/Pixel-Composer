@@ -18,7 +18,7 @@ function Node_VerletSim_Mesh(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 	////- =UV
 	newInput( 2, nodeValue_Bool( "Remap",  false  ));
 	newInput( 3, nodeValue_Area( "UV Map", DEF_AREA_REF, { useShape : false } )).useUnit();
-	// input 5
+	// 5
 	
 	newOutput(0, nodeValue_Output("Mesh", VALUE_TYPE.mesh, noone)).setCustomData(global.VERLET_MESH_JUNC);
 	
@@ -112,14 +112,18 @@ function Node_VerletSim_Mesh(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 		
 		for( var i = 0; i < _amo; i++ ) {
 			var t  = mesh.triangles[i];
-			var p0 = mesh.points[t[0]];
-			var p1 = mesh.points[t[1]];
-			var p2 = mesh.points[t[2]];
+			var t0 = t[0];
+			var t1 = t[1];
+			var t2 = t[2];
+			
+			var p0 = mesh.points[t0];
+			var p1 = mesh.points[t1];
+			var p2 = mesh.points[t2];
 			
 			var T = new __verlet_triangle(p0, p1, p2);
-			T.e0  = _emap[$ __verlet_edge_index(p0, p1)];
-			T.e1  = _emap[$ __verlet_edge_index(p1, p2)];
-			T.e2  = _emap[$ __verlet_edge_index(p2, p0)];
+			T.e0  = _emap[$ __verlet_edge_index(t0, t1)];
+			T.e1  = _emap[$ __verlet_edge_index(t1, t2)];
+			T.e2  = _emap[$ __verlet_edge_index(t2, t0)];
 			
 			mesh.vtriangles[i] = T;
 		}

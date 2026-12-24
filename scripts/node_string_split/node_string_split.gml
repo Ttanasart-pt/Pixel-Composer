@@ -36,7 +36,7 @@ function Node_String_Split(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 			inputs[3].setVisible(_mode == 1);
 		#endregion
 		
-		if(_deli == "") return string_to_array(_text);
+		if(_deli == "") return string_to_array(_text, false);
 			
 		if(_mode == 0) {
 			_deli = string_replace_all(_deli, "\\n", "\n");

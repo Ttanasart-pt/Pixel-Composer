@@ -812,9 +812,7 @@ function nodeIndexStep() {
 		indexData.visible = is(_node, NodeObject)? _node.isVisible() : true;
 		
 		var _name    = string_lower(_node.getName());
-		
-		var _nmeArr  = string_trim_end(_name) + " ";
-		var _nameArr = string_to_array(_nmeArr);
+		var _nameArr = string_to_array(_name);
 		
 		indexData.name    = _name;
 		indexData.nameArr = _nameArr;
@@ -840,7 +838,7 @@ function nodeIndexStep() {
 			var _tag = _node.tags[k];
 			indexData.alias[k]      = _tag;
 			
-			var _tagArr = string_trim_end(string_lower(_tag)) + " ";
+			var _tagArr = string_lower(_tag);
 			indexData.aliasArray[k] = string_to_array(_tagArr);
 		}
 		

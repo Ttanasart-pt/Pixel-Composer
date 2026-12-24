@@ -1,6 +1,6 @@
 /// @description main directory, parameter
 // print("\n\n========== Game Start Begin ==========");
-// var res = string_partial_match_res("transform 3d ", "3d transform");
+// var res = string_partial_match_res("transform 3d", "3d transform");
 // print(res);
 // print("=========== Game Start End ===========\n\n");
 

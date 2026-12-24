@@ -1,4 +1,5 @@
-function string_to_array(str) {
+function string_to_array(str, pad = true) {
+	if(pad) str = string_trim_end(str) + " ";
 	var amo = string_length(str);
 	var arr = array_create(amo);
 	for( var i = 0; i < amo; i++ )
@@ -174,6 +175,8 @@ function string_partial_match_res(str, key, _arr = [0,[]]) {
 
 function string_partial_match_array(strArray, keyArray, _arr = [0,[]]) {
 	static _matCrr  = array_create(1000);
+    
+    // print(strArray, keyArray);
     
 	var lenBase = array_length(strArray);
 	var lenKey  = array_length(keyArray);
