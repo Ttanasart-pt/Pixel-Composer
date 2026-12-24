@@ -64,8 +64,6 @@ function scrollPane(_w, _h, ondraw) : widget() constructor {
 	static resize = function(_w, _h) {
 		w = _w;
 		h = _h;
-		surface_w = _w - ui(12) * (is_scroll || scroll_resize);
-		surface_h = _h;
 	}
 	
 	////- Get Set
@@ -95,6 +93,9 @@ function scrollPane(_w, _h, ondraw) : widget() constructor {
 		
 		var mmx = x + mx;
 		var mmy = y + my;
+		
+		surface_w = w - (scroll_s * 2) * (is_scroll || scroll_resize);
+		surface_h = h;
 		
 		whover  = hover;
 		wactive = active;

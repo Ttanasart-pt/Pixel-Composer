@@ -6,10 +6,10 @@ var _cnt = panel.getContent();
 DIALOG_WINDOW_START
 
 #region dialog	
-	var dpd = THEME_VALUE.dialog_padding;
-	var p = ui(8);
-	var m_in = point_in_rectangle(mouse_mx, mouse_my, _dialog_x + p, _dialog_y + p, _dialog_x + dialog_w - p, _dialog_y + dialog_h - p);
-	var m_ot = point_in_rectangle(mouse_mx, mouse_my, _dialog_x, _dialog_y, _dialog_x + dialog_w, _dialog_y + dialog_h);
+	var dpd = DIALOG_PAD;
+	
+	var m_in = point_in_rectangle(mouse_mx, mouse_my, _dialog_x + dpd, _dialog_y + dpd, _dialog_x + dialog_w - dpd, _dialog_y + dialog_h - dpd);
+	var m_ot = point_in_rectangle(mouse_mx, mouse_my, _dialog_x - dpd, _dialog_y - dpd, _dialog_x + dialog_w + dpd, _dialog_y + dialog_h + dpd);
 #endregion
 
 #region toolbar

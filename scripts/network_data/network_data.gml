@@ -47,3 +47,7 @@ function URL_get_domain(_url) {
     
     return _urll;
 }
+
+function network_get_current_ip() { // ahh...
+    return "127.0.0.1";
+}

@@ -525,12 +525,9 @@ function Panel_Preview() : PanelContent() constructor {
 			getPreviewData();
         })  .setIcon(THEME.icon_preview_original, function() /*=>*/ {return preview_original}, function() /*=>*/ {return preview_original? COLORS._main_accent : COLORS._main_icon})
         	.iconPad().setTooltip(new tooltipHotkey(__txt("Preview Original"), "Preview", "Preview Original"))
-    	);
+    	).setFont(f_p3).setAlign(fa_left).setScissor(false);
         
         sbChannelIndex       = [];
-        sbChannel.font       = f_p3;
-        sbChannel.align      = fa_left;
-        sbChannel.useScissor = false;
         
         pen_scroll   = 0;
 		pen_scroll_x = 0;
@@ -3782,7 +3779,7 @@ function Panel_Preview() : PanelContent() constructor {
             ww = max(ww, string_width(_name) + ui(40));
         }
         
-        if(TESTING && is_array(_node.temp_surface)) {
+        if(TESTING && !array_empty(_node.temp_surface)) {
             array_push(sbChannelIndex, -1);
             array_push(chName, -1);
             

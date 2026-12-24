@@ -228,19 +228,27 @@
 			var _y1 = diay + dialog_h;
 			var _sel_mask = 0;
 			
-			if(point_in_rectangle(mx, my, _x0, _y0, _x1, _y1)) {
-				if(distance_to_line(mx, my, _x1, _y0, _x1, _y1) < DIALOG_PAD) _sel_mask |= 1 << 0;
-				if(distance_to_line(mx, my, _x0, _y1, _x1, _y1) < DIALOG_PAD) _sel_mask |= 1 << 1;
-				if(distance_to_line(mx, my, _x0, _y0, _x0, _y1) < DIALOG_PAD) _sel_mask |= 1 << 2;
-				if(distance_to_line(mx, my, _x0, _y0, _x1, _y0) < DIALOG_PAD) _sel_mask |= 1 << 3;
+			var dp = DIALOG_PAD;
+			
+			if(point_in_rectangle(mx, my, _x0-dp, _y0-dp, _x1+dp, _y1+dp)) {
+				if(distance_to_line(mx, my, _x1, _y0, _x1, _y1) < dp) _sel_mask |= 1 << 0;
+				if(distance_to_line(mx, my, _x0, _y1, _x1, _y1) < dp) _sel_mask |= 1 << 1;
+				if(distance_to_line(mx, my, _x0, _y0, _x0, _y1) < dp) _sel_mask |= 1 << 2;
+				if(distance_to_line(mx, my, _x0, _y0, _x1, _y0) < dp) _sel_mask |= 1 << 3;
+				
+				var dp = DIALOG_PAD * 4;
+				if(point_in_rectangle(mx, my, _x0, _y0, _x0+dp, _y0+dp)) _sel_mask = 1 << 2 | 1 << 3;
+				if(point_in_rectangle(mx, my, _x1-dp, _y1-dp, _x1, _y1)) _sel_mask = 1 << 0 | 1 << 1;
+				if(point_in_rectangle(mx, my, _x0, _y1-dp, _x0+dp, _y1)) _sel_mask = 1 << 1 | 1 << 2;
+				if(point_in_rectangle(mx, my, _x1-dp, _y0, _x1, _y0+dp)) _sel_mask = 1 << 0 | 1 << 3;
 			}
 			
 			if(_sel_mask != 0) {
 				mouse_active = false;
 				
 				switch(_sel_mask) {
-					case 0b0001 : case 0b0100 : CURSOR = cr_size_we;   break;
-					case 0b0010 : case 0b1000 : CURSOR = cr_size_ns;   break;
+					case 0b0001 : case 0b0100 : CURSOR = cr_size_we;         break;
+					case 0b0010 : case 0b1000 : CURSOR = cr_size_ns;         break;
 					
 					case 0b0011 : CURSOR = cr_size_nwse; corner_drawing = 1; break;
 					case 0b1100 : CURSOR = cr_size_nwse; corner_drawing = 2; break;
@@ -250,10 +258,12 @@
 				
 				if(mouse_lpress(sFOCUS)) {
 					dialog_resizing = _sel_mask;
+					
 					dialog_resiz_sx = dialog_x;
 					dialog_resiz_sy = dialog_y;
 					dialog_resiz_sw = dialog_w;
 					dialog_resiz_sh = dialog_h;
+					
 					dialog_resiz_mx = mouse_rx;
 					dialog_resiz_my = mouse_ry;
 				}
@@ -291,7 +301,8 @@
 		var diax = dialog_x; 
 		var diay = dialog_y;
 	
-		var _r = dialog_resizable * 6;
+		var dp = DIALOG_PAD;
+		var _r = dialog_resizable * dp;
 		var x0 = diax            - _r;
 		var x1 = diax + dialog_w + _r;
 		var y0 = diay            - _r;

@@ -84,6 +84,7 @@ function scrollBox(_data, _onModify, _update_hover = true) : widget() constructo
 	static setPadding       = function(l) /*=>*/ { padding        = l; return self; }
 	static setPaddingItem   = function(l) /*=>*/ { item_pad       = l; return self; }
 	static setPaddingScroll = function(l) /*=>*/ { padding_scroll = l; return self; }
+	static setScissor       = function(l) /*=>*/ { useScissor     = l; return self; }
 	
 	static scroll = function(dir) /*=>*/ {
 		if(!is_array(data_list) || array_empty(data_list)) return;

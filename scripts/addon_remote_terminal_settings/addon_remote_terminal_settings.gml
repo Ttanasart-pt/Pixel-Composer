@@ -1,13 +1,15 @@
 function Remote_Terminal_Settings(_addon) : PanelContent() constructor {
-	title = __txt("Remote Terminal");
+	title     = __txt("Remote Terminal");
 	addonInst = _addon;
 	auto_pin  = true;
 	
 	w = ui(320);
 	h = ui(400);
 	
+	camo = 0;
+	
 	settings = [
-		new Setting_Item(
+		new Setting_Item( 
 			__txt("Active"),
 			new checkBox(function() /*=>*/ { if(addonInst.active) addonInst.deactivate(); else addonInst.activate(); }),
 			function()    /*=>*/   {return addonInst.active},
@@ -27,8 +29,8 @@ function Remote_Terminal_Settings(_addon) : PanelContent() constructor {
 	sc_terminal_output = new scrollPane(0, 0, function(_y, _m) /*=>*/ {
 		draw_clear_alpha(CDEF.main_dkblack, 1);
 		
-		var _w = sc_terminal_output.surface_w;
-		var _h = sc_terminal_output.surface_h;
+		var _w  = sc_terminal_output.surface_w;
+		var _h  = sc_terminal_output.surface_h;
 		
 		var _rx = x + sc_terminal_output.x;
 		var _ry = y + sc_terminal_output.y;
@@ -36,42 +38,49 @@ function Remote_Terminal_Settings(_addon) : PanelContent() constructor {
 		var _hover = sc_terminal_output.hover;
 		var _focus = sc_terminal_output.active;
 		
-		var hh = 0;
-		
-		draw_set_text(f_code, fa_left, fa_bottom, COLORS._main_text);
+		draw_set_text(f_code, fa_left, fa_top, COLORS._main_text);
 		
 		var _text = addonInst.outputLog;
 		var _tamo = array_length(_text);
 		
 		var tx = ui(8);
-		var ty = _h - ui(4);
+		var ty = ui(6) + _y;
+		var hh = ui(6);
+		
+		var ss = .85;
+		var lh = line_get_height(f_code) * ss;
 		
 		BLEND_ADD
-		for(var i = _tamo - 1; i >= 0; i--) {
+		gpu_set_texfilter(true);
+		for( var i = 0; i < _tamo; i++ ) {
 			var outp = _text[i];
 			
-			draw_text(tx, ty, outp);
-			var th = string_height(outp);
+			var cc = string_starts_with(outp, ">")? COLORS._main_text : COLORS._main_text_sub;
+			draw_set_color(cc);
 			
-			ty -= th;
+			draw_text_transformed(tx, ty, outp, ss, ss, 0);
+			var th = string_height(outp) * ss;
+			
+			ty += th;
 			hh += th;
 		}
+		gpu_set_texfilter(false);
 		BLEND_NORMAL
 		
-		return hh;
+		if(camo != _tamo) sc_terminal_output.setScroll(-max(0, hh - _h + lh));
+		camo = _tamo;
+		
+		return hh + ui(6);
 	});
 	
 	function drawContent() { 
-		if(!instance_exists(addonInst)) {
-			close();
-			return;
-		}
+		if(!instance_exists(addonInst)) { close(); return; }
 		
 		var pd = padding;
 		var px = pd;
-		var py = pd;
+		var py = ui(4);
 		var pw = w - pd * 2;
-		var ph = h - pd * 2;
+		var ph = h - pd - ui(4);
 		
 		for( var i = 0, n = array_length(settings); i < n; i++ ) {
 			var sett = settings[i];
@@ -99,11 +108,15 @@ function Remote_Terminal_Settings(_addon) : PanelContent() constructor {
 		py += ui(4);
 		ph -= ui(4);
 		
+		var trmx = px - ui(4);
+		var trmy = py;
+		var trmw = pw + ui(8);
+		var trmh = ph + ui(4);
+		
 		sc_terminal_output.setFocusHover(pFOCUS, pHOVER);
-		sc_terminal_output.verify(pw + ui(8), ph + ui(4));
-		sc_terminal_output.drawOffset(px - ui(4), py, mx, my);
+		sc_terminal_output.verify(trmw - ui(4), trmh);
+		sc_terminal_output.drawOffset(trmx, trmy, mx, my);
 		
-		draw_sprite_stretched_ext(THEME.ui_panel, 1, px - ui(4), py, pw + ui(8), ph + ui(4), COLORS._main_icon, .5);
-		
+		draw_sprite_stretched_ext(THEME.ui_panel, 1, trmx, trmy, trmw, trmh, COLORS._main_icon, .5);
 	}
 }
