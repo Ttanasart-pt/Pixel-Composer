@@ -12,7 +12,7 @@
 	
 	globalvar CMD_COMMANDS; CMD_COMMANDS = {};
 	
-	_=new cmd_fn("flag", ["flag"], function(_args) /*=>*/ {
+	_=new cmd_fn("flag", [ARG("flag")], function(_args) /*=>*/ {
 		var flg = _args[0];
 		global.FLAG[$ flg] = !global.FLAG[$ flg];
 			
@@ -22,7 +22,7 @@
 		return _txt;
 	});
 	
-	_=new cmd_fn("get", ["variable"], function(_args) /*=>*/ {
+	_=new cmd_fn("get", [ARG("variable")], function(_args) /*=>*/ {
 		var key = string_trim(_args[0]);
 		var spl = string_split(key, ".");
 		var par = undefined;
@@ -34,7 +34,7 @@
 		return par;
 	});
 	
-	_=new cmd_fn("set", ["variable", "value"], function(_args) /*=>*/ {
+	_=new cmd_fn("set", [ARG("variable"), ARG("value")], function(_args) /*=>*/ {
 		var key = string_trim(_args[0]);
 		var val = string_trim(_args[1]);
 		var glb = PROJECT.globalNode;
@@ -68,32 +68,32 @@
 		CLI_EXPORT_AMOUNT            = 0;
 	});
 	
-	_=new cmd_fn("exit", [""], function(_args) /*=>*/ {
+	_=new cmd_fn("exit", [], function(_args) /*=>*/ {
 		game_end();
 	});
 	
-	_=new cmd_fn("print", ["txt"], function(_args) /*=>*/ {
+	_=new cmd_fn("print", [ARG("txt")], function(_args) /*=>*/ {
 		print(_args[0]);
 		return _args[0];
 	});
 	
-	_=new cmd_fn("netlog", ["key*"], function(_args) /*=>*/ {
+	_=new cmd_fn("netlog", [ARG("key","all")], function(_args) /*=>*/ {
 		var res = "";
+		var key = _args[0];
 		
-		if(array_length(_args) == 0) {
+		if(key == "all") {
 			for( var i = 0, n = array_length(NETWORK_LOG); i < n; i++ ) {
 				var _log = NETWORK_LOG[i];
 				res += $"{_log.time} - {_log.txt}\n";
 			}
 			
-		} else if(array_length(_args) == 1) {
-			var _key = _args[0];
-			if(!has(NETWORK_LOG_DATA, _key)) {
-				array_push(CMD, cmdLine($"[Error] netdat `{_key}` not found", COLORS._main_value_negative) );
+		} else {
+			if(!has(NETWORK_LOG_DATA, key)) {
+				array_push(CMD, cmdLine($"[Error] netdat `{key}` not found", COLORS._main_value_negative) );
 				return;
 			}
 			
-			res += NETWORK_LOG_DATA[$ _key] + "\n"; 
+			res += NETWORK_LOG_DATA[$ key] + "\n"; 
 		}
 		
 		res = string_trim_end(res);
@@ -101,19 +101,62 @@
 		return res;
 	});
 	
-	_=new cmd_fn("help", [], function(_args) /*=>*/ {
+	_=new cmd_fn("help", [ARG("cmd","all")], function(_args) /*=>*/ {
 		var _outp = "";
+		var key = _args[0];
 		
-		var _keys = struct_get_names(CMD_COMMANDS);
-		array_sort(_keys, true);
-		for( var i = 0, n = array_length(_keys); i < n; i++ ) 
-			_outp += $"{_keys[i]}\n";
-		
-		var _keys = struct_get_names(CMD_FUNCTIONS);
-		array_sort(_keys, true);
-		for( var i = 0, n = array_length(_keys); i < n; i++ ) 
-			if(!string_starts_with(_keys[i], "_")) _outp += $"{_keys[i]}\n";
+		if(key == "all") {
+			var _keys = struct_get_names(CMD_COMMANDS);
+			array_sort(_keys, true);
+			for( var i = 0, n = array_length(_keys); i < n; i++ ) 
+				_outp += $"{_keys[i]}\n";
 			
+			var _keys = struct_get_names(CMD_FUNCTIONS);
+			array_sort(_keys, true);
+			for( var i = 0, n = array_length(_keys); i < n; i++ ) 
+				if(!string_starts_with(_keys[i], "_")) _outp += $"{_keys[i]}\n";
+				
+		} else {
+			var _cmd = _args[0];
+			
+			var _hasc = true;
+			var _name = _cmd;
+			var _arguments = [];
+			
+			if(has(CMD_COMMANDS, _cmd)) {
+				var cmd = CMD_COMMANDS[$ _cmd];
+				_arguments = cmd.args;
+				
+			} else if(has(CMD_FUNCTIONS, _cmd)) {
+				var cmd = CMD_FUNCTIONS[$ _cmd];
+				_arguments = cmd.args;
+				
+			} else
+				_hasc = false;
+			
+			if(_hasc) {
+				var args = "";
+				for( var i = 0, n = array_length(_arguments); i < n; i++ ) {
+					var _a = _arguments[i];
+					args += $"    {_a.name}";
+					if(_a.def != undefined) {
+						args += " = "
+						
+						if(_a.fn) args += "[internal function]";
+						else {
+							if(is_string(_a.def)) args += $"\"{_a.def}\"";
+							else args += $"{_a.def}";
+						}
+					}
+					args += "\n";
+				}
+				
+				_outp = $"NAME\n    {_name}\n\nARGUMENTS\n{args}";	
+				
+			} else
+				_outp = $"Command {_cmd} not existed.";
+		}
+		
 		print(_outp);
 		return _outp;
 	});
@@ -125,6 +168,12 @@ function cmd_fn(_cmd, _args, _fn) constructor {
 	cmd  = _cmd;
 	args = _args;
 	fn   = _fn;
+	
+	argcount = 0;
+	for( var i = 0, n = array_length(args); i < n; i++ ) {
+		if(args[i].def != undefined) continue;
+		argcount++;
+	}
 }
 
 function cmd_program() constructor {
@@ -137,10 +186,11 @@ function cmd_program() constructor {
 
 	////- Commands
 	
-function cmd_error_param(command) {
-	var _txt = $"[Error] `{command}` not enough argument."; 
+function cmd_error_param(command, amo) {
+	var _txt = $"[Error] `{command}` not enough argument [{amo}]."; 
 	array_push(CMD, cmdLine(_txt, COLORS._main_value_negative) ); 
 	log_console(_txt, true); 
+	return _txt;
 }
 
 function cmd_submit(command) {
@@ -148,64 +198,40 @@ function cmd_submit(command) {
 	array_push(CMD, cmdLineIn(command));
 	array_push(CMDIN, command);
 	
-	var raw = string_splice(command, " ", false, false);
-	var opt = [];	
-	var cmd = [];
+	var raw = string_split(command, " ", false, 1);
 	
-	for( var i = 0, n = array_length(raw); i < n; i++ ) {
-		var _c = string_trim(raw[i]);
-		array_push(string_starts_with(_c, "-")? opt : cmd, _c);
-	}
+	var cmd_type = string_trim(array_safe_get_fast(raw, 0, ""));
+	var cmd_args = string_trim(array_safe_get_fast(raw, 1, ""));
 	
-	var cmd_type = cmd[0];
-	if(has(CMD_COMMANDS, cmd_type)) {
-		array_delete(cmd, 0, 1);
-		
-		var _cmd = CMD_COMMANDS[$ cmd_type];
-		var _arg = _cmd.args;
-		var _fn  = _cmd.fn;
-		
-		if(array_length(cmd) < array_length(_arg)) { 
-			cmd_error_param(cmd_type); 
-			return undefined;
-		}
-		
-		return _fn(cmd);
-	}
-    
-	if(has(CMD_FUNCTIONS, cmd[0])) {
-		var _f    = CMD_FUNCTIONS[$ cmd[0]];
-		var _vars = string_splice(array_safe_get_fast(cmd, 1, ""), ",");
-		var _args = [];
-			
-		for( var i = 0, n = array_length(_f.args); i < n; i++ ) {
-			var _arg = _f.args[i];
+	var _vars = string_split(cmd_args, ",", false);
+	var _vamo = array_length(_vars);
+	var _args = [];
+	
+	var _fn = undefined;
+	if(has(CMD_COMMANDS, cmd_type))  _fn = CMD_COMMANDS[$ cmd_type];
+	if(has(CMD_FUNCTIONS, cmd_type)) _fn = CMD_FUNCTIONS[$ cmd_type];
+	
+	if(_fn != undefined) {
+		for( var i = 0, n = array_length(_fn.args); i < n; i++ ) {
+			var _arg = _fn.args[i];
 			var _def = _arg.fn? _arg.def() : _arg.def;
-				
-			if(i < array_length(_vars) && _vars[i] != "") {
+			_args[i] = _def;
+			
+			if(i < _vamo && _vars[i] != "") {
 				if(is_real(_def)) _args[i] = toNumber(_vars[i]);
 				else              _args[i] = _vars[i];
-			} else 
-				_args[i] = _def;
+			}
+			
 		}
 		
-		callFunction(cmd[0], _args);
-		cli_wait();
-		print($"Calling {cmd[0]} with arguments {_args}");
-		return "";
+		if(has(CMD_COMMANDS,  cmd_type)) return _fn.fn(_args);
+		if(has(CMD_FUNCTIONS, cmd_type)) return call(_fn.fn, _args);
 	}
 	
-	var _scr = asset_get_index(cmd[0]);
+	var _scr = asset_get_index(cmd_type);
 	if(_scr) {
-		var _args = [];
-		for( var i = 1, n = array_length(cmd); i < n; i++ ) {
-			var _val = cmd[i];
-			if(isNumber(_val)) _val = toNumber(_val);
-			array_push(_args, _val);
-		}
-		
 		var ret = call(_scr, _args);
-		print($"Calling {cmd[0]} with arguments {_args}");
+		print($"Calling {cmd_type} with arguments {_args}");
 		return ret;
 	} 
 	

@@ -4,10 +4,10 @@
 	#macro ARG  new __fnArgument
 	#macro CALL _args = []; for(i = 0; i < argument_count; i++) _args[i] = argument[i]; callStatusFunction
 	
-	function __fnArgument(name, def, fn = false) constructor {
-		self.name = name;
-		self.def  = def;
-		self.fn   = fn;
+	function __fnArgument(_name, _def = undefined, _fn = false) constructor {
+		name = _name;
+		def  = _def;
+		fn   = _fn;
 	}
 	
 	globalvar CMD_FUNCTIONS; CMD_FUNCTIONS    = {};
@@ -57,14 +57,17 @@ function functionObject(_context, _name, _key, _mod, _action, _param = noone) co
 	params  = _param;
 	hide    = false;
 	
-	fnName  = string_to_var2(_context, _name);
+	var fname = string_replace_all(_name, ".", "");
+	    fname = string_replace_all(fname, " > ", " ");
+	fnName  = string_to_var2(_context, fname);
 	menu    = noone;
 	spr     = noone;
 	
 	dev     = false;
 	
 	FUNCTIONS[$ fnName]     = self;
-	CMD_FUNCTIONS[$ fnName] = { action: _action, args: [] };
+	CMD_FUNCTIONS[$ fnName] = self;
+	args    = [];
 	
 	static getLname = function() /*=>*/ {
 		var elp = string_ends_with(name, "...");
@@ -84,7 +87,7 @@ function functionObject(_context, _name, _key, _mod, _action, _param = noone) co
 		return self;
 	}
 	
-	static action = function(_dat = undefined) {
+	function action(_dat = undefined) {
 		if(!is_callable(fn)) return;
 		var _res;
 		
@@ -109,8 +112,8 @@ function functionObject(_context, _name, _key, _mod, _action, _param = noone) co
 	static setTContext    = function(_p) /*=>*/ { tooltipContext = _p; hotkey.tooltipContext = _p;   return self; }
 	static setCommandName = function(_p) /*=>*/ { comName = _p;                                      return self; }
 	
-	static setSpr  = function(_spr    ) /*=>*/ { spr = _spr; if(menu) menu.spr = _spr;               return self; }
-	static setArg  = function(_args=[]) /*=>*/ { CMD_FUNCTIONS[$ fnName] = { action, args: _args };  return self; }
+	static setSpr  = function(_spr ) /*=>*/ { spr  = _spr; if(menu) menu.spr = _spr; return self; }
+	static setArg  = function(_args) /*=>*/ { args = _args;                          return self; }
 	
 	static setHold = function(_spd=1  ) /*=>*/ { hotkey.setHold(_spd);                               return self; }
 	static setDev  = function(        ) /*=>*/ { dev = true; if(menu) menu.color = CDEF.red;         return self; }
@@ -164,7 +167,7 @@ function callFunction(name, args) {
 	INLINE
 	
 	var _f = CMD_FUNCTIONS[$ name];
-	call(_f.fn, args);
+	call(_f.action, args);
 	
 	return true;
 }

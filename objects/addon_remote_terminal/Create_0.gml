@@ -47,9 +47,9 @@ function submitCommand(data, _retSoc) {
 		if(is_string(res) && res != "") {
 			log(res);
 			
-			var _buff = buffer_create(1, buffer_grow, 1);
+			var _buff = buffer_create(0, buffer_grow, 1);
 			buffer_to_start(_buff);
-			buffer_write(_buff, buffer_string, res);
+			buffer_write(_buff, buffer_text, res);
 			network_send_raw(_retSoc, _buff, buffer_get_size(_buff), network_send_text);
 			buffer_delete(_buff);
 		}

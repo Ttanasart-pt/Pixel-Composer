@@ -34,7 +34,7 @@
             registerFunction("", "Save",            "S",    c,   SAVE      ).setMenu("save",           THEME.save)
             registerFunction("", "Save As",         "S",    c|s, SAVE_AS   ).setMenu("save_as",        THEME.save)
             registerFunction("", "Save At",         "",     n,   SAVE_AT   ).setMenu("save_at",        THEME.save)
-                .setArg([ ARG("project", function() /*=>*/ {return PROJECT}, true), ARG("path", ""), ARG("log", "save at ") ])
+                .setArg([ ARG("project", function() /*=>*/ {return PROJECT}, true), ARG("path", "") ])
             
             registerFunction("", "Save All",         "S",   c|a, SAVE_ALL  ).setMenu("save_all",       THEME.icon_save_all)
             registerFunction("", "Open",             "O",   c,   LOAD      ).setMenu("open",           THEME.noti_icon_file_load)

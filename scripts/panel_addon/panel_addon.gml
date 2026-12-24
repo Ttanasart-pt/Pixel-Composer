@@ -130,14 +130,14 @@ function Panel_Addon() : PanelContent() constructor {
 				} else buttonInstant_Pad(bsp, _bx, _by, bs, bs, _m, false, false, "", THEME.folder, 0, bc, .5, ui(4))
 				
 				_bx -= bs + ui(4);
-				var _addObj = _addon.activatedInstance;
-				if(_act && _addObj && _addObj.panelMain) {
-					var bt = __txt("Addon settings");
-					
+				var ins = _addon.object != noone? instance_find(_addon.object, 0) : noone;
+				
+				if(_act && ins != noone) {
+					var bt  = __txt("Addon settings");
 					if(buttonInstant_Pad(bsp, _bx, _by, bs, bs, _m, _hover, _focus, bt, THEME.addon_setting, 0, bc, 1, ui(4)) == 2) {
 						if(_addon.type == 0)
-							 dialogPanelCall(new _addObj.panelMain(_addObj));
-						else dialogPanelCall(new addonPanel(_addObj, _addObj.panelMain));
+							 dialogPanelCall(new ins.panelMain(ins));
+						else dialogPanelCall(new addonPanel(ins, ins.panelMain));
 					}
 				} else 
 					buttonInstant_Pad(bsp, _bx, _by, bs, bs, _m, false, false, "", THEME.addon_setting, 0, bc, .5, ui(4));
