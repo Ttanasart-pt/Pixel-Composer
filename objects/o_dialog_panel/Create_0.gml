@@ -37,9 +37,6 @@ function setContent(_content) {
 		_dia_w = _content[$ "pref_w"]? ui(_content[$ "pref_w"]) : WIN_W * .75;
 		_dia_h = _content[$ "pref_h"]? ui(_content[$ "pref_h"]) : WIN_H * .75;
 		
-		_dia_w = min(_dia_w, WIN_W);
-		_dia_h = min(_dia_h, WIN_H);
-		
 		panel.verify(_dia_w, _dia_h);
 		
 		_cnt = __loadPanelStruct(panel, _content);
@@ -73,6 +70,9 @@ function setContent(_content) {
 		dialog_w = _dia_w +  padding * 2;
 		dialog_h = _dia_h + (padding * 2 + title_height) + ui(24);
 	}
+	
+	dialog_w = min(dialog_w, WIN_W - ui(32));
+	dialog_h = min(dialog_h, WIN_H - ui(32));
 	
 	dialog_w_min     = _cnt.min_w;
 	dialog_h_min     = _cnt.min_h;
