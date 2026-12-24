@@ -32,18 +32,35 @@
         
         if(!DEMO) {
             registerFunction("", "Save",            "S",    c,   SAVE      ).setMenu("save",           THEME.save)
+            	.setDesc("Save current project. Call file selector dialog if a project is not saved before.")
+                .setArg([])
+                
             registerFunction("", "Save As",         "S",    c|s, SAVE_AS   ).setMenu("save_as",        THEME.save)
+            	.setDesc("Save current project to a new location using file selector dialog.")
+                .setArg([])
+                
             registerFunction("", "Save At",         "",     n,   SAVE_AT   ).setMenu("save_at",        THEME.save)
+                .setDesc("Save project to a set location.")
                 .setArg([ ARG("project", function() /*=>*/ {return PROJECT}, true), ARG("path", "") ])
             
             registerFunction("", "Save All",         "S",   c|a, SAVE_ALL  ).setMenu("save_all",       THEME.icon_save_all)
+            	.setDesc("Save all opening projects.")
+                .setArg([])
+                
             registerFunction("", "Open",             "O",   c,   LOAD      ).setMenu("open",           THEME.noti_icon_file_load)
+            	.setDesc("Open project using file selector dialog.")
+                .setArg([])
+                
             registerFunction("", "Open in Safe Mode", "",   n,   LOAD_SAFE ).setMenu("open_safe",      THEME.noti_icon_file_load)
+            	.setDesc("Open project in safe mode.")
+                .setArg([])
             
             registerFunction("", "Open At",         "",     n,   LOAD_AT   ).setMenu("open_at",        THEME.noti_icon_file_load)
+            	.setDesc("Open project at a set location.")
                 .setArg([ ARG("path", ""), ARG("readonly", false), ARG("override", false) ])
             
             registerFunction("", "Append",          "",     n,   APPEND    ).setMenu("append",         )
+            	.setDesc("Load project content to the current project.")
                 .setArg([ ARG("path", ""), ARG("context", function() /*=>*/ {return PANEL_GRAPH.getCurrentContext()}, true) ])
             
             registerFunction("", "Recent Files",    "R",    c|s, function(_dat) /*=>*/ { 
@@ -68,8 +85,15 @@
                 }).setMenu("recent_files",, true);
                 
             registerFunction("", "Import Project .zip",  "", n, __IMPORT_ZIP    ).setMenuAlt( "Compressed Archive (zip)", "import_zip"  )
+            	.setDesc("Import project saved as .zip format.")
+                .setArg([])
+                
             registerFunction("", "Export Project .zip",  "", n, __EXPORT_ZIP    ).setMenuAlt( "Compressed Archive (zip)", "export_zip"  )
+            	.setDesc("Export project as .zip format (containing embeded assets.)")
+                .setArg([])
+                
             registerFunction("", "Export Project .json", "", n, __EXPORT_JSON   ).setMenuAlt( "JSON Struct (json)",       "export_json" )
+            	
             if(TESTING) {
             	registerFunction("", "Export Showcase Package",    "", n, __EXPORT_SHOWCASE          ).setMenuAlt( "Folder", "export_folder" )
             	registerFunction("", "Create Node Usage Repo",     "", n, Node_Usage_Repo_Create     ).setMenu( "create_node_repo" )
@@ -115,8 +139,13 @@
         registerFunction("", "Addons",              "",     n, function(_dat) /*=>*/ {
             var arr = [ MENU_ITEMS.addons, -1 ];
             
-            for( var i = 0, n = array_length(ADDONS); i < n; i++ )
-                array_push(arr, menuItem(ADDONS[i].name, function(d) /*=>*/ {return d.trigger(true)}).setParam(ADDONS[i]));
+            for( var i = 0, n = array_length(ADDONS); i < n; i++ ) {
+            	var _menu = menuItem(ADDONS[i].name, function(d) /*=>*/ {return d.trigger(true)})
+            					.setParam(ADDONS[i])
+            					.setToggle(function(m) /*=>*/ {return m.params.activated});
+            	
+            	array_push(arr, _menu);
+            }
             
             return submenuCall(_dat, arr);
         }).setMenu("addon_menu", THEME.addon_icon, true)

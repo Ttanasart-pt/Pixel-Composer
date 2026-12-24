@@ -53,9 +53,12 @@ function functionObject(_context, _name, _key, _mod, _action, _param = noone) co
 	comName = _name;
 	Lname   = name;
 	
+	desc = "";
+	
 	fn      = method(undefined, _action);
 	params  = _param;
 	hide    = false;
+	args    = [];
 	
 	var fname = string_replace_all(_name, ".", "");
 	    fname = string_replace_all(fname, " > ", " ");
@@ -67,7 +70,6 @@ function functionObject(_context, _name, _key, _mod, _action, _param = noone) co
 	
 	FUNCTIONS[$ fnName]     = self;
 	CMD_FUNCTIONS[$ fnName] = self;
-	args    = [];
 	
 	static getLname = function() /*=>*/ {
 		var elp = string_ends_with(name, "...");
@@ -113,6 +115,7 @@ function functionObject(_context, _name, _key, _mod, _action, _param = noone) co
 	static setCommandName = function(_p) /*=>*/ { comName = _p;                                      return self; }
 	
 	static setSpr  = function(_spr ) /*=>*/ { spr  = _spr; if(menu) menu.spr = _spr; return self; }
+	static setDesc = function(_desc) /*=>*/ { desc = _desc;                          return self; }
 	static setArg  = function(_args) /*=>*/ { args = _args;                          return self; }
 	
 	static setHold = function(_spd=1  ) /*=>*/ { hotkey.setHold(_spd);                               return self; }

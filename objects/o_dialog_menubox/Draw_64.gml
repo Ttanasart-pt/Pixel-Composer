@@ -287,7 +287,7 @@ DIALOG_WINDOW_START
 			}
 			
 			if(_menuItem.toggle != noone) {
-				var tog = _menuItem.toggle(_menuItem);
+				var tog = is_callable(_menuItem.toggle)? _menuItem.toggle(_menuItem) : _menuItem.toggle;
 				if(tog) draw_sprite_ui(THEME.icon_toggle, 0, xx + ui(24), yy + hght / 2,,,, COLORS._main_icon);
 			}
 			

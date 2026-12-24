@@ -35,7 +35,7 @@
 		reference = noone;
 		
 		amount = 1;
-		time   = $"{string_lead_zero(current_hour, 2)}:{string_lead_zero(current_minute, 2)}.{string_lead_zero(current_second, 2)}";
+		time   = current_timestamp();
 		
 		static setColor = function(_c) /*=>*/ { color     = _c; return self; }
 		static setRef   = function(_r) /*=>*/ { reference = _r; return self; }

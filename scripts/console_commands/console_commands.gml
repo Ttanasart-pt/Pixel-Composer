@@ -20,7 +20,7 @@
 		array_push(CMD, cmdLine(_txt, COLORS._main_value_positive) );
 		log_console(_txt, true);
 		return _txt;
-	});
+	}).setDesc("Toggle software flags.");
 	
 	_=new cmd_fn("get", [ARG("variable")], function(_args) /*=>*/ {
 		var key = string_trim(_args[0]);
@@ -32,7 +32,7 @@
 			else if(is_struct(par)) par = variable_struct_get(par, spl[i])
 		}
 		return par;
-	});
+	}).setDesc("Get software variable.");
 	
 	_=new cmd_fn("set", [ARG("variable"), ARG("value")], function(_args) /*=>*/ {
 		var key = string_trim(_args[0]);
@@ -61,21 +61,15 @@
 		array_push(CMD, cmdLine(_txt, COLORS._main_value_positive) );
 		log_console(_txt, true);
 		return _txt;
-	});
+	}).setDesc("Set software variable.");
 	
-	_=new cmd_fn("render", [], function(_args) /*=>*/ {
-		PROGRAM_ARGUMENTS._rendering = 1;
-		CLI_EXPORT_AMOUNT            = 0;
-	});
-	
-	_=new cmd_fn("exit", [], function(_args) /*=>*/ {
-		game_end();
-	});
+	_=new cmd_fn("render", [], function(_args) /*=>*/ { RenderAll(); }).setDesc("Render current project.");
+	_=new cmd_fn("exit",   [], function(_args) /*=>*/ { game_end();  }).setDesc("Close the software.");
 	
 	_=new cmd_fn("print", [ARG("txt")], function(_args) /*=>*/ {
 		print(_args[0]);
 		return _args[0];
-	});
+	}).setDesc("Print text to notification.");
 	
 	_=new cmd_fn("netlog", [ARG("key","all")], function(_args) /*=>*/ {
 		var res = "";
@@ -99,13 +93,16 @@
 		res = string_trim_end(res);
 		print(res);
 		return res;
-	});
+		
+	}).setDesc("Log network activity.");
 	
 	_=new cmd_fn("help", [ARG("cmd","all")], function(_args) /*=>*/ {
 		var _outp = "";
 		var key = _args[0];
 		
 		if(key == "all") {
+			_outp = "Command List:\n";
+			
 			var _keys = struct_get_names(CMD_COMMANDS);
 			array_sort(_keys, true);
 			for( var i = 0, n = array_length(_keys); i < n; i++ ) 
@@ -113,23 +110,39 @@
 			
 			var _keys = struct_get_names(CMD_FUNCTIONS);
 			array_sort(_keys, true);
-			for( var i = 0, n = array_length(_keys); i < n; i++ ) 
-				if(!string_starts_with(_keys[i], "_")) _outp += $"{_keys[i]}\n";
+			for( var i = 0, n = array_length(_keys); i < n; i++ )  {
+				var _key   = _keys[i];
+				var _fnObj = CMD_FUNCTIONS[$ _key];
+				if(_fnObj.context != "") continue;
+				
+				if(!string_starts_with(_key, "_")) _outp += $"{_key}\n";
+			}
+			
+			for( var i = 0, n = array_length(_keys); i < n; i++ )  {
+				var _key   = _keys[i];
+				var _fnObj = CMD_FUNCTIONS[$ _key];
+				if(_fnObj.context == "") continue;
+				
+				if(!string_starts_with(_key, "_")) _outp += $"{_key}\n";
+			}
 				
 		} else {
 			var _cmd = _args[0];
 			
 			var _hasc = true;
 			var _name = _cmd;
-			var _arguments = [];
+			var _description = "";
+			var _arguments   = [];
 			
 			if(has(CMD_COMMANDS, _cmd)) {
 				var cmd = CMD_COMMANDS[$ _cmd];
-				_arguments = cmd.args;
+				_description = cmd.desc;
+				_arguments   = cmd.args;
 				
 			} else if(has(CMD_FUNCTIONS, _cmd)) {
 				var cmd = CMD_FUNCTIONS[$ _cmd];
-				_arguments = cmd.args;
+				_description = cmd.desc;
+				_arguments   = cmd.args;
 				
 			} else
 				_hasc = false;
@@ -151,15 +164,19 @@
 					args += "\n";
 				}
 				
-				_outp = $"NAME\n    {_name}\n\nARGUMENTS\n{args}";	
+				_outp += $"NAME\n    {_name}\n\n";
+				if(_description != "")
+					_outp += $"DESCRIPTION\n    {_description}\n\n";
+				_outp += $"ARGUMENTS\n{args}\n\n";
 				
 			} else
-				_outp = $"Command {_cmd} not existed.";
+				_outp += $"Command {_cmd} not existed.";
 		}
 		
 		print(_outp);
 		return _outp;
-	});
+		
+	}).setDesc("Display help message.");
 	
 #endregion
 
@@ -168,12 +185,15 @@ function cmd_fn(_cmd, _args, _fn) constructor {
 	cmd  = _cmd;
 	args = _args;
 	fn   = _fn;
+	desc = "";
 	
 	argcount = 0;
 	for( var i = 0, n = array_length(args); i < n; i++ ) {
 		if(args[i].def != undefined) continue;
 		argcount++;
 	}
+	
+	static setDesc = function(_desc) /*=>*/ { desc = _desc; return self; }
 }
 
 function cmd_program() constructor {

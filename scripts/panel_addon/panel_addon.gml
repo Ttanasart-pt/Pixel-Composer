@@ -115,8 +115,12 @@ function Panel_Addon() : PanelContent() constructor {
 				} else
 					draw_sprite_stretched_ext(THEME.checkbox_def, 0, chx0, chy0, bs, bs, c_white, 1);
 				
-				if(_onStart)  draw_sprite_stretched_ext(THEME.checkbox_def, 2, chx0, chy0, bs, bs, COLORS._main_value_positive, 1);
-				else if(_act) draw_sprite_stretched_ext(THEME.checkbox_def, 2, chx0, chy0, bs, bs, COLORS._main_accent, 1);
+				if(_act) {
+					if(_onStart) draw_sprite_stretched_ext(THEME.checkbox_def, 2, chx0, chy0, bs, bs, COLORS._main_value_positive, 1);
+					else         draw_sprite_stretched_ext(THEME.checkbox_def, 2, chx0, chy0, bs, bs, COLORS._main_accent,         1);
+					
+				} else if(_onStart)
+					draw_sprite_stretched_ext(THEME.checkbox_def, 2, chx0, chy0, bs, bs, COLORS._main_value_positive, .25);
 				
 				var _bx = bx - bs;
 				var _by = by + bpd;
@@ -127,7 +131,7 @@ function Panel_Addon() : PanelContent() constructor {
 					if(b) hover = false;
 					if(b == 2) shellOpenExplorer(DIRECTORY + "Addons/" + _addon.name);
 					
-				} else buttonInstant_Pad(bsp, _bx, _by, bs, bs, _m, false, false, "", THEME.folder, 0, bc, .5, ui(4))
+				} else buttonInstant_Pad(bsp, _bx, _by, bs, bs, _m, false, false, "", THEME.folder, 0, bc, .5, ui(4));
 				
 				_bx -= bs + ui(4);
 				var ins = _addon.object != noone? instance_find(_addon.object, 0) : noone;

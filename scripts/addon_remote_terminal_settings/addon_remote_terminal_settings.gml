@@ -53,13 +53,23 @@ function Remote_Terminal_Settings(_addon) : PanelContent() constructor {
 		BLEND_ADD
 		gpu_set_texfilter(true);
 		for( var i = 0; i < _tamo; i++ ) {
-			var outp = _text[i];
 			
-			var cc = string_starts_with(outp, ">")? COLORS._main_text : COLORS._main_text_sub;
+			var _outp = _text[i];
+			var _time = _outp[0];  
+			var _log  = _outp[1];  
+			
+			var cc  = string_starts_with(_log, ">")? COLORS._main_text : COLORS._main_text_sub;
+			var ttx = tx;
+			
+			draw_set_color(COLORS._main_icon);
+			draw_set_alpha(.5);
+			draw_text_transformed(ttx, ty, _time, ss, ss, 0);
+			draw_set_alpha(1);
+			ttx += string_width(_time) * ss + ui(4);
+			
 			draw_set_color(cc);
-			
-			draw_text_transformed(tx, ty, outp, ss, ss, 0);
-			var th = string_height(outp) * ss;
+			draw_text_transformed(ttx, ty, _log, ss, ss, 0);
+			var th = string_height(_log) * ss;
 			
 			ty += th;
 			hh += th;

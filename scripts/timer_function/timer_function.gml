@@ -45,6 +45,10 @@ function current_time_to_string() {
 	return $"{current_year} {current_month} {current_day} {current_hour} {current_minute} {current_second}";
 }
 
+function current_timestamp() {
+	return $"{string_lead_zero(current_hour, 2)}:{string_lead_zero(current_minute, 2)}.{string_lead_zero(current_second, 2)}";
+}
+
 function get_seconds() { 
 	var _y = current_year;
 	var _m = current_month;

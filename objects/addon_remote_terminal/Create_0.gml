@@ -33,7 +33,7 @@ function refreshServer() {
 
 function setPort(_port) { if(port == _port) return; port = _port; refreshServer(); }
 
-function log(txt) { array_push(outputLog, txt); return self; }
+function log(txt) { array_push(outputLog, [current_timestamp(), txt]); return self; }
 
 function submitCommand(data, _retSoc) {
 	var dataLines = string_split(data, "\n", true);

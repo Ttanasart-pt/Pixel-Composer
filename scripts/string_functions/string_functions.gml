@@ -49,7 +49,7 @@ function string_to_var(str) {
 	return str;
 }
 
-function string_to_var2(context, name) { INLINE return string_to_var(context == ""? name : $"{context} {name}"); }
+function string_to_var2(context, name) { INLINE return context == ""? string_to_var(name) : $"{string_to_var(context)}.{string_to_var(name)}"; }
 function string_quote(str)             { INLINE return $"\"{str}\""; }
 
 function string_multiply(str, amo) { var s = ""; repeat(amo) s += str; return s; }
@@ -178,10 +178,7 @@ function string_partial_match_array(strArray, keyArray, _arr = [0,[]]) {
 	var lenBase = array_length(strArray);
 	var lenKey  = array_length(keyArray);
 	
-	if(lenBase == 0 || lenKey == 0) {
-		_arr[0] = -9999;
-		return _arr;
-	}
+	if(lenBase == 0 || lenKey == 0) { _arr[0] = -9999; return _arr; }
 	
 	var _matRng = array_verify(_arr[1], lenBase + 1);
 	var _matchw = -9999;
@@ -198,10 +195,14 @@ function string_partial_match_array(strArray, keyArray, _arr = [0,[]]) {
 		var matchAll  = lenBase == lenKey;
 		var matchAny  = false;
 		var foundAll  = false;
+		
+		// print("i",i)
 			
 		for( var j = 0; j < lenBase && keyInd < lenKey; j++ ) {
 			var ind = (i + j) % lenBase;
 			var baseChr  = strArray[ind];
+			
+			// print($"    j: {j}, ind: {ind}, baseChr: {baseChr}, keyChr: {keyChr}")
 			
 			if(baseChr == keyChr) {
 				if(matchPrev) {
@@ -236,6 +237,8 @@ function string_partial_match_array(strArray, keyArray, _arr = [0,[]]) {
 					matchAll = false;
 			}
 			
+			// print($"    - w: {weight}");
+			
 			wordStart = baseChr == " ";
 		}
 		
@@ -243,6 +246,8 @@ function string_partial_match_array(strArray, keyArray, _arr = [0,[]]) {
 		
 		weight -= abs(keyInd - lenKey) * 10;
 		weight += (j >= lenBase - 1 && matchAll && foundAll) * 100;
+		
+		// print(weight, _matchw);
 		
 		if(weight > _matchw) {
 			_matchw = weight;
@@ -259,9 +264,6 @@ function string_partial_match_array(strArray, keyArray, _arr = [0,[]]) {
 	_arr[1] = _matRng;
 	return _arr;
 }
-
-// print("\n\n========== Draw Line      =========="); print(string_partial_match_res("draw line",      "drawline"));
-// print("\n\n========== Draw Line Data =========="); print(string_partial_match_res("draw line data", "drawline"));
 
 function draw_text_match(_x, _y, _text, _search, _scale = 1) {
 	INLINE
