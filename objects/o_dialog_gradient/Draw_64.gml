@@ -91,7 +91,7 @@ DIALOG_WINDOW_START
 	var m   = mouse_ui;
 	var bc  = COLORS._main_icon;
 	
-	var bt = __txt("add_preset", "Add to preset");
+	var bt = __txt("add_to_preset", "Add to preset");
 	var b  = buttonInstant_Pad(bb, bx, by, bs, bs, m, hov, foc, bt, THEME.add);
 	if(b == 2) {
 		var dia = dialogCall(o_dialog_file_name, mouse_mx + ui(8), mouse_my + ui(8));
