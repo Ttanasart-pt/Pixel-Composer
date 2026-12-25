@@ -1,5 +1,4 @@
 #pragma use(uv)
-
 #region -- uv -- [1779523757.7465837]
     uniform sampler2D uvMap;
     uniform int   useUvMap;
@@ -36,6 +35,10 @@ varying vec4 v_vColour;
 uniform vec2  dimension;
 uniform float seed;
 
+uniform vec2  position;
+uniform float rotation;
+uniform vec2  scale;
+
 uniform vec2  levelIn, levelOut; float applyLevel(float v) { return mix(levelOut.x, levelOut.y, (v - levelIn.x) / (levelIn.y - levelIn.x)); }
 uniform int  colored;
 uniform vec2 colorRanR;
@@ -60,8 +63,13 @@ float frandom (in vec2 st) {
 }
 
 void main() {
+	float ang = radians(rotation);
+	mat2  rot = mat2(cos(ang), - sin(ang), sin(ang), cos(ang));
+	
 	float uva = 1.;
 	vec2  vtx = getUVA(v_vTexcoord, uva);
+	      vtx = (vtx - position / dimension) * rot / scale;
+	      vtx = floor(vtx * dimension) / dimension;
 	
 	if(colored == 0)
 		gl_FragColor = vec4(vec3(frandom(vtx)), 1.0);

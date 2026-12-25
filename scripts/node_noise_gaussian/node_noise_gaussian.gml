@@ -5,7 +5,7 @@ function Node_Noise_Gaussian(_x, _y, _group = noone) : Node_Shader_Generator(_x,
 	newInput( 1, nodeValue_Seed()).setShaderProp("seed");
 	
 	////- =Noise
-	newInput( 2, nodeValue_Vec2(    "Position", [0,0] )).setShaderProp("position");
+	newInput( 2, nodeValue_Vec2(    "Position", [0,0] )).setShaderProp("position").useUnit();
 	newInput( 3, nodeValue_Rotation("Rotation",  0    )).setShaderProp("rotation");
 	newInput( 4, nodeValue_Vec2(    "Scale",    [1,1] )).setShaderProp("scale");
 	

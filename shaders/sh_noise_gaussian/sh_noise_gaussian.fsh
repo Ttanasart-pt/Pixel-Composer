@@ -22,20 +22,22 @@ uniform sampler2D convertSurface2;
 float noise(vec2 p) { return fract(sin(dot(p, vec2(78.233,128.852))) * (43758.5453 + mod(seed, 100000.) / 10.)); }
 
 void main() {
-	vec2  tx  = 1. / dimension;
 	float ang = radians(rotation);
 	mat2  rot = mat2(cos(ang), - sin(ang), sin(ang), cos(ang));
 	
-	vec2 sx = (v_vTexcoord * rot) * scale - position;
+	vec2  vtx = v_vTexcoord;
+	      vtx = (vtx - position / dimension) * rot / scale;
+	      vtx = floor(vtx * dimension) / dimension;
+	
 	float n1, n2;
 	
 	if(convertMode == 0) {
-		n1 = noise(sx + vec2(3.9613, 1.6452)); n1 = max(n1, 0.001);
-		n2 = noise(sx + vec2(0.1654, 2.9873));
+		n1 = noise(vtx + vec2(3.9613, 1.6452)); n1 = max(n1, 0.001);
+		n2 = noise(vtx + vec2(0.1654, 2.9873));
 		
 	} else if(convertMode == 1) {
-		n1 = texture2D( convertSurface1, sx ).r;
-		n2 = texture2D( convertSurface2, sx ).r;
+		n1 = texture2D( convertSurface1, vtx ).r;
+		n2 = texture2D( convertSurface2, vtx ).r;
 		
 	}
 	
