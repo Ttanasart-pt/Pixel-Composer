@@ -109,9 +109,14 @@ function Node_Canvas_S(_x, _y, _group = noone) : Node(_x, _y, _group) constructo
 		
 		if(attributes.dimension[0] != _dim[0] || attributes.dimension[1] != _dim[1]) {
 			var _newSurf = surface_create(_dim[0], _dim[1]);
+			var ax = resize_anchor[0];
+			var ay = resize_anchor[1];
+			var dx = ax * (_dim[0] - attributes.dimension[0]);
+			var dy = ay * (_dim[1] - attributes.dimension[1]);
+			
 			surface_set_target(_newSurf);
 				DRAW_CLEAR
-				draw_surface_safe(_drwSurf);
+				draw_surface_safe(_drwSurf, dx, dy);
 			surface_reset_target();
 			
 			var newPxd = buffer_create(_dim[0] * _dim[1] * 4, buffer_grow, 1); 

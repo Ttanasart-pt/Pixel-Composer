@@ -6,6 +6,11 @@
         "date": "2026-12-25T05:47:33.247Z",
         "node": "Canvas",
         "commit": "**Canvas**: Fix scrambled output on resize."
+      },
+      {
+        "date": "2026-12-25T05:51:57.449Z",
+        "node": "Canvas",
+        "commit": "**Canvas**: Add anchor control to dimension to set which area/direction to resize."
       }
     ]
   },
