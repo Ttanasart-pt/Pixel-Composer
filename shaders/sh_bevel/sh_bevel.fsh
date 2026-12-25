@@ -261,6 +261,7 @@ void main() {
 	
 	float b1  = b0;
 	float stp = 1. / 4.;
+	float _minBevel = b0;
 	
 	for(float i = 0.; i < heiMax; i += stp) {
 		if(i > hei) break;
@@ -276,40 +277,44 @@ void main() {
 			}
 			
 			vec2 shf  = vec2(cos(ang), sin(ang));
-			if(shiftScale == 0) 
+			if(shiftScale == 0) {
 			     shf += shiftPx;
 			     shf *= floor(i + .5);
-	    	if(shiftScale == 1) 
+			}
+			     
+	    	if(shiftScale == 1) {
 	    		 shf *= 1. + cos(abs(shift_angle - ang)) * shift_distance;
 			     shf /= scale;
+	    	}
 			     
 			vec2 pxs = v_vTexcoord + shf * tx;
 			
 			col1 = sampleTexture( gm_BaseTexture, pxs );
 			float _b1  = bright(col1);
 			
-			if(_b1 < b1) {
-				slope_distance = min(slope_distance, floor(i + .5));
-				max_distance   = min(max_distance, (b0 - _b1) * hei);
-				b1 = min(b1, _b1);
-				
-				i = hei;
-				break;
+			if(_b1 < b0) {
+				float _slope_distance = floor(i + .5);
+				float _max_distance   = (b0 - _b1) * hei;
+				float _bevel = i / _max_distance;
+				      _bevel = mix(_b1, b0, _bevel);
+					
+				if(_bevel < _minBevel) {
+					_minBevel = _bevel;
+					b1 = _b1;
+				}
 			}
 		}
 	}
-		
+	
 	if(max_distance == 0.)
 		gl_FragColor = vec4(vec3(b0), col.a);
 	else {
-		float mx = slope_distance / max_distance;
+		float mx = _minBevel;
 		     if(slope == 1) mx = pow(mx, 3.) + 3. * mx * mx * (1. - mx);
 		else if(slope == 2)	mx = sqrt(1. - pow(mx - 1., 2.));
 		
 		if(slope_curve_use == 1) mx *= curveEval(slope_curve, slope_amount, mx);
 		
-		mx = clamp(mx, 0., 1.);
-		float prg = mix(b1, b0, mx);
-		gl_FragColor = vec4(vec3(prg), col.a) * v_vColour;
+		gl_FragColor = vec4(vec3(mx), col.a) * v_vColour;
 	}
 }
