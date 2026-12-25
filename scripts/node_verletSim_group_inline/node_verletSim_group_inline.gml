@@ -16,15 +16,20 @@ function Node_VerletSim_Inline(_x, _y, _group = noone) : Node_Collection_Inline(
 	newInput( 2, nodeValue_Dimension());
 	newInput( 3, nodeValue_Toggle( "Wall", 0b0000, [ "T", "B", "L", "R" ] ));
 	
+	////- =Animation
+	newInput( 4, nodeValue_Bool(  "Animated",       true ));
+	newInput( 5, nodeValue_Float( "Pre-Render",        0 ));
+	
 	////- =Simulation
 	newInput( 0, nodeValue_Int(  "Substep",   8     ));
 	newInput( 1, nodeValue_Vec2( "Gravity",  [0,.5] ));
-	// input 4
+	// 6
 	
 	newOutput( 0, nodeValue_Output("Mesh", VALUE_TYPE.mesh, noone)).setCustomData(global.VERLET_MESH_JUNC);
 	
 	input_display_list = [ 
 		[ "Domain",     false ],  2,  3, 
+		[ "Animation",  false ],  5, 
 		[ "Simulation", false ],  0,  1, 
 	];
 	
@@ -244,14 +249,48 @@ function Node_VerletSim_Inline(_x, _y, _group = noone) : Node_Collection_Inline(
 	
 	////- Nodes
 	
+	topoList = [];
+	prerendering = false;
+	
+	static preRender = function(_frames = 0) {
+		topoList     = NodeListSort(nodes, project);
+		prerendering = true;
+		
+		var _frame = 0;
+		repeat(_frames) {
+			for( var i = 0, n = array_length(topoList); i < n; i++ ) {
+				var node = topoList[i];
+				if(!node[$ "verlet_updater"] || !node.active) continue;
+				node.doUpdate(_frame);
+			}
+			
+			_frame++;
+		}
+		
+		prerendering = false;
+	}
+	
 	static update = function() {
-		verlet_dimension = inputs[2].getValue();
-		verlet_wall      = inputs[3].getValue();
+		#region data
+			verlet_dimension = inputs[ 2].getValue();
+			verlet_wall      = inputs[ 3].getValue();
+			
+			var _anim        = inputs[ 4].getValue();
+			var _presim      = inputs[ 5].getValue();
+			
+			verlet_substep   = inputs[ 0].getValue();
+			verlet_gravity   = inputs[ 1].getValue();
+		#endregion
 		
-		verlet_substep   = inputs[0].getValue();
-		verlet_gravity   = inputs[1].getValue();
+		is_simulation   = _anim;
+		update_on_frame = _anim;
+		colliders       = [];
 		
-		colliders        = [];
+		for( var i = 0, n = array_length(nodes); i < n; i++ )
+			if(nodes[i][$ "verlet_updater"]) nodes[i].update_on_frame = _anim;
+			
+		if(IS_FIRST_FRAME && _presim > 0)
+			preRender(_presim);
 	}
 	
 }

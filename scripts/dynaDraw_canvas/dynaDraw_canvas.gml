@@ -1,4 +1,5 @@
 function dynaDraw_canvas() : dynaDraw() constructor {
+	shape = false;
 	
 	surfaces      = [undefined];
 	surfaceBuffer =  undefined;

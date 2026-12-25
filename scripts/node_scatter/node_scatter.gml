@@ -650,7 +650,7 @@ function Node_Scatter(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 				}
 				
 			} else {
-				_dyna = is(_inSurf, dynaSurf);
+				_dyna = is(_inSurf, dynaSurf) && _inSurf.shape;
 				surface_valid_map[$ _inSurf] = is_surface(_inSurf);
 				surface_size_map[$ _inSurf]  = surface_get_dimension(_inSurf);
 			}
@@ -743,19 +743,10 @@ function Node_Scatter(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 			DRAW_CLEAR
 			
 			switch(blend) {
-				case 0 :
-					if(mulpA) BLEND_ALPHA_MULP
-					else      BLEND_ALPHA
-					break;
-					
-				case 1 : 
-					BLEND_ADD 
-					break;
-					
-				case 2 : 
-					BLEND_ALPHA_MULP
-					gpu_set_blendequation(bm_eq_max);
-					break;
+				case 0 : if(mulpA) BLEND_ALPHA_MULP
+					     else      BLEND_ALPHA break;
+				case 1 : BLEND_ADD break;
+				case 2 : BLEND_ALPHA_MULP gpu_set_blendequation(bm_eq_max); break;
 			}
 			
 			var positions = array_create(_amount);
@@ -1143,8 +1134,7 @@ function Node_Scatter(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 				clr	 = _atl.blend; 
 				alp	 = _atl.alpha;
 				
-				if(_dyna) surf.draw(_x, _y, _scx, _scy, _r, clr, alp);
-				else      draw_surface_ext(surf, _x, _y, _scx, _scy, _r, clr, alp);
+				draw_surface_ext_safe(surf, _x, _y, _scx, _scy, _r, clr, alp);
 				
 				if(_tile == 0) continue;
 				

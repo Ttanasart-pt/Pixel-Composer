@@ -3,6 +3,8 @@ function Node_VerletSim_Mesh_Cache(_x, _y, _group = noone) : Node(_x, _y, _group
 	color = COLORS.node_blend_verlet;
 	icon  = THEME.verletSim;
 	update_on_frame = true;
+	verlet_updater  = true;
+	
 	setDrawIcon();
 	setDimension(96, 48);
 	

@@ -196,6 +196,8 @@ function Node_IsoSurf(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 		[ "Data", false ], 1, 4, 
 	];
 	
+	////- Node
+	
 	static resetOffset = function() {
 		var _amo = getInputData(0);
 		var _off = array_create(_amo);
@@ -225,12 +227,16 @@ function Node_IsoSurf(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 	}
 	
 	static processData = function(_outData, _data, _array_index) {
-		var _amo    = _data[0];
-		var _surf   = _data[1];
-		var _ashft  = _data[2];
-		var _angle  = _data[3];
-		var _offset = _data[4];
-		var _iso    = is(_outData, dynaSurf_iso)? _outData : new dynaSurf_iso();
+		#region data
+			var _amo    = _data[ 0];
+			var _ashft  = _data[ 2];
+			var _angle  = _data[ 3];
+			
+			var _surf   = _data[ 1];
+			var _offset = _data[ 4];
+			
+			var _iso    = is(_outData, dynaSurf_iso)? _outData : new dynaSurf_iso();
+		#endregion
 		
 		_iso.offsetx = array_verify(_iso.offsetx, _amo);
 		_iso.offsety = array_verify(_iso.offsety, _amo);

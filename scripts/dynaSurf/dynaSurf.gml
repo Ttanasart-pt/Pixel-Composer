@@ -3,6 +3,8 @@ function dynaSurf() constructor {
 	parameters = [];
 	params     = {};
 	
+	shape = false;
+	
 	static getAbsolutePos = function(_x, _y, _xs = 1, _ys = 1, _rot = 0) {
 		var _w = getWidth() * _xs;
 		var _h = getHeight() * _ys;

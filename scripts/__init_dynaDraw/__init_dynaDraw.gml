@@ -41,6 +41,7 @@ function __init_dynaDraw() {
 function dynaDraw() : dynaSurf() constructor {
 	node    = noone;
 	editors = [];
+	shape   = true;
 	
 	static getWidth  = function() /*=>*/ {return 0};
 	static getHeight = function() /*=>*/ {return 0};

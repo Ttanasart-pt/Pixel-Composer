@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.5.307",
+    "changes": [
+      {
+        "date": "2026-12-25T03:45:42.301Z",
+        "node": "",
+        "commit": "**Repeat, Scatter**: Fix dynaSurf render as white square."
+      }
+    ]
+  },
+  {
     "version": "1.22.4.109",
     "changes": [
       {

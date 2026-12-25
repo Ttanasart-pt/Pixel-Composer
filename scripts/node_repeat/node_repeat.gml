@@ -565,7 +565,7 @@ function Node_Repeat(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) co
 			}
 			
 		} else if(is_surface(_surf)) {
-			_dyna = is(_surf, dynaSurf);
+			_dyna = is(_surf, dynaSurf) && _surf.shape;
 			_sdim = surface_get_dimension(_surf);
 			surface_size_map[$ _surf] = _sdim;
 		}
