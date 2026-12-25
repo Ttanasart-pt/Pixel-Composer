@@ -11,6 +11,11 @@
         "date": "2026-12-25T05:51:57.449Z",
         "node": "Canvas",
         "commit": "**Canvas**: Add anchor control to dimension to set which area/direction to resize."
+      },
+      {
+        "date": "2026-12-25T06:05:28.681Z",
+        "node": "Grid Warp, Grid Gradient",
+        "commit": "**Grid Warp, Grid Gradient**: Add property highlight when hovering on control gizmo."
       }
     ]
   },

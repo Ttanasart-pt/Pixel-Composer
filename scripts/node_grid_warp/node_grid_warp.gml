@@ -993,6 +993,12 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 			}
 			
 			draw_anchor(hvt == 0, ax, ay, ui(10), 0);
+			if(hvt == 0) {
+				var _name = inputs[i].name;
+				draw_set_text(f_p3, fa_center, fa_bottom, COLORS._main_accent);
+				draw_text_add(ax, ay - ui(8), _name);
+				_HIGHLIGHT_PROP = inputs[i];
+			}
 			
 			if(hvt != undefined) {
 				hoverIndex = i;

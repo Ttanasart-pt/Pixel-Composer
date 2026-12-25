@@ -503,7 +503,13 @@ function Node_Gradient_Grid(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 			draw_anchor(_hv, ax, ay, ui(8), 0, col, selection_filter[i]? COLORS._main_accent : c_white);
 			selection_filter[i] = false;
 			
-			if(_hv) hoverIndex = i;
+			if(_hv) {
+				hoverIndex = i;
+				var _name = inputs[i].name;
+				draw_set_text(f_p3, fa_center, fa_bottom, COLORS._main_accent);
+				draw_text_add(ax, ay - ui(8), _name);
+				_HIGHLIGHT_PROP = inputs[i];
+			}
 		}
 		
 		if(hoverIndex != undefined) {
