@@ -1,4 +1,5 @@
 function dynaSurf_iso() : dynaSurf() constructor {
+	amount  = 0;
 	angles  = [];
 	offsetx = [];
 	offsety = [];
@@ -9,7 +10,7 @@ function dynaSurf_iso() : dynaSurf() constructor {
 		var _ind  = 0;
 		var _minA = 360;
 		
-		for( var i = 0, n = array_length(angles); i < n; i++ ) {
+		for( var i = 0; i < amount; i++ ) {
 			var _dif = abs(angle_difference(_rot, angles[i]));
 			if(_dif < _minA) {
 				_minA = _dif;

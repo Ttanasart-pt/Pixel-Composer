@@ -6,6 +6,11 @@
         "date": "2026-12-25T03:45:42.295Z",
         "node": "Repeat, Scatter",
         "commit": "**Repeat, Scatter**: Fix dynaSurf render as white square."
+      },
+      {
+        "date": "2026-12-25T04:08:30.190Z",
+        "node": "IsoSurf",
+        "commit": "**IsoSurf**: Fix angle not update correctly."
       }
     ]
   },

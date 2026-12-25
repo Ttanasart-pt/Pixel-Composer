@@ -2,13 +2,13 @@ function Node_IsoSurf(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 	name = "IsoSurf";
 	
 	////- =Iso
-	newInput(0, nodeValue_Int(      "Direction",   4 )).setValidator(VV_min(1));
-	newInput(2, nodeValue_Rotation( "Angle Shift", 0 ));
-	newInput(3, nodeValue_Float(    "Angle Split", [ 0 * 90, 1 * 90, 2 * 90, 3 * 90 ])).setArrayDynamic().setArrayDepth(1);
+	newInput( 0, nodeValue_Int(      "Direction",   4 )).setValidator(VV_min(1)).rejectArray();
+	newInput( 2, nodeValue_Rotation( "Angle Shift", 0 ));
+	newInput( 3, nodeValue_Float(    "Angle Split", [ 0 * 90, 1 * 90, 2 * 90, 3 * 90 ])).setArrayDynamic().setArrayDepth(1);
 	
 	////- =Data
-	newInput(1, nodeValue_Surface(  "Surfaces" )).setVisible(true, true).setArrayDepth(1);
-	newInput(4, nodeValue_Vector(   "Offsets"  )).setArrayDepth(1);
+	newInput( 1, nodeValue_Surface(  "Surfaces" )).setVisible(true, true).setArrayDepth(1);
+	newInput( 4, nodeValue_Vector(   "Offsets"  )).setArrayDepth(1);
 	// 5
 	
 	newOutput(0, nodeValue_Output("IsoSurf", VALUE_TYPE.dynaSurface, noone));
@@ -19,10 +19,13 @@ function Node_IsoSurf(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 	drag_sv = 0;
 	drag_sa = 0;
 	
+	attributes.angles = [];
+	
 	angle_renderer = new Inspector_Custom_Renderer(function(_x, _y, _w, _m, _hover, _focus) {
 		var hh     = ui(240);
+		
+		var _amoun = getInputData(0);
 		var _surfs = getInputData(1);
-		var _angle = getInputData(3);
 		
 		var _kx = _x + _w / 2;
 		var _ky = _y + hh / 2;
@@ -30,9 +33,14 @@ function Node_IsoSurf(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 		draw_sprite_stretched_ext(THEME.ui_panel_bg, 1, _x, _y, _w, hh, COLORS.node_composite_bg_blend, 1);
 		draw_circle_ui(_kx, _ky, ui(24), .05, COLORS._main_icon, .5);
 		
-		var _khover = noone;
+		if(curr_amo != _amoun)
+			resetAngles();
 		
-		for( var i = 0, n = array_length(_angle); i < n; i++ ) {
+		var _angle  = attributes.angles;
+		var _khover = noone;
+		_amoun = min(_amoun, array_length(_angle));
+		
+		for( var i = 0; i < _amoun; i++ ) {
 			var _ang = _angle[i];
 			
 			var _knx = _kx + lengthdir_x(ui(22), _ang);
@@ -198,59 +206,53 @@ function Node_IsoSurf(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) c
 	
 	////- Node
 	
-	static resetOffset = function() {
-		var _amo = getInputData(0);
-		var _off = array_create(_amo);
-		
-		for( var i = 0, n = _amo; i < n; i++ )
-			_off[i] = [ 0, 0 ];
-		
-		inputs[4].setValue(_off);
-	}
+	curr_amo = 0;
 	
-	static onValueUpdate = function(index) {
-		if(index != 0) return;
-		
+	static resetAngles = function() {
 		var _amo = getInputData(0);
-		var _off = getInputData(4);
+		curr_amo = _amo;
 		
 		var _ang = array_create(_amo);
-		array_resize(_off, _amo);
+		var _off = array_create(_amo);
 		
 		for( var i = 0, n = _amo; i < n; i++ ) {
 			_ang[i] = 360 * (i / _amo);
 			_off[i] = array_verify(_off[i], 2);
 		}
 		
-		inputs[3].setValue(_ang);
+		attributes.angles = _ang;
 		inputs[4].setValue(_off);
+		triggerRender();
 	}
 	
 	static processData = function(_outData, _data, _array_index) {
 		#region data
 			var _amo    = _data[ 0];
 			var _ashft  = _data[ 2];
-			var _angle  = _data[ 3];
 			
 			var _surf   = _data[ 1];
-			var _offset = _data[ 4];
+			var _off    = _data[ 4];
 			
 			var _iso    = is(_outData, dynaSurf_iso)? _outData : new dynaSurf_iso();
 		#endregion
 		
-		_iso.offsetx = array_verify(_iso.offsetx, _amo);
-		_iso.offsety = array_verify(_iso.offsety, _amo);
+		if(curr_amo != _amo) resetAngles();
+		
+		_iso.amount   = _amo;
+		_iso.surfaces = array_verify(_iso.surfaces, _amo);
+		_iso.offsetx  = array_verify(_iso.offsetx,  _amo);
+		_iso.offsety  = array_verify(_iso.offsety,  _amo);
 		
 		for( var i = 0; i < _amo; i++ ) {
 			var _s = array_safe_get_fast(_surf, i, noone);
 			_iso.surfaces[i] = _s;
 			
-			var _off = array_safe_get_fast(_offset, i);
-			_iso.offsetx[i] = array_safe_get_fast(_off, 0);
-			_iso.offsety[i] = array_safe_get_fast(_off, 1);
+			var _of = array_safe_get_fast(_off, i);
+			_iso.offsetx[i] = array_safe_get_fast(_of, 0);
+			_iso.offsety[i] = array_safe_get_fast(_of, 1);
 		}
 		
-		_iso.angles      = _angle;
+		_iso.angles      = attributes.angles;
 		_iso.angle_shift = _ashft;
 		
 		return _iso;
