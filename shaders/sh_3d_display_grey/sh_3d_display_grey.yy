@@ -1,0 +1,12 @@
+{
+  "$GMShader":"",
+  "%Name":"sh_3d_display_grey",
+  "name":"sh_3d_display_grey",
+  "parent":{
+    "name":"3d_displace",
+    "path":"folders/nodes/data/3D/d3d_modifier/3d_displace.yy",
+  },
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}

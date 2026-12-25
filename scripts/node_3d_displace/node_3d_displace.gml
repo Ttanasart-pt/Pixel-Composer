@@ -15,15 +15,22 @@ function Node_3D_Displace(_x, _y, _group = noone) : Node_3D_Modifier(_x, _y, _gr
 		[ "Displace", false ], in_mesh + 0, in_mesh + 1, in_mesh + 3
 	];
 	
+	////- Node
+	
+	temp_surface   = [noone];
+	surface_buffer = noone;
+	
 	static processData = function(_output, _data, _array_index = 0, _frame = CURRENT_FRAME) { 
-		var _obj = _data[0];
-		var _tex = _data[in_mesh + 0];
-		var _hei = _data[in_mesh + 1];
-		var _trg = _data[in_mesh + 2];
-		var _nrm = _data[in_mesh + 3];
-		
-		if(!is(_obj, __3dObject))    return noone;
-		if(!is(_tex, __d3dMaterial)) return noone;
+		#region data
+			var _obj = _data[0];
+			var _tex = _data[in_mesh + 0];
+			var _hei = _data[in_mesh + 1];
+			var _trg = _data[in_mesh + 2];
+			var _nrm = _data[in_mesh + 3];
+			
+			if(!is(_obj, __3dObject))    return noone;
+			if(!is(_tex, __d3dMaterial)) return noone;
+		#endregion
 		
 		var _tsc  = _tex.texScale;
 		var _tif  = _tex.texShift;
@@ -31,13 +38,23 @@ function Node_3D_Displace(_x, _y, _group = noone) : Node_3D_Modifier(_x, _y, _gr
 		
 		if(!is_surface(_surf)) return _obj;
 		
-		var dim  = surface_get_dimension(_tex.surface);
+		var dim  = surface_get_dimension(_surf);
+		var sww = dim[0];
+		var shh = dim[1];
+		
 		var _sw  = dim[0] - 1;
 		var _sh  = dim[1] - 1;
 		
-		var buf  = buffer_from_surface(_tex.surface, false);
-		var _res = _obj.clone();
+		temp_surface[0] = surface_verify(temp_surface[0], sww, shh, surface_r16float);
+		surface_set_shader(temp_surface[0], sh_3d_display_grey);
+			shader_set_f( "height", _hei );
+			draw_surface(_surf, 0, 0);
+		surface_reset_shader();
 		
+		surface_buffer = buffer_verify(surface_buffer, sww * shh * 2, buffer_fixed);
+		buffer_get_surface(surface_buffer, temp_surface[0], 0);
+		
+		var _res  = _obj.clone();
 		var _vlen = array_length(_res.vertex);
 		var _tarr = _trg == -1? array_create_ext(_vlen, function(i) /*=>*/ {return i}) : [ clamp(_trg, 0, _vlen - 1) ];
 		
@@ -47,17 +64,13 @@ function Node_3D_Displace(_x, _y, _group = noone) : Node_3D_Modifier(_x, _y, _gr
 			
 			for( var j = 0, m = array_length(_vt); j < m; j++ ) {
 				var _v  = _vt[j];
-				var _vu = frac(clamp(_v.u, 0, 0.9999) * _tsc[0] + _tif[0]);
-				var _vv = frac(clamp(_v.v, 0, 0.9999) * _tsc[1] + _tif[1]);
+				var _vu = pfract(_v.u * _tsc[0] + _tif[0]);
+				var _vv = pfract(_v.v * _tsc[1] + _tif[1]);
 				
-				if(_vu < 0) _vu = 1 + _vu;
-				if(_vv < 0) _vv = 1 + _vv;
+				_vu = floor(_vu * _sw);
+				_vv = floor(_vv * _sh);
 				
-				_vu = round(_vu * _sw);
-				_vv = round(_vv * _sh);
-				
-				var _samp = buffer_getPixel(buf, dim[0], dim[1], _vu, _vv);
-				var _hh   = _hei * _color_get_light(_samp);
+				var _hh = buffer_peek(surface_buffer, (sww * _vv + _vu) * 2, buffer_f16);
 				
 				_v.x += _v.nx * _hh;
 				_v.y += _v.ny * _hh;
@@ -85,8 +98,6 @@ function Node_3D_Displace(_x, _y, _group = noone) : Node_3D_Modifier(_x, _y, _gr
 		}
 		
 		_res.VB = _res.build();
-		buffer_delete(buf);
-		
 		return _res;
 	}	
 }

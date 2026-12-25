@@ -1,0 +1,12 @@
+[
+  {
+    "version": "1.22.5.307",
+    "changes": [
+      {
+        "date": "2026-12-25T00:53:04.270Z",
+        "node": "",
+        "commit": "**Draw Line**: Add per line blend modes."
+      }
+    ]
+  }
+]

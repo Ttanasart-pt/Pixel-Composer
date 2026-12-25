@@ -1,0 +1,8 @@
+Combine multiple gradients into one.
+
+## Properties
+
+[proptable]
+Combine
+Spacing|Space between each gradient.
+[/proptable]

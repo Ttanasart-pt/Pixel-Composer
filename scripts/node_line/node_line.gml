@@ -116,6 +116,7 @@ function Node_Line(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 	
 	////- =Render
 	newInput(34, nodeValue_EScroll( "SSAA", 0, [ "None", "2x", "4x", "8x" ] ));
+	newInput(71, nodeValue_EScroll( "Lines Blend Mode", 0, [ "Normal", "Additive", "Max" ] ));
 	// 71
 	
 	input_display_list = [ 39, 
@@ -138,7 +139,7 @@ function Node_Line(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 			[ "/Weight",    true     ], [37, true], 66, -1, 38, 
 			[ "/Texture",   true     ], 18, 21, 22, 23, 29, 
 		
-		[ "Render",         true     ], 34, 
+		[ "Render",         true     ], 34, 71, 
 	];
 	
 	newOutput( 0, nodeValue_Output( "Surface Out", VALUE_TYPE.surface, noone ));
@@ -275,6 +276,7 @@ function Node_Line(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 			var _cap_off  = _data[61];
 			
 			var _aa       = power(2, _data[34]);
+			var _blnd     = _data[71];
 		#endregion
 		
 		#region visible
@@ -920,6 +922,12 @@ function Node_Line(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 					// if(_scaleTex) shader_set_2("scale", [ _texSca[0] * _len, _texSca[1] ]);
 				}
 				
+				switch(_blnd) {
+					case 0 : BLEND_NORMAL; break;
+					case 1 : BLEND_ADD;    break;
+					case 2 : BLEND_MAX;    break;
+				}
+				
 				draw_primitive_begin_texture(pr_trianglelist, _texId);
 				
 				var _col_base = dat == noone? _colb.evalFast(pfract(random(1) + _colb_shf)) : dat.color;
@@ -1150,7 +1158,9 @@ function Node_Line(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) cons
 					shader_reset();
 				}
 				
+				BLEND_NORMAL
 			}
+			
 		surface_reset_target();
 		
 		surface_set_shader(_colorPass, noone, true, BLEND.over);

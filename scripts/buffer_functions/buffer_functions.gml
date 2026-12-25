@@ -121,9 +121,7 @@ function buffer_get_string(buffer, text = true, limit = 400, btype = buffer_u8) 
 
 function buffer_getPixel(buffer, _w, _h, _x, _y) {
 	if(_x < 0 || _y < 0 || _x >= _w || _y >= _h) return 0;
-	
-	buffer_seek(buffer, buffer_seek_start, (_w * _y + _x) * 4);
-	return buffer_read(buffer, buffer_u32);
+	return buffer_peek(buffer, (_w * _y + _x) * 4, buffer_u32);
 }
 	
 	////- Serialize
