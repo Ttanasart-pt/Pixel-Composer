@@ -362,7 +362,11 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 	////- =Rendering
 	newInput( 6, nodeValue_Bool(  "Inverted",     false ));
 	newInput( 7, nodeValue_Bool(  "Output Array", false ));
-	// 8
+	
+	////- =Anchors
+	newInput( 8, nodeValue_Bool(  "Anchor Array", false ));
+	newInput( 9, nodeValue_Vec2(  "Anchors",      []    )).setArrayDepth(1);
+	// 10
 	
 	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	
@@ -373,7 +377,7 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 	input_display_list = [ 1, 0, 
 		[ "Mesh",      false ],  4,  2,  3,  5,  
 		[ "Rendering", false ],  6,  7, 
-		[ "Anchors",    true, noone, b_reset ], 
+		[ "Anchors",    true, noone, b_reset ],  8,  9, 
 	];
 	
 	function createNewInput() {
@@ -1419,6 +1423,8 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 	
 	////- Update
 	
+	__def_anc = array_create(10);
+	
 	static processData = function(_outSurf, _data, _array_index) {
 		#region data
 			var _surf  = _data[ 0];
@@ -1431,10 +1437,18 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 			var _invt  = _data[ 6];
 			var _oarr  = _data[ 7];
 			
+			var _iarr  = _data[ 8];
+			var _ancs  = _data[ 9];
+			
 			var _gridW = round(_grid[0]);
 			var _gridH = round(_grid[1]);
 			
 			inputs[ 7].setVisible(process_amount <= 1);
+			inputs[ 9].setVisible(_iarr, _iarr);
+			
+			for( var i = input_fix_len, n = array_length(inputs); i < n; i++ ) 
+				inputs[ i].setVisible(!_iarr);
+			
 			if(process_amount > 1) _oarr = false;
 			
 			if(!is_surface(_surf)) return _outSurf;
@@ -1472,10 +1486,15 @@ function Node_Grid_Warp(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 		
 		for( var i = 0; i < _gridH; i++ )
 		for( var j = 0; j < _gridW; j++ ) {
-			var _a0/*:GRID_ANCHOR*/ = _data[input_fix_len + (i  ) * (_gridW+1) + (j  )];
-			var _a1/*:GRID_ANCHOR*/ = _data[input_fix_len + (i  ) * (_gridW+1) + (j+1)];
-			var _a2/*:GRID_ANCHOR*/ = _data[input_fix_len + (i+1) * (_gridW+1) + (j  )];
-			var _a3/*:GRID_ANCHOR*/ = _data[input_fix_len + (i+1) * (_gridW+1) + (j+1)];
+			var _i0 = (i  ) * (_gridW+1) + (j  )
+			var _i1 = (i  ) * (_gridW+1) + (j+1)
+			var _i2 = (i+1) * (_gridW+1) + (j  )
+			var _i3 = (i+1) * (_gridW+1) + (j+1)
+			
+			var _a0/*:GRID_ANCHOR*/ = _iarr? array_safe_get(_ancs, _i0, __def_anc) : _data[input_fix_len + _i0];
+			var _a1/*:GRID_ANCHOR*/ = _iarr? array_safe_get(_ancs, _i1, __def_anc) : _data[input_fix_len + _i1];
+			var _a2/*:GRID_ANCHOR*/ = _iarr? array_safe_get(_ancs, _i2, __def_anc) : _data[input_fix_len + _i2];
+			var _a3/*:GRID_ANCHOR*/ = _iarr? array_safe_get(_ancs, _i3, __def_anc) : _data[input_fix_len + _i3];
 			
 			var _a0x  = _a0[GRID_ANCHOR.x],  _a0y  = _a0[GRID_ANCHOR.y];
 			var _a0rx = _a0[GRID_ANCHOR.rx], _a0ry = _a0[GRID_ANCHOR.ry];

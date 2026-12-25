@@ -357,6 +357,12 @@ function Node_Gradient_Grid(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 	newInput( 3, nodeValue_Slider( "Smooth Mesh",  .5 ));
 	newInput( 4, nodeValue_Slider( "Smooth Color",  1 ));
 	
+	////- =Anchors
+	newInput( 5, nodeValue_Bool(    "Anchor Array", false ));
+	newInput( 6, nodeValue_Vec2(    "Anchors",      []    )).setArrayDepth(1);
+	newInput( 7, nodeValue_Palette( "Colors",       [ca_black] ));
+	// 8
+	
 	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	
 	newOutput(0, nodeValue_Output("Surface Out", VALUE_TYPE.surface, noone));
@@ -366,7 +372,7 @@ function Node_Gradient_Grid(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 	input_display_list = [ 0, 
 		[ "Mesh",     false ], 1, 2, 
 		[ "Gradient", false ], 3, 4, 
-		[ "Anchors",   true, noone, b_reset ], 
+		[ "Anchors",   true, noone, b_reset ],  5,  6,  7, 
 	];
 	
 	function createNewInput() {
@@ -651,13 +657,25 @@ function Node_Gradient_Grid(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 		#region data
 			var _dim   = _data[0];
 			
-			var _grid  = _data[1];
-			var _subd  = _data[2];
-			var _smth  = _data[3];
-			var _csmt  = _data[4]; _csmt = max(_csmt, 0.0001);
+			var _grid  = _data[ 1];
+			var _subd  = _data[ 2];
+			
+			var _smth  = _data[ 3];
+			var _csmt  = _data[ 4]; _csmt = max(_csmt, 0.0001);
+			
+			var _iarr  = _data[ 5];
+			var _ancs  = _data[ 6];
+			var _cols  = _data[ 7];
 			
 			var _gridW = _grid[0];
 			var _gridH = _grid[1];
+			
+			inputs[ 6].setVisible(_iarr, _iarr);
+			inputs[ 7].setVisible(_iarr);
+			
+			for( var i = input_fix_len, n = array_length(inputs); i < n; i++ ) 
+				inputs[ i].setVisible(!_iarr);
+			
 		#endregion
 		
 		var _gridWs = _gridW * _subd;
@@ -671,15 +689,20 @@ function Node_Gradient_Grid(_x, _y, _group = noone) : Node_Processor(_x, _y, _gr
 		
 		for( var i = 0; i < _gridH; i++ )
 		for( var j = 0; j < _gridW; j++ ) {
-			var _a0 = _data[input_fix_len + ((i  ) * (_gridW+1) + (j  )) * data_length];
-			var _a1 = _data[input_fix_len + ((i  ) * (_gridW+1) + (j+1)) * data_length];
-			var _a2 = _data[input_fix_len + ((i+1) * (_gridW+1) + (j  )) * data_length];
-			var _a3 = _data[input_fix_len + ((i+1) * (_gridW+1) + (j+1)) * data_length];
+			var i0 = ((i  ) * (_gridW+1) + (j  )) * data_length;
+			var i1 = ((i  ) * (_gridW+1) + (j+1)) * data_length;
+			var i2 = ((i+1) * (_gridW+1) + (j  )) * data_length;
+			var i3 = ((i+1) * (_gridW+1) + (j+1)) * data_length;
 			
-			var _c0 = _data[input_fix_len + ((i  ) * (_gridW+1) + (j  )) * data_length + 1];
-			var _c1 = _data[input_fix_len + ((i  ) * (_gridW+1) + (j+1)) * data_length + 1];
-			var _c2 = _data[input_fix_len + ((i+1) * (_gridW+1) + (j  )) * data_length + 1];
-			var _c3 = _data[input_fix_len + ((i+1) * (_gridW+1) + (j+1)) * data_length + 1];
+			var _a0 = _iarr? array_safe_get(_ancs, i0, [0,0]) : _data[input_fix_len + i0];
+			var _a1 = _iarr? array_safe_get(_ancs, i1, [0,0]) : _data[input_fix_len + i1];
+			var _a2 = _iarr? array_safe_get(_ancs, i2, [0,0]) : _data[input_fix_len + i2];
+			var _a3 = _iarr? array_safe_get(_ancs, i3, [0,0]) : _data[input_fix_len + i3];
+			
+			var _c0 = _iarr? array_safe_get(_cols, i0, ca_black) : _data[input_fix_len + i0 + 1];
+			var _c1 = _iarr? array_safe_get(_cols, i1, ca_black) : _data[input_fix_len + i1 + 1];
+			var _c2 = _iarr? array_safe_get(_cols, i2, ca_black) : _data[input_fix_len + i2 + 1];
+			var _c3 = _iarr? array_safe_get(_cols, i3, ca_black) : _data[input_fix_len + i3 + 1];
 			
 			var _al0 = _color_get_a(_c0);
 			var _al1 = _color_get_a(_c1);

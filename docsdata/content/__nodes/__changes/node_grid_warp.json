@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.5.307",
+    "changes": [
+      {
+        "date": "2026-12-25T06:21:12.477Z",
+        "node": "",
+        "commit": "**Grid Warp, Grid Gradient**: Add 'Anchor Array' option to use array of anchor instead of individual data point."
+      }
+    ]
+  },
+  {
     "version": "1.22.5.101",
     "changes": [
       {
