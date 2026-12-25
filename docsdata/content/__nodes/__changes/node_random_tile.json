@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.5.307",
+    "changes": [
+      {
+        "date": "2026-12-25T01:48:11.480Z",
+        "node": "Region Fill",
+        "commit": "**Region Fill**: Add region size render type."
+      }
+    ]
+  },
+  {
     "version": "1.22.4.109",
     "changes": [
       {

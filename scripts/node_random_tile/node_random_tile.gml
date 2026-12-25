@@ -7,6 +7,8 @@
 function Node_Random_Tile(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) constructor {
 	name = "Random Tile";
 	
+	newInput( 8, nodeValue_Seed());
+	
 	////- =Output
 	newInput( 0, nodeValue_Dimension());
 	newInput(22, nodeValue_Surface( "UV Map"     ));
@@ -21,7 +23,6 @@ function Node_Random_Tile(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	
 	////- =Render
 	newInput( 7, nodeValue_EScroll( "Render Type",  0, ["Colored tile", "Height map", "Texture grid"]));
-	newInput( 8, nodeValue_Seed());
 	newInput( 5, nodeValue_Gradient( "Tile Color", gra_white)).setMappable(17).addShift(26);
 	newInput( 6, nodeValue_Color(    "Gap Color",  ca_black ));
 	newInput( 9, nodeValue_Surface(  "Texture"              ));
@@ -38,10 +39,10 @@ function Node_Random_Tile(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	newInput(16, nodeValue_Slider(     "Flip Threshold",  .5              ));
 	// 28
 	
-	input_display_list = [
+	input_display_list = [ 8, 
 		[ "Output",  false ],  0, 22, 23, 21, 
 		[ "Pattern", false ],  1,  3, 12,  2, 11,  4, 13,
-		[ "Render",  false ],  7,  8,  [5, true], 17, 26, -1,  6,  9, 10, 20, 27, 
+		[ "Render",  false ],  7, [5, true],  17, 26, -1,  6,  9, 10, 20, 27, 
 		[ "Texture Transform", true, 14 ],15, 24, 19, 25, 16, 
 	];
 	

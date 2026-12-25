@@ -24,8 +24,8 @@ function Node_Region_Fill(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	////- =Fill
 	newInput(13, nodeValue_Slider(   "Threshold",      .1 ));
 	
-	enum REGION_FILL_TYPE { Random, Color_map, Texture_map, Texture_Coord, Texture_Index };
-	newInput( 8, nodeValue_EScroll(  "Fill Type",       0, [ "Random", "Color map", "Texture map", "Texture Coord", "Texture Index" ] ));
+	enum REGION_FILL_TYPE { Random, Color_map, Texture_map, Texture_Coord, Texture_Index, Region_Size };
+	newInput( 8, nodeValue_EScroll(  "Fill Type",       0, [ "Random", "Color map", "Texture map", "Texture Coord", "Texture Index", "Region Size" ] ));
 	newInput(15, nodeValue_EButton(  "Source",          0, [ "Palette", "Gradient" ] ));
 	newInput( 2, nodeValue_Palette(  "Fill Palette"                    ));
 	newInput(16, nodeValue_Gradient( "Fill Gradient",  gra_black_white )).addShift(19);
@@ -34,6 +34,7 @@ function Node_Region_Fill(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	newInput(18, nodeValue_Anchor(   "Sample Position", [.5,.5] ));
 	newInput( 3, nodeValue_Bool(     "Fill",            true    ));
 	newInput(10, nodeValue_Surface(  "Texture Map"              ));
+	newInput(20, nodeValue_Range(    "Size Range",      [0,1]   ));
 	
 		////- =/Transform
 	newInput(12, nodeValue_RotRange( "Random Rotation", [0,0] ));
@@ -41,14 +42,14 @@ function Node_Region_Fill(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	////- =Rendering
 	newInput( 7, nodeValue_EScroll( "Draw Original",  0, [ "None", "Above", "Behind" ]));
 	newInput(17, nodeValue_Bool(    "Output Index",   false           ));
-	// 20
+	// 21
 	
 	newOutput(0, nodeValue_Output("Surface Out", VALUE_TYPE.surface, noone));
 	
 	input_display_list = [ 4, 
 		[ "Surfaces",       false     ],  0,  1, 
 		[ "Filter",         false, 11 ],  5,  6, 14, 
-		[ "Fill",           false     ], 13,  8, 15,  2, [16, true], 19, -1,  9, 18, 10, 
+		[ "Fill",           false     ], 13,  8, 15,  2, [16, true], 19, -1,  9, 18, 10, 20, 
 			[ "/Transform", false     ], 12, 
 		[ "Rendering",      false     ],  7, 17, 
 	];
@@ -80,8 +81,9 @@ function Node_Region_Fill(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 			var _cmap = _data[ 9];
 			var _canc = _data[18];
 			
-			var _tmap = _data[10];
 			var _trot = _data[12]; 
+			var _tmap = _data[10];
+			var _size = _data[20];
 			
 			var _rnbg = _data[ 7];
 			var _outI = _data[17];
@@ -96,6 +98,7 @@ function Node_Region_Fill(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 			inputs[10].setVisible( _filt == REGION_FILL_TYPE.Texture_map,   _filt == REGION_FILL_TYPE.Texture_map   );
 			inputs[12].setVisible( _filt == REGION_FILL_TYPE.Texture_map || _filt == REGION_FILL_TYPE.Texture_Coord );
 			inputs[17].setVisible( _filt == REGION_FILL_TYPE.Texture_Coord );
+			inputs[20].setVisible( _filt == REGION_FILL_TYPE.Region_Size );
 			
 			inputs[ 5].setVisible(true);
 			inputs[ 6].setVisible(true);
@@ -214,7 +217,7 @@ function Node_Region_Fill(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 			if(_rnbg == 2) draw_surface_safe(_surf); // render original
 			
 			switch(_filt) {
-				case REGION_FILL_TYPE.Random :  // Random colors
+				case REGION_FILL_TYPE.Random :  
 					shader_set(sh_region_fill_color);
 						shader_set_i( "useMask",        is_surface(_mask) );
 						shader_set_s( "mask",           _mask );
@@ -229,7 +232,7 @@ function Node_Region_Fill(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 					shader_reset();
 					break;
 						
-				case REGION_FILL_TYPE.Color_map : // Color Map
+				case REGION_FILL_TYPE.Color_map : 
 					shader_set(sh_region_fill_map);
 						shader_set_i( "useMask",  is_surface(_mask) );
 						shader_set_s( "mask",     _mask );
@@ -240,7 +243,7 @@ function Node_Region_Fill(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 					shader_reset();
 					break;
 						
-				case REGION_FILL_TYPE.Texture_map : // Texture Map
+				case REGION_FILL_TYPE.Texture_map : 
 					shader_set(sh_region_fill_rg_map);
 						shader_set_i( "useMask",        is_surface(_mask) );
 						shader_set_s( "mask",           _mask );
@@ -252,7 +255,7 @@ function Node_Region_Fill(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 					shader_reset();
 					break;
 				
-				case REGION_FILL_TYPE.Texture_Coord : // Texture Coord
+				case REGION_FILL_TYPE.Texture_Coord : 
 					shader_set(sh_region_fill_rg_coord);
 						shader_set_i( "useMask",        is_surface(_mask) );
 						shader_set_s( "mask",           _mask );
@@ -264,10 +267,20 @@ function Node_Region_Fill(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 					shader_reset();
 					break;
 					
-				case REGION_FILL_TYPE.Texture_Index : // Texture Index
+				case REGION_FILL_TYPE.Texture_Index : 
 					shader_set(sh_region_fill_rg_index);
 						shader_set_i( "useMask", is_surface(_mask) );
 						shader_set_s( "mask",    _mask );
+						
+						draw_surface_safe(cmap);
+					shader_reset();
+					break;
+					
+				case REGION_FILL_TYPE.Region_Size : 
+					shader_set(sh_region_fill_size);
+						shader_set_i( "useMask",   is_surface(_mask) );
+						shader_set_s( "mask",      _mask );
+						shader_set_2( "sizeRange", _size );
 						
 						draw_surface_safe(cmap);
 					shader_reset();

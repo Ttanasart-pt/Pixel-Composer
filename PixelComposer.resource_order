@@ -3667,6 +3667,7 @@
     {"name":"sh_region_fill_rg_coord","order":11,"path":"shaders/sh_region_fill_rg_coord/sh_region_fill_rg_coord.yy",},
     {"name":"sh_region_fill_rg_index","order":12,"path":"shaders/sh_region_fill_rg_index/sh_region_fill_rg_index.yy",},
     {"name":"sh_region_fill_rg_map","order":7,"path":"shaders/sh_region_fill_rg_map/sh_region_fill_rg_map.yy",},
+    {"name":"sh_region_fill_size","order":13,"path":"shaders/sh_region_fill_size/sh_region_fill_size.yy",},
     {"name":"sh_rigid_draw_color","order":4,"path":"shaders/sh_rigid_draw_color/sh_rigid_draw_color.yy",},
     {"name":"sh_rigid_fracture_multiply","order":14,"path":"shaders/sh_rigid_fracture_multiply/sh_rigid_fracture_multiply.yy",},
     {"name":"sh_rim","order":71,"path":"shaders/sh_rim/sh_rim.yy",},

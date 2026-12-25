@@ -4214,6 +4214,7 @@
     {"id":{"name":"sh_region_fill_rg_coord","path":"shaders/sh_region_fill_rg_coord/sh_region_fill_rg_coord.yy",},},
     {"id":{"name":"sh_region_fill_rg_index","path":"shaders/sh_region_fill_rg_index/sh_region_fill_rg_index.yy",},},
     {"id":{"name":"sh_region_fill_rg_map","path":"shaders/sh_region_fill_rg_map/sh_region_fill_rg_map.yy",},},
+    {"id":{"name":"sh_region_fill_size","path":"shaders/sh_region_fill_size/sh_region_fill_size.yy",},},
     {"id":{"name":"sh_remove_black","path":"shaders/sh_remove_black/sh_remove_black.yy",},},
     {"id":{"name":"sh_rigid_draw_color","path":"shaders/sh_rigid_draw_color/sh_rigid_draw_color.yy",},},
     {"id":{"name":"sh_rigid_fracture_multiply","path":"shaders/sh_rigid_fracture_multiply/sh_rigid_fracture_multiply.yy",},},

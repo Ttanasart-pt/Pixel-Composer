@@ -952,6 +952,10 @@ function textBox(_input, _onModify) : textInput(_input, _onModify) constructor {
 				draw_set_color(COLORS._main_accent);
 				for( var i = -lamo; i < lamo; i++ ) {
 					var lx = xc + spac * i + (dv % spac);
+					var aa = abs(lx - xc) / (_w / 2);
+					    aa = 1 - (aa * aa * aa);
+					
+					draw_set_alpha(lerp(.2, 1, aa));
 					draw_line(lx, _y,    lx, _y    + ui(4));
 					draw_line(lx, _y+_h, lx, _y+_h - ui(4));
 				}
