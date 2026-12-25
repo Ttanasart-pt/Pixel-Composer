@@ -287,7 +287,7 @@ function vectorBox(_size, _onModify, _unit = noone) : widget() constructor {
 		if(side_button) {
 			if(!per_line && hide == 0) draw_sprite_stretched_ext(THEME.textbox, 3, bx, _y, bs, _h, CDEF.main_mdwhite, 1);
 			
-			if(is(side_button, buttonAnchor)) 
+			if(is(side_button, buttonAnchor) && side_button.input != noone) 
 				side_button.index = round(array_safe_get(_data, 0) * 2 + array_safe_get(_data, 1) * 6);
 			
 			side_button.setFocusHover(active, hover);

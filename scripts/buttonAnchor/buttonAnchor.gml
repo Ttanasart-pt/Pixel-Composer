@@ -11,6 +11,11 @@ function buttonAnchor(_input = noone, _onModify = noone) : widget() constructor 
 	
 	static drawParam = function(params) { return draw(params.x, params.y, params.w, params.h, params.m); }
 	
+	static setIndex = function(anc) {
+		index = round(anc[1] * 2 * 3) + round(anc[0] * 2);
+		return self;
+	}
+	
 	static trigger = function(_index) {
 		var val = [0,0];
 		switch(_index) {
@@ -20,7 +25,7 @@ function buttonAnchor(_input = noone, _onModify = noone) : widget() constructor 
 		}
 		
 		if(input == noone) { 
-			onModify(_index);
+			onModify(_index, val);
 			return;
 		}
 		

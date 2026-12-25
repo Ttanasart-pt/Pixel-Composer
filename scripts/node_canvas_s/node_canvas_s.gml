@@ -13,8 +13,11 @@ function Node_Canvas_S(_x, _y, _group = noone) : Node(_x, _y, _group) constructo
 	preview_select_surface = false;
 	preview_select_boxable = false;
 	
+	resize_anchor = [.5,.5];
+	resize_button = new buttonAnchor(noone, function(i,v) /*=>*/ { resize_anchor = v; });
+	
 	////- =Surface
-	newInput( 0, nodeValue_Vec2( "Dimension", DEF_SURF )).setAnimable(false);
+	newInput( 0, nodeValue_Vec2( "Dimension", DEF_SURF, { side_button: resize_button } )).setAnimable(false);
 	
 	////- =BG
 	newInput( 1, nodeValue_Bool(   "Use BG",         true ));
@@ -74,6 +77,10 @@ function Node_Canvas_S(_x, _y, _group = noone) : Node(_x, _y, _group) constructo
 	static refreshNodes = function() /*=>*/ {};
 	static getNodeList  = function() /*=>*/ {return []};
 	
+	static step = function() {
+		resize_button.setIndex(resize_anchor);
+	}
+	
 	static update = function(frame = CURRENT_FRAME) {
 		#region data
 			var _dim = getInputData( 0);
@@ -101,21 +108,18 @@ function Node_Canvas_S(_x, _y, _group = noone) : Node(_x, _y, _group) constructo
 			pixel_data = buffer_create(_dim[0] * _dim[1] * 4, buffer_grow, 1); 
 		
 		if(attributes.dimension[0] != _dim[0] || attributes.dimension[1] != _dim[1]) {
+			var _newSurf = surface_create(_dim[0], _dim[1]);
+			surface_set_target(_newSurf);
+				DRAW_CLEAR
+				draw_surface_safe(_drwSurf);
+			surface_reset_target();
+			
 			var newPxd = buffer_create(_dim[0] * _dim[1] * 4, buffer_grow, 1); 
+			buffer_get_surface(newPxd, _newSurf, 0);
 			
-			buffer_to_start(pixel_data);
-			buffer_to_start(newPxd);
-			
-			for( var i = 0; i < _dim[1]; i++ ) 
-			for( var j = 0; j < _dim[0]; j++ ) {
-				var val = 0;
-				if(i < attributes.dimension[1] && j < attributes.dimension[0])
-					val = buffer_read(pixel_data, buffer_u32);
-				
-				buffer_write(newPxd, buffer_u32, val);
-			}
-			
+			buffer_delete_safe(pixel_data);
 			pixel_data = newPxd;
+			
 			attributes.dimension[0] = _dim[0];
 			attributes.dimension[1] = _dim[1];
 		}
