@@ -6,6 +6,11 @@
         "date": "2026-12-26T06:16:49.111Z",
         "node": "any",
         "commit": "Introduced"
+      },
+      {
+        "date": "2026-12-26T08:19:04.624Z",
+        "node": "FFT] Add invert mode. - [FFT",
+        "commit": "**FFT] Add invert mode. - [FFT**: Separate raw data output (containing both real and imaginary value) and amplitude output (for visualization)."
       }
     ]
   },
