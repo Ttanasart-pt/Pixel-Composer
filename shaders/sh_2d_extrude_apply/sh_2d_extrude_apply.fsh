@@ -177,6 +177,7 @@ varying vec4 v_vColour;
 uniform sampler2D extrudeMap;
 uniform vec2  dimension;
 uniform vec2  depth;
+uniform int   heightmap;
 
 uniform vec2  position;
 
@@ -228,10 +229,9 @@ void main() {
 	float extrude   = extData.r;
 	
 	vec4  resColor  = baseColor;
-	
 	resColor.a = resColor.a > 0.? 1. : 0.;
 	
-	if(drawBase == 0) resColor = vec4(0.);
+	if(drawBase == 0 || heightmap == 1) resColor = vec4(0.);
 	
 	gl_FragData[0] = resColor;
 	gl_FragData[1] = vec4(vec3(extrude == -1.? 0. : 1.), 1.);

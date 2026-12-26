@@ -6,6 +6,11 @@
         "date": "2026-12-26T01:50:21.122Z",
         "node": "2D Extrude",
         "commit": "**2D Extrude**: Add position control."
+      },
+      {
+        "date": "2026-12-26T02:51:18.158Z",
+        "node": "2D Extrude",
+        "commit": "**2D Extrude**: Add heightmap mode (treat brightness level as extrusion distance instead of color)."
       }
     ]
   },

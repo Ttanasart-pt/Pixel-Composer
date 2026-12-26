@@ -11,6 +11,7 @@ function Node_2D_Extrude(_x, _y, _group = noone) : Node_Processor(_x, _y, _group
 	////- =Surface
 	newInput( 0, nodeValue_Surface(  "Surface In" )).setRequired();
 	newInput( 9, nodeValue_Surface(  "Mask"       ));
+	newInput(23, nodeValue_Bool(     "Use Heightmap", false ));
 	
 	////- =Extrude
 	newInput( 1, nodeValue_Rotation( "Angle",       0             )).setPieMenu();
@@ -41,7 +42,7 @@ function Node_2D_Extrude(_x, _y, _group = noone) : Node_Processor(_x, _y, _group
 	newInput(14, nodeValue_Float(    "Width",     1        ));
 	newInput( 6, nodeValue_Color(    "Color",     ca_white ));
 	newInput(19, nodeValue_Slider(   "Intensity", 1        ));
-	// 23
+	// 24
 	
 	newOutput( 0, nodeValue_Output( "Surface Out",  VALUE_TYPE.surface, noone )).setDrawGroup(0);
 	newOutput( 1, nodeValue_Output( "Depth",        VALUE_TYPE.surface, noone )).setDrawGroup(0);
@@ -49,7 +50,7 @@ function Node_2D_Extrude(_x, _y, _group = noone) : Node_Processor(_x, _y, _group
 	newOutput( 3, nodeValue_Output( "Face Only",    VALUE_TYPE.surface, noone ));
 	
 	input_display_list = [
-	    [ "Surface",   false    ],  0,  9, 
+	    [ "Surface",   false    ],  0,  9, 23, 
 	    [ "Extrude",   false    ],  1,  2,  8,  7, 18, 
 	    	[ "/Path", false    ], 15, 16, 
 		[ "Transform", false    ], 22, 11, 12, 13, 
@@ -132,6 +133,7 @@ function Node_2D_Extrude(_x, _y, _group = noone) : Node_Processor(_x, _y, _group
 		#region data
 		    var _surf  = _data[ 0];
 		    var _mask  = _data[ 9], _use_mask = is_surface(_mask);
+		    var _heig  = _data[23];
 		    
 		    var _ang   = _data[ 1];
 		    var _dist  = _data[ 2];
@@ -189,6 +191,7 @@ function Node_2D_Extrude(_x, _y, _group = noone) : Node_Processor(_x, _y, _group
 	        shader_set_2( "dimension",  _dim      );
 	        shader_set_s( "mask",       _mask     );
 	        shader_set_i( "useMask",    _use_mask );
+			shader_set_i( "heightmap",  _heig     );
 	        
 			shader_set_f( "shift",       _shft / _dim[0] );
 			shader_set_f( "angle",       degtorad(_ang)  );
@@ -210,6 +213,7 @@ function Node_2D_Extrude(_x, _y, _group = noone) : Node_Processor(_x, _y, _group
 	    
 	    surface_set_shader(_outData, sh_2d_extrude_apply);
 	    	shader_set_2( "dimension",    _dim  );
+			shader_set_i( "heightmap",    _heig );
 	    	shader_set_2( "position",     _posi );
 			
 	    	shader_set_s( "extrudeMap",   temp_surface[0] );

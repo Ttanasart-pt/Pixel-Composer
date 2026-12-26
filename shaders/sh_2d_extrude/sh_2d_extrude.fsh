@@ -141,6 +141,7 @@ varying vec4 v_vColour;
 
 uniform sampler2D mask;
 uniform int    useMask;
+uniform int    heightmap;
 
 uniform vec2  dimension;
 uniform float angle;
@@ -179,7 +180,7 @@ void main() {
 		vec2 vt  = v_vTexcoord - shift * shf * dist - pos;
 		vec4 cc  = texture2D(gm_BaseTexture, vt);
 		
-		if(cc.a != 0. && depthOrder == 0) {
+		if(heightmap == 0 && cc.a != 0. && depthOrder == 0) {
 			gl_FragColor = vec4(-1.); 
 			return;
 		}
@@ -194,8 +195,10 @@ void main() {
 	        mat2  rot  = mat2(cos(ang), - sin(ang), sin(ang), cos(ang));
 	        px = anchor + (px - anchor) / scal * rot;
 	        
-			vec4 sp = texture2D(gm_BaseTexture, px);
-			if(sp.a != 0.) { 
+			vec4  sp = texture2D(gm_BaseTexture, px);
+			float hg = heightmap == 1? (sp.r + sp.g + sp.b) / 3. * sp.a : 1.;
+			
+			if(sp.a != 0. && pg >= 1. - hg) { 
 				res = vec4(i, px, 1.); 
 				if(depthOrder == 0)
 					break; 
@@ -206,7 +209,7 @@ void main() {
 		vec2 vt  = v_vTexcoord - shift * shf * dist - pos;
 		vec4 cc  = texture2D(gm_BaseTexture, vt);
 		
-		if(cc.a != 0. && depthOrder == 0) {
+		if(heightmap == 0 && cc.a != 0. && depthOrder == 0) {
 			gl_FragColor = vec4(-1.); 
 			return;
 		}
@@ -220,8 +223,10 @@ void main() {
 	        mat2  rot  = mat2(cos(ang), - sin(ang), sin(ang), cos(ang));
 	        px = anchor + (px - anchor) / scal * rot;
 	        
-			vec4 sp = texture2D(gm_BaseTexture, px);
-			if(sp.a != 0.) { 
+			vec4  sp = texture2D(gm_BaseTexture, px);
+			float hg = heightmap == 1? (sp.r + sp.g + sp.b) / 3. * sp.a : 1.;
+			
+			if(sp.a != 0. && pg >= 1. - hg) { 
 				res = vec4(i, px, 1.); 
 				if(depthOrder == 0)
 					break; 
