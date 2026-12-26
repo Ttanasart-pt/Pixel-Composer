@@ -86,6 +86,7 @@ function Node_Spectrogram(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 		
 		buffer_delete(temp_buff);
 	}
+	
 }
 
 /*[cpp] spectogram

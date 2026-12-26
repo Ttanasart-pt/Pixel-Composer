@@ -1,0 +1,11 @@
+{
+  "$GMNotes":"v1",
+  "%Name":"note_spectrogram",
+  "name":"note_spectrogram",
+  "parent":{
+    "name":"audio",
+    "path":"folders/nodes/data/value/audio.yy",
+  },
+  "resourceType":"GMNotes",
+  "resourceVersion":"1.1",
+}

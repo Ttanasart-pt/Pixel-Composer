@@ -1499,6 +1499,7 @@
     {"id":{"name":"note_smoke_update","path":"notes/note_smoke_update/note_smoke_update.yy",},},
     {"id":{"name":"note_smoke_vortex","path":"notes/note_smoke_vortex/note_smoke_vortex.yy",},},
     {"id":{"name":"note_solid","path":"notes/note_solid/note_solid.yy",},},
+    {"id":{"name":"note_spectrogram","path":"notes/note_spectrogram/note_spectrogram.yy",},},
     {"id":{"name":"note_spherize","path":"notes/note_spherize/note_spherize.yy",},},
     {"id":{"name":"note_spout_send","path":"notes/note_spout_send/note_spout_send.yy",},},
     {"id":{"name":"note_sprite_stack","path":"notes/note_sprite_stack/note_sprite_stack.yy",},},

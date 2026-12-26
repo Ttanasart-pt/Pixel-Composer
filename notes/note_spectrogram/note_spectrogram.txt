@@ -1,0 +1,20 @@
+Generate spectrogram of an audio file, one surface per channel.
+
+## Properties
+
+[proptable]
+Audio|Audio input
+
+Output
+Dimension|Output dimension.
+
+Sampling
+Window Size|Sampling window size.
+
+FFT
+Preprocess Function|Apply function to each sampled bit before FFT.
+Frequency Axis|Whether to output Y axis in linear or log unit.
+
+Rendering
+Color|Gradient to render amplitude data.
+[/proptable]
