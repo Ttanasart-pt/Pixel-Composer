@@ -1560,6 +1560,7 @@
             "Node_FFT",
             { "label": "/Render" },
             "Node_Plot_Linear"
+            "Node_Spectrogram",
         ]
     }, //Animation
     {

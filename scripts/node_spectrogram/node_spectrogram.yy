@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"node_spectrogram",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"node_spectrogram",
+  "parent":{
+    "name":"audio",
+    "path":"folders/nodes/data/value/audio.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

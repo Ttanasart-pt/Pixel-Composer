@@ -259,7 +259,7 @@ function AnimationManager(_project = PROJECT) constructor {
 			frame_range_start  = _map.frame_range == noone? undefined : _map.frame_range[0];
 			frame_range_end    = _map.frame_range == noone? undefined : _map.frame_range[1];
 			
-		} else {
+		} else if(has(_map, "frame_range_start")) {
 			frame_range_start = _map.frame_range_start;
 			frame_range_end   = _map.frame_range_end;
 		}

@@ -188,7 +188,9 @@ uniform int   mode;
 uniform int   pattern;
 uniform vec2  range;
 
+uniform int   startIndex;
 uniform int   amount;
+
 uniform float number[BATCH_SIZE];
 uniform float gradient_shift;
 
@@ -204,9 +206,10 @@ void main() {
 	
 	     if(pattern == 0) ind = int(px.x);
 	else if(pattern == 1) ind = int(px.y * dimension.x) + int(px.x);
+	ind -= startIndex;
 	
 	gl_FragColor = vec4(0.);
-	if(ind >= amount) return;
+	if(ind < 0 || ind >= amount) return;
 	
 	float value = number[ind];
 	float grey  = (value - range[0]) / (range[1] - range[0]);

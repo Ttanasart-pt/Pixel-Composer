@@ -89,19 +89,32 @@ function Node_Interpret_Number(_x, _y, _group = noone) : Node_Processor(_x, _y, 
 		_outSurf = surface_verify(_outSurf, sw, sh, attrDepth());
 		if(_amo == 0) return _outSurf;
 		
+		var batchSize = 512;
+		var batchAmo  = ceil(_amo / batchSize);
+		var batchNum  = array_create(batchSize);
+		
 		surface_set_shader(_outSurf, sh_interpret_number);
 			shader_set_2( "dimension", [sw,sh] );
 			shader_set_i( "mode",      _mod    );
 			shader_set_i( "pattern",   _pat    );
-			shader_set_i( "amount",    _amo    );
 			shader_set_f( "range",     _ran    );
 			shader_set_palette(_pal);
 			
 			shader_set_f( "gradient_shift", _data[7] );
 			shader_set_gradient(_data[3], _data[4], _data[5], inputs[3]);
+				
+		for( var i = 0; i < batchAmo; i++ ) {
+			var _bst = i * batchSize;
+			var _bam = min(batchSize, _amo - _bst);
 			
-			shader_set_f("number", _num);
+			array_copy(batchNum, 0, _num, _bst, _bam);
+			
+			shader_set_i( "startIndex", _bst );
+			shader_set_i( "amount",     _bam );
+			shader_set_f( "number",     batchNum );
 			draw_empty();
+		}
+		
 		surface_reset_shader();
 		
 		return _outSurf;

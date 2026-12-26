@@ -141,7 +141,9 @@ varying vec4 v_vColour;
 
 uniform sampler2D mask;
 uniform int    useMask;
-uniform int    heightmap;
+
+uniform int   heightmap;
+uniform vec2  heightRange;
 
 uniform vec2  dimension;
 uniform float angle;
@@ -196,7 +198,7 @@ void main() {
 	        px = anchor + (px - anchor) / scal * rot;
 	        
 			vec4  sp = texture2D(gm_BaseTexture, px);
-			float hg = heightmap == 1? (sp.r + sp.g + sp.b) / 3. * sp.a : 1.;
+			float hg = heightmap == 1? mix(heightRange[0], heightRange[1], (sp.r + sp.g + sp.b) / 3. * sp.a) : 1.;
 			
 			if(sp.a != 0. && pg >= 1. - hg) { 
 				res = vec4(i, px, 1.); 
@@ -224,7 +226,7 @@ void main() {
 	        px = anchor + (px - anchor) / scal * rot;
 	        
 			vec4  sp = texture2D(gm_BaseTexture, px);
-			float hg = heightmap == 1? (sp.r + sp.g + sp.b) / 3. * sp.a : 1.;
+			float hg = heightmap == 1? mix(heightRange[0], heightRange[1], (sp.r + sp.g + sp.b) / 3. * sp.a) : 1.;
 			
 			if(sp.a != 0. && pg >= 1. - hg) { 
 				res = vec4(i, px, 1.); 

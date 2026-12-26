@@ -11,6 +11,11 @@
         "date": "2026-12-26T02:51:18.158Z",
         "node": "2D Extrude",
         "commit": "**2D Extrude**: Add heightmap mode (treat brightness level as extrusion distance instead of color)."
+      },
+      {
+        "date": "2026-12-26T03:20:47.080Z",
+        "node": "Interpret Number",
+        "commit": "**Interpret Number**: Fix error when inputting large array."
       }
     ]
   },
