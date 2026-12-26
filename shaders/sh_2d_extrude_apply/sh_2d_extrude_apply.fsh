@@ -267,7 +267,7 @@ void main() {
 	}
 	
 	float prog = extrude / dist;
-	vec4  colr = gradientEval(pfract(prog + gradient_shift));
+	vec4  colr = gradientEval(gradient_shift == 0.? prog : pfract(prog + gradient_shift));
 	
 	if(useTexture == 1) {
 		vec4 tex = texture2D(texture, v_vTexcoord);

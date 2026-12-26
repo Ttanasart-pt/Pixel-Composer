@@ -106,6 +106,7 @@ void main() {
 	
 	bool  isEdge = false;
 	float edgeDist = 0.;
+	float edgeInts = 1.;
 	
 	float radMax = ceil(radius);
 	
@@ -133,6 +134,7 @@ void main() {
 		for(float i = 1.; i <= radMax; i++) {
 			float base = 1.;
 			float top  = 0.;
+			float ints = min(1., radius - i);
 			
 			for(float j = 0.; j <= angular_sample; j++) {
 				float ang = top / base * TAU;
@@ -149,7 +151,8 @@ void main() {
 				float delt  = distance(baseC.rgb, sam.rgb * sam.a);
 				if(delt > threshold) { // is edge
 					isEdge = true;
-					edgeDist = distance(v_vTexcoord, txs);
+					edgeDist = distance(v_vTexcoord, txs) * ints;
+					edgeInts = ints;
 					break;
 				}
 			}
@@ -158,7 +161,7 @@ void main() {
 		}
 	}
 	
-	float vv = isEdge? (rendDist == 1? 1. - edgeDist / (radius / dimension.x) : 1.) : 0.;
+	float vv = isEdge? (rendDist == 1? 1. - edgeDist / (radius / dimension.x) : edgeInts) : 0.;
 	vv = applyLevel(vv);
 	
 	gl_FragColor = vec4(vec3(vv), 1.);
