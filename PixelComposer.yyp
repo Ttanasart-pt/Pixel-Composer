@@ -4285,6 +4285,7 @@
     {"id":{"name":"sh_smear","path":"shaders/sh_smear/sh_smear.yy",},},
     {"id":{"name":"sh_smoke_add_surface","path":"shaders/sh_smoke_add_surface/sh_smoke_add_surface.yy",},},
     {"id":{"name":"sh_solid","path":"shaders/sh_solid/sh_solid.yy",},},
+    {"id":{"name":"sh_spectrogram_render","path":"shaders/sh_spectrogram_render/sh_spectrogram_render.yy",},},
     {"id":{"name":"sh_spherize","path":"shaders/sh_spherize/sh_spherize.yy",},},
     {"id":{"name":"sh_sprite_stack_highlight","path":"shaders/sh_sprite_stack_highlight/sh_sprite_stack_highlight.yy",},},
     {"id":{"name":"sh_straight_skeleton_mask","path":"shaders/sh_straight_skeleton_mask/sh_straight_skeleton_mask.yy",},},

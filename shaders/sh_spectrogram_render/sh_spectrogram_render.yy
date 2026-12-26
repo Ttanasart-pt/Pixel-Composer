@@ -1,0 +1,12 @@
+{
+  "$GMShader":"",
+  "%Name":"sh_spectrogram_render",
+  "name":"sh_spectrogram_render",
+  "parent":{
+    "name":"audio",
+    "path":"folders/nodes/data/value/audio.yy",
+  },
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}

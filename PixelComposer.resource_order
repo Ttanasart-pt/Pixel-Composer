@@ -3720,6 +3720,7 @@
     {"name":"sh_slice_spritesheet_empty_scan","order":10,"path":"shaders/sh_slice_spritesheet_empty_scan/sh_slice_spritesheet_empty_scan.yy",},
     {"name":"sh_smear","order":40,"path":"shaders/sh_smear/sh_smear.yy",},
     {"name":"sh_solid","order":26,"path":"shaders/sh_solid/sh_solid.yy",},
+    {"name":"sh_spectrogram_render","order":5,"path":"shaders/sh_spectrogram_render/sh_spectrogram_render.yy",},
     {"name":"sh_spherize","order":19,"path":"shaders/sh_spherize/sh_spherize.yy",},
     {"name":"sh_sprite_stack_highlight","order":16,"path":"shaders/sh_sprite_stack_highlight/sh_sprite_stack_highlight.yy",},
     {"name":"sh_straight_skeleton","order":1,"path":"shaders/sh_straight_skeleton/sh_straight_skeleton.yy",},

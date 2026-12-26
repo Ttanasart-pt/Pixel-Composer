@@ -1,1 +1,6 @@
-{"spr":"s_node_spectrogram","name":"Audio to Spectrogram","baseNode":"Node_Spectrogram","pxc_version":122052}
+{
+    "name":          "Audio Spectrogram",
+    "spr":           "s_node_spectrogram",
+    "baseNode":      "Node_Spectrogram",
+    "pxc_version":    122052,
+}

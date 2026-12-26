@@ -6,6 +6,11 @@
         "date": "2026-12-26T03:43:24.199Z",
         "node": "Audio Window",
         "commit": "**Audio Window**: Add average sampling mode, post-processor functions."
+      },
+      {
+        "date": "2026-12-26T06:16:49.111Z",
+        "node": "",
+        "commit": "Introduced"
       }
     ]
   },

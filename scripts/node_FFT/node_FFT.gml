@@ -24,75 +24,30 @@ function Node_FFT(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) const
 			var _dat = _data[ 0];
 			
 			var _pre = _data[ 1];
-			
 		#endregion
 		
 		var  N  = array_length(_dat);
 		
 		if(N <= 1) return [];
 		
-		if(__use_ext) {
-			var _args   = buffer_create(1, buffer_grow, 1);
-			var bData   = buffer_create(1, buffer_grow, 1);    buffer_to_start(bData);
-			var bOutput = buffer_create(N*8, buffer_grow, 1);  buffer_to_start(bOutput);
-			
-			for( var i = 0; i < N; i++ )
-				buffer_write(bData, buffer_f64, _dat[i]);
-			
-			buffer_to_start(_args);
-			buffer_write(_args, buffer_u64, buffer_get_address(bData));
-			buffer_write(_args, buffer_u64, buffer_get_address(bOutput));
-			
-			buffer_write(_args, buffer_u32, N);
-			buffer_write(_args, buffer_u32, _pre);
-			
-			var oLen = cfunc_FFT(buffer_get_address(_args));
-			var _res = array_create(oLen);
-			
-			buffer_to_start(bOutput);
-			for( var i = 0; i < oLen; i++ )
-				_res[i] = buffer_read(bOutput, buffer_f64);
-			
-			buffer_delete(_args);
-			buffer_delete(bData);
-			buffer_delete(bOutput);
-			
-			return _res;
-		}
+		var bData   = buffer_create(1, buffer_grow, 1);    buffer_to_start(bData);
+		var bOutput = buffer_create(N*8, buffer_grow, 1);  buffer_to_start(bOutput);
 		
-		var _N  = 1 / (N - 1);
-		var tau = pi * 2;
+		for( var i = 0; i < N; i++ ) buffer_write(bData, buffer_f64, _dat[i]);
 		
-		var _datCom = array_create(N);
+		FFT_setData(buffer_get_address(bData), N);
+		FFT_setOutput(buffer_get_address(bOutput));
+		FFT_setWindow(_pre);
+
+		var oLen = cfunc_FFT();
+		var _res = array_create(oLen);
 		
-		switch(_pre) {
-			case 0 : 
-				for( var i = 0; i < N; i++ )
-					_datCom[i] = new Complex(_dat[i]);
-				break;
-			
-			case 1 : 
-				for( var i = 0; i < N; i++ ) {
-					var d = _dat[i];
-					var v = d * .5 * (1 - cos(tau * i * _N));
-					_datCom[i] = new Complex(v);
-				}
-				break;
-				
-			case 2 :
-				for( var i = 0; i < N; i++ ) {
-					var d = _dat[i];
-					var v = d * (.42 - .5 * cos(tau * i * _N) + .08 * cos(2 * tau * i * _N));
-					_datCom[i] = new Complex(v);
-				}
-				break;
-		}
+		buffer_to_start(bOutput);
+		for( var i = 0; i < oLen; i++ )
+			_res[i] = buffer_read(bOutput, buffer_f64);
 		
-		var _fft = FFT(_datCom);
-		var _res = array_create(array_length(_fft));
-		
-		for( var i = 0, n = array_length(_fft); i < n; i++ )
-			_res[i] = sqrt(sqr(_fft[i].re) + sqr(_fft[i].im));
+		buffer_delete(bData);
+		buffer_delete(bOutput);
 		
 		return _res;
 	}
@@ -111,13 +66,11 @@ struct Complex {
     double im;
 };
 
-struct FFTArgs {
-    void* data;
-    void* output;
+double* data;
+double* output;
 
-    uint32_t length;
-    uint32_t windowFn;
-};
+uint32_t size;
+uint32_t windowFn;
 
 Complex* _fft(Complex* data, uint32_t length) {
     uint32_t halfLength = length / 2;
@@ -155,23 +108,31 @@ Complex* _fft(Complex* data, uint32_t length) {
     return output;
 }
 
-cfunction double cfunc_FFT(FFTArgs* args) {
-    FFTArgs* fftArgs  = args;
+cfunction double FFT_setData(void* _data, double _size) {
+	data = (double*)_data;
+	size = static_cast<uint32_t>(_size);
+	return 0;
+}
 
-    double* data      = static_cast<double*>(fftArgs->data);
-    double* output    = static_cast<double*>(fftArgs->output);
+cfunction double FFT_setOutput(void* _output) {
+	output = (double*)_output;
+	return 0;
+}
 
-    uint32_t length   = fftArgs->length;
-    uint32_t windowFn = fftArgs->windowFn;
+cfunction double FFT_setWindow(double _windowFn) {
+	windowFn = static_cast<int>(_windowFn);
+	return 0;
+}
 
-    Complex* complexData = new Complex[length];
+cfunction double cfunc_FFT() {
+    Complex* complexData = new Complex[size];
 
     double TAU  = 2 * M_PI;
-    double iLen = 1. / static_cast<double>(length);
+    double iLen = 1. / static_cast<double>(size);
 
     switch(windowFn) {
         case 1 : // Hann
-            for (uint32_t i = 0; i < length; i++) {
+            for (uint32_t i = 0; i < size; i++) {
                 double window = .5 * (1 - cos(TAU * i * iLen));
                 complexData[i].re = data[i] * window;
                 complexData[i].im = 0.;
@@ -179,7 +140,7 @@ cfunction double cfunc_FFT(FFTArgs* args) {
             break;
 
         case 2 : // Hamming
-            for (uint32_t i = 0; i < length; i++) {
+            for (uint32_t i = 0; i < size; i++) {
                 double window = .42 - .5 * cos(TAU * i * iLen) + .08 * cos(2 * TAU * i * iLen);
                 complexData[i].re = data[i] * window;
                 complexData[i].im = 0.;
@@ -187,7 +148,7 @@ cfunction double cfunc_FFT(FFTArgs* args) {
             break;
 
         default : // no window
-            for (uint32_t i = 0; i < length; i++) {
+            for (uint32_t i = 0; i < size; i++) {
                 complexData[i].re = data[i];
                 complexData[i].im = 0.;
             }
@@ -195,16 +156,16 @@ cfunction double cfunc_FFT(FFTArgs* args) {
 
     }
 
-    double logLen = log2(static_cast<double>(length));
+    double logLen = log2(static_cast<double>(size));
     if(logLen == 0) return 0;
     
     uint32_t padLen = static_cast<uint32_t>(pow(2, ceil(logLen)));
 
     Complex* paddedData = new Complex[padLen];
-    for (uint32_t i = 0; i < length; i++) 
+    for (uint32_t i = 0; i < size; i++) 
         paddedData[i] = complexData[i];
     
-    for (uint32_t i = length; i < padLen; i++) {
+    for (uint32_t i = size; i < padLen; i++) {
         paddedData[i].re = 0.;
         paddedData[i].im = 0.;
     }

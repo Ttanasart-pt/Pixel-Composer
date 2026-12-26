@@ -1,7 +1,7 @@
 function Node_Audio_Window(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 	name = "Audio Window";
 	
-	newInput( 0, nodeValue_AudioBit( "Audio data" )).setVisible(true, true);
+	newInput( 0, nodeValue_AudioBit( "Audio" )).setVisible(true, true);
 	
 	////- =Window
 	newInput( 1, nodeValue_Int(   "Width",          4096 )).setTooltip("Amount of bits to extract.");
