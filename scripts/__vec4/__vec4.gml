@@ -1,20 +1,22 @@
 function __vec4(_x = 0, _y = _x, _z = _x, _w = _x) constructor {
     static set = function(_x = 0, _y = _x, _z = _x, _w = _x) {
-        if (is_struct(_x)) {
-			if(is(_x, __vec4)) {
-	            x = _x.x;
-	            y = _x.y;
-	            z = _x.z;
-	            w = _x.w;
-			} else if(is(_x, __vec3)) {
-	            x = _x.x;
-	            y = _x.y;
-	            z = _x.z;
-	            w = _y;
-			} 
-            return self;
-        }
-
+		if(is(_x, __vec4)) {
+            x = _x.x;
+            y = _x.y;
+            z = _x.z;
+            w = _x.w;
+        	return self;
+        	
+		} 
+		
+		if(is(_x, __vec3) || is(_x, PathPoint)) {
+            x = _x.x;
+            y = _x.y;
+            z = _x.z;
+            w = _y;
+        	return self;
+		} 
+		
 		if(is_array(_x)) {
 			x = _x[0];
 			y = _x[1];

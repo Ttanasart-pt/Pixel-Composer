@@ -3180,7 +3180,6 @@
     {"name":"sh_2d_light_apply","order":2,"path":"shaders/sh_2d_light_apply/sh_2d_light_apply.yy",},
     {"name":"sh_2d_light_ext","order":1,"path":"shaders/sh_2d_light_ext/sh_2d_light_ext.yy",},
     {"name":"sh_3d_depth","order":6,"path":"shaders/sh_3d_depth/sh_3d_depth.yy",},
-    {"name":"sh_3d_display_grey","order":0,"path":"shaders/sh_3d_display_grey/sh_3d_display_grey.yy",},
     {"name":"sh_3d_extrude_corner","order":7,"path":"shaders/sh_3d_extrude_corner/sh_3d_extrude_corner.yy",},
     {"name":"sh_3d_extrude_filler_depth","order":9,"path":"shaders/sh_3d_extrude_filler_depth/sh_3d_extrude_filler_depth.yy",},
     {"name":"sh_3d_extrude_filler","order":8,"path":"shaders/sh_3d_extrude_filler/sh_3d_extrude_filler.yy",},

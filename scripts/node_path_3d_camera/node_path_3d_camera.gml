@@ -6,6 +6,7 @@
 
 function Node_Path_3D_Camera(_x, _y, _group = noone) : Node_3D_Object(_x, _y, _group) constructor {
 	name = "3D Path Camera";
+	setDimension(96, 48);
 	setDrawIcon();
 	
 	object   = new __3dCamera_object();
@@ -14,13 +15,16 @@ function Node_Path_3D_Camera(_x, _y, _group = noone) : Node_3D_Object(_x, _y, _g
 	lookLine = new __3dGizmoLineDashed(camera.position, camera.focus).setColor(cola(c_gray));
 	lookRad  = new __3dGizmoCircleZ(.5, c_yellow, .5);
 	
-	w = 128;
 	var i = in_d3d;
 	
-	setDimension(96, 48);
-	
-	newInput(i+ 2, nodeValue_Path( "Path" )).setExtractNode("Node_Path_3D");
+	////- =Ouput
 	newInput(i+10, nodeValue_Dimension());
+	newInput(i+15, nodeValue_Padding(  "Padding",     [0,0,0,0] )).useUnit();
+	
+	////- =Path
+	newInput(i+ 2, nodeValue_Path( "Path" )).setExtractNode("Node_Path_3D");
+	newInput(i+11, nodeValue_Bool( "Apply Depth to Weight", false    ));
+	newInput(i+12, nodeValue_Vec2( "Depth Range",           [.1,100] ));
 	
 	////- =Transform
 	newInput(i+ 4, nodeValue_EScroll(  "Postioning Mode",  2, [ "Position + Rotation", "Position + Lookat", "Lookat + Rotation" ] ));
@@ -35,21 +39,28 @@ function Node_Path_3D_Camera(_x, _y, _group = noone) : Node_3D_Object(_x, _y, _g
 	newInput(i+ 0, nodeValue_ISlider(  "FOV",                 60, [  10, 90, .1  ] ));
 	newInput(i+ 3, nodeValue_Slider(   "Orthographic Scale", .5,  [ .01,  4, .01 ] ));
 	
-	////- =Path
-	newInput(i+11, nodeValue_Bool( "Apply Depth to Weight", false    ));
-	newInput(i+12, nodeValue_Vec2( "Depth Range",           [.1,100] ));
-	// input i+13
+	////- =Remap
+	newInput(i+13, nodeValue_Bool(     "Remap Output", false ));
+	newInput(i+14, nodeValue_Range2(   "Remap Range", [0,1,0,1] )).useUnit();
+	// input i+16
 	
 	in_cam = array_length(inputs);
 	
 	newOutput(0, nodeValue_Output("Rendered", VALUE_TYPE.pathnode, self ));
 	
-	input_display_list = [ i+2, i+10,
-		[ "Transform", false ], i+4, 0, 1, i+5, i+6, i+7, i+8, i+9, 
-		[ "Camera",    false ], i+1, i+0, i+3, 
-		[ "Path",      false ], i+11, i+12,
+	b_remap = button(function() /*=>*/ {return remap()}).setText("Remap");
+	
+	input_display_list = [ 
+		[ "Ouput",     false ], i+10, 
+		[ "Path",      false ], i+ 2, i+11, i+12,
+		[ "Transform", false ], i+ 4,    0,    1, i+ 5, i+ 6, i+ 7, i+ 8, i+ 9, 
+		[ "Camera",    false ], i+ 1, i+ 0, i+ 3, 
+		[ "Remap",     false, i+13 ], i+15, b_remap, 
 	];
 	
+	////- Node
+	
+	attributes.path_bbox = [0,0,1,1];
 	tool_lookat  = new NodeTool( "Move Target", THEME.tools_3d_transform_object );
 	
 	#region current data
@@ -72,6 +83,9 @@ function Node_Path_3D_Camera(_x, _y, _group = noone) : Node_3D_Object(_x, _y, _g
 		curr_scal = [ 1, 1 ];
 		curr_weig = false;
 		curr_dept = [ 1, 1 ];
+		
+		curr_mapp = false;
+		curr_padd = [0,0,0,0]
 	    
 		curr_qi1  = new BBMOD_Quaternion().FromAxisAngle(new BBMOD_Vec3(0, 1, 0),  90);
 		curr_qi2  = new BBMOD_Quaternion().FromAxisAngle(new BBMOD_Vec3(1, 0, 0), -90);
@@ -79,6 +93,38 @@ function Node_Path_3D_Camera(_x, _y, _group = noone) : Node_3D_Object(_x, _y, _g
 	#endregion
 	
 	////- Preview
+	
+	static remap = function() {
+		if(!is_path(curr_path)) return;
+		
+		var i = in_d3d;
+		
+		var _range = getInputData(i+14);
+		
+		var xmin =  infinity;
+		var ymin =  infinity;
+		
+		var xmax = -infinity;
+		var ymax = -infinity;
+		
+		var _prec = 32;
+		var __p   = new PathPoint();
+		var __v;
+		
+		for( var i = 0; i < _prec; i++ ) {
+			var t = i / (_prec - 1);
+			__p = curr_path.getPointRatio(t, 0, __p);
+			__v = camera.worldPointToViewPoint(__p);
+			
+			xmin = min(xmin, __v.x);
+			ymin = min(ymin, __v.y);
+			
+			xmax = max(xmax, __v.x);
+			ymax = max(ymax, __v.y);
+		}
+		
+		attributes.path_bbox = [xmin, ymin, xmax, ymax];
+	}
 	
 	static getToolSettings = function() { return curr_posm == 0? tool_settings : []; }
 	
@@ -130,10 +176,20 @@ function Node_Path_3D_Camera(_x, _y, _group = noone) : Node_3D_Object(_x, _y, _g
 		var _p = curr_path.getPointRatio(_rat, ind);
 		var _v = camera.worldPointToViewPoint(_p);
 		
-		out.x = _v.x * curr_scal[0] / 2;
-		out.y = _v.y * curr_scal[1] / 2;
-		out.w = curr_weig? _v.z : _p.w;
+		if(curr_mapp) {
+			out.x = (_v.x - attributes.path_bbox[0]) / (attributes.path_bbox[2] - attributes.path_bbox[0]);
+			out.y = (_v.y - attributes.path_bbox[1]) / (attributes.path_bbox[3] - attributes.path_bbox[1]);
+			
+			out.x = curr_padd[2] + (curr_scal[0] - curr_padd[2] - curr_padd[0]) * out.x;
+			out.y = curr_padd[1] + (curr_scal[1] - curr_padd[3] - curr_padd[1]) * out.y;
+			
+		} else {
+			out.x = _v.x * curr_scal[0] / 2;
+			out.y = _v.y * curr_scal[1] / 2;
+			
+		}
 		
+		out.w  = curr_weig? _v.z : _p.w;
 		cached_pos[? _cKey] = out.clone();
 		
 		return out;
@@ -145,24 +201,6 @@ function Node_Path_3D_Camera(_x, _y, _group = noone) : Node_3D_Object(_x, _y, _g
 	
 	static onValueUpdate = function(index) { if(index == in_d3d + 4) PANEL_PREVIEW.tool_current = noone; }
 	
-	static step = function() {
-		switch(curr_posm) {
-			case 0 : 
-				tools = [ tool_pos, tool_rot ]; 
-				break;
-				
-			case 1 : 
-				tools = [ tool_pos, tool_lookat ]; 
-				tool_attribute.context = 1;
-				break;
-				
-			case 2 : 
-				tools = [ tool_lookat ]; 
-				tool_attribute.context = 1;
-				break;
-		}
-	}
-	
 	static preProcessData = function(_data) /*=>*/ {}
 	static submitShadow   = function() /*=>*/ {}
 	static submitShader   = function() /*=>*/ {}
@@ -171,6 +209,8 @@ function Node_Path_3D_Camera(_x, _y, _group = noone) : Node_3D_Object(_x, _y, _g
 		#region data
 			curr_pos  = _data[0];
 			curr_rot  = _data[1];
+			
+			curr_scal = _data[in_d3d +10];
 			
 			curr_fov  = _data[in_d3d + 0];
 			curr_proj = _data[in_d3d + 1];
@@ -183,9 +223,11 @@ function Node_Path_3D_Camera(_x, _y, _group = noone) : Node_3D_Object(_x, _y, _g
 			curr_hAng = _data[in_d3d + 7];
 			curr_vAng = _data[in_d3d + 8];
 			curr_dist = _data[in_d3d + 9];
-			curr_scal = _data[in_d3d +10];
 			curr_weig = _data[in_d3d +11];
 			curr_dept = _data[in_d3d +12];
+			
+			curr_mapp = _data[in_d3d +13];
+			curr_padd = _data[in_d3d +15];
 			
 			inputs[in_d3d + 0].setVisible(curr_proj == 0);
 			inputs[in_d3d + 3].setVisible(curr_proj == 1);
@@ -197,6 +239,13 @@ function Node_Path_3D_Camera(_x, _y, _group = noone) : Node_3D_Object(_x, _y, _g
 			inputs[in_d3d + 7].setVisible(curr_posm == 2);
 			inputs[in_d3d + 8].setVisible(curr_posm == 2);
 			inputs[in_d3d + 9].setVisible(curr_posm == 2);
+			
+			switch(curr_posm) {
+				case 0 : tools = [ tool_pos, tool_rot    ];                               break;
+				case 1 : tools = [ tool_pos, tool_lookat ];  tool_attribute.context = 1;  break;
+				case 2 : tools = [ tool_lookat ];            tool_attribute.context = 1;  break;
+			}
+			
 		#endregion
 		
 		switch(curr_posm) { // ++++ camera positioning ++++

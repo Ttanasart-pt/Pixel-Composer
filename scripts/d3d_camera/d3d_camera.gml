@@ -35,7 +35,13 @@ function __3dCamera() constructor {
 		
 		viewMat = new __mat4();
 		projMat = new __mat4();
+		
+		viewMatT = new __mat4();
+		projMatT = new __mat4();
+		
 	#endregion
+	
+	////- Get
 	
 	static getUp = function(_x = 1, _y = 1, _z = 1) {
 		var upVector = new __vec3(0, 0, -1);
@@ -52,16 +58,7 @@ function __3dCamera() constructor {
 	
 	static getCombinedMatrix = function() { return matrix_multiply(viewMat.raw, projMat.raw); }
 	
-	static applyCamera = function() {
-		camera_set_view_mat(raw, viewMat.raw);
-		camera_set_proj_mat(raw, projMat.raw);
-		
-		camera_apply(raw);
-	}
-	
-	static resetCamera = function() {
-		camera_apply(0);
-	}
+	////- Set
 	
 	static setMatrix = function() {
 		switch(projection) {
@@ -90,6 +87,9 @@ function __3dCamera() constructor {
 											   _up.X, _up.Y, _up.Z));
 		}
 		
+		viewMatT = viewMat.transpose();
+		projMatT = projMat.transpose();
+
 		return self;
 	}
 	
@@ -123,10 +123,27 @@ function __3dCamera() constructor {
 		position.set(_fPos);
 	}
 	
+	////- Camera
+	
+	static applyCamera = function() {
+		camera_set_view_mat(raw, viewMat.raw);
+		camera_set_proj_mat(raw, projMat.raw);
+		
+		camera_apply(raw);
+	}
+	
+	static resetCamera = function() {
+		camera_apply(0);
+	}
+	
+	////- Point Convert
+	
 	static worldPointToViewPoint = function(vec3) {
-		var _vec4 = new __vec4().set(vec3, 1);
-		var _view = viewMat.transpose().multiplyVector(_vec4);
-		var _proj = projMat.transpose().multiplyVector(_view);
+		static _wpnt = new __vec4();
+		
+		_wpnt.set(vec3, 1);
+		var _view = viewMatT.multiplyVector(_wpnt);
+		var _proj = projMatT.multiplyVector(_view);
 		
 		_proj._divide(_proj.w);
 		_proj.x = view_w / 2 + _proj.x * view_w / 2;
