@@ -24,8 +24,9 @@ function Node_2D_Extrude(_x, _y, _group = noone) : Node_Processor(_x, _y, _group
 	newInput(16, nodeValue_Int(      "Path Resolution", 32      ));
 	
 	////- =Transform
+	newInput(22, nodeValue_Vec2(     "Position",          [0,0]        )).useUnit();
 	newInput(11, nodeValue_Anchor(   "Anchor"                          ));
-	newInput(12, nodeValue_RotRange( "Rotation Modulate", [ 0, 0 ]     ));
+	newInput(12, nodeValue_RotRange( "Rotation Modulate", [0,0]        ));
 	newInput(13, nodeValue_Curve(    "Scale Modulate",    CURVE_DEF_11 ));
 	
 	////- =Render
@@ -40,7 +41,7 @@ function Node_2D_Extrude(_x, _y, _group = noone) : Node_Processor(_x, _y, _group
 	newInput(14, nodeValue_Float(    "Width",     1        ));
 	newInput( 6, nodeValue_Color(    "Color",     ca_white ));
 	newInput(19, nodeValue_Slider(   "Intensity", 1        ));
-	// 22
+	// 23
 	
 	newOutput( 0, nodeValue_Output( "Surface Out",  VALUE_TYPE.surface, noone )).setDrawGroup(0);
 	newOutput( 1, nodeValue_Output( "Depth",        VALUE_TYPE.surface, noone )).setDrawGroup(0);
@@ -51,7 +52,7 @@ function Node_2D_Extrude(_x, _y, _group = noone) : Node_Processor(_x, _y, _group
 	    [ "Surface",   false    ],  0,  9, 
 	    [ "Extrude",   false    ],  1,  2,  8,  7, 18, 
 	    	[ "/Path", false    ], 15, 16, 
-		[ "Transform", false    ], 11, 12, 13, 
+		[ "Transform", false    ], 22, 11, 12, 13, 
 	    [ "Render",    false    ], 21, [3, true], 20, -1,  4, 10, 17, 
 	    [ "Highlight", false, 5 ], 14,  6, 19, 
     ];
@@ -71,12 +72,16 @@ function Node_2D_Extrude(_x, _y, _group = noone) : Node_Processor(_x, _y, _group
 			return;
 		}
 		
-		var _dim = getDimension(preview_index);
-		var _px  = _x + _dim[0] / 2 * _s;
-		var _py  = _y + _dim[1] / 2 * _s;
-		
 		var _ang  = getInputData( 1);
 		var _dist = getInputData( 2);
+		var _posi = getInputData(22);
+		
+		var _dim = getDimension(preview_index);
+		var _cx  = _x + _dim[0] / 2 * _s;
+		var _cy  = _y + _dim[1] / 2 * _s;
+		
+		var _px  = _cx + _posi[0] * _s;
+		var _py  = _cy + _posi[1] * _s;
 		
 		var _dx = lengthdir_x(_dist, _ang) * _s;
 		var _dy = lengthdir_y(_dist, _ang) * _s;
@@ -117,8 +122,8 @@ function Node_2D_Extrude(_x, _y, _group = noone) : Node_Processor(_x, _y, _group
 			anchor_drag_my  = _my;
 		}
 		
-		drawOverlayInput(inputs[11].drawOverlay( w_hoverable, active,  _x,  _y, _s, _mx, _my, 1, _dim ));
-		drawOverlayInput(inputs[12].drawOverlay( w_hoverable, active, _ax, _ay, _s, _mx, _my          ));
+		drawOverlayInput(inputs[22].drawOverlay( w_hoverable, active, _cx, _cy, _s, _mx, _my ));
+		drawOverlayInput(inputs[12].drawOverlay( w_hoverable, active, _ax, _ay, _s, _mx, _my ));
 		
 		return _hov;
 	}
@@ -136,6 +141,7 @@ function Node_2D_Extrude(_x, _y, _group = noone) : Node_Processor(_x, _y, _group
 		    var _path  = _data[15];
 		    var _pthr  = _data[16];
 		    
+			var _posi  = _data[22];
 			var _anch  = _data[11];
 			var _rota  = _data[12];
 			var _scal  = _data[13];
@@ -194,6 +200,7 @@ function Node_2D_Extrude(_x, _y, _group = noone) : Node_Processor(_x, _y, _group
 			shader_set_i( "expathSample", _pthr    );
 			shader_set_i( "depthOrder",   _depth   );
 			
+			shader_set_2( "position",    _posi );
 			shader_set_2( "anchor",      _anch );
 			shader_set_2( "rotations",   _rota );
 			shader_set_curve( "scale",   _scal );
@@ -202,7 +209,9 @@ function Node_2D_Extrude(_x, _y, _group = noone) : Node_Processor(_x, _y, _group
 	    surface_reset_shader();
 	    
 	    surface_set_shader(_outData, sh_2d_extrude_apply);
-	    	shader_set_2( "dimension",    _dim            );
+	    	shader_set_2( "dimension",    _dim  );
+	    	shader_set_2( "position",     _posi );
+			
 	    	shader_set_s( "extrudeMap",   temp_surface[0] );
 	    	shader_set_s( "mask",         _mask           );
 	        shader_set_i( "useMask",      _use_mask       );

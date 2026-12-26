@@ -6,6 +6,11 @@
         "date": "2026-12-26T00:54:04.140Z",
         "node": "3D Path Camera] Fix node not working. - [3D Path Camera",
         "commit": "**3D Path Camera] Fix node not working. - [3D Path Camera**: Add remap options."
+      },
+      {
+        "date": "2026-12-26T01:50:21.123Z",
+        "node": "",
+        "commit": "**2D Extrude**: Add position control."
       }
     ]
   },

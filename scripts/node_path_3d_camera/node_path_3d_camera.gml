@@ -124,6 +124,7 @@ function Node_Path_3D_Camera(_x, _y, _group = noone) : Node_3D_Object(_x, _y, _g
 		}
 		
 		attributes.path_bbox = [xmin, ymin, xmax, ymax];
+		triggerRender();
 	}
 	
 	static getToolSettings = function() { return curr_posm == 0? tool_settings : []; }
@@ -189,9 +190,8 @@ function Node_Path_3D_Camera(_x, _y, _group = noone) : Node_3D_Object(_x, _y, _g
 			
 		}
 		
-		out.w  = curr_weig? _v.z : _p.w;
+		out.w = curr_weig? _v.z : _p.w;
 		cached_pos[? _cKey] = out.clone();
-		
 		return out;
 	}
 	

@@ -148,6 +148,7 @@ uniform float extDistance;
 uniform float shift;
 uniform int   wrap;
 
+uniform vec2  position;
 uniform vec2  anchor;
 uniform vec2  rotations;
 uniform float scale_curve[CURVE_MAX];
@@ -162,6 +163,7 @@ uniform int   depthOrder;
 void main() {
 	vec2 tx  = 1. / dimension;
 	vec2 shf = vec2(cos(angle), -sin(angle)) * tx;
+	vec2 pos = position * tx;
 	
 	float dist = extDistance;
 	if(useMask == 1) {
@@ -174,7 +176,7 @@ void main() {
 	gl_FragColor = vec4(0.);
 	
 	if(useExpath == 0) {
-		vec2 vt  = v_vTexcoord - shift * shf * dist;
+		vec2 vt  = v_vTexcoord - shift * shf * dist - pos;
 		vec4 cc  = texture2D(gm_BaseTexture, vt);
 		
 		if(cc.a != 0. && depthOrder == 0) {
@@ -201,7 +203,7 @@ void main() {
 		}
 		
 	} else {
-		vec2 vt  = v_vTexcoord - shift * shf * dist;
+		vec2 vt  = v_vTexcoord - shift * shf * dist - pos;
 		vec4 cc  = texture2D(gm_BaseTexture, vt);
 		
 		if(cc.a != 0. && depthOrder == 0) {

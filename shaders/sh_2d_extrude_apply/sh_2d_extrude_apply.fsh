@@ -178,6 +178,8 @@ uniform sampler2D extrudeMap;
 uniform vec2  dimension;
 uniform vec2  depth;
 
+uniform vec2  position;
+
 uniform float angle;
 uniform float extDistance;
 uniform float shift;
@@ -210,6 +212,7 @@ vec4 blendColor(vec4 bg, vec4 fg) {
 void main() {
 	vec2 tx  = 1. / dimension;
 	vec2 shf = vec2(cos(angle), -sin(angle)) * tx;
+	vec2 pos = position * tx;
 	
 	float dist = extDistance;
 	if(useMask == 1) {
@@ -218,7 +221,7 @@ void main() {
 		dist = floor(dist * ms + .5);
 	}
 	
-	vec2 vt  = v_vTexcoord - shift * shf * dist;
+	vec2 vt  = v_vTexcoord - shift * shf * dist - pos;
 	
 	vec4  baseColor = texture2D(gm_BaseTexture, vt);
 	vec4  extData   = texture2D(extrudeMap, v_vTexcoord);
@@ -277,10 +280,10 @@ void main() {
 	
 	if(cloneColor == 0) return;
 	
-	vec2 pos = vt - shf * extrude;
-	if(wrap == 1) pos = fract(fract(pos) + 1.);
+	vec2 spos = vt - shf * extrude;
+	if(wrap == 1) spos = fract(fract(spos) + 1.);
 	
-	vec4 cColor = texture2D(gm_BaseTexture, pos);
+	vec4 cColor = texture2D(gm_BaseTexture, spos);
 	if(cloneColor == 1) gl_FragData[0] *= cColor;
 	if(cloneColor == 2) gl_FragData[0] += cColor;
 	
