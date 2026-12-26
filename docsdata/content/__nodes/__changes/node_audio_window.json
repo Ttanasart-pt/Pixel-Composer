@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.5.307",
+    "changes": [
+      {
+        "date": "2026-12-26T03:43:24.199Z",
+        "node": "Audio Window",
+        "commit": "**Audio Window**: Add average sampling mode, post-processor functions."
+      }
+    ]
+  },
+  {
     "version": "1.21.4.008",
     "changes": [
       {

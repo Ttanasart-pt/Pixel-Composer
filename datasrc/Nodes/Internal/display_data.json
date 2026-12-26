@@ -1559,7 +1559,7 @@
             "Node_Audio_Loudness",
             "Node_FFT",
             { "label": "/Render" },
-            "Node_Plot_Linear"
+            "Node_Plot_Linear",
             "Node_Spectrogram",
         ]
     }, //Animation
