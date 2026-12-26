@@ -385,7 +385,7 @@
 			case VALUE_TYPE.curve 		: return 1 << 38;
 			case VALUE_TYPE.font		: return 1 << 10;
 			
-			case VALUE_TYPE.any			: return ~0 & ~(1 << 32);
+			case VALUE_TYPE.any			: return ~0;
 		}
 		return 0;
 	}

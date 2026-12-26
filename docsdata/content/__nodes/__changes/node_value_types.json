@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.5.307",
+    "changes": [
+      {
+        "date": "2026-12-26T08:58:20.388Z",
+        "node": "",
+        "commit": "**RigidSim Object] Add spawn event output. - [RigidSim Spawner**: Now use spawn event input instead of object (this allow for array inputs)."
+      }
+    ]
+  },
+  {
     "version": "1.22.5.303",
     "changes": [
       {

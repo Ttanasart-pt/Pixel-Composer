@@ -2643,7 +2643,7 @@
     {"name":"node_rigid_object_spawner","order":3,"path":"scripts/node_rigid_object_spawner/node_rigid_object_spawner.yy",},
     {"name":"node_rigid_path_collider","order":7,"path":"scripts/node_rigid_path_collider/node_rigid_path_collider.yy",},
     {"name":"node_rigid_render_id","order":2,"path":"scripts/node_rigid_render_id/node_rigid_render_id.yy",},
-    {"name":"node_rigid_sensor","order":15,"path":"scripts/node_rigid_sensor/node_rigid_sensor.yy",},
+    {"name":"node_rigid_sensor","order":14,"path":"scripts/node_rigid_sensor/node_rigid_sensor.yy",},
     {"name":"node_rigid_variable","order":2,"path":"scripts/node_rigid_variable/node_rigid_variable.yy",},
     {"name":"node_rigid_wall","order":9,"path":"scripts/node_rigid_wall/node_rigid_wall.yy",},
     {"name":"node_rim","order":70,"path":"scripts/node_rim/node_rim.yy",},

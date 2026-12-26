@@ -65,7 +65,8 @@ function Node_Rigid_Object(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 	newInput(21, nodeValue_Bool(     "Activate on Spawn",   true ));
 	// inputs 24
 	
-	newOutput(0, nodeValue_Output("Object", VALUE_TYPE.rigid, objects));
+	newOutput( 0, nodeValue_Output( "Object", VALUE_TYPE.rigid,  objects ));
+	newOutput( 1, nodeValue_Output( "Spawn Event", VALUE_TYPE.node, self ));
 	
 	array_foreach(inputs, function(inp, ind) /*=>*/ { 
 		inp.setAnimable(false)
