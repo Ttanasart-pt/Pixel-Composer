@@ -2412,8 +2412,9 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
         	
 	        if(mouse_on_graph && pHOVER) {
 	        	if(node_dragging == noone && value_dragging == noone) {
-	    			     if(value_focus)   setHOTKEY("Junction", [ Key(,MOD_KEY.shift), "Peek Content"    ], [ Key(,MOD_KEY.ctrl), "Grab Connections" ]);
-	        		else if(node_hovering) setHOTKEY("Node",     [ Key(,MOD_KEY.shift), "Select Multiple" ]);
+	    			     if(value_focus)    setHOTKEY("Junction",   [ Key(,MOD_KEY.shift), "Peek Content"    ], [ Key(,MOD_KEY.ctrl), "Grab Connections" ]);
+	        		else if(node_hovering)  setHOTKEY("Node",       [ Key(,MOD_KEY.shift), "Select Multiple" ]);
+	        		else if(frame_hovering) setHOTKEY("Node Frame", [ Key(mk_ldclick), "Select" ]);
 	        	}
             	
 	            // Select
