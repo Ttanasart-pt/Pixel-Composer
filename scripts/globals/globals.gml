@@ -27,7 +27,7 @@ gml_pragma("UnityBuild", "true");
 	
 	globalvar LATEST_VERSION; LATEST_VERSION = 1_22_00_0;    // All node with higher number will have a 'New' tag 
 	globalvar VERSION; VERSION        = 1_22_05_2;    // Use in theme loading + Node version check.
-	globalvar SAVE_VERSION; SAVE_VERSION   = 1_22_04_0;    // Store in project file for migration check.
+	globalvar SAVE_VERSION; SAVE_VERSION   = 1_22_05_0;    // Store in project file for migration check.
 	globalvar VERSION_STRING; VERSION_STRING = "1.22.5.308"; // Display on menu panel, workshop thumbnail  ALSO for automated build name. // 3-4 level
 	globalvar RELEASE_STRING; RELEASE_STRING = "1.22.6";     // Use for searching release note from github ALSO for automated build folder. // 3 level
 	globalvar BUILD_NUMBER; BUILD_NUMBER   = 1_22_053.08;  // Use for unzipping init files "check_version"

@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.5.308",
+    "changes": [
+      {
+        "date": "2026-12-27T03:22:24.128Z",
+        "node": "Equation",
+        "commit": "**Equation**: Add output return type, argument types selector."
+      }
+    ]
+  },
+  {
     "version": "1.22.3.001",
     "changes": [
       {

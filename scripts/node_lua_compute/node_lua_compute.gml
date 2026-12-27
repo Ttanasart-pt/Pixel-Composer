@@ -18,7 +18,7 @@ function Node_Lua_Compute(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 	newOutput(0, nodeValue_Output( "Execution Thread", VALUE_TYPE.node, lua_state ));
 	newOutput(1, nodeValue_Output( "Return Value",     VALUE_TYPE.any,  noone     ));
 	
-	argumentRenderer(global.lua_arguments);
+	argumentRenderer();
 	
 	lb_pre = new Inspector_Label("", f_code);
 	lb_pos = new Inspector_Label("", f_code);

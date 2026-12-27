@@ -20,7 +20,7 @@ function Node_Lua_Surface(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 	newOutput(1, nodeValue_Output( "Surface Out",      VALUE_TYPE.surface, noone     ));
 	
 	attribute_surface_depth();
-	argumentRenderer(global.lua_arguments);
+	argumentRenderer();
 	
 	lb_pre     = new Inspector_Label("", f_code);
 	lb_pos     = new Inspector_Label("", f_code);
