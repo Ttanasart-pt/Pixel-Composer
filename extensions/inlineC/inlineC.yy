@@ -2672,8 +2672,8 @@
 {
     "$GMExtensionFunction":"",
     "%Name":"spectogram_setAxis",
-    "argCount":1,
-    "args":[2],
+    "argCount":2,
+    "args":[2,2],
     "documentation":"",
     "externalName":"spectogram_setAxis",
     "help":"",

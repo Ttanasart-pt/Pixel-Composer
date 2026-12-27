@@ -1202,6 +1202,8 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 		return visible_in_list;
 	}
 	
+	static setDisplayData = function(_data = display_data) { display_data = _data; return self; }
+	
 	static setDisplay = function(_type = VALUE_DISPLAY._default, _data = {}) {
 		display_type = _type;
 		display_data = _data;
@@ -1627,6 +1629,8 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 			case VALUE_TYPE.curve :		
 				display_type = VALUE_DISPLAY.curve;
 				editWidget  = new curveBox(function(_modified) /*=>*/ {return setValueInspector(_modified)});
+				
+				if(has(display_data, "update_edit")) editWidget.update_edit = display_data.update_edit;
 				break;
 				
 			case VALUE_TYPE.text :		

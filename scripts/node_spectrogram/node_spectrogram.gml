@@ -12,19 +12,21 @@ function Node_Spectrogram(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 	
 	////- =FFT
 	newInput( 4, nodeValue_EScroll( "Preprocess Function", 0, [ "None", "Hann", "Blackman" ] ));
-	newInput( 5, nodeValue_EScroll( "Frequency Axis",      0, [ "Linear", "Logarithmic" ] ));
+	newInput( 5, nodeValue_EScroll( "Frequency Scaling",   0, [ "Linear", "Logarithmic" ]    ));
+	newInput( 6, nodeValue_EScroll( "Amplitude Scaling",   1, [ "Linear", "Logarithmic" ]    ));
 	
 	////- =Rendering
+	newInput( 7, nodeValue_Curve(    "Curve", CURVE_DEF_01    )).setDisplayData({update_edit: false});
 	newInput( 3, nodeValue_Gradient( "Color", gra_black_white ));
-	// 6
+	// 8
 	
 	newOutput(0, nodeValue_Output("Surface Out", VALUE_TYPE.surface, noone));
 	
 	input_display_list = [ 0, 
 		[ "Output",    false ],  1, 
 		[ "Sampling",  false ],  2, 
-		[ "FFT",       false ],  4,  5, 
-		[ "Rendering", false ],  3, 
+		[ "FFT",       false ],  4,  5,  6, 
+		[ "Rendering", false ],  7,  3, 
 	];
 	
 	////- Nodes
@@ -39,9 +41,11 @@ function Node_Spectrogram(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 			
 			var _prep = getInputData( 4);
 			var _freq = getInputData( 5);
+			var _ampl = getInputData( 6);
 			
 			var _dim  = getInputData( 1);
 			
+			var _crv  = getInputData( 7);
 			var _gra  = getInputData( 3);
 			
 			if(!is(_aud, audioObject)) return;
@@ -60,6 +64,9 @@ function Node_Spectrogram(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 		temp_surface[0] = surface_verify(temp_surface[0], _dim[0], _dim[1], surface_r32float);
 		var temp_buff   = buffer_create(_dim[0] * _dim[1] * 4, buffer_fixed, 1);
 		
+		spectogram_setWindow(_wins, _prep);
+		spectogram_setAxis(_freq, _ampl);
+		
 		for( var ch = 0; ch < _chs; ch++ ) {
 			var _chDat  = _rawData[ch];
 			
@@ -69,8 +76,6 @@ function Node_Spectrogram(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 			
 			spectogram_setData(buffer_get_address(_datBuf), _datAmo);
 			spectogram_setOutput(buffer_get_address(temp_buff), _dim[0], _dim[1]);
-			spectogram_setWindow(_wins, _prep);
-			spectogram_setAxis(_freq);
 			spectogram_process();
 			
 			buffer_set_surface(temp_buff, temp_surface[0], 0);
@@ -78,6 +83,8 @@ function Node_Spectrogram(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 			
 			surface_set_shader(_outData[ch], sh_spectrogram_render);
 				shader_set_gradient(_gra);
+				shader_set_cr( "bright", _crv );
+				
 				draw_surface(temp_surface[0], 0, 0);
 			surface_reset_shader();
 			
@@ -105,7 +112,8 @@ float* currOutput;
 int width;  // time sample amount
 int height; // fft output size
 
-int freqAxis; // 0: linear, 1: log
+int freqScal; // 0: linear, 1: log
+int amplScal; // 0: linear, 1: log
 int dataSize;
 
 int windowSize;
@@ -233,8 +241,9 @@ cfunction double spectogram_setWindow(double _windowSize, double _windowFn) {
 	return 0;
 }
 
-cfunction double spectogram_setAxis(double _freqAxis) {
-	freqAxis = static_cast<int>(_freqAxis);
+cfunction double spectogram_setAxis(double _freqScal, double _amplScal) {
+	freqScal = static_cast<int>(_freqScal);
+	amplScal = static_cast<int>(_amplScal);
 	return 0;
 }
 
@@ -254,18 +263,21 @@ cfunction double spectogram_process() {
         memcpy(audioWin, currData + winStart, len * sizeof(double));
         
         double flen = FFT(audioWin, fftResult, len);
-
+		
+        if(flen > 1.)
         for(int y = 0; y < height; y++) {
             double f = static_cast<double>(y) / height;
             double pp;
 
-            if (freqAxis == 1)
+            if (freqScal == 1)
                  pp = pow(flen, f) - 1.; // log
             else pp = f * flen; // linear
             
             int   pos = static_cast<int>(pp);
             float val = pos < flen ? fftResult[pos] : 0.;
-            val = log(1.f + val);
+            
+            if(amplScal == 1) 
+            	val = log(1.f + val);
 
             currOutput[y * width + x] = val;
             minVal = min(minVal, val);

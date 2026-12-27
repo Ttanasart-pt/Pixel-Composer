@@ -841,12 +841,19 @@ function Panel_Inspector() : PanelContent() constructor {
     		} else
     			draw_sprite_stretched_ext(THEME.section_separator, 0, _x, _y, _w, _lbh, _col, 1);
     		
+    		var _dx = _x + ui(2);
+    		
+    		draw_sprite_ui(THEME.arrow, inline_expands * 3, _dx + ui(12), _y + _lbh / 2, 1, 1, 0, COLORS._main_icon);
+    		_dx += ui(24);
+    		
+    		if(_inl.icon != noone) {
+	    		draw_sprite_ui(_inl.icon, 0, _dx + ui(12), _y + _lbh / 2, 1, 1, 0, _col);
+	    		_dx += ui(24);
+    		}
+    		
     		var _name = _inl.getDisplayName();
     		draw_set_text(f_p4, fa_left, fa_center, COLORS._main_text);
-    		draw_text_add(_x + ui(24), _y + _lbh/2, _name);
-    		
-    		var _ic = _inl.icon == noone? THEME.arrow : _inl.icon;
-    		draw_sprite_ui(_ic, inline_expands * 3, _x + ui(12), _y + _lbh / 2, 1, 1, 0, _col);
+    		draw_text_add(_dx, _y + _lbh/2, _name);
     		
     		if(_hover && point_in_rectangle(_m[0], _m[1], _x, _y, _x + _w, _y + _lbh)) {
     			draw_sprite_stretched_add(THEME.section_separator, 3, _x, _y, _w, _lbh, _col, .2);

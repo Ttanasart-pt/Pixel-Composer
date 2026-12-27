@@ -7,6 +7,8 @@ function curveBox(_onModify) : widget() constructor {
 		curr_data   = [];
 		anc_mirror  = [];
 		linear_mode = false;
+		
+		update_edit = true;
 	#endregion
 	
 	#region preview surface
@@ -207,7 +209,7 @@ function curveBox(_onModify) : widget() constructor {
 				miny = clamp(min(miny, _my), zminy, zmaxy);
 				maxy = clamp(max(maxy, _my), zminy, zmaxy);
 				
-				if(onModify(_data)) UNDO_HOLDING = true;
+				if(update_edit && onModify(_data)) UNDO_HOLDING = true;
 				
 			} else { //control
 			
@@ -249,13 +251,13 @@ function curveBox(_onModify) : widget() constructor {
 				miny = clamp(min(miny, _my), zminy, zmaxy);
 				maxy = clamp(max(maxy, _my), zminy, zmaxy);
 				
-				if(onModify(_data))
-					UNDO_HOLDING = true;
+				if(update_edit && onModify(_data)) UNDO_HOLDING = true;
 			} 
 			
 			if(mouse_lrelease()) {
 				node_dragging = -1;
 				node_drag_typ = -1;
+				if(!update_edit) onModify(_data)
 				
 				UNDO_HOLDING = false;
 			}

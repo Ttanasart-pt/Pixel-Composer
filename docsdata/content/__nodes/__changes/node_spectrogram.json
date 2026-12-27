@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.5.308",
+    "changes": [
+      {
+        "date": "2026-12-27T02:12:23.314Z",
+        "node": "",
+        "commit": "--instapect"
+      }
+    ]
+  },
+  {
     "version": "1.22.5.307",
     "changes": [
       {

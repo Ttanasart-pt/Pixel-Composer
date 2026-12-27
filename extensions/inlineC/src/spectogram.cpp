@@ -20,7 +20,8 @@ float* currOutput;
 int width;  // time sample amount
 int height; // fft output size
 
-int freqAxis; // 0: linear, 1: log
+int freqScal; // 0: linear, 1: log
+int amplScal; // 0: linear, 1: log
 int dataSize;
 
 int windowSize;
@@ -148,8 +149,9 @@ windowFn   = static_cast<int>(_windowFn);
 return 0;
 }
 
-cfunction double spectogram_setAxis(double _freqAxis) {
-freqAxis = static_cast<int>(_freqAxis);
+cfunction double spectogram_setAxis(double _freqScal, double _amplScal) {
+freqScal = static_cast<int>(_freqScal);
+amplScal = static_cast<int>(_amplScal);
 return 0;
 }
 
@@ -170,16 +172,19 @@ memcpy(audioWin, currData + winStart, len * sizeof(double));
 
 double flen = FFT(audioWin, fftResult, len);
 
+if(flen > 1.)
 for(int y = 0; y < height; y++) {
 double f = static_cast<double>(y) / height;
 double pp;
 
-if (freqAxis == 1)
+if (freqScal == 1)
 pp = pow(flen, f) - 1.; // log
 else pp = f * flen; // linear
 
 int   pos = static_cast<int>(pp);
 float val = pos < flen ? fftResult[pos] : 0.;
+
+if(amplScal == 1)
 val = log(1.f + val);
 
 currOutput[y * width + x] = val;
