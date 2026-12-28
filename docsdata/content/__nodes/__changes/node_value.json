@@ -6,6 +6,11 @@
         "date": "2026-12-27T02:12:23.315Z",
         "node": "",
         "commit": "--instapect"
+      },
+      {
+        "date": "2026-12-28T00:21:12.505Z",
+        "node": "",
+        "commit": "**Mouse Input**: Add pen pressure output (Windows only)."
       }
     ]
   },

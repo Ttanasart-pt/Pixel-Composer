@@ -1044,9 +1044,9 @@ function Panel_Inspector() : PanelContent() constructor {
                 var _dsl = _inspecting.output_display_list;
                 var _dsp = array_safe_get_fast(_dsl, _oi);
                 
-                     if(!is_array(_dsl)) jun = array_safe_get_fast(_inspecting.outputs, _oi);
-                else if(is_real(_dsp))   jun = array_safe_get_fast(_inspecting.outputs, _dsp);
-                else                     jun = _dsp;
+                     if(!is_array(_dsl))            jun = array_safe_get_fast(_inspecting.outputs, _oi);
+                else if(is_real(_dsp) && _dsp >= 0) jun = array_safe_get_fast(_inspecting.outputs, _dsp);
+                else                                jun = _dsp;
                 
             } else { // metadata
                 jun = _inspecting.junc_meta[i - (amoIn + amoAttr + 1 + amoOut)];

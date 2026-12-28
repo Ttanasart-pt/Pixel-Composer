@@ -81,11 +81,12 @@ function file_read_wav(path) {
 	var dataF = [ array_create(bits) ];
 	
 	debug_str += "-- READ --\n";
-	debug_str += $"Channels: {ch}\n";
-	debug_str += $"BPC:      {bpc * 8}\n";
-	debug_str += $"bits:     {bits}\n";
-	debug_str += $"samples:  {sm}\n";
-	debug_str += $"duration: {real(bits) / real(sm)}s\n";
+	debug_str += $"Channels:  {ch}\n";
+	debug_str += $"BPC:       {bpc * 8}\n";
+	debug_str += $"bits:      {bits}\n";
+	debug_str += $"bitsample: {bs}\n";
+	debug_str += $"samples:   {sm}\n";
+	debug_str += $"duration:  {real(bits) / real(sm)}s\n";
 	
 	for( var j = 0; j < ch; j++ )
 		data[j]  = array_create(bits);

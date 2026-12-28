@@ -2688,6 +2688,7 @@
     {"id":{"name":"node_group_thumbnail","path":"scripts/node_group_thumbnail/node_group_thumbnail.yy",},},
     {"id":{"name":"node_group","path":"scripts/node_group/node_group.yy",},},
     {"id":{"name":"node_guide","path":"scripts/node_guide/node_guide.yy",},},
+    {"id":{"name":"node_harmonics","path":"scripts/node_harmonics/node_harmonics.yy",},},
     {"id":{"name":"node_height_blend","path":"scripts/node_height_blend/node_height_blend.yy",},},
     {"id":{"name":"node_heightmap_offset","path":"scripts/node_heightmap_offset/node_heightmap_offset.yy",},},
     {"id":{"name":"node_heightmap_project_3d","path":"scripts/node_heightmap_project_3d/node_heightmap_project_3d.yy",},},

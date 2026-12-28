@@ -3772,6 +3772,7 @@ function Panel_Preview() : PanelContent() constructor {
         for( var i = 0; i < amo; i++ ) {
             var _outi = _node.getOutputJunctionIndex(i);
             var _name = _node.getOutputChannelName(_outi);
+            if(_name == undefined) continue;
             
             array_push(sbChannelIndex, _outi);
             array_push(chName, _name);

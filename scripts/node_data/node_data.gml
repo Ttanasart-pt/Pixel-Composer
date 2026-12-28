@@ -991,7 +991,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 	static getOutputJunctionIndex  = function(i) /*=>*/ {return output_display_list == -1? i : output_display_list[i]};
 	
 	static getOutputChannelAmount  = function( ) /*=>*/ {return array_length(outputs)};
-	static getOutputChannelName    = function(i) /*=>*/ {return outputs[i].name};
+	static getOutputChannelName    = function(i) /*=>*/ {return i >= 0? outputs[i].name : undefined};
 	
 	static updateIO = function() {
 		

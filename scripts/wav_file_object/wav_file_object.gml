@@ -19,6 +19,9 @@ function audioObject(_sample = 8, _channel = 2) constructor {
 
 	preview_surface = noone;
 	
+	preview_sound          = undefined;
+	preview_sound_buffer   = undefined;
+	
 	static checkPreview = function(w, h, force = false) {	
 		if(!force && is_surface(preview_surface)) return preview_surface;
 		
@@ -56,8 +59,31 @@ function audioObject(_sample = 8, _channel = 2) constructor {
 		return preview_surface;
 	}
 	
+	////- Get
+	
 	static getChannel = function() { return mono? 1 : channels; }
 	static getData    = function() { return mono? soundMono : sound; }
+	
+	////- Audio
+	
+	static generateAudio = function() {
+		if(preview_sound != undefined) {
+			audio_free_buffer_sound(preview_sound);
+			buffer_delete_safe(preview_sound_buffer);
+		}
+		
+		preview_sound_buffer = buffer_create(packet * 2, buffer_fixed, 1);
+		buffer_seek(preview_sound_buffer, buffer_seek_start, 0);
+		
+		var val_to_write = 1, i = 0;
+		var bf_type  = buffer_s16;
+		var bf_limit = 32_768;
+		
+		repeat(packet) buffer_write(preview_sound_buffer, bf_type, round(sound[0][i++] / 2 * bf_limit));
+		preview_audio = audio_create_buffer_sound(preview_sound_buffer, bf_type, sample, 0, packet * 2, audio_mono);
+	}
+	
+	////- Action
 	
 	static toString = function() { return $"\{duration:{duration}, channels:{channels}\}"; }
 }

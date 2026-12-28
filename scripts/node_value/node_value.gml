@@ -455,12 +455,7 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 		return self;
 	}
 	
-	static setWindows = function() {
-		INLINE
-		setActive(OS == os_windows, "Not available on MacOS");
-		
-		return self;
-	}
+	static setWindows = function() { setActive(OS == os_windows, "Not available on this OS"); return self; 	}
 	
 	static setTooltip = function(_tip, _title = undefined) { 
 		tooltip = _tip; 

@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.5.308",
+    "changes": [
+      {
+        "date": "2026-12-28T00:21:12.505Z",
+        "node": "",
+        "commit": "**Mouse Input**: Add pen pressure output (Windows only)."
+      }
+    ]
+  },
+  {
     "version": "1.22.5.302",
     "changes": [
       {

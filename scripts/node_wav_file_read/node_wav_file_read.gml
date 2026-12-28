@@ -63,7 +63,6 @@ function Node_WAV_File_Read(_x, _y, _group = noone) : Node(_x, _y, _group) const
 	array_push(attributeEditors, Node_Attribute( "File Watcher", function() /*=>*/ {return attributes.file_checker}, function() /*=>*/ {return new checkBox(function() /*=>*/ {return toggleAttribute("file_checker")})} ));
 	
 	first_update  = false;
-	preview_audio = -1;
 	preview_id    = noone;
 	
 	wav_file_reading = false;
@@ -138,14 +137,8 @@ function Node_WAV_File_Read(_x, _y, _group = noone) : Node(_x, _y, _group) const
 		var bufferId = buffer_create(content.packet * 2, buffer_fixed, 1);
 		buffer_seek(bufferId, buffer_seek_start, 0);
 		
-		var val_to_write = 1, i = 0;
-		var bf_type  = buffer_s16;
-		var bf_limit = 32_768;
-		
-		repeat(content.packet) buffer_write(bufferId, bf_type, round(content.sound[0][i++] / 2 * bf_limit));
-		
-		preview_audio = audio_create_buffer_sound(bufferId, bf_type, content.sample, 0, content.packet * 2, audio_mono);
-		var surf = content.checkPreview(320, 128, true);
+		content.generateAudio();
+		content.checkPreview(320, 128, true);
 	}
 	
 	////- Nodes
@@ -190,15 +183,15 @@ function Node_WAV_File_Read(_x, _y, _group = noone) : Node(_x, _y, _group) const
 		
 		insp2button.icon_index = attributes.play;
 		insp2button.icon_blend = attributes.play? COLORS._main_icon_light : COLORS._main_icon;
-		if(preview_audio == -1) return;
+		if(content == undefined || content.preview_sound == undefined) return;
 		
 		if(!attributes.play) { 
-			if(audio_is_playing(preview_audio)) audio_stop_sound(preview_audio);
+			if(audio_is_playing(content.preview_sound)) audio_stop_sound(content.preview_sound);
 			return;
 		}
 		
-		if((!IS_PLAYING || IS_FIRST_FRAME) && audio_is_playing(preview_audio)) // stop when pause or looping
-			audio_stop_sound(preview_audio); 
+		if((!IS_PLAYING || IS_FIRST_FRAME) && audio_is_playing(content.preview_sound)) // stop when pause or looping
+			audio_stop_sound(content.preview_sound); 
 		
 	}
 	
@@ -218,8 +211,9 @@ function Node_WAV_File_Read(_x, _y, _group = noone) : Node(_x, _y, _group) const
 		playback_progress = (CURRENT_FRAME - content.playback_start + 1) / project.animator.framerate - attributes.preview_shift;
 		if(content.playback_loop) playback_progress = playback_progress % wav_duration;
 		
-		if(IS_PLAYING && !audio_is_playing(preview_audio) && playback_progress >= 0 && playback_progress < wav_duration)
-			preview_id = audio_play_sound(preview_audio, 1, false, attributes.preview_gain, playback_progress); 
+		if(content.preview_sound != undefined)
+		if(IS_PLAYING && !audio_is_playing(content.preview_sound) && playback_progress >= 0 && playback_progress < wav_duration)
+			preview_id = audio_play_sound(content.preview_sound, 1, false, attributes.preview_gain, playback_progress); 
 		
 		content.mono = mono;
 	}
@@ -390,8 +384,8 @@ function Node_WAV_File_Read(_x, _y, _group = noone) : Node(_x, _y, _group) const
 	////- Actions
 	
 	static onDestroy = function() {
-		if(preview_audio && audio_is_playing(preview_audio) && !IS_PLAYING)
-			audio_stop_sound(preview_audio);
+		if(content != undefined && content.preview_sound != undefined && audio_is_playing(content.preview_sound) && !IS_PLAYING)
+			audio_stop_sound(content.preview_sound);
 	}
 	
 	static dropPath = function(path) { 
