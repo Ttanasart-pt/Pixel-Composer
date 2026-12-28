@@ -106,7 +106,7 @@ function Node_Blend(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 	attribute_surface_depth();
 	attribute_interpolation(false, true);
 	
-	temp_surface	   = [ noone, noone ];
+	temp_surface	   = [ noone, noone, noone ];
 	blend_temp_surface = temp_surface[1];
 	__mask_surface     = noone;
 	
@@ -134,8 +134,8 @@ function Node_Blend(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 		var hovering = false;
 		var sw = surface_get_width_safe( _surf);
 		var sh = surface_get_height_safe(_surf);
-		var fw = surface_get_width_safe( _fore);
-		var fh = surface_get_height_safe(_fore);
+		var fw = is_surface(_fore)? surface_get_width_safe( _fore) : sw;
+		var fh = is_surface(_fore)? surface_get_height_safe(_fore) : sh;
 		
 		var _rx = _posi[0] - fw / 2;
 		var _ry = _posi[1] - fh / 2;
@@ -269,12 +269,29 @@ function Node_Blend(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) con
 			var _valign  = _data[11];
 			
 			var cDep     = attrDepth();
-			var _atlas   = is(_fore, SurfaceAtlas);
 		#endregion
 		
-		var _dim = getDimension(_array_index);
-		var  ww  = _dim[0];
-		var  hh  = _dim[1];
+		if(!is_surface(_fore)) {
+			var bw = surface_get_width_safe(_back);
+			var bh = surface_get_height_safe(_back);
+			
+			temp_surface[2] = surface_verify(temp_surface[2], bw, bh);
+			surface_set_target(temp_surface[2]);
+				DRAW_CLEAR
+				switch(_type) {
+					case BLEND_MODE.subtract : 
+						draw_clear(c_white); 
+						break;
+				}
+			surface_reset_target();
+			
+			_fore = temp_surface[2];
+		}
+		
+		var _atlas = is(_fore, SurfaceAtlas);
+		var _dim   = getDimension(_array_index);
+		var  ww    = _dim[0];
+		var  hh    = _dim[1];
 		
 		temp_surface[0] = surface_verify(temp_surface[0], ww, hh, cDep);
 		temp_surface[1] = surface_verify(temp_surface[1], ww, hh, cDep);

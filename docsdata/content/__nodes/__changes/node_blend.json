@@ -6,6 +6,11 @@
         "date": "2026-12-28T06:24:15.793Z",
         "node": "Blend",
         "commit": "**Blend**: 'Preserve Alpha' renamed to \"Alpha Source\", add option to use foreground alpha as alpha source."
+      },
+      {
+        "date": "2026-12-28T08:55:08.332Z",
+        "node": "Blend",
+        "commit": "**Blend**: When foreground is not connected, a blank surface with the same size will be used."
       }
     ]
   },
