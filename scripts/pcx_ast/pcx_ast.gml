@@ -114,10 +114,14 @@
     PXC_FN("surface_get_height",    [ ["surface"], function(s) /*=>*/ {return surface_get_height_safe(s)}  ], "Get the height of a surface", [["surface", "surface", "Surface to get"]], "number");
     
 	array_push(global.pcx_function_list, "Colors");
-    PXC_FN("color_hex", [ ["char"],                  function(c)     /*=>*/ {return colorFromHex(c)}       ], "Convert hex string to color", [["char", "string", "Hex string"]], "color");
-    PXC_FN("color_rgb", [ ["red", "green", "blue"],  function(r,g,b) /*=>*/ {return make_color_rgb(r,g,b)} ], "Convert RGB values to color", [["red", "number", "Red (0-255)"], ["green", "number", "Green (0-255)"], ["blue", "number", "Blue (0-255)"]], "color");
-    PXC_FN("color_hsv", [ ["hue", "sat", "value"],   function(h,s,v) /*=>*/ {return make_color_hsv(h,s,v)} ], "Convert HSV values to color", [["hue", "number", "Hue (0-255)"], ["sat", "number", "Saturation (0-255)"], ["value", "number", "Value (0-255)"]], "color");
-    
+    PXC_FN("color_hex", [ ["char"], function(c) /*=>*/ {return colorFromHex(c)} ], "Convert hex string to color", [["char", "string", "Hex string"]], "color");
+    PXC_FN("color_rgb", [ ["red", "green", "blue", "alpha = 255"],  function(r,g,b,a=255) /*=>*/ {return make_color_rgba(r,g,b,a)} ], "Convert RGB(A) values to color", 
+    	[[ "red",   "number", "Red (0-255)"   ], [ "green", "number", "Green (0-255)" ],
+    	 [ "blue",  "number", "Blue (0-255)"  ], [ "alpha", "number", "Alpha (0-255)" ]], "color");
+    PXC_FN("color_hsv", [ ["hue", "sat", "value", "alpha = 255"],   function(h,s,v,a=255) /*=>*/ {return make_color_hsva(h,s,v,a)} ], "Convert HSV(A) values to color", 
+    	[[ "hue",   "number", "Hue (0-255)"   ], [ "sat",   "number", "Saturation (0-255)" ],
+    	 [ "value", "number", "Value (0-255)" ], [ "alpha", "number", "Alpha (0-255)"      ]], "color");
+    	
 	array_push(global.pcx_function_list, "Bitwise Operation");
 	PXC_FN("bitshift left (a << b)",  [ ["a","b"], undefined ], "Shift binary to the left by b digits.",  [["a", "number", "Number"], ["b", "number", "Number"]], "number");
 	PXC_FN("bitshift right (a >> b)", [ ["a","b"], undefined ], "Shift binary to the right by b digits.", [["a", "number", "Number"], ["b", "number", "Number"]], "number");
