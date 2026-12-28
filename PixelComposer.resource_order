@@ -2412,6 +2412,7 @@
     {"name":"node_mk_tree_wave_branch","order":16,"path":"scripts/node_mk_tree_wave_branch/node_mk_tree_wave_branch.yy",},
     {"name":"node_mk_tree_wiggle_leaf","order":10,"path":"scripts/node_mk_tree_wiggle_leaf/node_mk_tree_wiggle_leaf.yy",},
     {"name":"node_mk_tree_wiggle","order":8,"path":"scripts/node_mk_tree_wiggle/node_mk_tree_wiggle.yy",},
+    {"name":"node_mk_waveform","order":35,"path":"scripts/node_mk_waveform/node_mk_waveform.yy",},
     {"name":"node_mk_wireframe","order":11,"path":"scripts/node_mk_wireframe/node_mk_wireframe.yy",},
     {"name":"node_monitor_capture","order":12,"path":"scripts/node_monitor_capture/node_monitor_capture.yy",},
     {"name":"node_morph_surface","order":15,"path":"scripts/node_morph_surface/node_morph_surface.yy",},

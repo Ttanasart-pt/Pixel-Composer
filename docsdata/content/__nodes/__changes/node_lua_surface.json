@@ -6,6 +6,11 @@
         "date": "2026-12-27T03:22:24.129Z",
         "node": "",
         "commit": "**Equation**: Add output return type, argument types selector."
+      },
+      {
+        "date": "2026-12-28T03:38:01.981Z",
+        "node": "",
+        "commit": "Introduced"
       }
     ]
   },

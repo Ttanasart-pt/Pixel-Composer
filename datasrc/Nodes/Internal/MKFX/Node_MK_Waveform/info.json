@@ -1,0 +1,6 @@
+{
+    "name":          "MK Waveform",
+    "spr":           "s_node_mk_waveform",
+    "baseNode":      "Node_MK_Waveform",
+    "pxc_version":    122052,
+}

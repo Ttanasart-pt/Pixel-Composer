@@ -1645,7 +1645,15 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 						editWidget   = textArea_Text(function(str) /*=>*/ {return setValueInspector(str)});
 						
 						display_data.line_decorations = {};
+						editWidget.font      = f_code;
+						editWidget.format    = TEXT_AREA_FORMAT.codeLUA;
+						editWidget.min_lines = 4;
+						break;
 						
+					case VALUE_DISPLAY.codePCX :
+						editWidget   = textArea_Text(function(str) /*=>*/ {return setValueInspector(str)});
+						
+						display_data.line_decorations = {};
 						editWidget.font      = f_code;
 						editWidget.format    = TEXT_AREA_FORMAT.codeLUA;
 						editWidget.min_lines = 4;

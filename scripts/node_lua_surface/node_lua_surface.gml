@@ -40,13 +40,11 @@ function Node_Lua_Surface(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 	argument_name = [];
 	argument_val  = [];
 	
-	lua_dtype = [ "Number", "String", "Surface", "Struct" ];
-	
 	function createNewInput(index = array_length(inputs)) {
 		var inAmo = array_length(inputs);
 		
 		newInput(index + 0, nodeValue_Text(    "Argument name")).setDisplay(VALUE_DISPLAY.text_box);
-		newInput(index + 1, nodeValue_EScroll( "Argument type", 0, { data: lua_dtype, update_hover: false }));
+		newInput(index + 1, nodeValue_EScroll( "Argument type", 0, { data: PRIM_ARG_NAMES, update_hover: false }));
 		newInput(index + 2, nodeValue(         "Argument value", self, CONNECT_TYPE.input, VALUE_TYPE.float, 0 )).setVisible(true, true);
 		
 		array_push(input_display_list, inAmo, inAmo + 1, inAmo + 2);
@@ -109,14 +107,9 @@ function Node_Lua_Surface(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 					array_push( argument_val,  val  );
 				}
 				
-				switch(type) {
-					case 0 : inputs[i + 2].setType(VALUE_TYPE.float);	break;
-					case 1 : inputs[i + 2].setType(VALUE_TYPE.text);	break;
-					case 2 : inputs[i + 2].setType(VALUE_TYPE.surface);	break;
-					case 3 : inputs[i + 2].setType(VALUE_TYPE.struct);	break;
-				}
-					
+				var dType = PRIM_ARG_TYPES[type];
 				inputs[i + 2].name = name;
+				inputs[i + 2].setType(dType);
 				inputs[i + 2].setDisplay(VALUE_DISPLAY._default);
 			}
 		#endregion

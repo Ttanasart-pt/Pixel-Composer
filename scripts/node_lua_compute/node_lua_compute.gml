@@ -8,7 +8,7 @@ function Node_Lua_Compute(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 	
 	////- =Function
 	newInput(0, nodeValue_Text(    "Function Name", $"render{seed_random(6)}" ));
-	newInput(1, nodeValue_EScroll( "Return Type",  0, { data: [ "Number", "String", "Struct" ], update_hover: false } ));
+	newInput(1, nodeValue_EScroll( "Return Type",  0, { data: PRIM_FN_NAMES, update_hover: false } ));
 	
 	////- =Script
 	newInput(2, nodeValue_Text( "Lua Code" )).setDisplay(VALUE_DISPLAY.codeLUA)
@@ -35,13 +35,11 @@ function Node_Lua_Compute(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 		[ "Inputs",     true ], 
 	];
 	
-	lua_dtype = [ "Number", "String", "Surface", "Struct" ];
-	
 	function createNewInput(index = array_length(inputs)) {
 		var inAmo = array_length(inputs);
 		
 		newInput(index + 0, nodeValue_Text(    "Argument name" )).setDisplay(VALUE_DISPLAY.text_box);
-		newInput(index + 1, nodeValue_EScroll( "Argument type",  0, { data: lua_dtype, update_hover: false }));
+		newInput(index + 1, nodeValue_EScroll( "Argument type",  0, { data: PRIM_ARG_NAMES, update_hover: false }));
 		newInput(index + 2, nodeValue_Any(     "Argument value", 0 )).setVisible(true, true);
 		
 		array_push(input_display_list, inAmo, inAmo + 1, inAmo + 2);
@@ -90,24 +88,16 @@ function Node_Lua_Compute(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 		#endregion
 		
 		#region inputs
-			switch(_rtyp) {
-				case 0 : outputs[1].setType(VALUE_TYPE.float);  break;
-				case 1 : outputs[1].setType(VALUE_TYPE.text);   break;
-				case 2 : outputs[1].setType(VALUE_TYPE.struct); break;
-			}
+			var dType = PRIM_FN_TYPES[_rtyp];
+			outputs[1].setType(dType);
 			
 			for( var i = input_fix_len, n = array_length(inputs); i < n; i += data_length ) {
 				var name = getInputData(i + 0);
 				var type = getInputData(i + 1);
-			
-				switch(type) {
-					case 0 : inputs[i + 2].setType(VALUE_TYPE.float);	break;
-					case 1 : inputs[i + 2].setType(VALUE_TYPE.text);	break;
-					case 2 : inputs[i + 2].setType(VALUE_TYPE.surface);	break;
-					case 3 : inputs[i + 2].setType(VALUE_TYPE.struct);	break;
-				}
+				var dTyp = PRIM_ARG_TYPES[type];
 					
 				inputs[i + 2].name = name;
+				inputs[i + 2].setType(dTyp);
 				inputs[i + 2].setDisplay(VALUE_DISPLAY._default);
 			}
 		#endregion

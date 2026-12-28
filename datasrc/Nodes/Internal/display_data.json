@@ -1134,6 +1134,7 @@
             "Node_MK_Flake", 
             "Node_MK_Rock", 
             "Node_MK_Cloud", 
+            "Node_MK_Waveform", 
         ]
     }, //Generate
     {
@@ -1588,6 +1589,7 @@
             "Node_MK_Flake",
             "Node_MK_Rock",
             "Node_MK_GodRay",
+            "Node_MK_Waveform",
             "Node_MK_Tree_Inline",
             
             { "label": "Simulation" },

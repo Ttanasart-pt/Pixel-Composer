@@ -111,6 +111,7 @@
 		path_array,
 		
 		//Text
+		codePCX,
 		codeLUA,
 		codeHLSL,
 		codeGLSL,

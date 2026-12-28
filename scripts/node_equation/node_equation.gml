@@ -45,8 +45,9 @@ function Node_Equation(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 	attributes.size = 0;
 	
 	////- =Function
-	newInput( 0, nodeValue_Text( "Equation" )).setTooltip(function() /*=>*/ {return dialogPanelCall(new Panel_Code_Reference(global.pcx_function_list))}, __txt("PCX Reference"));
-	newInput( 1, nodeValue_EScroll( "Return Type",  0, { data: [ "Number", "String", "Struct" ], update_hover: false } ));
+	newInput( 0, nodeValue_Text( "Equation" )).setDisplay(VALUE_DISPLAY.codePCX)
+		.setTooltip(function() /*=>*/ {return dialogPanelCall(new Panel_Code_Reference(global.pcx_function_list))}, __txt("PCX Reference"));
+	newInput( 1, nodeValue_EScroll( "Return Type",  0, { data: PRIM_FN_NAMES, update_hover: false } ));
 	// 2
 	
 	newOutput( 0, nodeValue_Output("Result", VALUE_TYPE.float, 0));
@@ -59,13 +60,11 @@ function Node_Equation(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 		[ "Inputs",     true ], 
 	];
 	
-	pxc_dtype = [ "Number", "String", "Surface", "Struct" ];
-	
 	function createNewInput(index = array_length(inputs)) {
 		var inAmo = array_length(inputs);
 		
 		newInput(index + 0, nodeValue_Text(    "Argument Name" )).setDisplay(VALUE_DISPLAY.text_box);
-		newInput(index + 1, nodeValue_EScroll( "Argument Type",  0, { data: pxc_dtype, update_hover: false }));
+		newInput(index + 1, nodeValue_EScroll( "Argument Type",  0, { data: PRIM_ARG_NAMES, update_hover: false }));
 		newInput(index + 2, nodeValue_Any(     "Argument Value", 0 )).setVisible(true, true);
 							
 		array_push(input_display_list, inAmo, inAmo + 1, inAmo + 2);
@@ -82,11 +81,8 @@ function Node_Equation(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 			var eq    = _data[ 0];
 			var _rtyp = _data[ 1];
 			
-			switch(_rtyp) {
-				case 0 : outputs[0].setType(VALUE_TYPE.float);  break;
-				case 1 : outputs[0].setType(VALUE_TYPE.text);   break;
-				case 2 : outputs[0].setType(VALUE_TYPE.struct); break;
-			}
+			var dType = PRIM_FN_TYPES[_rtyp];
+			outputs[0].setType(dType);
 			
 			var params = { project };
 			for( var i = input_fix_len, n = array_length(_data); i < n; i += data_length ) {
@@ -96,13 +92,8 @@ function Node_Equation(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) 
 				
 				inputs[i+2].setName(_pName);
 				
-				var _rest = false;
-				switch(_pType) {
-					case 0 : _rest = inputs[i+2].setType(VALUE_TYPE.float);   break;
-					case 1 : _rest = inputs[i+2].setType(VALUE_TYPE.text);    break;
-					case 2 : _rest = inputs[i+2].setType(VALUE_TYPE.surface); break;
-					case 3 : _rest = inputs[i+2].setType(VALUE_TYPE.struct);  break;
-				}
+				var _dTyp = PRIM_ARG_TYPES[_pType];
+				var _rest = inputs[i+2].setType(_dTyp);
 				
 				if(_rest) inputs[i+2].resetDisplay();
 				

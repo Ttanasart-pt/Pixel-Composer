@@ -1,3 +1,12 @@
+#region global
+	globalvar PRIM_ARG_NAMES; PRIM_ARG_NAMES = [ "Number", "String", "Surface", "Struct" ];
+	globalvar PRIM_ARG_TYPES; PRIM_ARG_TYPES = [ VALUE_TYPE.float, VALUE_TYPE.text, VALUE_TYPE.surface, VALUE_TYPE.struct ];
+	
+	globalvar PRIM_FN_NAMES; PRIM_FN_NAMES = [ "Number", "String", "Struct" ];
+	globalvar PRIM_FN_TYPES; PRIM_FN_TYPES = [ VALUE_TYPE.float, VALUE_TYPE.text, VALUE_TYPE.struct ];
+	
+#endregion
+
 function argumentRenderer() {
 	argument_renderer = new Inspector_Custom_Renderer(function(_x, _y, _w, _m, _hover, _focus, _panel = noone) {
 		argument_renderer.x = _x;
