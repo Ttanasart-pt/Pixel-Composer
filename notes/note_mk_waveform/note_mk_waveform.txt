@@ -1,0 +1,7 @@
+Generate wave shape.
+
+## Properties
+
+[proptable]
+
+[/proptable]

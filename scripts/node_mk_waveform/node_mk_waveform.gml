@@ -2,6 +2,7 @@ function Node_MK_Waveform(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	name = "MK Waveform";
 	
 	newInput( 0, nodeValue_Dimension());
+	newInput(24, nodeValue_Seed());
 	
 	////- =Function
 	newInput( 1, nodeValue_EScroll( "Wave Function", 0, [ "Sine", "Circle", "Zigzag", "Square", "Curve" ] ));
@@ -10,6 +11,11 @@ function Node_MK_Waveform(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	newInput( 2, nodeValue_Float(   "Frequency",     1  ));
 	newInput( 3, nodeValue_Slider(  "Amplitude",    .5  ));
 	newInput(11, nodeValue_Range(   "Range",      [0,1] ));
+	
+		////- =/Noise
+	newInput(22, nodeValue_Bool(    "Use Noise",   false  ));
+	newInput(25, nodeValue_EScroll( "Noise Mode",       0, [ "Add", "Multiply" ] ));
+	newInput(23, nodeValue_Slider(  "Noise Amplitude", .2 ));
 	
 	////- =Shape
 	newInput( 8, nodeValue_EScroll( "Draw Type",    0, [ "Smooth", "Shape", "Surface" ] ));
@@ -20,8 +26,8 @@ function Node_MK_Waveform(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	newInput(15, nodeValue_Surface( "Surface"            ));
 	
 	////- =Transform
-	newInput(19, nodeValue_Vec2( "Position",     [.5,.5] )).useUnit().hideLabel();
-	newInput(20, nodeValue_Rot(  "Rotation",       0     )).hideLabel();
+	newInput(19, nodeValue_Vec2(    "Position",     [.5,.5] )).useUnit().hideLabel();
+	newInput(20, nodeValue_EButton( "Axis",           0, ["X","Y"] ));
 	
 	////- =Rendering
 	newInput(17, nodeValue_EScroll( "Blend Mode",    0, [ "Normal", "Additive", "Maximum" ] ));
@@ -35,14 +41,16 @@ function Node_MK_Waveform(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	newInput( 7, nodeValue_Color(    "Color", ca_white ));
 	newInput(13, nodeValue_Gradient( "Color over Length", gra_white ));
 	newInput(14, nodeValue_Gradient( "Color over Value",  gra_white ));
-	// 22
+	// 26
 	
 	newOutput( 0, nodeValue_Output("Surface Out", VALUE_TYPE.surface, noone));
 	
-	input_display_list = [ s_MKFX,  0, 
+	input_display_list = [ s_MKFX,   0, 24, 
 		[ "Function",  false ],  1, 21, 10,  2,  3, 11, 
+			[ "/Noise",false, 22 ], 25, 23,
+			
 		[ "Shape",     false ],  8, 18,  9, 12, 16, 15, 
-		[ "Transform", false ], 19, 
+		[ "Transform", false ], 19, 20, 
 		[ "Rendering", false ], 17, 
 			[ "/Background", false ],  4,  5,  6,  
 			[ "/Waveform",   false ],  7, 13, 14, 
@@ -62,6 +70,7 @@ function Node_MK_Waveform(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	static processData = function(_outSurf, _data, _array_index = 0) { 
 		#region data
 			var _dim   = _data[ 0];
+			var _seed  = _data[24];
 			
 			var _wfn   = _data[ 1];
 			var _fncrv = _data[21];
@@ -69,6 +78,10 @@ function Node_MK_Waveform(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 			var _freq  = _data[ 2];
 			var _ampl  = _data[ 3];
 			var _rang  = _data[11];
+			
+			var _nsUse = _data[22];
+			var _nsMod = _data[25];
+			var _nsAmp = _data[23];
 			
 			var _shap  = _data[ 8];
 			var _shag  = _data[18];
@@ -82,7 +95,7 @@ function Node_MK_Waveform(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 			var _bgCol = _data[ 6];
 			
 			var _posi  = _data[19];
-			var _rota  = 0//_data[20];
+			var _axis  = _data[20];
 			
 			var _blend = _data[17];
 			
@@ -102,7 +115,11 @@ function Node_MK_Waveform(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 		#endregion
 		
 		#region data
+			random_set_seed(_seed);
+			
 			var _waves = array_create(_reso);
+			var rmin = _rang[0];
+			var rmax = _rang[1];
 			
 			for( var i = 0; i < _reso; i++ ) {
 				var t = i / (_reso - 1);
@@ -118,15 +135,23 @@ function Node_MK_Waveform(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 					case 4 : _wavVal = eval_curve_x(_fncrv, u);  break;
 				}
 				
-				_wavVal   = lerp(_rang[0], _rang[1], abs(_wavVal));
-				_waves[i] = _wavVal;
+				_wavVal = lerp(rmin, rmax, abs(_wavVal));
+				if(_nsUse) {
+					     if(_nsMod == 0) _wavVal += random_range(-_nsAmp, _nsAmp);
+					else if(_nsMod == 1) _wavVal *= 1 + random_range(-_nsAmp, _nsAmp);
+				}
+				
+				_waves[i] = clamp(_wavVal, 0, 1);
 			}
 			
-			var cx = _posi[0];
-			var cy = _posi[1];
+			var cx = _dim[0] / 2;
+			var cy = _dim[1] / 2;
 			
-			var ax  = lengthdir_x(_dim[0] / 2, _rota);
-			var ay  = lengthdir_y(_dim[1] / 2, _rota);
+			var dx = _posi[0] - cx;
+			var dy = _posi[1] - cy;
+			
+			var ax  = lengthdir_x(_dim[0] / 2, 0);
+			var ay  = lengthdir_y(_dim[1] / 2, 0);
 			
 			var vx0 = cx - ax;
 			var vy0 = cy - ay;
@@ -134,9 +159,8 @@ function Node_MK_Waveform(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 			var vx1 = cx + ax;
 			var vy1 = cy + ay;
 			
-			var dir = _rota + 90;
-			var ax  = lengthdir_x(_dim[1], dir);
-			var ay  = lengthdir_y(_dim[1], dir);
+			var ax  = lengthdir_x(_dim[1], 90);
+			var ay  = lengthdir_y(_dim[1], 90);
 			
 			if(_shap == 2 && !is_surface(_surf)) {
 				_shag = 0;
@@ -174,9 +198,21 @@ function Node_MK_Waveform(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 						var x1 = cx - ax * wd;
 						var y1 = cy - ay * wd;
 						
+						if(_axis) {
+							var _t = y0;
+							y0 = x0; x0 = _t;
+							
+							var _t = y1;
+							y1 = x1; x1 = _t;
+						}
+						
+						x0 += dx; y0 += dy;
+						x1 += dx; y1 += dy;
+						
+						var gv  = clamp((wv - rmin) / (rmax - rmin), 0, 1);
 						var col = _colr;
 						    col = colorMultiply(col, _graL.evalFast(t));
-						    col = colorMultiply(col, _graV.evalFast(wv));
+						    col = colorMultiply(col, _graV.evalFast(gv));
 						var aa  = _color_get_a(col);
 						
 						draw_vertex_color(x0, y0, col, aa);
@@ -208,9 +244,21 @@ function Node_MK_Waveform(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 						var x1 = cx1 - ax * wd;
 						var y1 = cy1 - ay * wd;
 						
+						if(_axis) {
+							var _t = y0;
+							y0 = x0; x0 = _t;
+							
+							var _t = y1;
+							y1 = x1; x1 = _t;
+						}
+						
+						x0 += dx; y0 += dy;
+						x1 += dx; y1 += dy;
+						
+						var gv  = clamp((wv - rmin) / (rmax - rmin), 0, 1);
 						var col = _colr;
 						    col = colorMultiply(col, _graL.evalFast((t0+t1)/2));
-						    col = colorMultiply(col, _graV.evalFast(wv));
+						    col = colorMultiply(col, _graV.evalFast(gv));
 						var aa  = _color_get_a(col);
 						
 						if(_shap == 2) {
@@ -222,8 +270,14 @@ function Node_MK_Waveform(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 						switch(_shag) {
 							case 0 : draw_rectangle(x0, y0, x1, y1, false); break;
 							case 1 : 
-								draw_rectangle_color(x0, y0, x1, cy, c_black, c_black, col, col, false); 
-								draw_rectangle_color(x0, cy, x1, y1, col, col, c_black, c_black, false); 
+								if(_axis) {
+									draw_rectangle_color(x0, y0, (x0+x1)/2, y1, c_black, col, col, c_black, false); 
+									draw_rectangle_color((x0+x1)/2, y0, x1, y1, col, c_black, c_black, col, false); 
+									
+								} else {
+									draw_rectangle_color(x0, y0, x1, (y0+y1)/2, c_black, c_black, col, col, false); 
+									draw_rectangle_color(x0, (y0+y1)/2, x1, y1, col, col, c_black, c_black, false); 
+								}
 								break;
 							
 							case 2 : draw_ellipse(x0, y0, x1, y1, false);                     break;

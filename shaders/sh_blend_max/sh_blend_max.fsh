@@ -29,14 +29,17 @@ void main() {
 	}
 	
 	vec4 _col1 = texture2D( fore, fore_tex );
-	_col1 *= opacity * sampleMask();
 	
 	vec4 res;
 	res.r = max(_col0.r, _col1.r);
 	res.g = max(_col0.g, _col1.g);
 	res.b = max(_col0.b, _col1.b);
 	res.a = max(_col0.a, _col1.a);
-	if(preserveAlpha == 1) res.a = _col0.a;
+	res = mix(_col0, res, opacity * sampleMask());
+	
+	     if(preserveAlpha == 0) res.a = res.a;
+	else if(preserveAlpha == 1) res.a = _col0.a;
+	else if(preserveAlpha == 2) res.a = _col1.a;
 	
     gl_FragColor = res * v_vColour;
 }

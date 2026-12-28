@@ -171,7 +171,7 @@ DIALOG_DRAW_BG
 			var bt = __txt("Prioritize Favourite");
 			var bi = PREFERENCES.dialog_add_node_search_fav;
 			var b  = buttonInstant_Pad(bb, bx, by, bs, bs, mm, sHOVER, sFOCUS, bt, THEME.favorite, bi, bc, 1, ui(12));
-			if(b == 2) PREFERENCES.dialog_add_node_search_fav = !PREFERENCES.dialog_add_node_search_fav;
+			if(b == 2) { PREFERENCES.dialog_add_node_search_fav = !PREFERENCES.dialog_add_node_search_fav; searchNodes(true); }
 			tw -= bs + sp;
 			
 			if(junction_called != noone) {
@@ -181,7 +181,7 @@ DIALOG_DRAW_BG
 				
 				bx -= bs + sp;
 				var b = buttonInstant_Pad(bb, bx, by, bs, bs, mm, sHOVER, sFOCUS, txt, THEME.filter_type, bi, cc, 1, ui(8));
-				if(b == 2) PREFERENCES.dialog_add_node_search_typ = !PREFERENCES.dialog_add_node_search_typ;
+				if(b == 2) { PREFERENCES.dialog_add_node_search_typ = !PREFERENCES.dialog_add_node_search_typ; searchNodes(true); }
 				tw -= bs + sp;
 			}
 			
@@ -190,7 +190,7 @@ DIALOG_DRAW_BG
 			var bi = PREFERENCES.dialog_add_node_collection;
 			var cc = bi? COLORS._main_accent : COLORS._main_icon;
 			var b  = buttonInstant_Pad(bb, bx, by, bs, bs, mm, sHOVER, sFOCUS, bt, THEME.group, bi, cc, 1, ui(10));
-			if(b == 2) PREFERENCES.dialog_add_node_collection = !PREFERENCES.dialog_add_node_collection;
+			if(b == 2) { PREFERENCES.dialog_add_node_collection = !PREFERENCES.dialog_add_node_collection; searchNodes(true); }
 			tw -= bs + sp;
 			
 			if(PREFERENCES.dialog_add_node_collection && STEAM_ENABLED) {
@@ -198,10 +198,7 @@ DIALOG_DRAW_BG
 				var bt = __txt("Include Steam");
 				var cc = search_steam? COLORS._main_accent : COLORS._main_icon;
 				var b  = buttonInstant_Pad(bb, bx, by, bs, bs, mm, sHOVER, sFOCUS, bt, THEME.steam, 0, cc, 1, ui(12));
-				if(b == 2) {
-					search_steam = !search_steam;
-					searchNodes();
-				}
+				if(b == 2) { search_steam = !search_steam; searchNodes(true); }
 				tw -= bs + sp;
 			}
 		}

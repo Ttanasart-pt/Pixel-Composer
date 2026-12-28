@@ -25,7 +25,6 @@ void main() {
 	vec4 _col0 = texture2D( gm_BaseTexture, v_vTexcoord );
 	vec2 _frtx = tile_type == 1? fract(v_vTexcoord * dimension) : v_vTexcoord;
 	vec4 _col1 = texture2D( fore, _frtx );
-	_col1.a   *= opacity * sampleMask();
 	
 	vec4 base  = _col0 * (1. - opacity);
 	
@@ -37,12 +36,15 @@ void main() {
 	//////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	
 	vec4  mx  = base + blend * opacity;
-	float po  = preserveAlpha == 1? _col1.a : opacity;
+	float po  = _col1.a * opacity * sampleMask();
 	float al  = _col1.a + _col0.a * (1. - _col1.a);
 	vec4  res = mix(_col0, mx, po);
 	
 	res.rgb /= al;
-	res.a = preserveAlpha == 1? _col0.a : res.a;
+	
+	     if(preserveAlpha == 0) res.a = res.a;
+	else if(preserveAlpha == 1) res.a = _col0.a;
+	else if(preserveAlpha == 2) res.a = _col1.a;
 	
     gl_FragColor = res * v_vColour;
 }

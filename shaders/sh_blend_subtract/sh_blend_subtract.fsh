@@ -30,16 +30,18 @@ void main() {
 	}
 	
 	vec4 _col1 = texture2D( fore, fore_tex );
-	_col1.a *= opacity * sampleMask();
 	_col1.rgb *= _col1.a;
 	
 	vec4 blend = _col0 - _col1;
 	
-	float po = preserveAlpha == 1? _col1.a : opacity;
+	float po = _col1.a * opacity * sampleMask();
 	float al = _col1.a + _col0.a * (1. - _col1.a);
 	vec4 res = mix(_col0, blend, po);
 	res.rgb /= al;
-	res.a = preserveAlpha == 1? _col0.a : res.a;
+	
+	     if(preserveAlpha == 0) res.a = res.a;
+	else if(preserveAlpha == 1) res.a = _col0.a;
+	else if(preserveAlpha == 2) res.a = _col1.a;
 	
     gl_FragColor = res * v_vColour;
 }

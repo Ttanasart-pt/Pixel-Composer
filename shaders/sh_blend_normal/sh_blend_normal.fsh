@@ -26,13 +26,16 @@ void main() {
 	else if(tile_type == 1) fore_tex = fract(v_vTexcoord * dimension);
 	
 	vec4 _cFg = texture2D( fore, fore_tex );
-	_cFg.a *= opacity * sampleMask();
+	float fa  = _cFg.a * opacity * sampleMask();
 	
-	float al = _cFg.a + _cBg.a * (1. - _cFg.a);
+	float al = fa + _cBg.a * (1. - fa);
 	if(al == 0.) { gl_FragColor = vec4(0.); return; }
 	
-	vec4 res = ((_cFg * _cFg.a) + (_cBg * _cBg.a * (1. - _cFg.a))) / al;
-	res.a = preserveAlpha == 1? _cBg.a : al;
+	vec4 res = ((_cFg * fa) + (_cBg * _cBg.a * (1. - fa))) / al;
+	
+	     if(preserveAlpha == 0) res.a = al;
+	else if(preserveAlpha == 1) res.a = _cBg.a;
+	else if(preserveAlpha == 2) res.a = _cFg.a;
 	
     gl_FragColor = res * v_vColour;
 }

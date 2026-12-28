@@ -1203,6 +1203,7 @@
     {"id":{"name":"note_mk_tree_wave_branch","path":"notes/note_mk_tree_wave_branch/note_mk_tree_wave_branch.yy",},},
     {"id":{"name":"note_mk_tree_wiggle_leaf","path":"notes/note_mk_tree_wiggle_leaf/note_mk_tree_wiggle_leaf.yy",},},
     {"id":{"name":"note_mk_tree_wiggle","path":"notes/note_mk_tree_wiggle/note_mk_tree_wiggle.yy",},},
+    {"id":{"name":"note_mk_waveform","path":"notes/note_mk_waveform/note_mk_waveform.yy",},},
     {"id":{"name":"note_mk_wireframe","path":"notes/note_mk_wireframe/note_mk_wireframe.yy",},},
     {"id":{"name":"note_monitor_capture","path":"notes/note_monitor_capture/note_monitor_capture.yy",},},
     {"id":{"name":"note_morph_surface","path":"notes/note_morph_surface/note_morph_surface.yy",},},

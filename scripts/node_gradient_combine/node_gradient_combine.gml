@@ -1,6 +1,6 @@
 function Node_Gradient_Combine(_x, _y, _group = noone) : Node_Processor(_x, _y, _group) constructor {
 	name = "Gradient Combine";
-	setDimension(96);
+	setDimension(96, 48);
 	
 	////- =Combine
 	newInput( 0, nodeValue_Float("Spacing", 0 ));
@@ -62,9 +62,12 @@ function Node_Gradient_Combine(_x, _y, _group = noone) : Node_Processor(_x, _y, 
 			_offs += _siz + _spac;
 		}
 		
+		_offs -= _spac;
+		
 		for( var i = 0, n = array_length(_keys); i < n; i++ )
 			_keys[i].time /= _offs;
 		
+		array_sort(_keys, function(a,b) /*=>*/ {return sign(a.time - b.time)});
 		_outSurf.keys = _keys;
 		
 		return _outSurf; 

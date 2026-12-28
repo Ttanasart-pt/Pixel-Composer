@@ -1,0 +1,12 @@
+[
+  {
+    "version": "1.22.5.308",
+    "changes": [
+      {
+        "date": "2026-12-28T06:24:15.793Z",
+        "node": "",
+        "commit": "**Blend**: 'Preserve Alpha' renamed to \"Alpha Source\", add option to use foreground alpha as alpha source."
+      }
+    ]
+  }
+]

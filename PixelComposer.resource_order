@@ -1008,6 +1008,7 @@
     {"name":"note_mk_tree_wave_branch","order":17,"path":"notes/note_mk_tree_wave_branch/note_mk_tree_wave_branch.yy",},
     {"name":"note_mk_tree_wiggle_leaf","order":11,"path":"notes/note_mk_tree_wiggle_leaf/note_mk_tree_wiggle_leaf.yy",},
     {"name":"note_mk_tree_wiggle","order":9,"path":"notes/note_mk_tree_wiggle/note_mk_tree_wiggle.yy",},
+    {"name":"note_mk_waveform","order":36,"path":"notes/note_mk_waveform/note_mk_waveform.yy",},
     {"name":"note_mk_wireframe","order":12,"path":"notes/note_mk_wireframe/note_mk_wireframe.yy",},
     {"name":"note_monitor_capture","order":13,"path":"notes/note_monitor_capture/note_monitor_capture.yy",},
     {"name":"note_morph_surface","order":17,"path":"notes/note_morph_surface/note_morph_surface.yy",},

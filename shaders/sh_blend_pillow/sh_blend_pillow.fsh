@@ -33,7 +33,10 @@ void main() {
 	if(al == 0.) { gl_FragColor = vec4(0.); return; }
 	
 	vec4 res = (_cFg * _cBg * (_cFg + _cBg - 2.0)) / (_cFg * _cFg - _cFg) + (_cBg * _cBg - _cBg);
-	res.a = preserveAlpha == 1? _cBg.a : al;
+	
+	     if(preserveAlpha == 0) res.a = al;
+	else if(preserveAlpha == 1) res.a = _cBg.a;
+	else if(preserveAlpha == 2) res.a = _cFg.a;
 	
     gl_FragColor = res * v_vColour;
 }

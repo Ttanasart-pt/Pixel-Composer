@@ -51,7 +51,10 @@ void main() {
 	float al = _col1.a + _col0.a * (1. - _col1.a);
 	vec4 res = vec4(mix(_col0.rgb, hsv2rgb(_hsv1), _col1.a * opacity * sampleMask()), _col0.a);
 	res.rgb /= al;
-	res.a = preserveAlpha == 1? _col0.a : res.a;
+	
+	     if(preserveAlpha == 0) res.a = res.a;
+	else if(preserveAlpha == 1) res.a = _col0.a;
+	else if(preserveAlpha == 2) res.a = _col1.a;
 	
     gl_FragColor = res * v_vColour;
 }

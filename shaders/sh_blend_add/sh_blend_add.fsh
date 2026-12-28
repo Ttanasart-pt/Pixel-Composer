@@ -25,16 +25,17 @@ void main() {
 	vec2 _frtx = tile_type == 1? fract(v_vTexcoord * dimension) : v_vTexcoord;
 	vec4 _col1 = texture2D( fore, _frtx );
 	
-	_col1.a *= opacity * sampleMask();
-	_col1.rgb *= _col1.a;
+	float fa = _col1.a * opacity * sampleMask();
+	_col1.rgb *= fa;
 	
-	float al = _col1.a + _col0.a * (1. - _col1.a);
-	
-	/////////////////////////////////////////////////
-		vec4 res = _col0 + _col1;
-	/////////////////////////////////////////////////
+	float al = fa + _col0.a * (1. - fa);
+	vec4 res = _col0 + _col1;
 	
 	res.rgb /= al;
-	res.a = preserveAlpha == 1? _col0.a : res.a;
+	
+	     if(preserveAlpha == 0) res.a = res.a;
+	else if(preserveAlpha == 1) res.a = _col0.a;
+	else if(preserveAlpha == 2) res.a = _col1.a;
+	
     gl_FragColor = res * v_vColour;
 }

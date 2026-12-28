@@ -309,6 +309,8 @@ function MetaDataManager() constructor {
 
 function __getdefaultMetaData() {
 	var meta = new MetaDataManager();
+	    meta.author = STEAM_USERNAME;
+	
 	var path = DIRECTORY + "meta.json";
 	if(!file_exists_empty(path)) return meta;
 	

@@ -1905,10 +1905,10 @@ event_inherited();
 #endregion
 
 #region functions
-	function toggleSearchFav()   { PREFERENCES.dialog_add_node_search_fav = !PREFERENCES.dialog_add_node_search_fav; }
-	function toggleSearchType()  { PREFERENCES.dialog_add_node_search_typ = !PREFERENCES.dialog_add_node_search_typ; }
-	function toggleSearchColl()  { PREFERENCES.dialog_add_node_collection = !PREFERENCES.dialog_add_node_collection; }
-	function toggleSearchSteam() { search_steam = !search_steam; }
+	function toggleSearchFav()   { PREFERENCES.dialog_add_node_search_fav = !PREFERENCES.dialog_add_node_search_fav; searchNodes(true); }
+	function toggleSearchType()  { PREFERENCES.dialog_add_node_search_typ = !PREFERENCES.dialog_add_node_search_typ; searchNodes(true); }
+	function toggleSearchColl()  { PREFERENCES.dialog_add_node_collection = !PREFERENCES.dialog_add_node_collection; searchNodes(true); }
+	function toggleSearchSteam() { search_steam = !search_steam; searchNodes(true); }
 #endregion
 
 #region asset

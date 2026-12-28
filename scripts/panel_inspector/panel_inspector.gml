@@ -166,7 +166,9 @@ function Panel_Inspector() : PanelContent() constructor {
         inspecting   = noone;
         inspectings  = [];
         inspectGroup = false;
-        top_bar_h    = ui(92);
+        
+        top_bar_b    = ui(24);
+        top_bar_h    = ui(6 + 6) + top_bar_b;
         
         content_w = 0;
         content_h = 0;
@@ -210,7 +212,7 @@ function Panel_Inspector() : PanelContent() constructor {
     #endregion
     
     #region ---- Header Tabs ----
-        tb_node_name = textBox_Text(function(txt) /*=>*/ { if(inspecting) inspecting.setDisplayName(txt); }).setFont(f_h5).setHide(1).setAlign(fa_center);
+        tb_node_name = textBox_Text(function(txt) /*=>*/ { if(inspecting) inspecting.setDisplayName(txt); }).setFont(f_p1).setHide(1).setAlign(fa_center);
         tb_node_name.format = TEXT_AREA_FORMAT.node_title;
         
         tb_project_name = textBox_Text(function(t) /*=>*/ { 
@@ -222,7 +224,8 @@ function Panel_Inspector() : PanelContent() constructor {
     		
     		SAVE_AT(PROJECT, _pth);
     		PROJECT.path = _pth;
-        }).setFont(f_h5).setHide(1).setAlign(fa_center);
+    		
+        }).setFont(f_p1).setHide(1).setAlign(fa_center);
         tb_project_name.format = TEXT_AREA_FORMAT.node_title;
         
         filter_text      = "";
@@ -607,21 +610,6 @@ function Panel_Inspector() : PanelContent() constructor {
         draw_sprite_stretched_ext(THEME.ui_panel_bg, 1, pad, top_bar_h, w - pad * 2, h - top_bar_h - pad);
         
         if(inspecting && !inspecting.active) clearInspecting();
-        var mse = [mx,my];
-        var pd = ui(8);
-        var bs = ui(24);
-        var bb = THEME.button_hide_fill;
-        var tt = view_mode_tooltip;
-        
-        view_mode_tooltip.index = viewMode;
-        var bx = pd;
-        var by = pd + (bs + ui(2)) * 2;
-        var b = buttonInstant_Pad(bb, bx, by, bs, bs, mse, pHOVER, pFOCUS, tt, THEME.gear, viewMode,,, ui(6));
-        if(b == 2) dialogPanelCall(new Panel_Inspector_View_Settings(), x - ui(8), y, { anchor: ANCHOR.top | ANCHOR.right });
-        if(b == 1 && key_mod_press(SHIFT) && MOUSE_WHEEL != 0) { 
-        	viewMode = !viewMode; 
-        	PREFERENCES.inspector_view_default = viewMode;
-        }
         
         if(inspecting) {
             var _nodes = PANEL_GRAPH.nodes_selecting;
@@ -2128,123 +2116,71 @@ function Panel_Inspector() : PanelContent() constructor {
              if(inspectGroup ==  1) txt = $"[{amo}] {txt}"; 
         else if(inspectGroup == -1) txt = $"[{amo}] Multiple nodes"; 
         
-        var tb_x = ui(64);
-        var tb_y = ui(14);
-        var tb_w = w - ui(128);
-        var tb_h = ui(32);
+        var pd = ui(6);
+        var bs = top_bar_b;
+        var bb = THEME.button_hide_fill;
         
-        var pd = ui(8);
-        var bs = ui(24);
+        var tb_w = w - (bs + 1) * 6 - ui(32);
+        var tb_h = top_bar_b;
+        
+        var tb_x = w / 2 - tb_w / 2;
+        var tb_y = pd;
+        
         var m   = [mx, my];
-        
         var hov = pHOVER;
         var foc = pFOCUS;
         
-        tb_node_name.setFocusHover(foc, hov);
+        draw_set_font(tb_node_name.font);
+        var tww = max(ui(32), string_width(txt));
+        var thov = hov;
+        if(m[0] < w / 2 - tww / 2 || m[0] > w / 2 + tww / 2) thov = false;
+        
+        tb_node_name.setFocusHover(foc, thov);
         tb_node_name.draw(tb_x, tb_y, tb_w, tb_h, txt, m);
         
         if(is(inspecting, Node) && inspectGroup == 0) {
-        	draw_set_font(f_h5);
-        	var icx = tb_x + tb_w / 2 - string_width(txt) / 2 - tb_h / 2;
+        	var icx = tb_x + tb_w / 2 - tww / 2 - ui(4) - bs / 2;
 	        var icy = tb_y + tb_h / 2;
 	        
         	var _col = inspecting.attributes.color;
         	if(_col != -1) {
-        		draw_sprite_ui(THEME.timeline_color, 1, icx, icy, 1, 1, 0, _col, 1);
+        		draw_sprite_ui_uniform(THEME.timeline_color, 1, icx, icy, .75, _col);
         		icx -= tb_h / 2 + ui(4);
         	}
         	
         	if(inspecting.instanceBase) {
-        		draw_sprite_ui(THEME.node_instance_icon, 0, icx, icy, 1, 1, 0, c_white, 1);
+        		draw_sprite_ui_uniform(THEME.node_instance_icon, 0, icx, icy, 1, c_white);
         		icx -= tb_h / 2 + ui(4);
         	}
         }
+    	
+    	var icx = tb_x + tb_w / 2 + tww / 2 + ui(4);
+        var icy = tb_y + tb_h / 2 - bs / 2;
         
-        if(inspectGroup >= 0) {
-            draw_set_text(f_p1, fa_center, fa_center, COLORS._main_text_sub);
-            draw_text_add(w / 2, ui(56), inspecting.name);
-        
-            draw_set_text(f_p3, fa_center, fa_center, COLORS._main_text_sub);
-        	var _txt_w  = string_width(inspecting.internalName);
-        	var _txt_x  = w / 2;
-        	var _txt_y  = ui(76);
-        	
-        	var _txt_x0 = _txt_x - _txt_w / 2;
-        	var _txt_x1 = _txt_x + _txt_w / 2;
-        	var _txt_y0 = _txt_y - ui(8);
-        	var _txt_y1 = _txt_y + ui(8);
-        	
-        	var _hov = hov && point_in_rectangle(mx, my, _txt_x0, _txt_y0, _txt_x1, _txt_y1);
-        	if(internal_name_copy > 0) {
-	        	internal_name_copy = lerp_float(internal_name_copy, 0, 5)
-	        	draw_set_color(merge_color(COLORS._main_text_sub, COLORS._main_value_positive, min(1, internal_name_copy)));
-        	}
-        	
-            draw_set_alpha(.65 + _hov * .35);
-            draw_text_add(_txt_x, _txt_y, inspecting.internalName);
-            draw_set_alpha(1);
-            
-            if(_hov) {
-            	setTOOLTIP(__txt("Right-Click to copy node ID"));
-            	if(mouse_rpress(foc)) {
-            		clipboard_set_text(inspecting.internalName);
-            		internal_name_copy = 2;
-            	}
-            }
-            
-	        var his_x = _txt_x0 - ui(16);
-	        var his_y = _txt_y0;
-	        
-	        var targ     = array_empty(inspect_history_undo)? noone : array_last(inspect_history_undo);
-	        var targName = targ == noone? "Project" : targ.getDisplayName();
-	        var _hov     = hov && point_in_rectangle(mx, my, his_x, his_y, w / 2, his_y + ui(16));
-	        
-	        var cc = _hov? c_white : COLORS._main_text_sub;
-	        var aa = _hov? 1 : .75;
-	        draw_sprite_ui_uniform(THEME.arrow_wire_16, 2, his_x + ui(8), his_y + ui(8), 1, cc, aa);
-	        
-	        if(_hov && mouse_lpress(foc)) {
-	        	array_pop(inspect_history_undo);
-	        	array_push(inspect_history_redo, inspecting);
-	        	
-	        	setInspecting(targ, false, true, false);
-	        	PANEL_GRAPH.nodes_selecting = [];
-	        	PANEL_PREVIEW.setNodePreview(targ);
-	        }
-	        
-	        var his_x = w / 2 + _txt_w / 2;
-	        
-	        if(!array_empty(inspect_history_redo)) {
-	        	var targ     = array_last(inspect_history_redo);
-	        	var targName = targ == noone? "Project" : targ.getDisplayName();
-	        	var _hov     = hov && point_in_rectangle(mx, my, his_x, his_y, w, his_y + ui(16));
-	        	
-		        var cc = _hov? c_white : COLORS._main_text_sub;
-		        var aa = _hov? 1 : .75;
-		        draw_sprite_ui_uniform(THEME.arrow_wire_16, 0, his_x + ui(8), his_y + ui(8), 1, cc, aa);
-		        
-		        if(_hov && mouse_lpress(foc)) {
-		        	array_pop(inspect_history_redo);
-		        	
-		        	setInspecting(targ, false, true);
-		        	PANEL_GRAPH.nodes_selecting = [];
-		        	PANEL_PREVIEW.setNodePreview(targ);
-		        }
-	        }
-	        
-	        if(inspecting == noone) return;
-        }
+    	var _stxt = __txt("Copy ID");
+    	if(buttonInstant_Pad(bb, icx, icy, bs, bs, m, hov, foc, _stxt, THEME.copy, 0, undefined, 1, ui(8)) == 2)
+    		clipboard_set_text(inspecting.internalName);
         
         var bx = pd;
         var by = pd;
-        var bb = THEME.button_hide_fill;
+        
+        view_mode_tooltip.index = viewMode;
+        var bc = COLORS._main_icon;
+        var b  = buttonInstant_Pad(bb, bx, by, bs, bs, m, hov, foc, view_mode_tooltip, THEME.gear, viewMode, bc, 1, ui(6));
+        if(b == 2) dialogPanelCall(new Panel_Inspector_View_Settings(), x - ui(8), y, { anchor: ANCHOR.top | ANCHOR.right });
+        if(b == 1 && key_mod_press(SHIFT) && MOUSE_WHEEL != 0) { 
+        	viewMode = !viewMode; 
+        	PREFERENCES.inspector_view_default = viewMode;
+        }
+        
+        bx += bs + 1;
         
         if(inspectGroup == 0) {
         	var bc = locked? COLORS._main_accent : COLORS._main_icon;
             if(buttonInstant_Pad(bb, bx, by, bs, bs, m, hov, foc, __txt("Lock"), THEME.lock_12, !locked, bc, 1, ui(8)) == 2)
                 locked = !locked;
+            bx += bs + 1;
             
-            by += bs + ui(2);
             var _over = inspecting.overwrited_default;
             var _txt  = _over? __txt("Presets (Default Overwited)") : __txt("Presets");
             if(buttonInstant_Pad(bb, bx, by, bs, bs, m, hov, foc, _txt, THEME.preset, 0, COLORS._main_icon, 1, ui(8)) == 2)
@@ -2256,9 +2192,8 @@ function Panel_Inspector() : PanelContent() constructor {
             	BLEND_NORMAL
             	draw_sprite_ui(THEME.circle, 0, bx + bs - ui(6), by + bs - ui(6), .75, .75, 0, COLORS._main_accent);
             }
-                
-        } else {
-            draw_sprite_ui_uniform(THEME.preset, 1, bx + bs / 2, by + bs / 2, 1, COLORS._main_icon_dark);
+            
+            bx += bs + 1;
         }
         
         ////- INSPECTOR ACTIONS
@@ -2276,9 +2211,10 @@ function Panel_Inspector() : PanelContent() constructor {
         		tooltip_primary.text = b.tooltip;
         		setTOOLTIP(tooltip_primary);
         	}
+        	
+        	bx -= bs + 1;
         }
         
-        by += bs + ui(2);
         var b = inspecting.insp2button;
         if(b && b.visible) {
         	b.icon_padd = ui(8);
@@ -2289,9 +2225,10 @@ function Panel_Inspector() : PanelContent() constructor {
         		tooltip_secondary.text = b.tooltip;
         		setTOOLTIP(tooltip_secondary);
         	}
+        	
+        	bx -= bs + 1;
         }
         
-        by += bs + ui(2);
         var b = inspecting.buttonCacheClear;
         if(b && b.visible) {
         	b.icon_padd = ui(8);
@@ -2302,6 +2239,8 @@ function Panel_Inspector() : PanelContent() constructor {
         		tooltip_cache.text = b.tooltip;
         		setTOOLTIP(tooltip_cache);
         	}
+        	
+        	bx -= bs + 1;
         }
     }
     
@@ -3027,28 +2966,29 @@ function Panel_Inspector() : PanelContent() constructor {
         if(ctx == noone && sav) txt = filename_name_only(PROJECT.path);
         else if(is(ctx, Node))  txt = ctx.getDisplayName();
         
-        var tb_x = ui(64);
-        var tb_y = ui(14);
+        var hov  = pHOVER;
+        var foc  = pFOCUS;
+        
+        var pd   = ui(6);
+        var bs   = top_bar_b;
+        
+        var m    = [mx, my];
+        
         var tb_w = w - ui(128);
-        var tb_h = ui(32);
+        var tb_h = top_bar_b;
         
-        var pd = ui(8);
-        var bs = ui(24);
-        var m   = [mx, my];
+        var tb_x = w / 2 - tb_w / 2;
+        var tb_y = pd;
         
-        var hov = pHOVER;
-        var foc = pFOCUS;
-        
-        draw_set_text(f_h5, fa_center, fa_center, COLORS._main_text);
+        draw_set_text(tb_project_name.font, fa_center, fa_center, COLORS._main_text);
         var tx = tb_x + tb_w / 2;
         var ty = tb_y + tb_h / 2;
         
-        var tw  = string_width(txt) / 2;
-        var sx0 = max(    ui(64), tx - tw - ui(20));
-        var sx1 = min(w - ui(64), tx + tw + ui(20));
-        
         if(sav) {
             if(PROJECT.meta.file_id != 0) {
+		        var tw  = string_width(txt) / 2;
+		        var sx0 = max(ui(64), tx - tw - ui(20));
+		        
             	var _stxt = __txt("View on Workshop") + "...";
             	var b = buttonInstant_Icon(sx0, ty, ui(10), m, pHOVER, pFOCUS, _stxt, THEME.steam_invert_24, 0, .8);
             	if(b) hov = false;
@@ -3061,28 +3001,43 @@ function Panel_Inspector() : PanelContent() constructor {
         tb_project_name.draw(tb_x, tb_y, tb_w, tb_h, txt, m);
         
         var bb = THEME.button_hide_fill;
-        var bx = w - ui(44);
-        var by = ui(12);
-        var bs = ui(32);
-        var hov = pHOVER;
-        var foc = pFOCUS;
+        var bx = pd;
+        var by = pd;
         
-        by += ui(36);
+        view_mode_tooltip.index = viewMode;
+        var bc = COLORS._main_icon;
+        var b  = buttonInstant_Pad(bb, bx, by, bs, bs, m, hov, foc, view_mode_tooltip, THEME.gear, viewMode, bc, 1, ui(6));
+        if(b == 2) dialogPanelCall(new Panel_Inspector_View_Settings(), x - ui(8), y, { anchor: ANCHOR.top | ANCHOR.right });
+        if(b == 1 && key_mod_press(SHIFT) && MOUSE_WHEEL != 0) { 
+        	viewMode = !viewMode; 
+        	PREFERENCES.inspector_view_default = viewMode;
+        }
+        
+        var bx = w - pd - bs;
+        var by = pd;
+        
+        var blx = bx;
+        var bly = by;
+        
         if(STEAM_ENABLED && workshop_uploading == 0) {
             if(!sav) { // unsaved project
             	var _txt = __txt("panel_inspector_workshop_save", "Save file before upload");
-                buttonInstant(noone, bx, by, bs, bs, m, hov, foc, _txt, THEME.workshop_upload, 0, c_white);
-                
+                buttonInstant_Pad(noone, bx, by, bs, bs, m, hov, foc, _txt, THEME.workshop_upload, 0, c_white, 1, ui(8));
+            	bx -= bs + 1;
+            	
             } else if(PROJECT.meta.file_id == 0) { // project made locally
                 var s = PANEL_PREVIEW.getNodePreviewSurface();
                 
                 if(!is_surface(s)) {
                 	var _txt = __txt("panel_inspector_workshop_no_thumbnail", "Send node to preview to be use as project thumbnail before uploading.");
-                	buttonInstant(bb, bx, by, bs, bs, m, hov, foc, _txt, THEME.workshop_no_file, 0, c_white);
+                	buttonInstant_Pad(bb, bx, by, bs, bs, m, hov, foc, _txt, THEME.workshop_no_file, 0, c_white, 1, ui(8));
+            		bx -= bs + 1;
                 	
                 } else {
                 	var _txt = __txt("panel_inspector_workshop_upload", "Upload to Steam Workshop");
-                	var b = buttonInstant(bb, bx, by, bs, bs, m, hov, foc, _txt, THEME.workshop_upload, 0, c_white);
+                	var b = buttonInstant_Pad(bb, bx, by, bs, bs, m, hov, foc, _txt, THEME.workshop_upload, 0, c_white, 1, ui(8));
+        			bx -= bs + 1;
+            	
                     if(b == 2) {
                         steam_ugc_create_project();
                         workshop_uploading = 2;
@@ -3111,22 +3066,25 @@ function Panel_Inspector() : PanelContent() constructor {
                 
             } else if(PROJECT.meta.author_steam_id == STEAM_USER_ID) { // user-owned steam project
             	var _txt = __txt("panel_inspector_workshop_upload_new", "Upload as a new Steam Workshop submission");
-                if(buttonInstant(bb, bx, by - ui(36), bs, bs, m, hov, foc, _txt, THEME.workshop_add, 0, c_white) == 2) {
+                if(buttonInstant_Pad(bb, bx, by, bs, bs, m, hov, foc, _txt, THEME.workshop_add, 0, c_white, 1, ui(8)) == 2) {
                     steam_ugc_create_project();
                     workshop_uploading = 1;
             	}
+            	bx -= bs + 1;
             	
             	var _txt = __txt("panel_inspector_workshop_update",  "Update Steam Workshop content");
-            	if(buttonInstant(bb, bx, by, bs, bs, m, hov, foc, _txt, THEME.workshop_update, 0, c_white) == 2) {
+            	if(buttonInstant_Pad(bb, bx, by, bs, bs, m, hov, foc, _txt, THEME.workshop_update, 0, c_white, 1, ui(8)) == 2) {
                     var dia = dialogCall(o_dialog_steam_project_update, mouse_mx + 8, mouse_my + 8);
                     if(dia) dia.activate("Update note");
             	}
+            	bx -= bs + 1;
+            	
             }
         }
         
         if(workshop_uploading) {
-        	var _by = ui(12) + (workshop_uploading - 1) * ui(36);
-            draw_sprite_ui_uniform(THEME.loading_s, 0, bx + ui(16), _by + ui(16), 1, COLORS._main_icon, 1, current_time / 5);
+            draw_sprite_ui_uniform(THEME.loading_s, 0, blx + ui(16), bly + ui(16), 1, COLORS._main_icon, 1, current_time / 5);
+            
             if(STEAM_UGC_UPLOADING == false)
                 workshop_uploading = 0;
         }
