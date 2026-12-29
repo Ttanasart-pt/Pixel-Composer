@@ -2829,8 +2829,8 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 		} else if(typeAny) {
 			var _sig = getDrawSignature();
 			
-			     if(is_undefined(_sig)) drawJunctionType(type, 0, 0, _s, _mx, _my, _aa);
-			else if(is_numeric(_sig))   drawJunctionType(_sig, 0, 0, _s, _mx, _my, _aa);
+			     if(is_undefined(_sig)) drawJunctionType(type, x, y, _s, _mx, _my, _aa);
+			else if(is_numeric(_sig))   drawJunctionType(_sig, x, y, _s, _mx, _my, _aa);
 			else if(is_array(_sig)) {
 				var _ox = 0;
 				var _oy = 0;
@@ -2839,12 +2839,12 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 				var n  = array_length(_sig);
 				
 				for( var i = 0; i < n; i++ ) {
-					drawJunctionType(_sig[i] ?? type, _ox, _oy, _s, _mx, _my, _aa);
+					drawJunctionType(_sig[i] ?? type, x + _ox, y + _oy, _s, _mx, _my, _aa);
 					_ox += jw;
 				}
 			}
 		} else 
-			drawJunctionType(type, 0, 0, _s, _mx, _my, _aa);
+			drawJunctionType(type, x, y, _s, _mx, _my, _aa);
 		
 		graph_selecting = false;
 		
@@ -2878,7 +2878,7 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 		
 	}
 	
-	static drawJunctionType = function(_type, _ox, _oy, _s, _mx, _my, _aa = 1) { 
+	static drawJunctionType = function(_type, _x, _y, _s, _mx, _my, _aa = 1) { 
 		var _hov = hover_in_graph || (draw_group_object != undefined && draw_group_object[3]);
 		
 		var _cbg = draw_bg;
@@ -2902,11 +2902,11 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 		var _fgS = _hov? THEME.node_junctions_outline_hover : THEME.node_junctions_outline;
 		
 		if(graph_selecting) 
-			__draw_sprite_ext(THEME.node_junction_selecting, 0, x + _ox, y + _oy, _s*2, _s*2, 0, _cfg, _aa * .8);
+			__draw_sprite_ext(THEME.node_junction_selecting, 0, _x, _y, _s*2, _s*2, 0, _cfg, _aa * .8);
 		
-		__draw_sprite_ext(_bgS, _type, x + _ox, y + _oy, _s, _s, 0, _cbg, _aa);
+		__draw_sprite_ext(_bgS, _type, _x, _y, _s, _s, 0, _cbg, _aa);
 		gpu_set_blendmode_ext_sepalpha(bm_src_alpha, bm_inv_src_alpha, bm_one, bm_one);
-		__draw_sprite_ext(_fgS, _type, x + _ox, y + _oy, _s, _s, 0, _cfg, _aa);
+		__draw_sprite_ext(_fgS, _type, _x, _y, _s, _s, 0, _cfg, _aa);
 		gpu_set_blendmode(bm_normal);
 		
 		return 20 * _s;
@@ -3618,9 +3618,10 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 		
 		to.draw_line_shift_hover = false;
 		
-		var _s	= params.s;
-		var mx	= params.mx;
-		var my	= params.my;
+		var sett = params.setting;
+		var _s   = params.s;
+		var mx   = params.mx;
+		var my   = params.my;
 		
 		var jx  =   to.x, jy  =   to.y;
 		var frx = from.x, fry = from.y;
@@ -3635,16 +3636,16 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 		
 		var cx  = round((frx + jx) / 2 + shx);
 		var cy  = round((fry + jy) / 2 + shy);
-		var th  = max(1, PROJECT.graphConnection.line_width * _s);
+		var th  = max(1, sett.line_width * _s);
 		var hovDist = max(th * 2, 12);
 		
 		var _fin = from.draw_line_shift_e > -1? from.draw_line_shift_e : from.drawLineIndex;
 		var _tin = to.draw_line_shift_e   > -1? to.draw_line_shift_e   : to.drawLineIndex;
 		
-		var _x0 = min(jx, cx, frx) - hovDist - max(_fin, _tin) * PROJECT.graphConnection.line_extend;
+		var _x0 = min(jx, cx, frx) - hovDist - max(_fin, _tin) * sett.line_extend;
 		var _y0 = min(jy, cy, fry) - hovDist;
 		
-		var _x1 = max(jx, cx, frx) + hovDist + max(_fin, _tin) * PROJECT.graphConnection.line_extend;
+		var _x1 = max(jx, cx, frx) + hovDist + max(_fin, _tin) * sett.line_extend;
 		var _y1 = max(jy, cy, fry) + hovDist;
 		
 		var downDirection = to.type == VALUE_TYPE.action || from.type == VALUE_TYPE.action;
@@ -3658,10 +3659,10 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 			point_to_line_feedback(mx, my, jx, jy, frx, fry, _s, _hPoint);
 			
 		} else {
-			var exF = from.extendFactor * PROJECT.graphConnection.line_extend;
-			var exT = to.extendFactor   * PROJECT.graphConnection.line_extend;
+			var exF = from.extendFactor * sett.line_extend;
+			var exT = to.extendFactor   * sett.line_extend;
 			
-			switch(PROJECT.graphConnection.type) { 
+			switch(sett.type) { 
 				case 0 : 
 					if(downDirection) point_to_line(mx, my, jx, jy, frx, fry, _hPoint);
 					else point_to_linear_connection(mx, my, frx, fry, jx, jy, _s, exF, exT, _hPoint);
@@ -3712,10 +3713,11 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 			type :       0,
 		}
 		
+		var sett = params.setting;
 		var high = params.highlight;
 		var bg   = params.bg;
 		var aa   = params.aa;
-	
+		
 		var _s	= params.s;
 		var jx  =   to.x, jy  =   to.y;
 		var frx = from.x, fry = from.y;
@@ -3729,10 +3731,10 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 		var shy = to.draw_line_shift_y * _s;
 		var cx  = round((frx + jx) / 2 + shx);
 		var cy  = round((fry + jy) / 2 + shy);
-		var th  = max(1, PROJECT.graphConnection.line_width * _s) * (1 + _hover);
+		var th  = max(1, sett.line_width * _s) * (1 + _hover);
 		
 		#region draw parameters	
-			var corner = PROJECT.graphConnection.line_corner * _s;
+			var corner = sett.line_corner * _s;
 			
 			var ty = LINE_STYLE.solid;
 			if(to.type == VALUE_TYPE.node || struct_try_get(params, "dashed"))
@@ -3742,7 +3744,7 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 			var _selc = to.node.branch_drawing && from.node.branch_drawing;
 			
 			if(high) {
-				var _fade = PROJECT.graphConnection.line_highlight_fade;
+				var _fade = sett.line_highlight_fade;
 				var _colr = _selc? 1 : _fade;
 				
 				c0 = merge_color(bg, from.custom_color ?? from.color_display, _colr);
@@ -3775,14 +3777,14 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 		if(_loop) { draw_line_feedback(jx, jy, frx, fry, th, c1, c0, ss); return; }
 		
 		var down = to.type == VALUE_TYPE.action || from.type == VALUE_TYPE.action;
-		drawParam.fromextend = from.extendFactor * PROJECT.graphConnection.line_extend;
-		drawParam.toextend   = to.extendFactor   * PROJECT.graphConnection.line_extend;
+		drawParam.fromextend = from.extendFactor * sett.line_extend;
+		drawParam.toextend   = to.extendFactor   * sett.line_extend;
 		drawParam.fromIndex  = from.draw_line_shift_e > -1? from.draw_line_shift_e : from.drawLineIndex;
 		drawParam.toIndex    = to.draw_line_shift_e   > -1? to.draw_line_shift_e   : to.drawLineIndex;
 		drawParam.corner     = corner;
 		drawParam.type       = ty;
 		
-		switch(PROJECT.graphConnection.type) { 
+		switch(sett.type) { 
 			case 0 : 
 				if(down) draw_line_width_color(jx, jy, frx, fry, th, c0, c1);
 				else     draw_line_connect(frx, fry, jx, jy, ss, th, c0, c1, drawParam);

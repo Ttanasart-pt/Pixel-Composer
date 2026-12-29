@@ -93,6 +93,8 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 	
 	#region ---- Display ----
 		visible        = true;
+		drawable       = true;
+		
 		color          = c_white;
 		icon           = noone;
 		icon_24        = noone;

@@ -8,6 +8,10 @@ function Node_Collection_Inline(_x, _y, _group = noone) : Node(_x, _y, _group) c
 	modifiable         = true;
 	bbox               = [ 0, 0, 0, 0 ];
 	
+	drawable = false;
+	w = 0;
+	h = 0;
+	
 	managedRenderOrder = false;
 	group_hovering     = false;
 	group_hover_al     = 0;
@@ -475,9 +479,7 @@ function Node_Collection_Inline(_x, _y, _group = noone) : Node(_x, _y, _group) c
 		return _hov;
 	}
 	
-	static drawNode = function(_draw, _x, _y, _mx, _my, _s) {
-		// return drawJunctions(_x, _y, _mx, _my, _s)
-	}
+	static drawNode = function(_draw, _x, _y, _mx, _my, _s) {}
 	
 	static drawBadge = function(_x, _y, _s) {}
 	

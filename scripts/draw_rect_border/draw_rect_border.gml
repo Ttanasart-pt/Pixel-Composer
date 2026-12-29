@@ -25,10 +25,12 @@ function draw_rectangle_pr_surf(x0, y0, x1, y1, x2, y2, x3, y3, _surf) {
 
 function draw_rectangle_border(x0, y0, x1, y1, thick) {
 	INLINE
-	draw_line_width(x0 - thick / 2, y0, x1 + thick / 2, y0, thick);
-	draw_line_width(x0 - thick / 2, y1, x1 + thick / 2, y1, thick);
-	draw_line_width(x0, y0 - thick / 2, x0, y1 + thick / 2, thick);
-	draw_line_width(x1, y0 - thick / 2, x1, y1 + thick / 2, thick);
+	var t2 = thick / 2;
+	draw_line_width(x0-t2, y0, x1+t2, y0, thick);
+	draw_line_width(x0-t2, y1, x1+t2, y1, thick);
+	
+	draw_line_width(x0, y0+t2, x0, y1-t2, thick);
+	draw_line_width(x1, y0+t2, x1, y1-t2, thick);
 }
 
 function draw_rectangle_border_points(x0, y0, x1, y1, x2, y2, x3, y3, thick = 1) {

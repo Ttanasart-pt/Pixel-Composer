@@ -417,6 +417,8 @@
 #endregion
 
 function connectionParameter() constructor {
+	settings = undefined;
+	
     log    = false;
     active = true;
     
@@ -492,6 +494,7 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
     
     #region // ---- display ----
         connection_param  = new connectionParameter();
+         
         bg_color          = c_black;
         slider_width      = 0;
         toolbar_height    = ui(32);
@@ -2647,6 +2650,7 @@ function Panel_Graph(_project = PROJECT) : PanelContent() constructor {
 	        __hovPoint = undefined;
 	        __context  = getCurrentContext();
 	        
+	        connection_param.setting = project.graphConnection;
 	        connection_param.setPos(gr_x, gr_y, graph_s, mx, my);
 	        connection_param.setBoundary(-64, -64, w + 64, h + 64);
 	        connection_param.setDraw(aa, bg_color);

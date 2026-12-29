@@ -5,6 +5,7 @@ function Node_Feedback_Inline(_x, _y, _group = noone) : Node(_x, _y, _group) con
 	icon_24 = THEME.feedback_24;
 	update_on_frame = true;
 	
+	drawable = false;
 	w = 0;
 	h = 0;
 	

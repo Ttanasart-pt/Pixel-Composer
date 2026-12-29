@@ -6,6 +6,11 @@
         "date": "2026-12-28T00:21:12.503Z",
         "node": "Mouse Input",
         "commit": "**Mouse Input**: Add pen pressure output (Windows only)."
+      },
+      {
+        "date": "2026-12-29T03:56:53.875Z",
+        "node": "",
+        "commit": "**Export Graph**: Fix invisible nodes (feedback, inline groups.) causes final image to be too large."
       }
     ]
   },
