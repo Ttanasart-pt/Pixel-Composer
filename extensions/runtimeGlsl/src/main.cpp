@@ -724,7 +724,15 @@ GLSL_EXPORT double setUniFArray(double index, void* uname, void* values, double 
     return 1;
 }
 
-GLuint texture_id = 0;
+std::vector<std::vector<GLuint>> textures;
+size_t surfdata_sid = 0;
+size_t surfdata_tid = 0;
+
+GLSL_EXPORT double setUniSurfaceData(double shaderIndex, double textureIndex) {
+    surfdata_sid = (size_t)shaderIndex;
+    surfdata_tid = (size_t)textureIndex;
+    return 1;
+}
 
 GLSL_EXPORT double setUniSurface(void* surfaceBuffer, double width, double height) {
     if (!g_state.initialized)
@@ -737,8 +745,17 @@ GLSL_EXPORT double setUniSurface(void* surfaceBuffer, double width, double heigh
     GLint previousTexture = 0;
     glGetIntegerv(GL_TEXTURE_BINDING_2D, &previousTexture);
 
+    if(textures.size() <= surfdata_sid)
+        textures.resize(surfdata_sid + 1);
+    std::vector<GLuint>& shaderTextures = textures[surfdata_sid];
+
+    if(shaderTextures.size() <= surfdata_tid)
+        shaderTextures.resize(surfdata_tid + 1);
+
+    GLuint texture_id = shaderTextures[surfdata_tid];
     if (texture_id == 0) {
         glGenTextures(1, &texture_id);
+        shaderTextures[surfdata_tid] = texture_id;
     }
 
     glBindTexture(GL_TEXTURE_2D, texture_id);
@@ -763,11 +780,11 @@ GLSL_EXPORT double setUniSurface(void* surfaceBuffer, double width, double heigh
     return 1;
 }
 
-GLSL_EXPORT double setUniTexture(double index, void* uname, double texIndx) {
+GLSL_EXPORT double setUniTexture(void* uname) {
     if (!g_state.initialized) { SetError("GLSL not initialized"); return -1; }
-    if (index < 0 || index >= (double)g_shaders.size()) { SetError("Invalid shader ID: %.0f", index); return -1; }
+    if (surfdata_sid >= g_shaders.size()) { SetError("Invalid shader ID: %zu", surfdata_sid); return -1; }
 
-    GLuint programId = g_shaders[(size_t)index].programId;
+    GLuint programId = g_shaders[(size_t)surfdata_sid].programId;
 
     ScopedGLContext context;
     if (!context.isCurrent()) return -1;
@@ -775,9 +792,11 @@ GLSL_EXPORT double setUniTexture(double index, void* uname, double texIndx) {
     const char* uniformName = static_cast<const char*>(uname);
 
     GLint location = glGetUniformLocation(programId, uniformName);
-    glUniform1i(location, (int)texIndx);
+    glUniform1i(location, (int)surfdata_tid);
 
-    glActiveTexture(GL_TEXTURE0 + (int)texIndx);
+    glActiveTexture(GL_TEXTURE0 + (int)surfdata_tid);
+
+    GLuint texture_id = textures[surfdata_sid][surfdata_tid];
     glBindTexture(GL_TEXTURE_2D, texture_id);
     return 1;
 

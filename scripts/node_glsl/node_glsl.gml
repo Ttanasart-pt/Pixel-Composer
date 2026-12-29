@@ -224,6 +224,9 @@ void main() {
 				
 				if(_uName == "") continue;
 				
+				inputs[_ind + 1].setName($"{_uName} type");
+				inputs[_ind + 2].setName($"{_uName} value");
+				
 				switch(shader_vartype[_uType]) {
 					case "Float"     : 
 						if(!is_numeric(_uVal)) break; 
@@ -285,9 +288,11 @@ void main() {
 						var sh = surface_get_height(_uVal);
 						var _abuf = buffer_create(4*sw*sh, buffer_grow, 1);
 						buffer_get_surface(_abuf, _uVal, 0);
+						GLSL_setUniSurfaceData( shaderID, _texId ); 
 						GLSL_setUniSurface( buffer_get_address(_abuf), sw, sh ); 
-						GLSL_setUniTexture( shaderID, _uName, _texId++ ); 
+						GLSL_setUniTexture( _uName ); 
 						buffer_delete(_abuf); 
+						_texId++;
 						break;
 				}
 			}

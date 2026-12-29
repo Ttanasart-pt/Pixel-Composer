@@ -3,6 +3,8 @@ function graph_export_settings() constructor {
 	padding      = 16;
 	margin       = 64;
 	
+	nodeDeco     = false;
+	
 	wireEnable   = true;
 	wireParam    = variable_clone(PREFERENCES.project_graphConnection);
 	
@@ -36,6 +38,8 @@ function graph_export_image(allList, nodeList, settings = {}) {
 		var scale        = _set.scale;
 		var padding      = _set.padding;
 		var margin       = _set.margin;
+		
+		var nodeDeco     = _set.nodeDeco;
 		
 		var wireEnable   = _set.wireEnable;
 		var wireParam    = _set.wireParam;
@@ -134,7 +138,7 @@ function graph_export_image(allList, nodeList, settings = {}) {
 		for( var i = 0, n = array_length(nodeList); i < n; i++ )
 			if(nodeList[i].drawNodeBG) nodeList[i].drawNodeBG(gr_x, gr_y, mx, my, scale);
 		
-		#region draw conneciton
+		#region draw connection
 			surface_set_target(cs);
 				DRAW_CLEAR
 				if(wireEnable) {
@@ -174,7 +178,7 @@ function graph_export_image(allList, nodeList, settings = {}) {
 			
 			for( var i = 0, n = array_length(nodeList); i < n; i++ ) {
 				var _n = nodeList[i];
-				_n.drawNode(true, gr_x, gr_y, mx, my, scale);
+				_n.drawNode(true, gr_x, gr_y, mx, my, scale, noone, nodeDeco);
 				
             	var _xx = gr_x + _n.x * scale;
                 var _yy = gr_y + _n.y * scale;
@@ -225,47 +229,32 @@ function graph_export_image(allList, nodeList, settings = {}) {
 		
 	surface_reset_target();
 	
-	var _sg = surface_create(bbox_w + borderPad * 2, bbox_h + borderPad * 2);
+	var _sg = surface_create(bbox_w + borderEnable * borderPad * 2, bbox_h + borderEnable * borderPad * 2);
 	
-	if(!borderEnable) {
-		surface_set_target(_sg);
-			DRAW_CLEAR
-			
-			if(bgEnable) {
-				draw_clear(bgColor);
-				gpu_set_colorwriteenable(1, 1, 1, 0);
-			}
-			
-			BLEND_OVERRIDE
-			draw_surface_safe(s);
-			BLEND_NORMAL
-			
-			gpu_set_colorwriteenable(1, 1, 1, 1);
-		surface_reset_target();
+	surface_set_target(_sg);
+		DRAW_CLEAR
 		
-	} else {
-		surface_set_target(_sg);
-			DRAW_CLEAR
-			
-			if(bgEnable) {
-				draw_clear(bgColor);
-				gpu_set_colorwriteenable(1, 1, 1, 0);
-			}
-			
-			BLEND_OVERRIDE
-			draw_surface(s, borderPad, borderPad);
-			
+		if(bgEnable) {
+			draw_clear(bgColor);
+			gpu_set_colorwriteenable(1, 1, 1, 0);
+		}
+		
+		var pd = borderEnable * borderPad;
+		BLEND_OVERRIDE
+		draw_surface(s, pd, pd);
+		
+		if(borderEnable) {
 			BLEND_ALPHA_MULP
-			draw_set_color(borderColor);
-			draw_set_alpha(borderAlpha);
-				var ofs = 1 + ((borderThick % 2) == 0) * 1;
-				draw_rectangle_border(borderPad-ofs, borderPad-ofs, bbox_w + borderPad, bbox_h + borderPad, borderThick);
+			draw_set_color_alpha(borderColor, borderAlpha);
+			var ofs = 1 + ((borderThick % 2) == 0) * 1;
+			draw_rectangle_border(borderPad-ofs, borderPad-ofs, bbox_w + borderPad, bbox_h + borderPad, borderThick);
 			draw_set_alpha(1);
-			BLEND_NORMAL
-			
-			gpu_set_colorwriteenable(1, 1, 1, 1);
-		surface_reset_target();
-	}
+		}
+		
+		BLEND_NORMAL
+		
+		gpu_set_colorwriteenable(1, 1, 1, 1);
+	surface_reset_target();
 	
 	surface_free(cs);
 	surface_free(s);

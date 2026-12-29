@@ -51,6 +51,7 @@ function Panel_Graph_Export_Image(_panel) : PanelContent() constructor {
 					sel = val; refresh(true); 
 				}, false), function() /*=>*/ {return nodes_select[sel]}  
 			],
+			[ "Decoration", new checkBox(function() /*=>*/ { settings.nodeDeco = !settings.nodeDeco; refresh(); }), function() /*=>*/ {return settings.nodeDeco} ],
 			
 			[-1, "Dimension", false, 0 ],
 			[ "Scale",   textBox_Number(function(v) /*=>*/ { settings.scale   = v; refresh(); }), function() /*=>*/ {return settings.scale}   ],

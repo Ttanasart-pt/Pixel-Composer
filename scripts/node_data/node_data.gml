@@ -2993,7 +2993,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 	static drawNodeFG     = undefined; // static drawNodeFG     = function(_x, _y, _mx, _my, _s, _panel = noone) {}
 	
 	////- =Draw Node
-	static drawNode    = function(_draw, _x, _y, _mx, _my, _s, _panel = noone) { 
+	static drawNode    = function(_draw, _x, _y, _mx, _my, _s, _panel = noone, _deco = true) { 
 		var xx = x * _s + _x + 1;
 		var yy = y * _s + _y + 1;
 		var hh = h + showMeta() * 16;
@@ -3004,7 +3004,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 		preview_mx = _mx;
 		preview_my = _my;
 		
-		if(value_validation[VALIDATION.error])
+		if(_deco && value_validation[VALIDATION.error])
 			draw_sprite_stretched_ext(THEME.node_glow_border, 0, xx-ui(8), yy-ui(8), _ww+ui(16), _hh+ui(16), COLORS._main_value_negative, 1);
 		
 		drawNodeBase(xx, yy, _s);
@@ -3053,7 +3053,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 		if(bg_spr_add > 0) draw_sprite_stretched_add(bg_spr, 1, xx, yy, _ww, _hh, getColor(), bg_spr_add);
 		
 		active_drawing = active_draw_index > -1;
-		if(active_draw_index > -1) {
+		if(_deco && active_draw_index > -1) {
 			switch(active_draw_index) {
 				case 1 :  draw_sprite_stretched_ext(bg_spr, 2, xx, yy, _ww, _hh, COLORS.node_border_context, 1);   break;
 				case 2 :  draw_sprite_stretched_ext(bg_spr, 2, xx, yy, _ww, _hh, COLORS.node_border_file_drop, 1); break;
@@ -3077,7 +3077,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 			active_draw_index  = -1;
 		}
 		
-		if(draw_droppable) {
+		if(_deco && draw_droppable) {
 			var _dx = xx - 2 * _s;
 			var _dy = yy - 2 * _s;
 			var _dw = _ww + 4 * _s;
@@ -3087,7 +3087,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 			draw_droppable = false;
 		}
 		
-		if(value_validation[VALIDATION.error])
+		if(_deco && value_validation[VALIDATION.error])
 			draw_sprite_stretched_ext(bg_spr, 2, xx, yy, _ww, _hh, COLORS._main_value_negative, 1);
 		
 		if(drawNodeOverlay) drawNodeOverlay(xx, yy, _mx, _my, _s);
