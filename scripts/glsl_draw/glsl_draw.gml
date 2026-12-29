@@ -3,7 +3,7 @@
 	global.glsl_constant = {};
 
 	var glsl_reserved = [
-		"int", "float", "vec2", "vec3", "vec4", "mat2", "mat3", "mat4", "sampler2D", 
+		"int", "float", "vec2", "vec3", "vec4", "mat2", "mat3", "mat4", "sampler2D", "void", 
 		"attribute", "uniform", "varying", 
 		"and", "break", "do", "else", "end", "false", 
 		"for", "function", "if", "in", "local", "nil", "not", 

@@ -72,7 +72,7 @@ global.GLSL_VAR_ARR = [
 	"vec2", "vec3", "vec4", 
 	"dvec2", "dvec3", "dvec4", 
 	"mat2", "mat3", "mat4", 
-	"sampler2D"
+	"sampler2D",
 ];
 global.GLSL_VAR = {};
 for( var i = 0, n = array_length(global.GLSL_VAR_ARR); i < n; i++ ) global.GLSL_VAR[$ global.GLSL_VAR_ARR[i]] = 1;

@@ -11,6 +11,11 @@
         "date": "2026-12-29T07:39:40.637Z",
         "node": "GLSL",
         "commit": "**GLSL**: UV coord now start at bottom left."
+      },
+      {
+        "date": "2026-12-29T09:09:48.491Z",
+        "node": "GLSL",
+        "commit": "**GLSL**: Add animation setting, build-in uniforms settings."
       }
     ]
   },

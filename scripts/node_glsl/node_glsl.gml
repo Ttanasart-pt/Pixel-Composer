@@ -5,46 +5,56 @@
 function Node_GLSL(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 	name = "GLSL";
 	
-	////- =Output
-	newInput( 0, nodeValue_Dimension());
-	
-	////- =Shader
-	newInput( 1, nodeValue_Text( "Vertex Shader" , @"attribute vec3 in_Position; // (x, y, z)
+	vertex_prep = @"attribute vec3 in_Position; // (x, y, z)
 attribute vec2 in_TextureCoord; // (u, v)
 
-varying vec2 v_vTexcoord;
+varying vec2 v_vTexcoord;";
 
-void main() {
+	fragment_prep = @"varying vec2 v_vTexcoord;";
+	
+	////- =Output
+	newInput( 0, nodeValue_Dimension());
+	newInput( 3, nodeValue_Bool( "Animated",  false ));
+	
+	////- =Uniform
+	newInput( 4, nodeValue_Bool( "u_dimension",  false ));
+	newInput( 5, nodeValue_Bool( "u_frame",      false ));
+	newInput( 6, nodeValue_Bool( "u_frameRatio", false ));
+	
+	////- =Shader
+	newInput( 1, nodeValue_Text( "Vertex Shader" , @"void main() {
     vec4 _pos = vec4(in_Position.x, in_Position.y, in_Position.z, 1.0);
     gl_Position = _pos;
     v_vTexcoord = in_TextureCoord;
 }"  )).setDisplay(VALUE_DISPLAY.codeGLSL);
 	
-	newInput( 2, nodeValue_Text( "Fragment Shader", @"varying vec2 v_vTexcoord;
-
-void main() {
+	newInput( 2, nodeValue_Text( "Fragment Shader", @"void main() {
     gl_FragColor = vec4(v_vTexcoord,0.,1.);
 }" )).setDisplay(VALUE_DISPLAY.codeGLSL);
-	// 3
+	// 7
 	
 	newOutput(0, nodeValue_Output( "Output", VALUE_TYPE.surface, noone ));
 	
 	argumentRenderer();
 	
 	var cc = COLORS._main_value_negative;
-	fs_warning = new Inspector_Label("Warning", f_code).setColor(COLORS._main_text).setBoxColor(cc).setBorder(cc).setVisible(false);
 	vs_warning = new Inspector_Label("Warning", f_code).setColor(COLORS._main_text).setBoxColor(cc).setBorder(cc).setVisible(false);
+	fs_warning = new Inspector_Label("Warning", f_code).setColor(COLORS._main_text).setBoxColor(cc).setBorder(cc).setVisible(false);
+	
+	vs_prep = new Inspector_Label(vertex_prep,  f_code).setColor(COLORS._main_text_sub);
+	fs_prep = new Inspector_Label(fragment_prep,f_code).setColor(COLORS._main_text_sub);
 	
 	inspector_label_values = ["Values", true];
 	input_display_list = [ 
-		[ "Output",          false ],  0, 
-		[ "Uniforms",	     false, noone, b_argAdd ], argument_renderer,
-		[ "Vertex Shader",    true ],  1, vs_warning, 
-		[ "Fragment Shader", false ],  2, fs_warning, 
+		[ "Output",          false ],  0,  3, 
+		[ "Uniforms",	     false, noone, b_argAdd ], 4, 5, 6, -2, argument_renderer,
+		[ "Vertex Shader",    true ], vs_prep, 1, vs_warning, 
+		[ "Fragment Shader", false ], fs_prep, 2, fs_warning, 
 		inspector_label_values,
 	];
 	
 	shader_vartype = [ "Float", "Int", "Vec2", "Vec3", "Vec4", "Sampler2D", "Color" ];
+	shader_varcode = [ "float", "int", "vec2", "vec3", "vec4", "sampler2D", "vec4"  ];
 	
 	function createNewInput(index = array_length(inputs)) {
 		var inAmo = array_length(inputs);
@@ -63,10 +73,7 @@ void main() {
 	insp1button = button(function() /*=>*/ { curr_vs = ""; curr_fs = ""; triggerRender(); }).setTooltip(__txt("Compile"))
 		.setIcon(THEME.refresh_icon, 1, COLORS._main_value_positive).iconPad(ui(6)).setBaseSprite(THEME.button_hide_fill);
 	
-	////- Nodes
-	
-	// attribute_surface_depth();
-	temp_surface = [noone,noone];
+	////- Shader
 	
 	if(!GLSL_INIT) {
 		GLSL_init(window_handle());
@@ -76,8 +83,54 @@ void main() {
 	obuff    = undefined;
 	shaderID = -1;
 	
+	vs_lines = 0;
+	fs_lines = 0;
+	
 	curr_vs  = "";
 	curr_fs  = "";
+	
+	static setF = function(_uName, _uVal) /*=>*/ { if(!is_numeric(_uVal)) return; GLSL_setUniF( shaderID, _uName, _uVal ); }
+	static setI = function(_uName, _uVal) /*=>*/ { if(!is_numeric(_uVal)) return; GLSL_setUniI( shaderID, _uName, _uVal ); }
+	
+	static set2 = function(_uName, _uVal) /*=>*/ { 
+		if(array_safe_length(_uVal) != 2) return;
+		
+		var _abuf = buffer_create(2*8, buffer_grow, 1);
+		buffer_to_start(_abuf);
+		buffer_write(_abuf, buffer_f64, _uVal[0]);
+		buffer_write(_abuf, buffer_f64, _uVal[1]);
+		GLSL_setUniFArray(  shaderID, _uName, buffer_get_address(_abuf), 2 ); 
+		buffer_delete(_abuf);
+	}
+	
+	static set3 = function(_uName, _uVal) /*=>*/ { 
+		if(array_safe_length(_uVal) != 3) return;
+		
+		var _abuf = buffer_create(3*8, buffer_grow, 1);
+		buffer_to_start(_abuf);
+		buffer_write(_abuf, buffer_f64, _uVal[0]);
+		buffer_write(_abuf, buffer_f64, _uVal[1]);
+		buffer_write(_abuf, buffer_f64, _uVal[2]);
+		GLSL_setUniFArray(  shaderID, _uName, buffer_get_address(_abuf), 3 ); 
+		buffer_delete(_abuf);
+	}
+	
+	static set4 = function(_uName, _uVal) /*=>*/ { 
+		if(array_safe_length(_uVal) != 4) return;
+		
+		var _abuf = buffer_create(4*8, buffer_grow, 1);
+		buffer_to_start(_abuf);
+		buffer_write(_abuf, buffer_f64, _uVal[0]);
+		buffer_write(_abuf, buffer_f64, _uVal[1]);
+		buffer_write(_abuf, buffer_f64, _uVal[2]);
+		buffer_write(_abuf, buffer_f64, _uVal[3]);
+		GLSL_setUniFArray(  shaderID, _uName, buffer_get_address(_abuf), 4 ); 
+		buffer_delete(_abuf);
+	}
+	
+	////- Nodes
+	
+	temp_surface = [noone, noone];
 	
 	static step = function() { argument_renderer.showValue = inspector_label_values[1]; }
 	
@@ -106,6 +159,8 @@ void main() {
 		if(string_starts_with(_shader, "Fragment")) {
 			fs_warning.setVisible(true);
 			fs_warning.setText(_msg);
+			// print(_line, fs_lines);
+			_line -= fs_lines;
 			
 			inputs[2].getEditWidget();
 			inputs[2].display_data.line_decorations[$ _line] = { type: "warning", text: _warn };
@@ -113,6 +168,7 @@ void main() {
 		} else if(string_starts_with(_shader, "Vertex")) {
 			vs_warning.setVisible(true);
 			vs_warning.setText(_msg);
+			_line -= vs_lines;
 			
 			inputs[1].getEditWidget();
 			inputs[1].display_data.line_decorations[$ _line] = { type: "warning", text: _warn };
@@ -120,12 +176,17 @@ void main() {
 		
 	}
 	
-	static update = function() {
+	static update = function(_frame = CURRENT_FRAME) {
 		#region data
-			var _dim = getInputData( 0);
+			var _dim  = getInputData( 0);
+			var _anim = getInputData( 3);
 			
-			var _vs  = getInputData( 1);
-			var _fs  = getInputData( 2);
+			var _vs   = getInputData( 1);
+			var _fs   = getInputData( 2);
+			
+			var _uDim   = getInputData( 4);
+			var _uFrame = getInputData( 5);
+			var _uFrmRt = getInputData( 6);
 			
 			var _uniAmo = getInputAmount();
 			for( var i = 0; i < _uniAmo; i++ ) {
@@ -189,6 +250,8 @@ void main() {
 			}
 			
 			var _outSurf = outputs[0].getValue();
+			
+			update_on_frame = _anim;
 		#endregion
 		
 		_outSurf        = surface_verify(_outSurf, _dim[0], _dim[1]);
@@ -199,27 +262,71 @@ void main() {
 		
 		obuff = buffer_verify(obuff, _dim[0] * _dim[1] * 4, buffer_fixed, 1);
 		
-		if(curr_vs != _vs || curr_fs != _fs) {
-			curr_vs  = _vs;
-			curr_fs  = _fs;
-			shaderID = GLSL_compile(shaderID, _vs, _fs);
+		#region shader
+			var vert = vertex_prep + "\n";
+			var frag = fragment_prep;
 			
-			value_validation[VALIDATION.error] = 0;
-			inputs[1].display_data.line_decorations = {};
-			inputs[2].display_data.line_decorations = {};
-			fs_warning.setVisible(false);
-			vs_warning.setVisible(false);
+			var _uniAmo = getInputAmount();
+			var _hasUni = false;
 			
-			var _err = GLSL_getLastCompileError();
-			if(_err != "") setWarning(_err);
-			GLSL_clearCompileError();
-		}
+			for( var i = 4; i < input_fix_len; i++ )
+				_hasUni |= getInputData(i);
+				
+			for( var i = 0; i < _uniAmo; i++ ) {
+				var _ind   = input_fix_len + i * data_length;
+				var _uName = getInputData(_ind + 0);
+				if(_uName != "") _hasUni = true;
+			}
+			
+			if(_hasUni) frag += "\n\n";
+			
+			if(_uDim)   frag += $"uniform vec2 u_dimension;\n";
+			if(_uFrame) frag += $"uniform float u_frame;\n";
+			if(_uFrmRt) frag += $"uniform float u_frameRatio;\n";
+			
+			for( var i = 0; i < _uniAmo; i++ ) {
+				var _ind   = input_fix_len + i * data_length;
+				var _uName = getInputData(_ind + 0);
+				var _uType = getInputData(_ind + 1);
+				if(_uName == "") continue;
+				
+				var _code = shader_varcode[_uType];
+				frag += $"uniform {_code} {_uName};\n";
+			}
+			
+			fs_prep.text = frag;
+			_vs = vert + _vs;
+			_fs = frag + _fs;
+			
+			vs_lines = array_length(string_split(vert, "\n")) - 1;
+			fs_lines = array_length(string_split(frag, "\n")) - 1;
+			
+			if(curr_vs != _vs || curr_fs != _fs) {
+				curr_vs  = _vs;
+				curr_fs  = _fs;
+				shaderID = GLSL_compile(shaderID, _vs, _fs);
+				
+				value_validation[VALIDATION.error] = 0;
+				inputs[1].display_data.line_decorations = {};
+				inputs[2].display_data.line_decorations = {};
+				fs_warning.setVisible(false);
+				vs_warning.setVisible(false);
+				
+				var _err = GLSL_getLastCompileError();
+				if(_err != "") setWarning(_err);
+				GLSL_clearCompileError();
+			}
+		#endregion
 		
 		if(shaderID == -1) return;
 		
 		#region uniform
 			var _uniAmo = getInputAmount();
 			var _texId  = 0;
+			
+			if(_uDim)   set2( "u_dimension",    _dim );
+			if(_uFrame) setF( "u_frame",      _frame );
+			if(_uFrmRt) setF( "u_frameRatio", _frame / (TOTAL_FRAMES - 1) );
 			
 			for( var i = 0; i < _uniAmo; i++ ) {
 				var _ind = input_fix_len + i * data_length;
@@ -234,58 +341,12 @@ void main() {
 				inputs[_ind + 2].setName($"{_uName} value");
 				
 				switch(shader_vartype[_uType]) {
-					case "Float"     : 
-						if(!is_numeric(_uVal)) break; 
-						GLSL_setUniF( shaderID, _uName, _uVal ); break;
-						
-					case "Int"       : 
-						if(!is_numeric(_uVal)) break;
-						GLSL_setUniI( shaderID, _uName, _uVal ); break;
-					
-					case "Vec2"      : 
-						if(array_safe_length(_uVal) != 2) break;
-						var _abuf = buffer_create(2*8, buffer_grow, 1);
-						buffer_to_start(_abuf);
-						buffer_write(_abuf, buffer_f64, _uVal[0]);
-						buffer_write(_abuf, buffer_f64, _uVal[1]);
-						GLSL_setUniFArray(  shaderID, _uName, buffer_get_address(_abuf), 2 ); 
-						buffer_delete(_abuf);
-						break;
-						
-					case "Vec3"      : 
-						if(array_safe_length(_uVal) != 3) break;
-						var _abuf = buffer_create(3*8, buffer_grow, 1);
-						buffer_to_start(_abuf);
-						buffer_write(_abuf, buffer_f64, _uVal[0]);
-						buffer_write(_abuf, buffer_f64, _uVal[1]);
-						buffer_write(_abuf, buffer_f64, _uVal[2]);
-						GLSL_setUniFArray(  shaderID, _uName, buffer_get_address(_abuf), 3 ); 
-						buffer_delete(_abuf);
-						break;
-						
-					case "Vec4"      : 
-						if(array_safe_length(_uVal) != 4) break;
-						var _abuf = buffer_create(4*8, buffer_grow, 1);
-						buffer_to_start(_abuf);
-						buffer_write(_abuf, buffer_f64, _uVal[0]);
-						buffer_write(_abuf, buffer_f64, _uVal[1]);
-						buffer_write(_abuf, buffer_f64, _uVal[2]);
-						buffer_write(_abuf, buffer_f64, _uVal[3]);
-						GLSL_setUniFArray(  shaderID, _uName, buffer_get_address(_abuf), 4 ); 
-						buffer_delete(_abuf);
-						break;
-						
-					case "Color"     : 
-						if(!is_numeric(_uVal)) break;
-						var _abuf = buffer_create(4*8, buffer_grow, 1);
-						buffer_to_start(_abuf);
-						buffer_write(_abuf, buffer_f64, _color_get_r(_uVal));
-						buffer_write(_abuf, buffer_f64, _color_get_g(_uVal));
-						buffer_write(_abuf, buffer_f64, _color_get_b(_uVal));
-						buffer_write(_abuf, buffer_f64, _color_get_a(_uVal));
-						GLSL_setUniFArray(  shaderID, _uName, buffer_get_address(_abuf), 4 ); 
-						buffer_delete(_abuf); 
-						break;
+					case "Float" : setF( _uName, _uVal ); break;
+					case "Int"   : setI( _uName, _uVal ); break;
+					case "Vec2"  : set2( _uName, _uVal ); break;
+					case "Vec3"  : set3( _uName, _uVal ); break;
+					case "Vec4"  : set4( _uName, _uVal ); break;
+					case "Color" : set4( _uName, colorToArray(_uVal, true) ); break;
 						
 					case "Sampler2D" : 
 						if(!is_surface(_uVal)) break;
@@ -319,5 +380,17 @@ void main() {
 		surface_reset_shader();
 		
 		outputs[0].setValue(_outSurf);
+	}
+	
+	////- Serialize
+	
+	static postDeserialize = function() {
+		if(LOADING_VERSION >= 1_22_05_1) return;
+		
+		var _inps = load_map.inputs;
+		
+		_inps[1].r.d = string_trim(string_replace(_inps[1].r.d, vertex_prep,   ""));
+		_inps[2].r.d = string_trim(string_replace(_inps[2].r.d, fragment_prep, ""));
+		
 	}
 }
