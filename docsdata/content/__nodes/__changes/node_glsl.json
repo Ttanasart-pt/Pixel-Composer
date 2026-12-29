@@ -16,6 +16,11 @@
         "date": "2026-12-29T09:09:48.491Z",
         "node": "GLSL",
         "commit": "**GLSL**: Add animation setting, build-in uniforms settings."
+      },
+      {
+        "date": "2026-12-29T10:06:01.593Z",
+        "node": "GLSL",
+        "commit": "**GLSL**: Add square Matrix datatype."
       }
     ]
   },

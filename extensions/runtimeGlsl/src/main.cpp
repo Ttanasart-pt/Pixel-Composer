@@ -686,9 +686,8 @@ GLSL_EXPORT double setUniFArray(double index, void* uname, void* values, double 
 
     // Convert from double array to float array
     const double* doubleValues = static_cast<const double*>(values);
-    for (int i = 0; i < arrayLen; ++i) {
+    for (int i = 0; i < arrayLen; ++i)
         floatArr[i] = (float)doubleValues[i];
-    }
 
     ScopedGLContext context;
     if (!context.isCurrent()) { delete[] floatArr; return -1; }
@@ -698,17 +697,17 @@ GLSL_EXPORT double setUniFArray(double index, void* uname, void* values, double 
     
     glUseProgram(programId);
     GLenum useErr = glGetError();
-    if (useErr != GL_NO_ERROR) return -1;
+    if (useErr != GL_NO_ERROR) { delete[] floatArr; return -1; }
 
     const char* uniformName = static_cast<const char*>(uname);
     
     // Validate program before getting uniform location
     GLint linkStatus;
     glGetProgramiv(programId, GL_LINK_STATUS, &linkStatus);
-    if (!linkStatus) return -1;
+    if (!linkStatus) { delete[] floatArr; return -1; }
 
     GLint location = glGetUniformLocation(programId, uniformName);
-    if (location == -1) return -1;
+    if (location == -1) { delete[] floatArr; return -1; }
 
     switch(arrayLen) {
         case 1: glUniform1fv(location, 1, floatArr); break;
@@ -718,7 +717,55 @@ GLSL_EXPORT double setUniFArray(double index, void* uname, void* values, double 
     }
 
     GLenum err = glGetError();
-    if (err != GL_NO_ERROR) return -1;
+    if (err != GL_NO_ERROR) { delete[] floatArr; return -1; }
+    
+    delete[] floatArr;
+    return 1;
+}
+
+GLSL_EXPORT double setUniMat(double index, void* uname, void* values, double size) {
+    if (!g_state.initialized) { SetError("GLSL not initialized"); return -1; }
+    if (index < 0 || index >= (double)g_shaders.size()) { SetError("Invalid shader ID: %.0f", index); return -1; }
+
+    GLuint programId = g_shaders[(size_t)index].programId;
+    if (programId == 0) return -1;
+
+    int dataLen = (int)size * (int)size;
+    float* floatArr = new float[dataLen];
+
+    // Convert from double array to float array
+    const double* doubleValues = static_cast<const double*>(values);
+    for (int i = 0; i < dataLen; ++i)
+        floatArr[i] = (float)doubleValues[i];
+
+    ScopedGLContext context;
+    if (!context.isCurrent()) { delete[] floatArr; return -1; }
+    
+    // Clear any pending errors
+    while (glGetError() != GL_NO_ERROR);
+    
+    glUseProgram(programId);
+    GLenum useErr = glGetError();
+    if (useErr != GL_NO_ERROR) { delete[] floatArr; return -1; }
+
+    const char* uniformName = static_cast<const char*>(uname);
+    
+    // Validate program before getting uniform location
+    GLint linkStatus;
+    glGetProgramiv(programId, GL_LINK_STATUS, &linkStatus);
+    if (!linkStatus) { delete[] floatArr; return -1; }
+
+    GLint location = glGetUniformLocation(programId, uniformName);
+    if (location == -1) { delete[] floatArr; return -1; }
+
+    switch((int)size) {
+        case 2: glUniformMatrix2fv(location, 1, GL_FALSE, floatArr); break;
+        case 3: glUniformMatrix3fv(location, 1, GL_FALSE, floatArr); break;
+        case 4: glUniformMatrix4fv(location, 1, GL_FALSE, floatArr); break;
+    }
+
+    GLenum err = glGetError();
+    if (err != GL_NO_ERROR) { delete[] floatArr; return -1; }
     
     delete[] floatArr;
     return 1;

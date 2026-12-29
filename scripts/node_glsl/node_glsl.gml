@@ -53,14 +53,14 @@ varying vec2 v_vTexcoord;";
 		inspector_label_values,
 	];
 	
-	shader_vartype = [ "Float", "Int", "Vec2", "Vec3", "Vec4", "Sampler2D", "Color" ];
-	shader_varcode = [ "float", "int", "vec2", "vec3", "vec4", "sampler2D", "vec4"  ];
+	shader_vartype = [ "Float", "Int", "Vec2", "Vec3", "Vec4", "Sampler2D", "Color", "Mat2", "Mat3", "Mat4" ];
+	shader_varcode = [ "float", "int", "vec2", "vec3", "vec4", "sampler2D", "vec4",  "mat2", "mat3", "mat4" ];
 	
 	function createNewInput(index = array_length(inputs)) {
 		var inAmo = array_length(inputs);
 		
 		newInput(index + 0, nodeValue_Text(    "Uniform Name" )).setDisplay(VALUE_DISPLAY.text_box);
-		newInput(index + 1, nodeValue_EScroll( "Uniform Type",  0, shader_vartype ));
+		newInput(index + 1, nodeValue_EScroll( "Uniform Type",  0, {data: shader_vartype, update_hover: false} ));
 		newInput(index + 2, nodeValue_Any(     "Uniform Value", 0 )).setVisible(true, true);
 		
 		array_push(input_display_list, inAmo, inAmo + 1, inAmo + 2);
@@ -92,39 +92,29 @@ varying vec2 v_vTexcoord;";
 	static setF = function(_uName, _uVal) /*=>*/ { if(!is_numeric(_uVal)) return; GLSL_setUniF( shaderID, _uName, _uVal ); }
 	static setI = function(_uName, _uVal) /*=>*/ { if(!is_numeric(_uVal)) return; GLSL_setUniI( shaderID, _uName, _uVal ); }
 	
-	static set2 = function(_uName, _uVal) /*=>*/ { 
-		if(array_safe_length(_uVal) != 2) return;
+	static setArr = function(_uName, _uVal, _len) /*=>*/ { 
+		if(array_safe_length(_uVal) != _len) return;
 		
-		var _abuf = buffer_create(2*8, buffer_grow, 1);
+		var _abuf = buffer_create(_len * 8, buffer_grow, 1);
 		buffer_to_start(_abuf);
-		buffer_write(_abuf, buffer_f64, _uVal[0]);
-		buffer_write(_abuf, buffer_f64, _uVal[1]);
-		GLSL_setUniFArray(  shaderID, _uName, buffer_get_address(_abuf), 2 ); 
+		for( var i = 0; i < _len; i++ ) 
+			buffer_write(_abuf, buffer_f64, _uVal[i]);
+		GLSL_setUniFArray(  shaderID, _uName, buffer_get_address(_abuf), _len ); 
 		buffer_delete(_abuf);
 	}
 	
-	static set3 = function(_uName, _uVal) /*=>*/ { 
-		if(array_safe_length(_uVal) != 3) return;
+	static setMat = function(_uName, _uVal, _siz) /*=>*/ { 
+		if(!is(_uVal, Matrix)) return;
 		
-		var _abuf = buffer_create(3*8, buffer_grow, 1);
-		buffer_to_start(_abuf);
-		buffer_write(_abuf, buffer_f64, _uVal[0]);
-		buffer_write(_abuf, buffer_f64, _uVal[1]);
-		buffer_write(_abuf, buffer_f64, _uVal[2]);
-		GLSL_setUniFArray(  shaderID, _uName, buffer_get_address(_abuf), 3 ); 
-		buffer_delete(_abuf);
-	}
-	
-	static set4 = function(_uName, _uVal) /*=>*/ { 
-		if(array_safe_length(_uVal) != 4) return;
+		var _raw = _uVal.raw;
+		var _len = _siz * _siz;
+		if(array_safe_length(_raw) != _len) return;
 		
-		var _abuf = buffer_create(4*8, buffer_grow, 1);
+		var _abuf = buffer_create(_len * 8, buffer_grow, 1);
 		buffer_to_start(_abuf);
-		buffer_write(_abuf, buffer_f64, _uVal[0]);
-		buffer_write(_abuf, buffer_f64, _uVal[1]);
-		buffer_write(_abuf, buffer_f64, _uVal[2]);
-		buffer_write(_abuf, buffer_f64, _uVal[3]);
-		GLSL_setUniFArray(  shaderID, _uName, buffer_get_address(_abuf), 4 ); 
+		for( var i = 0; i < _len; i++ ) 
+			buffer_write(_abuf, buffer_f64, _raw[i]);
+		GLSL_setUniMat(  shaderID, _uName, buffer_get_address(_abuf), _siz ); 
 		buffer_delete(_abuf);
 	}
 	
@@ -198,52 +188,85 @@ varying vec2 v_vTexcoord;";
 				
 				switch(shader_vartype[_uType]) {
 					case "Float"     : 
-						if(is_array(_uVal)) _vInp.overrideValue(0);
+						if(!is(_vInp, __NodeValue_Float))
+							newInput(_ind+2, nodeValue_Float("Value", 0));
 						
-						_vInp.setType(VALUE_TYPE.float);
-						_vInp.setDisplay(VALUE_DISPLAY._default);
+						if(is_array(_uVal)) _vInp.overrideValue(0);
 						break;
 						
 					case "Int"       : 
-						if(is_array(_uVal)) _vInp.overrideValue(0);
+						if(!is(_vInp, __NodeValue_Int))
+							newInput(_ind+2, nodeValue_Int("Value", 0));
 						
-						_vInp.setType(VALUE_TYPE.integer);
-						_vInp.setDisplay(VALUE_DISPLAY._default);
+						if(is_array(_uVal)) _vInp.overrideValue(0);
 						break;
 						
 					case "Vec2"      : 
-						if(array_safe_length(_uVal) != 2) _vInp.overrideValue([0,0]);
+						if(!is(_vInp, __NodeValue_Vec2))
+							newInput(_ind+2, nodeValue_Vec2("Value", [0,0]));
 						
-						_vInp.setType(VALUE_TYPE.float);
-						_vInp.setDisplay(VALUE_DISPLAY.vector, {length: 2});
+						if(array_safe_length(_uVal) != 2) _vInp.overrideValue([0,0]);
 						break;
 						
 					case "Vec3"      : 
-						if(array_safe_length(_uVal) != 3) _vInp.overrideValue([0,0,0]);
+						if(!is(_vInp, __NodeValue_Vec3))
+							newInput(_ind+2, nodeValue_Vec3("Value", [0,0,0]));
 						
-						_vInp.setType(VALUE_TYPE.float);
-						_vInp.setDisplay(VALUE_DISPLAY.vector, {length: 3});
+						if(array_safe_length(_uVal) != 3) _vInp.overrideValue([0,0,0]);
 						break;
 						
 					case "Vec4"      : 
-						if(array_safe_length(_uVal) != 4) _vInp.overrideValue([0,0,0,0]);
+						if(!is(_vInp, __NodeValue_Vec4))
+							newInput(_ind+2, nodeValue_Vec4("Value", [0,0,0,0]));
 						
-						_vInp.setType(VALUE_TYPE.float);
-						_vInp.setDisplay(VALUE_DISPLAY.vector, {length: 4});
+						if(array_safe_length(_uVal) != 4) _vInp.overrideValue([0,0,0,0]);
 						break;
 						
 					case "Sampler2D" : 
-						if(is_array(_uVal)) _vInp.overrideValue(noone);
+						if(!is(_vInp, __NodeValue_Surface))
+							newInput(_ind+2, nodeValue_Surface("Value"));
 						
-						_vInp.setType(VALUE_TYPE.surface);
-						_vInp.setDisplay(VALUE_DISPLAY._default);
+						if(!is_handle(_uVal)) _vInp.overrideValue(noone);
 						break;
 						
 					case "Color"     : 
-						if(is_array(_uVal)) _vInp.overrideValue(ca_black);
+						if(!is(_vInp, __NodeValue_Color))
+							newInput(_ind+2, nodeValue_Color("Value", ca_black));
 						
-						_vInp.setType(VALUE_TYPE.color);
-						_vInp.setDisplay(VALUE_DISPLAY._default);
+						if(!is_numeric(_uVal)) _vInp.overrideValue(ca_black);
+						break;
+						
+					case "Mat2"      :
+						if(!is(_vInp, __NodeValue_Matrix))
+							newInput(_ind+2, nodeValue_Matrix("Value", new Matrix(2), {size:2, resizeable:false}));
+						_vInp.setDisplay(VALUE_DISPLAY.matrix, {size:2, resizeable:false});
+						
+						if(!is(_uVal, Matrix)) 
+							_vInp.overrideValue(new Matrix(2));
+						else if(_uVal.size[0] != 2 || _uVal.size[1] != 2)
+							_vInp.overrideValue(new Matrix(2));
+						break;
+						
+					case "Mat3"      : 
+						if(!is(_vInp, __NodeValue_Matrix)) 
+							newInput(_ind+2, nodeValue_Matrix("Value", new Matrix(3), {size:3, resizeable:false}));
+						_vInp.setDisplay(VALUE_DISPLAY.matrix, {size:3, resizeable:false});
+						
+						if(!is(_uVal, Matrix)) 
+							_vInp.overrideValue(new Matrix(3));
+						else if(_uVal.size[0] != 3 || _uVal.size[1] != 3)
+							_vInp.overrideValue(new Matrix(2));
+						break;
+						
+					case "Mat4"      : 
+						if(!is(_vInp, __NodeValue_Matrix))
+							newInput(_ind+2, nodeValue_Matrix("Value", new Matrix(4), {size:4, resizeable:false}));
+						_vInp.setDisplay(VALUE_DISPLAY.matrix, {size:4, resizeable:false});
+						
+						if(!is(_uVal, Matrix)) 
+							_vInp.overrideValue(new Matrix(4));
+						else if(_uVal.size[0] != 4 || _uVal.size[1] != 4)
+							_vInp.overrideValue(new Matrix(4));
 						break;
 						
 				}
@@ -324,9 +347,9 @@ varying vec2 v_vTexcoord;";
 			var _uniAmo = getInputAmount();
 			var _texId  = 0;
 			
-			if(_uDim)   set2( "u_dimension",    _dim );
-			if(_uFrame) setF( "u_frame",      _frame );
-			if(_uFrmRt) setF( "u_frameRatio", _frame / (TOTAL_FRAMES - 1) );
+			if(_uDim)   setArr( "u_dimension", _dim, 2 );
+			if(_uFrame) setF( "u_frame",       _frame  );
+			if(_uFrmRt) setF( "u_frameRatio",  _frame / (TOTAL_FRAMES - 1) );
 			
 			for( var i = 0; i < _uniAmo; i++ ) {
 				var _ind = input_fix_len + i * data_length;
@@ -341,13 +364,18 @@ varying vec2 v_vTexcoord;";
 				inputs[_ind + 2].setName($"{_uName} value");
 				
 				switch(shader_vartype[_uType]) {
-					case "Float" : setF( _uName, _uVal ); break;
-					case "Int"   : setI( _uName, _uVal ); break;
-					case "Vec2"  : set2( _uName, _uVal ); break;
-					case "Vec3"  : set3( _uName, _uVal ); break;
-					case "Vec4"  : set4( _uName, _uVal ); break;
-					case "Color" : set4( _uName, colorToArray(_uVal, true) ); break;
-						
+					case "Float" : setF(   _uName, _uVal    ); break;
+					case "Int"   : setI(   _uName, _uVal    ); break;
+					
+					case "Vec2"  : setArr( _uName, _uVal, 2 ); break;
+					case "Vec3"  : setArr( _uName, _uVal, 3 ); break;
+					case "Vec4"  : setArr( _uName, _uVal, 4 ); break;
+					case "Color" : setArr( _uName, colorToArray(_uVal, true), 4 ); break;
+					
+					case "Mat2"  : setMat( _uName, _uVal, 2 ); break;
+					case "Mat3"  : setMat( _uName, _uVal, 3 ); break;
+					case "Mat4"  : setMat( _uName, _uVal, 4 ); break;
+					
 					case "Sampler2D" : 
 						if(!is_surface(_uVal)) break;
 						
