@@ -409,7 +409,7 @@ function Node_ASE_File_Read(_x, _y, _group = noone) : Node(_x, _y, _group) const
 	function updatePaths(path = path_current) { 
 		if(!active)    return false;
 		if(path == -1) return false;
-		if(!file_exists_empty(path)) { noti_warning("File not exist.", noone, self); return false; }
+		if(!file_exists_empty(path)) { log_warning("ASE Read", "File not exist.", noone, self); return false; }
 		if(!permissionCheck(path)) return noone;
 		
 		edit_time = max(edit_time, file_get_modify_s(path));

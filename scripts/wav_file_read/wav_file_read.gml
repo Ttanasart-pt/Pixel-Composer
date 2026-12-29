@@ -10,7 +10,7 @@ function file_read_wav(path) {
 	wav_file_prg = 0;
 	
 	if(wav_file_reader == -1) {
-		noti_warning("File read error.");
+		log_warning("WAV File", "File read error.");
 		return noone;
 	}
 	
@@ -28,12 +28,12 @@ function file_read_wav(path) {
 	
 	if(b != "RIFF" || w != "WAVE") {
 		printIf(global.FLAG.wav_import, debug_str);
-		noti_warning("Not a valid .wav file.");
+		log_warning("WAV File", "Not a valid .wav file.");
 		return noone;
 	}
 	
 	if(buffer_get_size(wav_file_reader) != l + 8)
-		noti_warning(".wav file has different size than the package header. This may cause reading error.");
+		log_warning("WAV File", ".wav file has different size than the package header. This may cause reading error.");
 	
 	//FORMAT
 	debug_str += "-- FORMAT --\n";
@@ -47,7 +47,7 @@ function file_read_wav(path) {
 			
 			if(l != 16 || f != 1) {
 				printIf(global.FLAG.wav_import, debug_str);
-				noti_warning("File format not supported, the audio file need to be 8, 16, 32 bit uncompressed PCM wav with no extension.");
+				log_warning("WAV File", "File format not supported, the audio file need to be 8, 16, 32 bit uncompressed PCM wav with no extension.");
 				return noone;
 			}
 			
@@ -67,7 +67,7 @@ function file_read_wav(path) {
 	
 	if(!format) { 
 		printIf(global.FLAG.wav_import, debug_str);
-		noti_warning("Canot find format data");
+		log_warning("WAV File", "Canot find format data");
 		return noone;
 	}
 	
@@ -95,7 +95,7 @@ function file_read_wav(path) {
 	
 	var _buffer_left = _buffer_size - buffer_tell(wav_file_reader);
 	if(_buffer_left < l) {
-		noti_warning($"The file is smaller than the definded length. ({_buffer_left} < {l})");
+		log_warning("WAV File", $"The file is smaller than the definded length. ({_buffer_left} < {l})");
 		bits = floor(_buffer_left / br);
 	}
 	
@@ -131,7 +131,7 @@ function file_read_wav_step() {
 		case 32 : bf_type = buffer_s32; break;
 		
 		default :
-			noti_warning($"Bit depth {content.bit_depth} not supported, the audio file need to be 8, 16, 32 bit uncompressed PCM wav with no extension.");
+			log_warning("WAV File", $"Bit depth {content.bit_depth} not supported, the audio file need to be 8, 16, 32 bit uncompressed PCM wav with no extension.");
 			return true;
 	}
 	
@@ -178,7 +178,7 @@ function WAV_get_length(path) {
 	if(b != "RIFF" || w != "WAVE") { print(debug_str); return -2; }
 	
 	if(buffer_get_size(_wav) != l + 8)
-		noti_warning(".wav file has different size than the package header. This may cause reading error.");
+		log_warning("WAV File", ".wav file has different size than the package header. This may cause reading error.");
 	
 	//FORMAT
 	debug_str += "-- FORMAT --\n";

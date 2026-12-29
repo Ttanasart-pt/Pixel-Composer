@@ -3,7 +3,7 @@ function read_png_header(path, noti = true) {
     
     var f = file_bin_open(path, 0);
     if(f < 0) { 
-        if(noti) noti_warning($"PNG header read error [{f}]. {path}"); 
+        if(noti) log_warning("PNG Reader", $"PNG header read error [{f}]. {path}"); 
         return noone; 
     }
     
@@ -14,7 +14,7 @@ function read_png_header(path, noti = true) {
         b = file_bin_read_byte(f); 
         if(b != png_header[i]) { 
             file_bin_close(f); 
-            if(noti) noti_warning($"PNG header read error [{b} != {png_header[i]}]. {path}"); 
+            if(noti) log_warning("PNG Reader", $"PNG header read error [{b} != {png_header[i]}]. {path}"); 
             return noone;
         }
     }
@@ -24,7 +24,7 @@ function read_png_header(path, noti = true) {
     b = bin_read_chars(f, 4);
     if(b != "IHDR") { 
         file_bin_close(f);
-        if(noti) noti_warning($"PNG header read error [{b} != IHDR]. {path}"); 
+        if(noti) log_warning("PNG Reader", $"PNG header read error [{b} != IHDR]. {path}"); 
         return noone;
     }
     

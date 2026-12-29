@@ -1547,7 +1547,7 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 						}).setIcon(THEME.button_path_icon, 0, COLORS._main_icon).setTooltip(__txt("Open Explorer") + "..."));
 						
 						editWidget.setFrontButton(button(function() /*=>*/ { 
-							if(node.project.path == "") { noti_warning("Save the current project first."); return; }
+							if(node.project.path == "") { log_warning("Value", "Save the current project first."); return; }
 							
 							var _pth = getValue();
 							if(!file_exists(_pth)) return;
@@ -1601,7 +1601,7 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 						editWidget.setFrontButton(button(function() { 
 							var project = node.project;
 							if(project.path == "") {
-								noti_warning("Save the current project first.")
+								log_warning("Value", "Save the current project first.")
 								return;
 							}
 							
@@ -1961,7 +1961,7 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 		var val = _getValue(_time, applyUnit, arrIndex, log);
 		
 		if(!accept_array && array_get_depth(val) > def_depth) { 
-			noti_warning($"{name} does not accept array data.", noone, node); 
+			log_warning("Value", $"{name} does not accept array data.", noone, node); 
 			return 0; 
 		}
 		
@@ -2014,7 +2014,7 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 		if(!expUse || expTree == noone || !expTree.validate()) return;
 			
 		if(global.EVALUATE_HEAD == self) { 
-			noti_warning($"Expression evaluation error : recursive call detected."); 
+			log_warning("Value", $"Expression evaluation error : recursive call detected."); 
 			return; 
 		} 
 		
@@ -2041,8 +2041,8 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 				});
 				
 			} catch(e) {
-				// noti_warning(e[$ "message"]    ?? "");
-				// noti_warning(e[$ "stacktrace"] ?? "");
+				// log_warning("Value", e[$ "message"]    ?? "");
+				// log_warning("Value", e[$ "stacktrace"] ?? "");
 				log_warning("PCX", exception_print(e));
 			}
 			
@@ -2050,7 +2050,7 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 			
 			if(is_undefined(_exp_res)) {
 				arr[@ 0] = 0;
-				noti_warning("Expression returns undefine values.");
+				log_warning("Value", "Expression returns undefine values.");
 				
 			} else 
 				arr[@ 0] = _exp_res;
@@ -2414,7 +2414,7 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 	static isConnectable = function(_valueFrom, checkRecur = true, _log = false) { 
 		
 		if(!is(_valueFrom, NodeValue)) {
-			if(_log) noti_warning($"LOAD: Cannot set node connection from {_valueFrom} to {name} of node {node.name}.",, node);
+			if(_log) log_warning("Value", $"LOAD: Cannot set node connection from {_valueFrom} to {name} of node {node.name}.",, node);
 			return -1;
 		}
 		
@@ -2422,51 +2422,51 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 			return 1;
 		
 		if(_valueFrom == value_from) {
-			if(_log) noti_warning("setFrom: Can't connect to itself");
+			if(_log) log_warning("Value", "setFrom: Can't connect to itself");
 			return -2;
 		}
 		
 		if(_valueFrom == self) {
-			if(_log) noti_warning("setFrom: Self connection is not allowed.",, node);
+			if(_log) log_warning("Value", "setFrom: Self connection is not allowed.",, node);
 			return -3;
 		}
 		
 		if(!typeCompatible(_valueFrom.type, type)) { 
-			if(_log) noti_warning($"Connection error: Incompatible type {_valueFrom.type} to {type}",, node);
+			if(_log) log_warning("Value", $"Connection error: Incompatible type {_valueFrom.type} to {type}",, node);
 			return -4;
 		}
 		
 		if(typeIncompatible(_valueFrom, self)) {
-			if(_log) noti_warning("Connection error: Incompatible type",, node);
+			if(_log) log_warning("Value", "Connection error: Incompatible type",, node);
 			return -5;
 		}
 		
 		if(connect_type_bitmask != undefined && ((1 << _valueFrom.type) & connect_type_bitmask) == 0) {
-			if(_log) noti_warning("Connection error: Incompatible type",, node);
+			if(_log) log_warning("Value", "Connection error: Incompatible type",, node);
 			return -5;
 		}
 		
 		if(connect_type == _valueFrom.connect_type) {
-			if(_log) noti_warning("setFrom: Connect type mismatch",, node);
+			if(_log) log_warning("Value", "setFrom: Connect type mismatch",, node);
 			return -6;
 		}
 		
 		if(checkRecur && _valueFrom.searchNodeBackward(node)) {
-			if(_log) noti_warning("setFrom: Cyclic connection not allowed.",, node);
+			if(_log) log_warning("Value", "setFrom: Cyclic connection not allowed.",, node);
 			return -7;
 		}
 		
 		if(LOADING || APPENDING) return 1;
 		
 		if(!accept_array && isArray(_valueFrom.getValue())) {
-			noti_warning($"Connection error: {name} does not support array input.",, node);
+			log_warning("Value", $"Connection error: {name} does not support array input.",, node);
 			return -8;
 		}
 			
 		if(!accept_array && _valueFrom.type == VALUE_TYPE.surface && (type == VALUE_TYPE.integer || type == VALUE_TYPE.float) 
 			&& display_type != VALUE_DISPLAY.vector) {
 				
-			if(_log) noti_warning("setFrom: Array mismatch",, node);
+			if(_log) log_warning("Value", "setFrom: Array mismatch",, node);
 			return -9;
 		}
 			

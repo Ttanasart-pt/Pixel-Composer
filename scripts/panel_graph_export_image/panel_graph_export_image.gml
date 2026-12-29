@@ -94,7 +94,7 @@ function graph_export_image(allList, nodeList, settings = {}) {
 		var bbox_w = min(_lim_s, bbox_x1 - bbox_x0);
 		var bbox_h = min(_lim_s, bbox_y1 - bbox_y0);
 		
-		if(bbox_w == _lim_s || bbox_h == _lim_s) noti_warning("Maximum surface size reached. Reduce scale to prevent cropping.");
+		if(bbox_w == _lim_s || bbox_h == _lim_s) log_warning("Graph Export", "Maximum surface size reached. Reduce scale to prevent cropping.");
 	#endregion
 	
 	var s  = surface_create(bbox_w, bbox_h);

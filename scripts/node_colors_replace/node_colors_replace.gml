@@ -332,7 +332,7 @@ function Node_Colors_Replace(_x, _y, _group = noone) : Node_Processor(_x, _y, _g
 		ds_map_destroy(_pall);
 		
 		var len = array_length(palette);
-		if(len > 128) noti_warning($"Large amount of color ({len}) can causes performance issues.");
+		if(len > 128) log_warning("Group", $"Large amount of color ({len}) can causes performance issues.");
 		
 		array_sort(palette, __sortHue);
 		

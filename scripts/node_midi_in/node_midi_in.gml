@@ -12,7 +12,7 @@ function Node_MIDI_In(_x, _y, _group = noone) : Node(_x, _y, _group) constructor
 	midiNames = [];
 	
 	if(inps == 0)
-		 noti_warning($"No MIDI device detected.", noone, self);
+		 log_warning("MIDI", $"No MIDI device detected.", noone, self);
 	else midiNames = array_create_ext(inps, function(i) /*=>*/ {return rtmidi_name_in(i)});
 	
 	newInput( 0, nodeValue_EScroll( "Input",  0, { data: midiNames, update_hover: false } )).rejectArray();

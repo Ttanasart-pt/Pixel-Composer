@@ -19,7 +19,7 @@ function canvas_tool_resize(_node) : canvas_tool() constructor {
 	
 	static init = function() { 
 		if(node.attributes.useBGDim) { 
-			noti_warning($"Canvas: Cannot resize canvas with 'Use Background Dimension' on.")
+			log_warning("Canvas Resize", $"Canvas: Cannot resize canvas with 'Use Background Dimension' on.")
 			cancel();
 			return;
 		}

@@ -62,7 +62,7 @@ function canvas_tool_node(_canvas, _node) : canvas_tool() constructor {
 		
 		nodeObject = node.build(0, 0, canvas);
 		
-		if(nodeObject == noone || !is(nodeObject, Node)) { noti_warning("Tools only supports single node operation."); destroy(); return noone; }
+		if(nodeObject == noone || !is(nodeObject, Node)) { log_warning("Canvas Tool Node", "Tools only supports single node operation."); destroy(); return noone; }
 		
 		for( var i = 0, n = array_length(nodeObject.inputs); i < n; i++ ) {
 			var _in = nodeObject.inputs[i];
@@ -88,7 +88,7 @@ function canvas_tool_node(_canvas, _node) : canvas_tool() constructor {
 			}
 		}
 		
-		if(outputJunction == noone) { noti_warning("Selected node has no surface output."); destroy(); return noone; }
+		if(outputJunction == noone) { log_warning("Canvas Tool Node", "Selected node has no surface output."); destroy(); return noone; }
 		
 		panel = New_Inspect_Node_Panel(nodeObject);
 		panel.content.title_actions = [

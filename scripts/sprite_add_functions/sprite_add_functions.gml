@@ -92,7 +92,7 @@ function sprite_path_check_format(_path, noti = true) {
 			var _w = function(s,p) /*=>*/ {return $"No {s} detected at {p}, please make sure the installation is complete and {s} path is set correctly in the preference."};
 			
 			if(!file_exists_empty(converter)) {
-				noti_warning(_w("ImageMagick", magick), noone, self);
+				log_warning("Sprite Add", _w("ImageMagick", magick), noone, self);
 				return undefined;
 			}
 			break;
@@ -104,7 +104,7 @@ function sprite_path_check_format(_path, noti = true) {
 			var _w = function(s,p) /*=>*/ {return $"No {s} detected at {p}, please make sure the installation is complete and {s} path is set correctly in the preference."};
 			
 			if(!file_exists_empty(converter)) {
-				noti_warning(_w("ImageMagick", magick), noone, self);
+				log_warning("Sprite Add", _w("ImageMagick", magick), noone, self);
 				return undefined;
 			}
 			
@@ -119,7 +119,7 @@ function sprite_path_check_format(_path, noti = true) {
 			var _w = function(str,cmd) /*=>*/ {return $"No {str} installed, please install {str} with homebrew 'brew install {cmd}'."};
 			
 			if(!file_exists_empty(converter)) {
-				noti_warning(_w("ImageMagick", "imagemagick"), noone, self);
+				log_warning("Sprite Add", _w("ImageMagick", "imagemagick"), noone, self);
 				return undefined;
 			}
 			break;
@@ -130,7 +130,7 @@ function sprite_path_check_format(_path, noti = true) {
 			var _data = read_png_header(_path, noti);
 			if(_data == noone || _data.depth <= 8) return _path;
 			
-			if(noti) noti_warning($"{_data.depth} bits image is not supported. Proxy will be used.");
+			if(noti) log_warning("Sprite Add", $"{_data.depth} bits image is not supported. Proxy will be used.");
 			
 			var shell_cmd = $"convert \"{_path}\" -depth 8 \"{_prox}\"";
 			shell_execute(magick, shell_cmd, self);
@@ -139,7 +139,7 @@ function sprite_path_check_format(_path, noti = true) {
 		case ".bmp": 
 		case ".tga": 
 		case ".webp":
-			if(noti) noti_warning($"Used proxy for {_extx} file.");
+			if(noti) log_warning("Sprite Add", $"Used proxy for {_extx} file.");
 			shell_execute(converter, $"\"{_path}\" \"{_prox}\"");
 			return _prox;
 	}

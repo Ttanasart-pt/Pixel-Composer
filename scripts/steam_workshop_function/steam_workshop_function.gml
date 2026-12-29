@@ -8,7 +8,7 @@
 	
 	function PXC_HUB_get_data() {
 		asyncCallGroup("social", FirebaseFirestore($"workshops").Query(), function(_params, _data) /*=>*/ {
-			if (_data[? "status"] != 200) { noti_warning(_data[? "errorMessage"]); return; }
+			if (_data[? "status"] != 200) { log_warning("Steam", _data[? "errorMessage"]); return; }
 		    
 		    var res  = _data[? "value"];
 		    var resJ = json_try_parse(res, undefined);

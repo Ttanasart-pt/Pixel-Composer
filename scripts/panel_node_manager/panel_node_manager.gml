@@ -327,7 +327,7 @@ function Panel_Nodes_Manager() : PanelContent() constructor {
 					
 					var _srcFile = $"{sourceDir}/{_lnode}/{_lnode}.gml";
 					if(!file_exists(_srcFile)) {
-						noti_warning($"Source file {_srcFile} not found.");
+						log_warning("", $"Source file {_srcFile} not found.");
 						return;
 					}
 					

@@ -1124,7 +1124,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 			if(_n.inline_context == noone) continue;
 			
 			if(_inline_input != noone && _inline_input != _n.inline_context)
-				noti_warning($"Node {getDisplayName()} connected to multiple inline loop inputs, this can cause render error.", noone, self);
+				log_warning("Node", $"Node {getDisplayName()} connected to multiple inline loop inputs, this can cause render error.", noone, self);
 				
 			_inline_input = _n.inline_context;
 		}
@@ -1141,14 +1141,14 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 				if(_n.inline_context == noone) continue;
 				
 				if(_inline_output != noone && _inline_output != _n.inline_context)
-					noti_warning($"Node {getDisplayName()} connected to multiple inline loop outputs, this can cause render error.", noone, self);
+					log_warning("Node", $"Node {getDisplayName()} connected to multiple inline loop outputs, this can cause render error.", noone, self);
 					
 				_inline_output = _n.inline_context;
 			}
 		}
 		
 		if(_inline_input == _inline_output && _inline_input != noone && _inline_input != inline_context) {
-			noti_warning($"Node {getDisplayName()} connected between two inline nodes, but the node itself is not part of the group. The program has automatically add the node back to inline group.", noone, self);
+			log_warning("Node", $"Node {getDisplayName()} connected between two inline nodes, but the node itself is not part of the group. The program has automatically add the node back to inline group.", noone, self);
 			_inline_input.addNode(self);
 		}
 	}
@@ -3768,7 +3768,7 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 		var _data_length    = load_map.data_length;
 		var _dynamic_inputs = (array_length(load_map.inputs) - _input_fix_len) / _data_length;
 		if(frac(_dynamic_inputs) != 0) {
-			noti_warning("LOAD: Uneven dynamic input.", noone, self);
+			log_warning("Node", "LOAD: Uneven dynamic input.", noone, self);
 			_dynamic_inputs = ceil(_dynamic_inputs);
 		}
 		
@@ -3902,13 +3902,13 @@ function Node(_x, _y, _group = noone) : __Node_Base(_x, _y) constructor {
 				else {
 					if(!has(LOAD_MISSING_GROUP, load_group)) LOAD_MISSING_GROUP[$ load_group] = [];
 					array_push(LOAD_MISSING_GROUP[$ load_group], self);
-					noti_warning($"Group load failed. Node ID {load_group} is not a group.");
+					log_warning("Node", $"Group load failed. Node ID {load_group} is not a group.");
 				}
 				
 			} else {
 				if(!has(LOAD_MISSING_GROUP, load_group)) LOAD_MISSING_GROUP[$ load_group] = [];
 				array_push(LOAD_MISSING_GROUP[$ load_group], self);
-				noti_warning($"Group load failed. Can't find node ID {load_group}");
+				log_warning("Node", $"Group load failed. Can't find node ID {load_group}");
 			}
 		}
 		

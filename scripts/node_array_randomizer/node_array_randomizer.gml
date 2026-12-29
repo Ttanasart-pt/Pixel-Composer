@@ -150,7 +150,7 @@ function Node_Array_Randomizer(_x, _y, _group = noone) : Node(_x, _y, _group) co
 		outputs[0].setType(type);
 		
 		var arr = getInputData(0);
-		if(!is_array_safe(arr)) { noti_warning($"{name}: Input not an array", noone, self); return; }
+		if(!is_array_safe(arr)) { log_warning("Randomizer", $"{name}: Input not an array", noone, self); return; }
 		
 		var _alen = array_safe_length(arr);
 		refreshWeights(_alen);

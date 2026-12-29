@@ -109,7 +109,7 @@ function Node_Lua_Compute(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 		lua_state_current = _stat;
 			
 		if(!lua_state_exists(_stat)) {
-			noti_warning("Lua state error");
+			log_warning("Lua", "Lua state error");
 			return;
 		}
 		
@@ -127,7 +127,7 @@ function Node_Lua_Compute(_x, _y, _group = noone) : Node(_x, _y, _group) constru
 		
 		var res = 0;
 		try	     { res = lua_call_w(_stat, _func, argument_val);   } 
-		catch(e) { noti_warning(exception_print(e), noone, self); }
+		catch(e) { log_warning("Lua", exception_print(e), noone, self); }
 		draw_set_alpha(1);
 		
 		outputs[0].setValue(_stat);

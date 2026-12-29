@@ -11,6 +11,11 @@
         "date": "2026-12-28T08:55:08.332Z",
         "node": "Blend",
         "commit": "**Blend**: When foreground is not connected, a blank surface with the same size will be used."
+      },
+      {
+        "date": "2026-12-29T07:13:24.397Z",
+        "node": "",
+        "commit": "All warning notification now logged."
       }
     ]
   },

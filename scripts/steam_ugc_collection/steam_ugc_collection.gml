@@ -35,7 +35,7 @@ function steam_ugc_create_collection(file) {
 		
 		asyncCallGroup("steam", steam_ugc_submit_item_update(_han, "Initial upload"), function( _params, _data ) /*=>*/ {
 			STEAM_UGC_UPLOADING = false;
-			if(_data[? "result"] != ugc_result_success) { noti_warning($"Steam: {steam_ugc_get_error(_data[? "result"])}"); return; } 
+			if(_data[? "result"] != ugc_result_success) { log_warning("Steam", $"{steam_ugc_get_error(_data[? "result"])}"); return; } 
 			
 			var _fid = _params.fileid;
 			
@@ -82,7 +82,7 @@ function steam_ugc_update_collection(file, update_preview = false, update_note =
 	
 	asyncCallGroup("steam", steam_ugc_submit_item_update(_han, "Initial upload"), function( _params, _data ) /*=>*/ {
 		STEAM_UGC_UPLOADING = false;
-		if(_data[? "result"] != ugc_result_success) { noti_warning($"Steam: {steam_ugc_get_error(_data[? "result"])}"); return; } 
+		if(_data[? "result"] != ugc_result_success) { log_warning("Steam", $"{steam_ugc_get_error(_data[? "result"])}"); return; } 
 		
 		var _fid = _data[$ "fileid"] ?? 0;
 		noti_status($"Steam Workshop: Collection updated", THEME.workshop_upload, COLORS._main_value_positive);

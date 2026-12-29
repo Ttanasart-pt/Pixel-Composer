@@ -85,7 +85,7 @@ function Panel_Dev_Project_Manager() : PanelContent() constructor {
 		
 		if(array_empty(update_projects)) {
 			updating = false;
-			noti_warning("No project to update.");
+			log_warning("", "No project to update.");
 		}
 	}
 	

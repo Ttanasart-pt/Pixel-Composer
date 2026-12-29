@@ -131,7 +131,7 @@ function Steam_workshop_profile(_sid) constructor {
 	    
 		asyncCallGroup("social", FirebaseFirestore($"steam").Where("steamid", "==", string(account_steam_id)).Query(), function(_params, _data) /*=>*/ {
 			data = -1;
-			if (_data[? "status"] != 200) { noti_warning(_data[? "errorMessage"]); return; }
+			if (_data[? "status"] != 200) { log_warning("Steam", _data[? "errorMessage"]); return; }
 		    
 		    var res  = _data[? "value"];
 		    var resJ = json_try_parse(res, undefined);

@@ -84,7 +84,7 @@
 		return noti;
 	}
 	
-	function noti_warning(str, icon = noone, ref = noone) {
+	function log_warning("", str, icon = noone, ref = noone) {
 		// if(IS_CMD) log_console(str);
 		if(TEST_ERROR) return {};
 		

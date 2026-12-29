@@ -127,7 +127,7 @@
 	PXC_FN("bitshift right (a >> b)", [ ["a","b"], undefined ], "Shift binary to the right by b digits.", [["a", "number", "Number"], ["b", "number", "Number"]], "number");
 	
 	array_push(global.pcx_function_list, "Debug");
-    PXC_FN("print", [ ["string", "warning = 0"],     function(s,w=0) /*=>*/ { if(w) noti_warning(s); else print(s); return 0; } ], "Show message in notification", [["string", "string", "Message to show"], ["warning", "bool", "Show as warning"]], "null");
+    PXC_FN("print", [ ["string", "warning = 0"],     function(s,w=0) /*=>*/ { if(w) log_warning("", s); else print(s); return 0; } ], "Show message in notification", [["string", "string", "Message to show"], ["warning", "bool", "Show as warning"]], "null");
     
     globalvar PROJECT_VARIABLES;
     PROJECT_VARIABLES = {};

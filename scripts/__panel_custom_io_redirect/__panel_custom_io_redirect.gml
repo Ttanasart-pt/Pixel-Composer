@@ -16,7 +16,7 @@ function IO_Redirect(_data) constructor {
 	static getDisplayName = function() /*=>*/ {return name};
 	static getJunction    = function(_depth = 0) /*=>*/ {
 		if(_depth > 16) {
-			noti_warning($"Too many redirect.")
+			log_warning("IO Redirect", $"Too many redirect.")
 			return undefined;
 		}
 		

@@ -279,7 +279,7 @@ enum RENDER_TYPE {
 					if(_maxDuration != infinity && (get_timer() - _time_frame) / 1_000_000 >= _maxDuration)
 						return false;
 				}
-			} catch(e) noti_warning(exception_print(e));
+			} catch(e) log_warning("Render", exception_print(e));
 			
 			postRender();
 			return true;
@@ -345,7 +345,7 @@ enum RENDER_TYPE {
 					}
 				}
 			
-			} catch(e) noti_warning(exception_print(e));
+			} catch(e) log_warning("Render", exception_print(e));
 			
 			postRender();
 			return true;
@@ -414,7 +414,7 @@ enum RENDER_TYPE {
 				}
 			
 			} catch(e) {
-				noti_warning(exception_print(e));
+				log_warning("Render", exception_print(e));
 			}
 			
 			if(_completed) {
@@ -515,7 +515,7 @@ enum RENDER_TYPE {
 			}
 		
 		} catch(e) {
-			noti_warning(exception_print(e));
+			log_warning("Render", exception_print(e));
 		}
 		
 		LOG_BLOCK_END

@@ -8,7 +8,7 @@
 		var _vp = $"{WORKING_DIRECTORY}Shaders/3dInstance/3dParticleVS.hlsl";
 		
 		INSTANCE_PARTICLE_VS   = d3d11_shader_compile_vs(_vp, "main", "vs_4_0");
-		if (!d3d11_shader_exists(INSTANCE_PARTICLE_VS))   noti_warning(d3d11_get_error_string());
+		if (!d3d11_shader_exists(INSTANCE_PARTICLE_VS))   log_warning("3D Particle", d3d11_get_error_string());
 	}
 	
 #endregion

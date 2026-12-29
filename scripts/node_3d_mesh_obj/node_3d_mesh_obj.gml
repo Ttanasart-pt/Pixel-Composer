@@ -97,7 +97,7 @@ function Node_3D_Mesh_Obj(_x, _y, _group = noone) : Node_3D_Mesh(_x, _y, _group)
 				var sol = nodeBuild("Node_Solid", x - (w + 64), matY + m_index * (128 + 32));
 				sol.inputs[1].setValue(cola(mat.diff));
 				
-				noti_warning($"Texture image not found {mat.diff_path}");
+				log_warning("3D Mesh", $"Texture image not found {mat.diff_path}");
 			}
 			
 		}
@@ -143,7 +143,7 @@ function Node_3D_Mesh_Obj(_x, _y, _group = noone) : Node_3D_Mesh(_x, _y, _group)
 		logNode(txt);
 		
 		var span = max(abs(obj_raw.model_size.x), abs(obj_raw.model_size.y), abs(obj_raw.model_size.z));
-		if(span > 10) noti_warning($"The model is tool large to display properly ({span}u). Scale the model down to preview.", noone, self);
+		if(span > 10) log_warning("3D Mesh", $"The model is tool large to display properly ({span}u). Scale the model down to preview.", noone, self);
 		
 		if(object_data != noone) object_data.destroy();
 		
@@ -174,7 +174,7 @@ function Node_3D_Mesh_Obj(_x, _y, _group = noone) : Node_3D_Mesh(_x, _y, _group)
 					materialNames[i] = materials[i].name;
 				
 			} else
-				noti_warning($"Load mtl error: Material amount defined in .mtl file ({_matLen}) not match the .obj file ({_omatLen}).", noone, self);
+				log_warning("3D Mesh", $"Load mtl error: Material amount defined in .mtl file ({_matLen}) not match the .obj file ({_omatLen}).", noone, self);
 		}
 			
 		var _overflow = input_fix_len + array_length(materialNames);

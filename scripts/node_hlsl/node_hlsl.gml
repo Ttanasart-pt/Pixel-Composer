@@ -215,7 +215,7 @@ struct PixelShaderOutput {
 			if(_ll == "") continue;
 			
 			if(!has(project.data.hlsl, _ll)) {
-				if(!has(HLSL_LIBRARIES, _ll)) { noti_warning($"HLSL error: library '{_ll}' not found.", noone, self); continue; }
+				if(!has(HLSL_LIBRARIES, _ll)) { log_warning("HLSL", $"library '{_ll}' not found.", noone, self); continue; }
 				project.data.hlsl[$ _ll] = file_read_all(HLSL_LIBRARIES[$ _ll])
 			}
 			
@@ -236,11 +236,11 @@ struct PixelShaderOutput {
 		file_text_write_all(_dir + "vout.shader", vs_string);
 		shader.vs = d3d11_shader_compile_vs(_dir + "vout.shader", "main", "vs_4_0");
 		if (!d3d11_shader_exists(shader.vs)) 
-			noti_warning(d3d11_get_error_string(), noone, self);
+			log_warning("HLSL", d3d11_get_error_string(), noone, self);
 			
 		shader.fs = d3d11_shader_compile_ps(_dir + "fout.shader", "main", "ps_4_0");
 		if (!d3d11_shader_exists(shader.fs))
-			noti_warning(d3d11_get_error_string(), noone, self);
+			log_warning("HLSL", d3d11_get_error_string(), noone, self);
 			
 		print($"Compile HLSL completed in {(get_timer()-t)/1000}ms")
 	}

@@ -16,7 +16,7 @@ function Node_Spout_Send(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 	////- Node
 	
 	spoutIndex = spout_sender_create();
-	if(spoutIndex < 0) noti_warning("Spout initialize error", noone, self);
+	if(spoutIndex < 0) log_warning("Spout", "Spout initialize error", noone, self);
 	
 	surf_buff = buffer_create(1, buffer_grow, 1);
 	

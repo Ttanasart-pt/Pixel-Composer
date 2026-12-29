@@ -25,7 +25,7 @@ function Panel_Account_Sign_In() : PanelContent() constructor {
 			        close();
 			        
 			    } else
-			        noti_warning(_data[? "errorMessage"]);
+			        log_warning("Account", _data[? "errorMessage"]);
 			    
 			} );
 		}
@@ -111,7 +111,7 @@ function Panel_Account_Sign_In() : PanelContent() constructor {
 			        page = 0;
 			        
 			    } else
-			        noti_warning(_data[? "errorMessage"]);
+			        log_warning("Account", _data[? "errorMessage"]);
 			    
 			} );
 		}

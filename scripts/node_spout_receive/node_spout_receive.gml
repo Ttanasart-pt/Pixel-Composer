@@ -20,7 +20,7 @@ function Node_Spout_Receive(_x, _y, _group = noone) : Node(_x, _y, _group) const
 	// spout_set_log(true);
 	
 	spoutIndex = spout_receiver_create();
-	if(spoutIndex < 0) noti_warning("Spout initialize error", noone, self);
+	if(spoutIndex < 0) log_warning("Spout", "Spout initialize error", noone, self);
 	
 	// var os_info = os_get_info();
 	// var dxCtx   = os_info[? "video_d3d11_device"];

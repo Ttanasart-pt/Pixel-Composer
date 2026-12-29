@@ -23,7 +23,7 @@ function __initAccount() {
 	        loginAccount(_params.email, _params.passw);
 
 	    } else
-	        noti_warning(_data[? "errorMessage"]);
+	        log_warning("Account", _data[? "errorMessage"]);
 	    
 	}, { email, passw } );
 	
@@ -68,7 +68,7 @@ function PXC_Login(uid) {
 	}
 	
 	asyncCallGroup("social", FirebaseFirestore($"user").Where("userId", "==", ACCOUNT_ID).Query(), function(_params, _data) /*=>*/ {
-		if (_data[? "status"] != 200) { noti_warning(_data[? "errorMessage"]); return; }
+		if (_data[? "status"] != 200) { log_warning("Account", _data[? "errorMessage"]); return; }
 	    
 	    var res  = _data[? "value"];
 	    var resJ = json_try_parse(res, undefined);

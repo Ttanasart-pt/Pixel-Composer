@@ -36,12 +36,12 @@ function Node_Iterate_Filter(_x, _y, _group = noone) : Node_Iterator(_x, _y, _gr
 		}
 		
 		if(_int == noone) {
-			noti_warning("Filter Array: Input node not found.", noone, self);
+			log_warning("Filter Array", "Input node not found.", noone, self);
 			return;
 		}
 		
 		if(_oup == noone) {
-			noti_warning("Filter Array: Output node not found.", noone, self);
+			log_warning("Filter Array", "Output node not found.", noone, self);
 			return;
 		}
 		

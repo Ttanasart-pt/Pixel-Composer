@@ -345,7 +345,7 @@ function __initLua() {
 function lua_create() {
 	var state = lua_state_create();
 	if(!lua_state_exists(state)) {
-		noti_warning("Lua initialization error");
+		log_warning("Lua", "Initialization error");
 		return undefined;
 	}
 	
@@ -375,4 +375,4 @@ Project.fps		   = " + string(PROJECT.animator.framerate) + @";
 ");
 }
 
-function _lua_error(state, msg) { noti_warning($"Lua error: {msg}"); }
+function _lua_error(state, msg) { log_warning("Lua", msg); }

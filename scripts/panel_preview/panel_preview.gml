@@ -5913,7 +5913,7 @@ function Panel_Preview() : PanelContent() constructor {
         if(!is_surface(prevS)) return;
         
         var path = _path ?? PROJECT.path; 
-        if(!file_exists_empty(path)) { noti_warning("Save the project first."); return; }
+        if(!file_exists_empty(path)) { log_warning("", "Save the project first."); return; }
         path = filename_ext_verify(path, ".png");
         
         if(_max_size == undefined) {

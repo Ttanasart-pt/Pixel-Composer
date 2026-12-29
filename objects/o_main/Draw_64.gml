@@ -62,7 +62,7 @@ draw_clear(COLORS.bg);
 		while(surface_get_target() != surf)
 			surface_reset_target();
 		
-		noti_warning(exception_print(e));
+		log_warning("Draw", exception_print(e));
 	}
 	
 	global.__rendering_popup_alpha = lerp_float(global.__rendering_popup_alpha, GLOBAL_IS_RENDERING? 1 : 0, 10);

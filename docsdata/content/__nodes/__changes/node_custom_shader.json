@@ -1,0 +1,12 @@
+[
+  {
+    "version": "1.22.5.308",
+    "changes": [
+      {
+        "date": "2026-12-29T07:13:24.398Z",
+        "node": "",
+        "commit": "All warning notification now logged."
+      }
+    ]
+  }
+]

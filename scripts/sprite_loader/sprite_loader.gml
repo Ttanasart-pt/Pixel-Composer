@@ -118,12 +118,12 @@ function loadGraphic(theme = "default") {
 	var _metaP = $"{DIRECTORY}Themes/{theme}/meta.json";
 	
 	if(!file_exists_empty(_metaP))
-		noti_warning("Init Theme: meta.json not found");
+		log_warning("Init Theme", "meta.json not found");
 	else {
 		var _meta = json_load_struct(_metaP);
         
 		if(_meta[$ "version"] > VERSION) {
-			noti_warning($"Init Theme: Theme made for newer version. Resetting to default");
+			log_warning("Init Theme", $"Theme made for newer version. Resetting to default");
 			theme = "default";
 		}
 		

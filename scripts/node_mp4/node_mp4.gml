@@ -132,7 +132,7 @@ function Node_Image_mp4(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 		logNode($"raw_result: {frame_res}")
 		
 		var _framePos = string_pos("frame=", frame_res);
-		if(_framePos == 0) { noti_warning("Can't read file metadata."); return; }
+		if(_framePos == 0) { log_warning("Mp4", "Can't read file metadata."); return; }
 		
 		////- =Frame
 		_framePos += 6; // frame=
@@ -144,7 +144,7 @@ function Node_Image_mp4(_x, _y, _group = noone) : Node(_x, _y, _group) construct
 		frame_counts     = toNumber(frame_counts_raw);
 		
 		var _fpsPos = string_pos("fps=", frame_res);
-		if(_fpsPos == 0) { noti_warning("Can't read fps data."); return; }
+		if(_fpsPos == 0) { log_warning("Mp4", "Can't read fps data."); return; }
 		
 		////- =FPS
 		_fpsPos += 4; // fps=

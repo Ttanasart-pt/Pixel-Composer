@@ -86,7 +86,7 @@ function Node_Atlas_Draw(_x, _y, _group = noone) : Node_Processor(_x, _y, _group
 			
 			surface_set_shader(temp_surface[bg], sh_sample, true, BLEND.over);
 				try { draw_surface_blend_ext(temp_surface[!bg], _surf, _dx, _dy, _sx, _sy, _rot, _bln, _alp); }
-				catch(e) { noti_warning(e, noone, self); }
+				catch(e) { log_warning("Atlas Draw", e, noone, self); }
 			surface_reset_shader();
 			
 			bg = !bg;

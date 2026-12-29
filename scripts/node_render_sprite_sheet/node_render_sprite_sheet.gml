@@ -258,7 +258,7 @@ function Node_Render_Sprite_Sheet(_x, _y, _group = noone) : Node(_x, _y, _group)
 						var _sy = py;
 						
 						curr_w = curr_w == -1? _w : curr_w; curr_h = curr_h == -1? _h : curr_h;
-						if(curr_w != _w || curr_h != _h) noti_warning(noti_dimension_txt, noone, self);
+						if(curr_w != _w || curr_h != _h) log_warning("Render Spritesheet", noti_dimension_txt, noone, self);
 						
 						switch(alig) {
 							case 1 : _sy = py + (hh - _h) / 2;	break;
@@ -283,7 +283,7 @@ function Node_Render_Sprite_Sheet(_x, _y, _group = noone) : Node(_x, _y, _group)
 						var _sy = py;
 							
 						curr_w = curr_w == -1? _w : curr_w; curr_h = curr_h == -1? _h : curr_h;
-						if(curr_w != _w || curr_h != _h) noti_warning(noti_dimension_txt, noone, self);
+						if(curr_w != _w || curr_h != _h) log_warning("Render Spritesheet", noti_dimension_txt, noone, self);
 						
 						switch(alig) {
 							case 1 : _sx = px + (ww - _w) / 2;	break;
@@ -320,7 +320,7 @@ function Node_Render_Sprite_Sheet(_x, _y, _group = noone) : Node(_x, _y, _group)
 							var _h = surface_get_height_safe(inpt[index]);
 							
 							curr_w = curr_w == -1? _w : curr_w; curr_h = curr_h == -1? _h : curr_h;
-							if(curr_w != _w || curr_h != _h) noti_warning(noti_dimension_txt, noone, self);
+							if(curr_w != _w || curr_h != _h) log_warning("Render Spritesheet", noti_dimension_txt, noone, self);
 							
 							array_push(atlases, new SurfaceAtlas(inpt[index], px, py));
 							draw_surface_safe(inpt[index], px, py);
@@ -535,7 +535,7 @@ function Node_Render_Sprite_Sheet(_x, _y, _group = noone) : Node(_x, _y, _group)
 			var sw = surface_get_width(_surfi);
 			var sh = surface_get_height(_surfi);
 			
-			if(anim_curr_w != sw || anim_curr_h != sh) noti_warning(noti_dimension_txt, noone, self);
+			if(anim_curr_w != sw || anim_curr_h != sh) log_warning("Render Spritesheet", noti_dimension_txt, noone, self);
 			
 			switch(pack) {
 				case SPRITE_STACK.horizontal :

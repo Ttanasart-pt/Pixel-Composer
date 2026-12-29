@@ -119,7 +119,7 @@ function Node_Image_Animated(_x, _y, _group = noone) : Node(_x, _y, _group) cons
 			if(!renamedManual && file_exists_empty(_path)) setDisplayName(filename_name_only(_path), false, false);
 			
 			var _spr = sprite_add_map(_path);
-			if(_spr == -1) { noti_warning($"Image node: File not a valid image.", noone, self); continue; }
+			if(_spr == -1) { log_warning("Image node", $"File not a valid image.", noone, self); continue; }
 			
 			edit_time = max(edit_time, file_get_modify_s(_path));
 			array_push(spr, _spr);

@@ -161,7 +161,7 @@ function Node_HTTP_request(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 				
 				if(sta == 0) {
 					if(downloaded_size > attributes.max_file_size) {
-						noti_warning($"HTTP request: Requesed file too large ({downloaded_size} B).", noone, self);
+						log_warning("HTTP request", $"Requesed file too large ({downloaded_size} B).", noone, self);
 						outputs[0].setValue("");
 					} else
 						outputs[0].setValue(res);

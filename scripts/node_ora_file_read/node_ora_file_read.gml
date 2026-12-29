@@ -131,7 +131,7 @@ function Node_ORA_File_Read(_x, _y, _group = noone) : Node(_x, _y, _group) const
 		if(!active)    return false;
 		if(path == -1) return false;
 		if(!_override && path_current == path) return false;
-		if(!file_exists_empty(path)) { noti_warning("File not exist.", noone, self); return false; }
+		if(!file_exists_empty(path)) { log_warning("ORA File", "File not exist.", noone, self); return false; }
 		if(!permissionCheck(path)) return noone;
 		
 		path_current = path;

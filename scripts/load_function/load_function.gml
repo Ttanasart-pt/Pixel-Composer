@@ -28,7 +28,7 @@ function readProjectFileContent(path) {
 	var rawBuff = buffer_load(path);
 	
 	if(!buffer_exists(rawBuff)) {
-		noti_warning($"Load failed: Cannot read {path}");
+		log_warning("Load failed", $"Cannot read {path}");
 		return undefined;
 	}
 	

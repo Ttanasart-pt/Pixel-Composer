@@ -93,7 +93,7 @@ function setPanel(_initPanel = true) {
 	var file = $"{DIRECTORY}layouts/{PREFERENCES.panel_layout_file}.json"; 
 	
 	if(!file_exists_empty(file)) {
-		noti_warning($"Panel layout file not found: Reverted to default {PREFERENCES.panel_layout_file} layout.")
+		log_warning("Panel", $"Panel layout file not found: Reverted to default {PREFERENCES.panel_layout_file} layout.")
 		PREFERENCES.panel_layout_file = PREFERENCES_DEF.panel_layout_file;
 		file = $"{DIRECTORY}layouts/{PREFERENCES.panel_layout_file}.json"; 
 	}
@@ -122,7 +122,7 @@ function checkPanelValid() {
 	if(!is(PANEL_INSPECTOR.panel, Panel)) { valid = false; missp += "Inspector, " };
 	
 	if(!valid) {
-		noti_warning($"Invalid Panel Layout, missing {missp} panel(s). Reset to the default layout and restart recommened.");
+		log_warning("Panel", $"Invalid Panel Layout, missing {missp} panel(s). Reset to the default layout and restart recommened.");
 		PREFERENCES.panel_layout_file = "__default";
 		PREFERENCES._display_scaling  = 1;
 		PREFERENCES.display_scaling   = 0;

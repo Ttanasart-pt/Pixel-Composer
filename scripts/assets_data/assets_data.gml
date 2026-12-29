@@ -62,7 +62,7 @@
 	
 	function get_asset(key) {
 		if(!ds_map_exists(global.ASSET_MAP, key)) {
-			noti_warning($"Asset not found {key}");
+			log_warning("Asset", $"Asset not found {key}");
 			return noone;
 		}
 		

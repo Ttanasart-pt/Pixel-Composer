@@ -21,5 +21,5 @@ function check_directory_redirector(path) {
         }
     }
     
-    if(_rep) noti_warning($"Redirect {_rep} file input(s) to use the new directory.");
+    if(_rep) log_warning("File Redirector", $"Redirect {_rep} file input(s) to use the new directory.");
 }

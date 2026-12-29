@@ -257,7 +257,7 @@
 				var _var = PROJECT_VARIABLES[$ cat];
 				
 				if(!has(_var, fnc)) { 
-					noti_warning($"Variable {fnc} not found."); 
+					log_warning("Node", $"Variable {fnc} not found."); 
 					return 0; 
 				}
 				
@@ -282,7 +282,7 @@
 				
 				var _jkey = string_lower(jun);
 				var _junc = struct_try_get(map, _jkey, noone);
-				if(_junc == noone) { noti_warning($"Junction {_jkey} not found."); return 0; }
+				if(_junc == noone) { log_warning("Node", $"Junction {_jkey} not found."); return 0; }
 				
 				return _junc.getValue();
 		}

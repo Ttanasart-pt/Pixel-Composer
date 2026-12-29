@@ -747,7 +747,7 @@ function Node_Collection(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 						_ctx_all = false;
 						if(_ctx_amo == 1) continue;
 						
-						noti_warning("Grouping nodes from multiple partial inline groups is not allowed.");
+						log_warning("Group", "Grouping nodes from multiple partial inline groups is not allowed.");
 						return;
 					}
 				}
@@ -755,7 +755,7 @@ function Node_Collection(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 			}
 			
 			if(!_ctx_all && _ctx_nodes[0] != noone && _selIO) {
-				noti_warning("Grouping incomplete inline group IO is not allowed.");
+				log_warning("Group", "Grouping incomplete inline group IO is not allowed.");
 				return;
 			}
 			

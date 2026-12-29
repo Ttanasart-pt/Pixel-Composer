@@ -131,7 +131,7 @@ function Node_Pack_Sprites(_x, _y, _group = noone) : Node(_x, _y, _group) constr
 			var atlas = [];
 			
 			if(array_length(rect) < array_length(_rects))
-				noti_warning($"Not enought space, packed {array_length(rect)} out of {array_length(_rects)} images.", noone, self);
+				log_warning("Pack Sprite", $"Not enought space, packed {array_length(rect)} out of {array_length(_rects)} images.", noone, self);
 		#endregion
 		
 		var sw  = area.w;

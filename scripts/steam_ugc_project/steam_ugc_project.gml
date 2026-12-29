@@ -32,7 +32,7 @@ function steam_ugc_create_project() {
 		
 		asyncCallGroup("steam", steam_ugc_submit_item_update(_han, "Initial upload"), function( _params, _data ) /*=>*/ {
 			STEAM_UGC_UPLOADING = false;
-			if(_data[? "result"] != ugc_result_success) { noti_warning($"Steam: {steam_ugc_get_error(_data[? "result"])}"); return; } 
+			if(_data[? "result"] != ugc_result_success) { log_warning("Steam", $"{steam_ugc_get_error(_data[? "result"])}"); return; } 
 			
 			var _fid = _params.fileid;
 			
@@ -85,7 +85,7 @@ function steam_ugc_update_project(update_preview = false, update_note = "Updated
 		
 	asyncCallGroup("steam", steam_ugc_submit_item_update(_han, update_note), function( _params, _data ) /*=>*/ {
 		STEAM_UGC_UPLOADING = false;
-		if(_data[? "result"] != ugc_result_success) { noti_warning($"Steam: {steam_ugc_get_error(_data[? "result"])}"); return; } 
+		if(_data[? "result"] != ugc_result_success) { log_warning("Steam", $"{steam_ugc_get_error(_data[? "result"])}"); return; } 
 		
 		var _fid = _data[$ "fileid"] ?? 0;
 		noti_status($"Steam Workshop: Project updated", THEME.workshop_upload, COLORS._main_value_positive);
@@ -107,7 +107,7 @@ function steam_ugc_update_project_preview(_path = "", update_note = "Updated") {
 	asyncCallGroup("steam", steam_ugc_submit_item_update(_han, update_note), function( _params, _data ) /*=>*/ {
 		PANEL_INSPECTOR.uploading_thumbnail = false;
 		STEAM_UGC_UPLOADING = false;
-		if(_data[? "result"] != ugc_result_success) { noti_warning($"Steam: {steam_ugc_get_error(_data[? "result"])}"); return; } 
+		if(_data[? "result"] != ugc_result_success) { log_warning("Steam", $"{steam_ugc_get_error(_data[? "result"])}"); return; } 
 		
 		var _fid = _data[$ "fileid"] ?? 0;
 		noti_status($"Steam Workshop: Project preview updated", THEME.workshop_upload, COLORS._main_value_positive);

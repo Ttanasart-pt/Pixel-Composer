@@ -64,7 +64,7 @@ function Node_SVG(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 		var _res = svg_setup(path);
 		logNode($"reading: {path} [{_res}]");
 		
-		if(_res < 0) { noti_warning("Read SVG error"); return; }
+		if(_res < 0) { log_warning("SVG", "Read SVG error"); return; }
 		
 		#region dimension
 			var _stype = getInputData(2);

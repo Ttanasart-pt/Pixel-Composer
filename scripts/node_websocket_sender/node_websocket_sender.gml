@@ -54,7 +54,7 @@ function Node_Websocket_Sender(_x, _y, _group = noone) : Node(_x, _y, _group) co
 		
 		var _sock = network_create_socket(network_socket_ws);
 		if(_sock < 0) {
-			noti_warning("Websocket sender: Fail to create new socket.", noone, self);
+			log_warning("Websocket sender", "Fail to create new socket.", noone, self);
 			return;
 		}
 		
@@ -65,13 +65,13 @@ function Node_Websocket_Sender(_x, _y, _group = noone) : Node(_x, _y, _group) co
 	static sendCall = function(ID, params) {
 		var network = ds_map_try_get(NETWORK_CLIENTS, ID, noone);
 		if(network < 0) {
-			noti_warning("Websocket sender: No client.", noone, self);
+			log_warning("Websocket sender", "No client.", noone, self);
 			return;
 		}
 		
 		var content = params.content;
 		var res = network_send_raw(network, content, buffer_get_size(content));
-		if(res < 0) noti_warning("Websocket sender: Send error.", noone, self);
+		if(res < 0) log_warning("Websocket sender", "Send error.", noone, self);
 	}
 	
 	static asyncPackets = function(_async_load) {

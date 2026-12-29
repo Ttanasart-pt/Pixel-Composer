@@ -120,7 +120,7 @@ function UGC_subscribe_item(file_id) {
 			
 		if(_result != ugc_result_success) {
 			var errStr = steam_ugc_get_error(_result);
-			noti_warning($"UGC subscribe error {_result}: {errStr}");
+			log_warning("Steam", $"UGC subscribe error {_result}: {errStr}");
 			return;
 		}
 	});
@@ -137,7 +137,7 @@ function UGC_unsubscribe_item(file_id) {
 			
 		if(_result != ugc_result_success) {
 			var errStr = steam_ugc_get_error(_result);
-			noti_warning($"UGC unsubscribe error {_result}: {errStr}");
+			log_warning("Steam", $"UGC unsubscribe error {_result}: {errStr}");
 			return;
 		}
 	});

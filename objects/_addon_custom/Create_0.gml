@@ -65,7 +65,7 @@ event_inherited();
 			    _scr = string_replace(_scr, "./", directory + "/");
 			
 			if(!file_exists_empty(_scr)) {
-				noti_warning($"[{name}] Addon error: {_scr} not found.");
+				log_warning($"[{name}] Addon error", $"{_scr} not found.");
 				continue;
 			}
 			

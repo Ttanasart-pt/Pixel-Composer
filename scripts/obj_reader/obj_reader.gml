@@ -241,7 +241,7 @@ function readObj_buff() {
 				var _fn  = facen[j];
 			
 				var _vlen = array_length(_f);
-				if(_vlen > 4) { noti_warning("N-gon is not supported. Please triangulate faces before importing.") continue; }
+				if(_vlen > 4) { log_warning("OBJ Reader", "N-gon is not supported. Please triangulate faces before importing.") continue; }
 				
 				var _pf   = array_create(_vlen);
 				var _pft  = array_create(_vlen);

@@ -102,12 +102,12 @@ function valueKey(_time, _value, _anim = noone, _in = 0, _ot = 0) constructor {
 	static cloneAnimator = function(shift = 0, _anim = noone, removeDup = true) {
 		if(_anim != noone) { //check value compat between animator
 			if(value_bit(anim.prop.type) & value_bit(_anim.prop.type) == 0) {
-				noti_warning("Type incompatible");
+				log_warning("Keyframe", "Type incompatible");
 				return noone;
 			}
 			
 			if(typeArray(anim.prop) != typeArray(_anim.prop)) {
-				noti_warning("Type incompatible");
+				log_warning("Keyframe", "Type incompatible");
 				return noone;
 			}
 		}

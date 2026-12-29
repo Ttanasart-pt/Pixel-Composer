@@ -433,7 +433,7 @@ function Panel_Menu() : PanelContent() constructor {
                 menuItem(__txt("Render Profiler"), function() /*=>*/ { dialogPanelCall(new Panel_Profile_Render());   }),
                 menuItem(__txt("Tester"),          function() /*=>*/ { dialogPanelCall(new Panel_Test());             }),
                 -1,
-                menuItem(__txt("panel_menu_test_warning", "Display Warning"), function() /*=>*/ {return noti_warning("Error message")}),
+                menuItem(__txt("panel_menu_test_warning", "Display Warning"), function() /*=>*/ {return log_warning("", "Error message")}),
                 menuItem(__txt("panel_menu_test_error", "Display Error"),     function() /*=>*/ {return noti_error("Error message")}),
                 menuItem(__txt("panel_menu_test_crash", "Force crash"),       function() /*=>*/ {return print(1 + "a")}),
             ])}),

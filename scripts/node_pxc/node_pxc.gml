@@ -162,7 +162,7 @@ function Node_PXC(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 		project_runner.project.path = _path;
 		
 		if(project_runner.output_junc == undefined)
-			noti_warning("Cannot find output junction");
+			log_warning("PXC", "Cannot find output junction");
 			
 		input_display_list = array_clone(input_display_list_raw, 1);
 		array_resize(inputs, input_fix_len);

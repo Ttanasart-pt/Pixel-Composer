@@ -66,7 +66,7 @@ function Node_Image(_x, _y, _group = noone) : Node(_x, _y, _group) constructor {
 		var _spr  = sprite_add_map(_path);	
 		if(!renamedManual) setDisplayName(_name, false, false);
 		
-		if(_spr == -1) { noti_warning($"Image node: File not a valid image.", noone, self); return noone; }
+		if(_spr == -1) { log_warning("Image node", $"File not a valid image.", noone, self); return noone; }
 		
 		edit_time = file_get_modify_s(_path);
 		logNode($"Loaded file: {_path}", false);

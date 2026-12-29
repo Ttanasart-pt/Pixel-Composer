@@ -14,13 +14,13 @@
 		var _gp = $"{WORKING_DIRECTORY}Shaders/3dInstance/3dInstanceGeometryPS.hlsl";
 		
 		INSTANCE_SHADER_VS   = d3d11_shader_compile_vs(_vp, "main", "vs_4_0");
-		if (!d3d11_shader_exists(INSTANCE_SHADER_PS))   noti_warning(d3d11_get_error_string());
+		if (!d3d11_shader_exists(INSTANCE_SHADER_PS))   log_warning("3D Instancer", d3d11_get_error_string());
 		
 		INSTANCE_SHADER_PS   = d3d11_shader_compile_ps(_fp, "main", "ps_4_0");
-		if (!d3d11_shader_exists(INSTANCE_SHADER_VS))   noti_warning(d3d11_get_error_string());
+		if (!d3d11_shader_exists(INSTANCE_SHADER_VS))   log_warning("3D Instancer", d3d11_get_error_string());
 		
 		INSTANCE_GEOMETRY_PS = d3d11_shader_compile_ps(_gp, "main", "ps_4_0");
-		if (!d3d11_shader_exists(INSTANCE_GEOMETRY_PS)) noti_warning(d3d11_get_error_string());
+		if (!d3d11_shader_exists(INSTANCE_GEOMETRY_PS)) log_warning("3D Instancer", d3d11_get_error_string());
 	}
 	
 #endregion

@@ -40,7 +40,7 @@ function Node_Global(_x = 0, _y = 0) : __Node_Base(_x, _y) constructor {
 		if(!is(_val, NodeValue)) return false;
 		
 		if(!string_variable_valid(_name)) { 
-			noti_warning("Invalid globalvar name."); 
+			log_warning("Global", "Invalid globalvar name."); 
 			return false; 
 		}
 		
@@ -49,7 +49,7 @@ function Node_Global(_x = 0, _y = 0) : __Node_Base(_x, _y) constructor {
 		for( var i = 0, n = array_length(inputs); i < n; i++ ) {
 			if(inputs[i] == _val) continue;
 			if(inputs[i].name == _name) {
-				noti_warning("Duplicate globalvar name."); 
+				log_warning("Global", "Duplicate globalvar name."); 
 				return false;
 			}
 		}

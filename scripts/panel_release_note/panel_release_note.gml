@@ -225,7 +225,7 @@ function Panel_Release_Note() : PanelContent() constructor {
 			dl.size_downloaded = ds_map_find_value(_res, "sizeDownloaded");
 			
 		} else 
-			noti_warning($"HTTP get error {_status}");
+			log_warning("HTTP", $"Get error {_status}");
 		
 	}
 	

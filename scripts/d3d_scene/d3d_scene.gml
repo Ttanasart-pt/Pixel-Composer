@@ -337,7 +337,7 @@ function __3dScene(_camera, _name = "New scene") constructor {
 	////- Data
 	
 	static addLightDirectional = function(light) {
-		if(lightDir_count >= lightDir_max) { noti_warning("Direction light limit exceeded"); return self; }
+		if(lightDir_count >= lightDir_max) { log_warning("3D Scene", "Direction light limit exceeded"); return self; }
 		
 		light.transform.submitMatrix(); 
 		var _mat = matrix_stack_top();
@@ -356,7 +356,7 @@ function __3dScene(_camera, _name = "New scene") constructor {
 				array_push(lightDir_shadowMap, light.shadow_map);
 				lightDir_shadow_count++;
 			} else 
-				noti_warning("Direction light shadow caster limit exceeded");
+				log_warning("3D Scene", "Direction light shadow caster limit exceeded");
 		}
 		array_append(lightDir_viewMat, light.shadow_map_view);
 		array_append(lightDir_projMat, light.shadow_map_proj);
@@ -367,7 +367,7 @@ function __3dScene(_camera, _name = "New scene") constructor {
 	}
 	
 	static addLightPoint = function(light) {
-		if(lightPnt_count >= lightPnt_max) { noti_warning("Point light limit exceeded"); return self; }
+		if(lightPnt_count >= lightPnt_max) { log_warning("3D Scene", "Point light limit exceeded"); return self; }
 		
 		light.transform.submitMatrix(); 
 		var _mat = matrix_stack_top();
@@ -387,7 +387,7 @@ function __3dScene(_camera, _name = "New scene") constructor {
 				array_push(lightPnt_shadowMap, light.shadow_map);
 				lightPnt_shadow_count++;
 			} else 
-				noti_warning("Point light shadow caster limit exceeded");
+				log_warning("3D Scene", "Point light shadow caster limit exceeded");
 		}
 		array_append(lightPnt_viewMat, light.shadow_map_view);
 		array_append(lightPnt_projMat, light.shadow_map_proj);

@@ -118,7 +118,7 @@ DIALOG_WINDOW_START
 		var preview_surface = PANEL_PREVIEW.getNodePreviewSurface();
 		
 		if(!is_surface(preview_surface))
-			noti_warning("Please send any node to preview panel to use as a thumbnail.")
+			log_warning("", "Please send any node to preview panel to use as a thumbnail.")
 		else {
 			var _fpath = filename_combine(data_path, meta.name);
 			var _ipath = string_replace(_fpath, filename_ext(_fpath), ".png");

@@ -63,7 +63,7 @@ function Node_Lua_Global(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 		lua_state_current = _stat;
 			
 		if(!lua_state_exists(_stat)) {
-			noti_warning("Lua state error");
+			log_warning("Lua", "Lua state error");
 			return;
 		}
 		
@@ -76,7 +76,7 @@ function Node_Lua_Global(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 		lua_error_handler = setWarning;
 		
 		try		 { lua_add_code(_stat, _code);         }
-		catch(e) { noti_warning(exception_print(e), noone, self); }
+		catch(e) { log_warning("Lua", exception_print(e), noone, self); }
 		draw_set_alpha(1);
 	}
 	

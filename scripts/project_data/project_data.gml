@@ -247,7 +247,7 @@ function Project() constructor {
 				
 				surface_set_shader(temp_surface[_bg], sh_sample, true, BLEND.over);
 					try { draw_surface_blend_ext(temp_surface[!_bg], _s, _d0[0], _d0[1], _sca[0], _sca[1], _rot); }
-					catch(e) { noti_warning(e); }
+					catch(e) { log_warning("", e); }
 				surface_reset_shader();
 				
 				_bg = !_bg;
@@ -459,7 +459,7 @@ function Project() constructor {
 			});
 				
 		} catch(e) {
-			noti_warning("Node Step error: " + exception_print(e));
+			log_warning("Node Step error", exception_print(e));
 		}
 	}
 	
@@ -476,7 +476,7 @@ function Project() constructor {
 	}
 	
 	static evalTrust = function(t) /*=>*/ { 
-		if(trusted && t == false) noti_warning("Trust level re-evaluated.");
+		if(trusted && t == false) log_warning("Trust", "Trust level re-evaluated.");
 		setTrust(t);
 		return self; 
 	}
@@ -951,7 +951,7 @@ function Project() constructor {
 				try {
 					var _ser = lua_call(thread, "serialize");
 					other.__addon[$ name] = PREFERENCES.save_file_minify? json_stringify_minify(_ser) : json_stringify(_ser);
-				} catch(e) { noti_warning($"Serialize error: {exception_print(e)}") }
+				} catch(e) { log_warning("Serialize", exception_print(e)) }
 			}
 			_map.addon = __addon;
 		}

@@ -212,7 +212,7 @@ function Panel_Collection() : PanelContent() constructor {
 			var _path = _menu_node.path;
 			var preview_surface = PANEL_PREVIEW.getNodePreviewSurface();
 			if(!is_surface(preview_surface)) {
-				noti_warning("Please send any node to preview panel to use as a thumbnail.")
+				log_warning("Group", "Please send any node to preview panel to use as a thumbnail.")
 				return;
 			}
 			
@@ -250,7 +250,7 @@ function Panel_Collection() : PanelContent() constructor {
 			    _proj.project.path = _menu_node.path;
 			
 			if(!is(_proj.io_node, Node_Collection)) {
-				noti_warning("Cannot edit non-group collection.")
+				log_warning("Group", "Cannot edit non-group collection.")
 				_proj.cleanup();
 				return false;
 			}
@@ -292,7 +292,7 @@ function Panel_Collection() : PanelContent() constructor {
 			
 			var _node = PANEL_INSPECTOR.getInspecting();
 			if(_node == noone) {
-				noti_warning("No node selected. Select a node in graph panel to update workshop content.");
+				log_warning("Group", "No node selected. Select a node in graph panel to update workshop content.");
 				return;
 			}
 			var dia = dialogCall(o_dialog_file_name_collection, x, y);

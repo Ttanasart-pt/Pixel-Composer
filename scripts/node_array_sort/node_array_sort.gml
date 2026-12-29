@@ -36,7 +36,7 @@ function Node_Array_Sort(_x, _y, _group = noone) : Node(_x, _y, _group) construc
 			var isig = inputs[0].getTypeSignature();
 
 			if(!array_exists(sortable_types, type)) { 
-				noti_warning($"Cannot sort {value_type_to_string(type)} data");
+				log_warning("Array Sort", $"Cannot sort {value_type_to_string(type)} data");
 				return;
 			}
 			

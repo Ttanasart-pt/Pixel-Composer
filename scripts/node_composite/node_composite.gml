@@ -2222,7 +2222,7 @@ function Node_Composite(_x, _y, _group = noone) : Node_Processor(_x, _y, _group)
 			
 			surface_set_shader(temp_surface[_bg], noone, true, BLEND.over);
 				try { draw_surface_blend(temp_surface[!_bg], _layerSurf, _bld, _alp, false, 0, 0); }
-				catch(e) { noti_warning(e, noone, self); }
+				catch(e) { log_warning("Composite", e, noone, self); }
 			surface_reset_shader();
 			
 			surface_set_shader(selection_surf, sh_selection_mask, false, BLEND.maximum);

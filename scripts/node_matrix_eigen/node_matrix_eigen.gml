@@ -48,7 +48,7 @@ function Node_Matrix_Eigen(_x, _y, _group = noone) : Node_Processor(_x, _y, _gro
 				var norm = 0.0;
 				for(var j = 0; j < siz; j++)
 					norm += b_k1[j] * b_k1[j];
-				if(is_nan(norm)) { noti_warning("Eigenvalue computation failed."); return; }
+				if(is_nan(norm)) { log_warning("Eigenvalue", "Eigenvalue computation failed."); return; }
 				
 				norm = sqrt(norm);
 				for(var j = 0; j < siz; j++)

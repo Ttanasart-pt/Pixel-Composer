@@ -327,7 +327,7 @@ function read_ase(path) { //// MAIN READ
 	
 	var file = file_bin_open(path, 0);
 	
-	if(file < 0) { noti_warning($"ASE file read error."); return noone; }
+	if(file < 0) { log_warning("ASE Read", $"ASE file read error."); return noone; }
 	
 	file_bin_seek(file, 0);
 	

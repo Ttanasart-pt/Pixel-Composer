@@ -50,7 +50,7 @@ function canvas_s_tool_node() : canvas_s_tool() constructor {
 		
 		if(!is(nodeObject, Node)) {
 			nodeObject = undefined;
-			noti_warning("Not a valid node.");
+			log_warning("Canvas Tool Node", "Not a valid node.");
 			return;
 		}
 		
@@ -72,7 +72,7 @@ function canvas_s_tool_node() : canvas_s_tool() constructor {
 		if(!is(output_junc, NodeValue)) {
 			nodeObject.destroy();
 			nodeObject = undefined;
-			noti_warning("Can't find io junctions.");
+			log_warning("Canvas Tool Node", "Can't find io junctions.");
 			return;
 		}
 		

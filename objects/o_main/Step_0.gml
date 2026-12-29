@@ -9,7 +9,7 @@ if(!LOADING && PROJECT.active && !PROJECT.safeMode) { //node step
 	try {
 		if(PANEL_MAIN != 0) PANEL_MAIN.step();
 	} catch(e) {
-		noti_warning("Step error: " + exception_print(e));
+		log_warning("Step", exception_print(e));
 	}
 	
 	PROJECT.postStep();

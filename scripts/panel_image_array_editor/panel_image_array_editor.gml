@@ -193,7 +193,7 @@ function Panel_Image_Array_Editor(_junction) : PanelContent() constructor {
     				menuItem(__txt("Copy to Project"), function() /*=>*/ { 
     					var project = PROJECT;
 						if(project.path == "") {
-							noti_warning("Save the current project first.")
+							log_warning("", "Save the current project first.")
 							return;
 						}
 						

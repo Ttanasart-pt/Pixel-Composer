@@ -23,7 +23,7 @@ function ase_tileset(_name, _data) constructor {
 		if(type & (1 << 1)) {
 			var tileBuffer = data[$ "Buffer"];
 			if(!buffer_exists(tileBuffer)) {
-				noti_warning("ASE: Tileset data not found.");
+				log_warning("ASE Read", "ASE: Tileset data not found.");
 				return undefined;
 			}
 			

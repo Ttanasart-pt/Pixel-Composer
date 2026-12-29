@@ -28,7 +28,7 @@ function Node_Array_Transpose(_x, _y, _group = noone) : Node(_x, _y, _group) con
 			outputs[0].setType(type);
 			
 			if(!is_array(arr)) {
-			    noti_warning($"{name}: Input not an array", noone, self);
+			    log_warning("Array Transpose", $"{name}: Input not an array", noone, self);
 			    return;
 			}
 		#endregion

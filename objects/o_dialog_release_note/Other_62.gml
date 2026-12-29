@@ -58,5 +58,5 @@ if (_id == note_get) {
 		dl.size_downloaded = ds_map_find_value(async_load, "sizeDownloaded");
 		
 	} else 
-		noti_warning($"HTTP get error {_status}");
+		log_warning("HTTP", $"get error {_status}");
 }

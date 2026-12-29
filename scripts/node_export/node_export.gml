@@ -1065,7 +1065,7 @@ function Node_Export(_x, _y, _group = noone) : Node(_x, _y, _group) constructor 
 		directory = $"{TEMPDIR}{irandom_range(100000, 999999)}";
 		
 		var path = getInputData( 1);
-		if(path == "") { noti_warning("Export: Path is empty"); return; }
+		if(path == "") { log_warning("Export", "Path is empty"); return; }
 		
 		onPermissionAccepted = function() /*=>*/ {return doExport()};
 		if(!permissionCheck(path)) return;

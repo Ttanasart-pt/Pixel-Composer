@@ -58,23 +58,33 @@ function cli_wait() { INLINE show_debug_message("WAIT"); return; }
 
 function log_message(title, str, icon = noone, flash = false, write = true) {
 	if(TEST_ERROR) return;
-	if(IS_CMD)     { show_debug_message($"{title}: {str}"); return; }
+	var fstr = $"{title}: {str}";
 	
-	if(write) __log("[MESSAGE] ", $"{title}: {str}");
-	return noti_status($"{title}: {str}", icon, flash);
+	if(IS_CMD) { 
+		show_debug_message(fstr); 
+		return; 
+	}
+	
+	if(write) __log("[MESSAGE] ", fstr);
+	return noti_status(fstr, icon, flash);
 }
 
-function log_warning(title, str, ref = noone) {
+function log_warning(title = "", str = "", ref = noone) {
 	if(TEST_ERROR) return;
-	if(IS_CMD)     { show_debug_message($"{title}: {str}"); return; }
+	var fstr = $"{title}: {str}";
 	
-	__log("[WARNING] ", $"{title}: {str}");
-	return noti_warning($"{title}: {str}",, ref);
+	if(IS_CMD) { 
+		show_debug_message(fstr); 
+		return; 
+	}
+	
+	__log("[WARNING] ", fstr);
+	return noti_warning(fstr, noone, ref);
 }
 
 function log_crash(str) {
 	if(TEST_ERROR) return;
-	if(IS_CMD)     { show_debug_message($"{title}: {str}"); return; }
+	if(IS_CMD)     { show_debug_message(str); return; }
 	
 	__log("[ERROR] ", str);
 	return noti_error(str);
