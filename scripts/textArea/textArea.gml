@@ -226,48 +226,48 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 	}
 	
 	static onKey = function(key) {
-		if(key == vk_left) {
-			if(key_mod_press(SHIFT)) {
-				if(cursor_select == -1)
-					cursor_select = cursor;
-			} else 
-				cursor_select	= -1;
-			
-			moveCursor(-1);
-			if(key_mod_press(KCONTROL)) {
-				while(cursor > 0) {
-					var ch = string_char_at(_input_text, cursor);
-					if(breakCharacter(ch)) break;
-					cursor--;
-				}
-			} 
-		}
-		
-		if(key == vk_right) {
-			if(key_mod_press(SHIFT)) {
-				if(cursor_select == -1)
-					cursor_select = cursor;
-			} else 
-				cursor_select	= -1;
-					
-			moveCursor(1);
-			if(key_mod_press(KCONTROL)) {
-				while(cursor < string_length(_input_text)) {
-					var ch = string_char_at(_input_text, cursor);
-					if(breakCharacter(ch)) break;
-					cursor++;
-				}
-			} 
-		}
-		
-		var aut = o_dialog_textbox_autocomplete;
-		var autoCompleteActive = aut.active && aut.textbox == self && array_length(aut.data);
-		
+		var aut     = o_dialog_textbox_autocomplete;
+		var autoAct = aut.active && aut.textbox == self && array_length(aut.data);
 		draw_set_font(font);
 		
-		if(!autoCompleteActive) {
-			if(key == vk_up) {
-				if(KEYBOARD_LASTKEY != vk_up && KEYBOARD_LASTKEY != vk_down)
+		switch(key) {
+			case vk_left: 
+				if(key_mod_press(SHIFT)) {
+					if(cursor_select == -1)
+						cursor_select = cursor;
+				} else 
+					cursor_select	= -1;
+				
+				moveCursor(-1);
+				if(key_mod_press(KCONTROL)) {
+					while(cursor > 0) {
+						var ch = string_char_at(_input_text, cursor);
+						if(breakCharacter(ch)) break;
+						cursor--;
+					}
+				} 
+				return;
+			
+			case vk_right:
+				if(key_mod_press(SHIFT)) {
+					if(cursor_select == -1)
+						cursor_select = cursor;
+				} else 
+					cursor_select	= -1;
+						
+				moveCursor(1);
+				if(key_mod_press(KCONTROL)) {
+					while(cursor < string_length(_input_text)) {
+						var ch = string_char_at(_input_text, cursor);
+						if(breakCharacter(ch)) break;
+						cursor++;
+					}
+				} 
+				return;
+				
+			case vk_up : 
+				if(autoAct) return;
+				if(text_scroll_vert == undefined || (KEYBOARD_LASTKEY != vk_up && KEYBOARD_LASTKEY != vk_down))
 					text_scroll_vert = cursor_pos_x_to - cursor_tx;
 					
 				var _target;
@@ -315,10 +315,11 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 				typing = 100;
 				cursor = _target;
 				onModified();
-			}
-			
-			if(key == vk_down) {
-				if(KEYBOARD_LASTKEY != vk_up && KEYBOARD_LASTKEY != vk_down)
+				return;
+				
+			case vk_down : 
+				if(autoAct) return;
+				if(text_scroll_vert == undefined || (KEYBOARD_LASTKEY != vk_up && KEYBOARD_LASTKEY != vk_down))
 					text_scroll_vert = cursor_pos_x_to - cursor_tx;
 				
 				var _target;
@@ -338,7 +339,7 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 					for( var i = 0; i < _l; i++ )
 						_char += string_length(array_safe_get_fast(_input_text_line, i, "")); 
 						
-					for( var i = 1; i < string_length(_str); i++ ) {
+					for( var i = 1, n = string_length(_str); i < n; i++ ) {
 						_chr  = string_char_at(_str, i);
 						_run += string_width(_chr);
 						
@@ -367,30 +368,37 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 				typing = 100;
 				cursor = _target;
 				onModified();
-			}
+				return;
 		}
+		
 	}
 	
 	static moveCursor = function(delta) {
 		var ll = string_length(_input_text);
 		cursor = clamp(cursor + delta, 0, ll);
 		typing = 100;
+		text_scroll_vert = undefined;
 		
 		onModified();
 	}
 	
+	static setCursor = function(target) {
+		cursor = target;
+		typing = 100;
+		text_scroll_vert = undefined;
+	}
+	
 	static cutLine = function() {
-		_input_text_line = [];
+		_input_text_line       = [];
 		_input_text_line_index = [];
 		draw_set_font(font);
 		
-		var _txtLines = string_splice(_input_text, "\n");
-		var ss = "";
+		var _txtLines = string_split(_input_text, "\n");
 		var _code = isCodeFormat();
+		var words;
 		
 		for( var i = 0, n = array_length(_txtLines); i < n; i++ ) {
-			var _txt  = _txtLines[i] + (i < array_length(_txtLines)? "\n" : "");
-			var words;
+			var _txt = _txtLines[i] + (i < n? "\n" : "");
 			
 			switch(format) {
 				case TEXT_AREA_FORMAT.codeLUA  : words = lua_token_splice(_txt);  break;
@@ -401,8 +409,8 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 			
 			var currW = 0;
 			var currL = "";
-			var cut = true;
-			var len = array_length(words);
+			var cut   = true;
+			var len   = array_length(words);
 			var _iIndex = i + 1;
 			
 			if(!line_wrap) {
@@ -415,7 +423,7 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 				var word = words[j];
 				if(!_code && j < len - 1) word = word + " ";
 				
-				if(string_width(word) > wrap_width) { //the entire word is longer than a line
+				if(string_width(word) > wrap_width) { // the entire word is longer than a line
 					for( var k = 1; k <= string_length(word); k++ ) {
 						var ch = string_char_at(word, k);
 						
@@ -473,7 +481,7 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 				var _str = array_safe_get_fast(_input_text_line, cursor_line, "");
 				while(string_char_at(_input_text, cursor) != "\n") {
 					if(cursor <= 0) break;
-					cursor--;
+					moveCursor(-1);
 				}
 			}
 			
@@ -495,7 +503,7 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 			} else {
 				var _str = array_safe_get_fast(_input_text_line, cursor_line, "");
 				while(string_char_at(_input_text, cursor + 1) != "\n" && cursor < string_length(_input_text))
-					cursor++;
+					moveCursor(1);
 			}
 			
 			typing = 100;
@@ -529,7 +537,7 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 			
 			if(key_mod_press(KCONTROL) && keyboard_check_pressed(ord("A"))) {
 				typing = 100;
-				cursor = string_length(_input_text);
+				setCursor(string_length(_input_text));
 				cursor_select = 0;
 				
 			} else if(key_mod_press(KCONTROL) && !key_mod_press(SHIFT) && keyboard_check_pressed(ord("Z"))) {			// UNDO
@@ -596,8 +604,7 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 						
 						_input_text		= str_before + ch + str_after;
 						cutLine();
-						cursor = minc + string_length(ch);
-						typing = 100;
+						setCursor(minc + string_length(ch));
 					}
 					modified   = true;
 					ds_stack_push(undo_stack, [_input_text, cursor, cursor_select]);
@@ -616,8 +623,7 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 							
 							str_before	= string_copy(_input_text, 1, _c);
 							str_after	= string_copy(_input_text, cursor + 1, string_length(_input_text) - cursor);
-							cursor = _c + 1;
-							typing = 100;
+							setCursor(_c + 1);
 							
 						} else {
 							str_before	= string_copy(_input_text, 1, cursor - 1);
@@ -633,8 +639,7 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 						var str_before	= string_copy(_input_text, 1, minc);
 						var str_after	= string_copy(_input_text, maxc + 1, string_length(_input_text) - maxc);
 						
-						cursor = minc + 1;
-						typing = 100;
+						setCursor(minc + 1);
 						_input_text	= str_before + str_after;
 						cutLine();
 					}
@@ -658,8 +663,7 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 						var str_before	= string_copy(_input_text, 1, minc);
 						var str_after	= string_copy(_input_text, maxc + 1, string_length(_input_text) - maxc);
 						
-						cursor = minc;
-						typing = 100;
+						setCursor(minc);
 						_input_text	= str_before + str_after;
 						cutLine();
 					}
@@ -688,8 +692,7 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 						
 						_input_text		= str_before + ch + str_after;
 						cutLine();
-						cursor = minc + string_length(ch);
-						typing = 100;
+						setCursor(minc + string_length(ch));
 					}
 					
 					if(string_pos(" ", ch)) ds_stack_push(undo_stack, [_input_text, cursor, cursor_select]);
@@ -873,8 +876,7 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 				
 			} else if(mouse_lpress(active) && !_hovAuto) {
 				cursor_select = target;
-				cursor = target;
-				typing = 100;
+				setCursor(target);
 				
 				o_dialog_textbox_autocomplete.deactivate(self);
 				
@@ -902,13 +904,11 @@ function textArea(_input, _onModify) : textInput(_input, _onModify) constructor 
 							wordEnd++;
 						}
 						
-						cursor = wordEnd;
-						typing = 100;
+						setCursor(wordEnd);
 					}
 					
 				} else {
-					cursor = target;
-					typing = 100;
+					setCursor(target);
 				}
 				
 			}
