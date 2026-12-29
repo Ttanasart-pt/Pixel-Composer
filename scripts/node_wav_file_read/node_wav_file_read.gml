@@ -41,7 +41,7 @@ function Node_WAV_File_Read(_x, _y, _group = noone) : Node(_x, _y, _group) const
 	newOutput( 4, nodeValue_Output( "Duration",    VALUE_TYPE.float,    0     )).setVisible(false);
 	
 	b_sync = button(function() /*=>*/ {
-		if(content == noone) return;
+		if(!is(content, audioObject)) return;
 		TOTAL_FRAMES = max(1, ceil(wav_duration * project.animator.framerate) + 1);
 	}).setText("Sync");
 	
@@ -183,7 +183,7 @@ function Node_WAV_File_Read(_x, _y, _group = noone) : Node(_x, _y, _group) const
 		
 		insp2button.icon_index = attributes.play;
 		insp2button.icon_blend = attributes.play? COLORS._main_icon_light : COLORS._main_icon;
-		if(content == undefined || content.preview_sound == undefined) return;
+		if(!is(content, audioObject) || content.preview_sound == undefined) return;
 		
 		if(!attributes.play) { 
 			if(audio_is_playing(content.preview_sound)) audio_stop_sound(content.preview_sound);
@@ -219,7 +219,7 @@ function Node_WAV_File_Read(_x, _y, _group = noone) : Node(_x, _y, _group) const
 	}
 	
 	static onDrawNode = function(xx, yy, _mx, _my, _s, _hover, _focus) {
-		if(content == noone) return;
+		if(!is(content, audioObject)) return;
 		var bbox = draw_bbox;
 		var surf = content.checkPreview(320, 128);
 		
@@ -267,7 +267,7 @@ function Node_WAV_File_Read(_x, _y, _group = noone) : Node(_x, _y, _group) const
 	timeline_content_drag_mx   = 0;
 	
 	static drawTimeline = function(_x, _y, _s, _mx, _my, _panel) {
-		if(content == noone) return;
+		if(!is(content, audioObject)) return;
 		
 		var _lens = wav_duration;
 		var _lenf = ceil(_lens * project.animator.framerate);
@@ -356,7 +356,7 @@ function Node_WAV_File_Read(_x, _y, _group = noone) : Node(_x, _y, _group) const
 	}
 	
 	static drawAnimationTimeline = function(_shf, _w, _h, _s) {
-		if(content == noone) return;
+		if(!is(content, audioObject)) return;
 		draw_set_color(COLORS._main_icon_dark);
 		draw_set_alpha(1);
 		

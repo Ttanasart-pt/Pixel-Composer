@@ -5,6 +5,9 @@ function Node_MK_Waveform(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	newInput(24, nodeValue_Seed());
 	
 	////- =Function
+	newInput(26, nodeValue_EScroll( "Input Type",    0, [ "Function", "Number Array", "Audio Data" ] ));
+	newInput(27, nodeValue_Float(   "Number Array", []  )).setArrayDepth(1);
+	newInput(28, nodeValue_AudioBit("Audio Data"        ));
 	newInput( 1, nodeValue_EScroll( "Wave Function", 0, [ "Sine", "Circle", "Zigzag", "Square", "Curve" ] ));
 	newInput(21, nodeValue_Curve(   "Wave",          CURVE_DEF_01  ));
 	newInput(10, nodeValue_Float(   "Phase",         0  ));
@@ -41,12 +44,12 @@ function Node_MK_Waveform(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	newInput( 7, nodeValue_Color(    "Color", ca_white ));
 	newInput(13, nodeValue_Gradient( "Color over Length", gra_white ));
 	newInput(14, nodeValue_Gradient( "Color over Value",  gra_white ));
-	// 26
+	// 29
 	
 	newOutput( 0, nodeValue_Output("Surface Out", VALUE_TYPE.surface, noone));
 	
 	input_display_list = [ s_MKFX,   0, 24, 
-		[ "Function",  false ],  1, 21, 10,  2,  3, 11, 
+		[ "Function",  false ], 26, 27, 28,  1, 21, 10,  2,  3, 11, 
 			[ "/Noise",false, 22 ], 25, 23,
 			
 		[ "Shape",     false ],  8, 18,  9, 12, 16, 15, 
@@ -59,12 +62,7 @@ function Node_MK_Waveform(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 	////- Nodes
 	
 	static drawOverlay = function(hover, active, _x, _y, _s, _mx, _my, _params) {
-		var pos = getInputData(19);
-		var cx  = _x + pos[0] * _s;
-		var cy  = _y + pos[1] * _s;
-		
 		drawOverlayInput(inputs[19].drawOverlay(w_hoverable, active, _x, _y, _s, _mx, _my, 1));
-		// drawOverlayInput(inputs[20].drawOverlay(w_hoverable, active, cx, cy, _s, _mx, _my));
 	}
 	
 	static processData = function(_outSurf, _data, _array_index = 0) { 
@@ -72,6 +70,9 @@ function Node_MK_Waveform(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 			var _dim   = _data[ 0];
 			var _seed  = _data[24];
 			
+			var _type  = _data[26];
+			var _narr  = _data[27];
+			var _audi  = _data[28];
 			var _wfn   = _data[ 1];
 			var _fncrv = _data[21];
 			var _phs   = _data[10];
@@ -103,7 +104,12 @@ function Node_MK_Waveform(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 			var _graL  = _data[13]; _graL.cache();
 			var _graV  = _data[14]; _graV.cache();
 			
-			inputs[21].setVisible(_wfn == 4);
+			inputs[27].setVisible(_type == 1, _type == 1);
+			inputs[28].setVisible(_type == 2, _type == 2);
+			inputs[ 1].setVisible(_type == 0);
+			inputs[21].setVisible(_type == 0 && _wfn == 4);
+			inputs[10].setVisible(_type == 0);
+			inputs[ 2].setVisible(_type == 0);
 			
 			inputs[18].setVisible(_shap == 1);
 			inputs[12].setVisible(_shap == 1 || _shap == 2);
@@ -116,6 +122,28 @@ function Node_MK_Waveform(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 		
 		#region data
 			random_set_seed(_seed);
+			var _nlen = 1;
+			
+			var _vmin = 0;
+			var _vmax = 1;
+			
+			switch(_type) {
+				case 1 : 
+					_nlen = array_length(_narr);
+					_vmin = array_min(_narr);
+					_vmax = array_max(_narr);
+					_reso = min(_reso, _nlen);
+					break;
+					
+				case 2 : if(!is(_audi, audioObject)) return _outSurf; 
+					_nlen = array_length(_audi.soundMono[0]);
+					_vmin = 0; // absolute
+					_vmax = array_max(_audi.soundMono[0]);
+					_reso = min(_reso, _nlen);
+					break;
+			}
+			
+			if(_reso <= 1) return _outSurf;
 			
 			var _waves = array_create(_reso);
 			var rmin = _rang[0];
@@ -123,19 +151,28 @@ function Node_MK_Waveform(_x, _y, _group = noone) : Node_Processor(_x, _y, _grou
 			
 			for( var i = 0; i < _reso; i++ ) {
 				var t = i / (_reso - 1);
-				var u = pfract(t * _freq - _phs);
-				
 				var _wavVal = 0;
 				
-				switch(_wfn) {
-					case 0 : _wavVal = sin(u * pi);              break;
-					case 1 : _wavVal = sqrt(1 - sqr(u * 2 - 1)); break;
-					case 2 : _wavVal = 1 - abs(u - .5) * 2.;     break;
-					case 3 : _wavVal = u > .5;                   break;
-					case 4 : _wavVal = eval_curve_x(_fncrv, u);  break;
+				switch(_type) {
+					case 0 : 
+						var u = pfract(t * _freq - _phs);
+						switch(_wfn) {
+							case 0 : _wavVal = sin(u * pi);              break;
+							case 1 : _wavVal = sqrt(1 - sqr(u * 2 - 1)); break;
+							case 2 : _wavVal = 1 - abs(u - .5) * 2.;     break;
+							case 3 : _wavVal = u > .5;                   break;
+							case 4 : _wavVal = eval_curve_x(_fncrv, u);  break;
+						}
+						break;
+						
+					case 1 : _wavVal = _narr[round(t * (_nlen-1))]; break;
+					case 2 : _wavVal = _audi.soundMono[0][round(t * (_nlen-1))]; break;
+					
 				}
 				
+				_wavVal = (_wavVal - _vmin) / (_vmax - _vmin);
 				_wavVal = lerp(rmin, rmax, abs(_wavVal));
+				
 				if(_nsUse) {
 					     if(_nsMod == 0) _wavVal += random_range(-_nsAmp, _nsAmp);
 					else if(_nsMod == 1) _wavVal *= 1 + random_range(-_nsAmp, _nsAmp);

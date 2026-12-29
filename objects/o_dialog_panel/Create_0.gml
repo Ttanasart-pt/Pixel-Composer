@@ -74,8 +74,8 @@ function setContent(_content) {
 	dialog_w = min(dialog_w, WIN_W - ui(32));
 	dialog_h = min(dialog_h, WIN_H - ui(32));
 	
-	dialog_w_min     = _cnt.min_w;
-	dialog_h_min     = _cnt.min_h;
+	dialog_w_min     = _cnt.min_w + padding * 2;
+	dialog_h_min     = _cnt.min_h + padding * 2 + title_height;
 	dialog_resizable = _cnt.resizable;
 	
 	_dialog_w = dialog_w;

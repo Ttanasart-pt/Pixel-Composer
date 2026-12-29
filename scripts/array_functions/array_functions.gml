@@ -370,12 +370,13 @@
 		if(!is_array(arr))         return arr;
 		if(array_length(arr) == 0) return 0;
 		
-		return script_execute_ext(min, arr);
+		// return script_execute_ext(min, arr);
+		return array_reduce(arr, function(n,v,i) /*=>*/ {return min(n,v)});
 		
-		// var mn = arr[0];
-		// for( var i = 0, n = array_length(arr); i < n; i++ )
-		// 	mn = min(mn, arr[i]);
-		// return mn;
+		var mn = arr[0];
+		for( var i = 0, n = array_length(arr); i < n; i++ )
+			mn = min(mn, arr[i]);
+		return mn;
 	}
 	
 	function array_max(arr) {
@@ -383,12 +384,13 @@
 		if(!is_array(arr))         return arr;
 		if(array_length(arr) == 0) return 0;
 		
-		return script_execute_ext(max, arr);
+		// return script_execute_ext(max, arr);
+		return array_reduce(arr, function(n,v,i) /*=>*/ {return max(n,v)});
 		
-		// var mx = arr[0];
-		// for( var i = 0, n = array_length(arr); i < n; i++ )
-		// 	mx = max(mx, arr[i]);
-		// return mx;
+		var mx = arr[0];
+		for( var i = 0, n = array_length(arr); i < n; i++ )
+			mx = max(mx, arr[i]);
+		return mx;
 	}
 	
 	function array_find_sorted(arr, val) {

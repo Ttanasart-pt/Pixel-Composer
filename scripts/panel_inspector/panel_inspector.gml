@@ -168,7 +168,8 @@ function Panel_Inspector() : PanelContent() constructor {
         inspectGroup = false;
         
         top_bar_b    = ui(24);
-        top_bar_h    = ui(6 + 6) + top_bar_b;
+        top_bar_pd   = ui(6);
+        top_bar_h    = top_bar_pd * 2 + top_bar_b;
         
         content_w = 0;
         content_h = 0;
@@ -212,7 +213,7 @@ function Panel_Inspector() : PanelContent() constructor {
     #endregion
     
     #region ---- Header Tabs ----
-        tb_node_name = textBox_Text(function(txt) /*=>*/ { if(inspecting) inspecting.setDisplayName(txt); }).setFont(f_p1).setHide(1).setAlign(fa_center);
+        tb_node_name = textBox_Text(function(txt) /*=>*/ { if(inspecting) inspecting.setDisplayName(txt); }).setFont(f_p1b).setHide(1).setAlign(fa_center);
         tb_node_name.format = TEXT_AREA_FORMAT.node_title;
         
         tb_project_name = textBox_Text(function(t) /*=>*/ { 
@@ -225,7 +226,7 @@ function Panel_Inspector() : PanelContent() constructor {
     		SAVE_AT(PROJECT, _pth);
     		PROJECT.path = _pth;
     		
-        }).setFont(f_p1).setHide(1).setAlign(fa_center);
+        }).setFont(f_p1b).setHide(1).setAlign(fa_center);
         tb_project_name.format = TEXT_AREA_FORMAT.node_title;
         
         filter_text      = "";
@@ -2116,11 +2117,12 @@ function Panel_Inspector() : PanelContent() constructor {
              if(inspectGroup ==  1) txt = $"[{amo}] {txt}"; 
         else if(inspectGroup == -1) txt = $"[{amo}] Multiple nodes"; 
         
-        var pd = ui(6);
-        var bs = top_bar_b;
-        var bb = THEME.button_hide_fill;
+        var pd   = top_bar_pd;
+        var bpd  = top_bar_pd;
+        var bs   = top_bar_b;
+        var bb   = THEME.button_hide_fill;
         
-        var tb_w = w - (bs + 1) * 6 - ui(32);
+        var tb_w = w - (bs + 1) * 6 - bpd * 2 - ui(32);
         var tb_h = top_bar_b;
         
         var tb_x = w / 2 - tb_w / 2;
@@ -2161,8 +2163,8 @@ function Panel_Inspector() : PanelContent() constructor {
     	if(buttonInstant_Pad(bb, icx, icy, bs, bs, m, hov, foc, _stxt, THEME.copy, 0, undefined, 1, ui(8)) == 2)
     		clipboard_set_text(inspecting.internalName);
         
-        var bx = pd;
-        var by = pd;
+        var bx = bpd;
+        var by = bpd;
         
         view_mode_tooltip.index = viewMode;
         var bc = COLORS._main_icon;
@@ -2198,8 +2200,8 @@ function Panel_Inspector() : PanelContent() constructor {
         
         ////- INSPECTOR ACTIONS
         
-        var bx = w - pd - bs;
-        var by = pd;
+        var bx = w - bpd - bs;
+        var by = bpd;
         
         var b = inspecting.insp1button;
         if(b && b.visible) {
@@ -2969,7 +2971,8 @@ function Panel_Inspector() : PanelContent() constructor {
         var hov  = pHOVER;
         var foc  = pFOCUS;
         
-        var pd   = ui(6);
+        var pd   = top_bar_pd;
+        var bpd  = top_bar_pd;
         var bs   = top_bar_b;
         
         var m    = [mx, my];
@@ -3001,8 +3004,8 @@ function Panel_Inspector() : PanelContent() constructor {
         tb_project_name.draw(tb_x, tb_y, tb_w, tb_h, txt, m);
         
         var bb = THEME.button_hide_fill;
-        var bx = pd;
-        var by = pd;
+        var bx = bpd;
+        var by = bpd;
         
         view_mode_tooltip.index = viewMode;
         var bc = COLORS._main_icon;
@@ -3013,8 +3016,8 @@ function Panel_Inspector() : PanelContent() constructor {
         	PREFERENCES.inspector_view_default = viewMode;
         }
         
-        var bx = w - pd - bs;
-        var by = pd;
+        var bx = w - bpd - bs;
+        var by = bpd;
         
         var blx = bx;
         var bly = by;

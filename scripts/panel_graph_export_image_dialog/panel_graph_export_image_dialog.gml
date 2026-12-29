@@ -14,6 +14,10 @@ function Panel_Graph_Export_Image(_panel) : PanelContent() constructor {
 		
 		surf_w  = w - set_w - padding * 2 - ui(16);
 		surf_h  = h - padding * 2;
+		
+		preview_x = 0;
+		preview_y = 0;
+		preview_s = 1;
 	#endregion
 	
 	#region graph
@@ -124,6 +128,8 @@ function Panel_Graph_Export_Image(_panel) : PanelContent() constructor {
 		return _h;
 	});
 	
+	////- View
+	
 	function onResize() {
 		set_w  = min(w / 2, ui(320));
 		set_h  = h - padding * 2 - ui(32) - padding;
@@ -136,53 +142,51 @@ function Panel_Graph_Export_Image(_panel) : PanelContent() constructor {
 		surface_free_safe(surface);
 		surface = noone;
 		if(nodeList == noone) return;
-			
+		
 		surface = graph_export_image(targetPanel.nodes_list, nodeList, settings);
 	} refresh();
+	
+	////- Draw
 	
 	function drawContent(panel) {
 		draw_clear(COLORS.panel_bg_clear);
 		
+		set_w = min(w / 2, ui(320));
+		set_h = h - padding * 2 - ui(24) - padding;
+	
 		var tx = padding;
 		var ty = padding;
-		var sh = 160;
 		
-		var _sx0 = tx, _sx1 = _sx0 + surf_w;
+		var _sx0 = tx;
+		var _sx1 = w - padding - set_w;
 		var _sy0 = h / 2 - surf_h / 2;
 		var _sy1 = h / 2 + surf_h / 2;
 		
-		var _m = [ mx, my ];
+		var _m = [mx,my];
 		
 		if(is_surface(surface)) {
 			var _sw = surface_get_width_safe(surface);
 			var _sh = surface_get_height_safe(surface);
-			var  ss = min(surf_w / _sw, surf_h / _sh);
 			
-			bg_surface = surface_verify(bg_surface, _sw * ss, _sh * ss);
+			preview_s = min(surf_w / _sw, surf_h / _sh);
+			preview_x = _sx0 + surf_w / 2 - _sw * preview_s / 2;
+			preview_y = _sy0 + surf_h / 2 - _sh * preview_s / 2;
+			
+			bg_surface = surface_verify(bg_surface, _sw * preview_s, _sh * preview_s);
 			surface_set_target(bg_surface);
 				draw_sprite_tiled_ext(s_transparent, 0, 0, 0, 1, 1, COLORS.panel_preview_transparent, 1);
 			surface_reset_target();
 			
-			var _sx = _sx0 + surf_w / 2 - _sw * ss / 2;
-			var _sy = _sy0 + surf_h / 2 - _sh * ss / 2;
-			
-			draw_surface(bg_surface, _sx, _sy);
-			draw_surface_ext_safe(surface, _sx, _sy, ss, ss, 0, c_white, 1);
+			draw_surface(bg_surface, preview_x, preview_y);
+			draw_surface_ext_safe(surface, preview_x, preview_y, preview_s, preview_s, 0, c_white, 1);
 			
 			draw_set_text(f_p2, fa_center, fa_bottom, COLORS._main_text_sub);
-			draw_text_add(_sx0 + surf_w / 2, _sy + _sh * ss - ui(2), $"{_sw} x {_sh} px");
+			draw_text_add((_sx0 + _sx1) / 2, h - padding - ui(2), $"{_sw} x {_sh} px");
 			
 			draw_set_color(COLORS._main_icon);
 			draw_set_alpha(.5);
-			draw_rectangle(_sx, _sy, _sx + _sw * ss, _sy + _sh * ss, 1);
+			draw_rectangle(preview_x, preview_y, preview_x + _sw * preview_s, preview_y + _sh * preview_s, 1);
 			draw_set_alpha(1);
-			
-			var bx = _sx + _sw * ss - ui(24) - ui(4);
-			var by = _sy            + ui(1)  + ui(4);
-			
-			if(buttonInstant(THEME.button_hide_fill, bx, by, ui(24), ui(24), _m, pHOVER, pFOCUS) == 2)
-				refresh();
-			draw_sprite_ui(THEME.refresh_16, 0, bx + ui(12), by + ui(12),,,, COLORS._main_icon, 1);
 			
 		} else {
 			draw_set_color(COLORS._main_icon);
@@ -191,10 +195,14 @@ function Panel_Graph_Export_Image(_panel) : PanelContent() constructor {
 			draw_set_alpha(1);
 		}
 		
-		set_w = min(w / 2, ui(320));
-		set_h = h - padding * 2 - ui(24) - padding;
-	
-		var sx = w - padding - set_w;
+		var bs = ui(24);
+		var bx = _sx1 - ui(8 + 8) - bs;
+		var by = _sy0;
+		
+		if(buttonInstant_Pad(THEME.button_hide_fill, bx, by, bs, bs, _m, pHOVER, pFOCUS, "", THEME.refresh_16) == 2)
+			refresh();
+		
+		var sx = _sx1;
 		var sy = ty;
 		
 		draw_sprite_stretched(THEME.ui_panel_bg, 1, sx - ui(8), sy, set_w + ui(8), h - padding * 2);

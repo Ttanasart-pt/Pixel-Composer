@@ -6,6 +6,11 @@
         "date": "2026-12-28T00:21:12.505Z",
         "node": "",
         "commit": "**Mouse Input**: Add pen pressure output (Windows only)."
+      },
+      {
+        "date": "2026-12-29T01:23:38.066Z",
+        "node": "",
+        "commit": "**Panel Dialog**: Fix dialog can be resized to be smaller than panel minimum size."
       }
     ]
   },
