@@ -44,6 +44,7 @@ function Panel_Graph_Export_Image(_panel) : PanelContent() constructor {
 		sel          = 0;
 		nodes_select = [ "All nodes", "Selected" ];
 		widgets      = [
+			[-1, "Nodes", false, 0 ],
 			[ "Nodes", new scrollBox(nodes_select, 
 				function(val) /*=>*/ { 
 					nodeList = val? targetPanel.nodes_selecting : targetPanel.nodes_list; 
