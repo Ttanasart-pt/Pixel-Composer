@@ -65,7 +65,15 @@
 	global.GLSL_FUNCTIONS[? "trunc"]	= ["x"];
 #endregion
 
-global.GLSL_VAR_ARR = [ "float", "int", "vec2", "vec3", "vec4", "sampler2d", "color" ];
+global.GLSL_VAR_ARR = [ 
+	"bool", "float", "int", "uint", 
+	"bvec2", "bvec3", "bvec4", 
+	"ivec2", "ivec3", "ivec4", 
+	"vec2", "vec3", "vec4", 
+	"dvec2", "dvec3", "dvec4", 
+	"mat2", "mat3", "mat4", 
+	"sampler2D"
+];
 global.GLSL_VAR = {};
 for( var i = 0, n = array_length(global.GLSL_VAR_ARR); i < n; i++ ) global.GLSL_VAR[$ global.GLSL_VAR_ARR[i]] = 1;
 
