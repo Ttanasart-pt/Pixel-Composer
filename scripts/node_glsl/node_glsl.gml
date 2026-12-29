@@ -65,6 +65,9 @@ void main() {
 	
 	////- Nodes
 	
+	// attribute_surface_depth();
+	temp_surface = [noone,noone];
+	
 	if(!GLSL_INIT) {
 		GLSL_init(window_handle());
 		GLSL_INIT = true;
@@ -73,8 +76,8 @@ void main() {
 	obuff    = undefined;
 	shaderID = -1;
 	
-	curr_vs = "";
-	curr_fs = "";
+	curr_vs  = "";
+	curr_fs  = "";
 	
 	static step = function() { argument_renderer.showValue = inspector_label_values[1]; }
 	
@@ -188,7 +191,9 @@ void main() {
 			var _outSurf = outputs[0].getValue();
 		#endregion
 		
-		_outSurf = surface_verify(_outSurf, _dim[0], _dim[1]);
+		_outSurf        = surface_verify(_outSurf, _dim[0], _dim[1]);
+		temp_surface[0] = surface_verify(temp_surface[0], _dim[0], _dim[1]);
+		
 		surface_clear(_outSurf);
 		outputs[0].setValue(_outSurf);
 		
@@ -287,8 +292,14 @@ void main() {
 						
 						var sw = surface_get_width(_uVal);
 						var sh = surface_get_height(_uVal);
+						
+						temp_surface[1] = surface_verify(temp_surface[1], sw, sh);
+						surface_set_shader(temp_surface[1], sh_sample, true, BLEND.over);
+							draw_surface_ext(_uVal, 0, sh, 1, -1, 0, c_white, 1);
+						surface_reset_shader();
+						
 						var _abuf = buffer_create(4*sw*sh, buffer_grow, 1);
-						buffer_get_surface(_abuf, _uVal, 0);
+						buffer_get_surface(_abuf, temp_surface[1], 0);
 						GLSL_setUniSurfaceData( shaderID, _texId ); 
 						GLSL_setUniSurface( buffer_get_address(_abuf), sw, sh ); 
 						GLSL_setUniTexture( _uName ); 
@@ -302,7 +313,11 @@ void main() {
 		GLSL_setDimension(_dim[0], _dim[1]);
 		GLSL_render(shaderID, buffer_get_address(obuff));
 		
-		buffer_set_surface(obuff, _outSurf, 0);
+		buffer_set_surface(obuff, temp_surface[0], 0);
+		surface_set_shader(_outSurf, sh_sample, true, BLEND.over);
+			draw_surface_ext(temp_surface[0], 0, _dim[1], 1, -1, 0, c_white, 1);
+		surface_reset_shader();
+		
 		outputs[0].setValue(_outSurf);
 	}
 }

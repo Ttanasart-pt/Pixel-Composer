@@ -6,6 +6,11 @@
         "date": "2026-12-29T07:13:24.400Z",
         "node": "",
         "commit": "All warning notification now logged."
+      },
+      {
+        "date": "2026-12-29T07:39:40.637Z",
+        "node": "GLSL",
+        "commit": "**GLSL**: UV coord now start at bottom left."
       }
     ]
   },
