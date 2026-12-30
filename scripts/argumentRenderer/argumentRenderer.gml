@@ -96,7 +96,16 @@ function argumentRenderer(_prop = undefined) {
 				ty += _h;
 			}
 			
+			var argument_renderer_prop_disp = false;
 			if(argument_renderer_prop != undefined) {
+				for( var j = 0, m = array_length(argument_renderer_prop); j < m; j++ ) {
+					var _prop = argument_renderer_prop[j];
+					var _junc = inputs[_ind + _prop.input];
+					if(_junc.show_in_inspector) argument_renderer_prop_disp = true;
+				}
+			}
+			
+			if(argument_renderer_prop_disp) {
 				hh += ui(4);
 				ty += ui(4);
 				
@@ -104,6 +113,7 @@ function argumentRenderer(_prop = undefined) {
 				for( var j = 0, m = array_length(argument_renderer_prop); j < m; j++ ) {
 					var _prop = argument_renderer_prop[j];
 					var _junc = inputs[_ind + _prop.input];
+					if(!_junc.show_in_inspector) continue;
 					
 					var _jx = _prop.x;
 					var _jy = _prop.y;

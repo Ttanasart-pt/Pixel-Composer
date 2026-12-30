@@ -1760,6 +1760,7 @@ function NodeValue(_name, _node, _connect, _type, _value, _tooltip = "") constru
 		
 		editWidgetRaw = editWidget;
 		
+		if(has(display_data, "tooltip"))      editWidget.setTooltip(     display_data.tooltip      );
 		if(has(display_data, "side_button"))  editWidget.setSideButton(  display_data.side_button  );
 		if(has(display_data, "front_button")) editWidget.setFrontButton( display_data.front_button );
 		

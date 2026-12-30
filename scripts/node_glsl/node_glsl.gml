@@ -65,8 +65,8 @@ varying vec2 v_vTexcoord;";
 		newInput(index + 0, nodeValue_Text(    "Uniform Name"     )).setDisplay(VALUE_DISPLAY.text_box);
 		newInput(index + 1, nodeValue_EScroll( "Uniform Type",  0, {data: shader_vartype, update_hover: false} ));
 		newInput(index + 2, nodeValue_Any(     "Uniform Value", 0 )).setVisible(true, true);
-		newInput(index + 3, nodeValue_EScroll( "Wrap",          0, ["None", "Repeat", "Clamp", "Mirror"] ));
-		newInput(index + 4, nodeValue_EScroll( "Interpolation", 0, ["Pixel", "Bilinear"] ));
+		newInput(index + 3, nodeValue_EScroll( "Wrap",          0, {data: ["None", "Repeat", "Clamp", "Mirror"], tooltip: __txt("Oversample")} ));
+		newInput(index + 4, nodeValue_EScroll( "Interpolation", 0, {data: ["Pixel", "Bilinear"], tooltip: __txt("Interpolation")} ));
 		// 5
 		
 		array_push(input_display_list, inAmo, inAmo + 1, inAmo + 2);
@@ -172,6 +172,142 @@ varying vec2 v_vTexcoord;";
 		
 	}
 	
+	static preUpdate = function() {
+		var _uniAmo = getInputAmount();
+		for( var i = 0; i < _uniAmo; i++ ) {
+			var _ind   = input_fix_len + i * data_length;
+			var _vInp  = inputs[_ind + 2];
+			
+			var _uName = inputs[_ind + 0].getValue();
+			var _uType = inputs[_ind + 1].getValue();
+			var _uVal  = inputs[_ind + 2].getValue();
+			var _vType = shader_vartype[_uType];
+			
+			inputs[_ind + 3].setVisible(_vType == "Sampler2D");
+			inputs[_ind + 4].setVisible(_vType == "Sampler2D");
+			
+			var vFrom = inputs[_ind + 2].value_from;
+			
+			switch(_vType) {
+				case "Float"     : 
+					if(!is(_vInp, __NodeValue_Float)) {
+						inputs[_ind + 2].setFrom(noone);
+						newInput(_ind+2, nodeValue_Float("Value", 0));
+						refreshNodeDisplay();
+					}
+					
+					if(is_array(_uVal)) _vInp.overrideValue(0);
+					break;
+					
+				case "Int"       : 
+					if(!is(_vInp, __NodeValue_Int)) {
+						inputs[_ind + 2].setFrom(noone);
+						newInput(_ind+2, nodeValue_Int("Value", 0));
+						refreshNodeDisplay();
+					}
+					
+					if(is_array(_uVal)) _vInp.overrideValue(0);
+					break;
+					
+				case "Vec2"      : 
+					if(!is(_vInp, __NodeValue_Vec2)) {
+						inputs[_ind + 2].setFrom(noone);
+						newInput(_ind+2, nodeValue_Vec2("Value", [0,0]));
+						refreshNodeDisplay();
+					}
+					
+					if(array_safe_length(_uVal) != 2) _vInp.overrideValue([0,0]);
+					break;
+					
+				case "Vec3"      : 
+					if(!is(_vInp, __NodeValue_Vec3)) {
+						inputs[_ind + 2].setFrom(noone);
+						newInput(_ind+2, nodeValue_Vec3("Value", [0,0,0]));
+						refreshNodeDisplay();
+					}
+					
+					if(array_safe_length(_uVal) != 3) _vInp.overrideValue([0,0,0]);
+					break;
+					
+				case "Vec4"      : 
+					if(!is(_vInp, __NodeValue_Vec4)) {
+						inputs[_ind + 2].setFrom(noone);
+						newInput(_ind+2, nodeValue_Vec4("Value", [0,0,0,0]));
+						refreshNodeDisplay();
+					}
+					
+					if(array_safe_length(_uVal) != 4) _vInp.overrideValue([0,0,0,0]);
+					break;
+					
+				case "Sampler2D" : 
+					if(!is(_vInp, __NodeValue_Surface)) {
+						inputs[_ind + 2].setFrom(noone);
+						newInput(_ind+2, nodeValue_Surface("Value"));
+						refreshNodeDisplay();
+					}
+					
+					if(!is_handle(_uVal)) _vInp.overrideValue(noone);
+					break;
+					
+				case "Color"     : 
+					if(!is(_vInp, __NodeValue_Color)) {
+						inputs[_ind + 2].setFrom(noone);
+						newInput(_ind+2, nodeValue_Color("Value", ca_black));
+						refreshNodeDisplay();
+					}
+					
+					if(!is_numeric(_uVal)) _vInp.overrideValue(ca_black);
+					break;
+					
+				case "Mat2"      :
+					if(!is(_vInp, __NodeValue_Matrix)) {
+						inputs[_ind + 2].setFrom(noone);
+						newInput(_ind+2, nodeValue_Matrix("Value", new Matrix(2), {size:2, resizeable:false}));
+						refreshNodeDisplay();
+					}
+					_vInp.setDisplay(VALUE_DISPLAY.matrix, {size:2, resizeable:false});
+					
+					if(!is(_uVal, Matrix)) 
+						_vInp.overrideValue(new Matrix(2));
+					else if(_uVal.size[0] != 2 || _uVal.size[1] != 2)
+						_vInp.overrideValue(new Matrix(2));
+					break;
+					
+				case "Mat3"      : 
+					if(!is(_vInp, __NodeValue_Matrix))  {
+						inputs[_ind + 2].setFrom(noone);
+						newInput(_ind+2, nodeValue_Matrix("Value", new Matrix(3), {size:3, resizeable:false}));
+						refreshNodeDisplay();
+					}
+					_vInp.setDisplay(VALUE_DISPLAY.matrix, {size:3, resizeable:false});
+					
+					if(!is(_uVal, Matrix)) 
+						_vInp.overrideValue(new Matrix(3));
+					else if(_uVal.size[0] != 3 || _uVal.size[1] != 3)
+						_vInp.overrideValue(new Matrix(2));
+					break;
+					
+				case "Mat4"      : 
+					if(!is(_vInp, __NodeValue_Matrix)) {
+						inputs[_ind + 2].setFrom(noone);
+						newInput(_ind+2, nodeValue_Matrix("Value", new Matrix(4), {size:4, resizeable:false}));
+						refreshNodeDisplay();
+					}
+					_vInp.setDisplay(VALUE_DISPLAY.matrix, {size:4, resizeable:false});
+					
+					if(!is(_uVal, Matrix)) 
+						_vInp.overrideValue(new Matrix(4));
+					else if(_uVal.size[0] != 4 || _uVal.size[1] != 4)
+						_vInp.overrideValue(new Matrix(4));
+					break;
+					
+			}
+		
+			inputs[_ind + 2].setVisible(true, true);
+		}
+		
+	}
+	
 	static update = function(_frame = CURRENT_FRAME) {
 		#region data
 			var _dim  = getInputData( 0);
@@ -183,128 +319,6 @@ varying vec2 v_vTexcoord;";
 			var _uDim   = getInputData( 4);
 			var _uFrame = getInputData( 5);
 			var _uFrmRt = getInputData( 6);
-			
-			var _uniAmo = getInputAmount();
-			for( var i = 0; i < _uniAmo; i++ ) {
-				var _ind   = input_fix_len + i * data_length;
-				var _vInp  = inputs[_ind+2];
-				
-				var _uType = getInputData(_ind + 1);
-				var _uVal  = getInputData(_ind + 2);
-				var _vType = shader_vartype[_uType];
-				
-				inputs[_ind + 3].setVisible(_vType == "Sampler2D");
-				inputs[_ind + 4].setVisible(_vType == "Sampler2D");
-				
-				var vFrom = inputs[_ind + 2].value_from;
-				
-				switch(_vType) {
-					case "Float"     : 
-						if(!is(_vInp, __NodeValue_Float)) {
-							newInput(_ind+2, nodeValue_Float("Value", 0));
-							inputs[_ind + 2].setFrom(vFrom);
-						}
-						
-						if(is_array(_uVal)) _vInp.overrideValue(0);
-						break;
-						
-					case "Int"       : 
-						if(!is(_vInp, __NodeValue_Int)) {
-							newInput(_ind+2, nodeValue_Int("Value", 0));
-							inputs[_ind + 2].setFrom(vFrom);
-						}
-						
-						if(is_array(_uVal)) _vInp.overrideValue(0);
-						break;
-						
-					case "Vec2"      : 
-						if(!is(_vInp, __NodeValue_Vec2)) {
-							newInput(_ind+2, nodeValue_Vec2("Value", [0,0]));
-							inputs[_ind + 2].setFrom(vFrom);
-						}
-						
-						if(array_safe_length(_uVal) != 2) _vInp.overrideValue([0,0]);
-						break;
-						
-					case "Vec3"      : 
-						if(!is(_vInp, __NodeValue_Vec3)) {
-							newInput(_ind+2, nodeValue_Vec3("Value", [0,0,0]));
-							inputs[_ind + 2].setFrom(vFrom);
-						}
-						
-						if(array_safe_length(_uVal) != 3) _vInp.overrideValue([0,0,0]);
-						break;
-						
-					case "Vec4"      : 
-						if(!is(_vInp, __NodeValue_Vec4)) {
-							newInput(_ind+2, nodeValue_Vec4("Value", [0,0,0,0]));
-							inputs[_ind + 2].setFrom(vFrom);
-						}
-						
-						if(array_safe_length(_uVal) != 4) _vInp.overrideValue([0,0,0,0]);
-						break;
-						
-					case "Sampler2D" : 
-						if(!is(_vInp, __NodeValue_Surface)) {
-							newInput(_ind+2, nodeValue_Surface("Value"));
-							inputs[_ind + 2].setFrom(vFrom);
-						}
-						
-						if(!is_handle(_uVal)) _vInp.overrideValue(noone);
-						break;
-						
-					case "Color"     : 
-						if(!is(_vInp, __NodeValue_Color)) {
-							newInput(_ind+2, nodeValue_Color("Value", ca_black));
-							inputs[_ind + 2].setFrom(vFrom);
-						}
-						
-						if(!is_numeric(_uVal)) _vInp.overrideValue(ca_black);
-						break;
-						
-					case "Mat2"      :
-						if(!is(_vInp, __NodeValue_Matrix)) {
-							newInput(_ind+2, nodeValue_Matrix("Value", new Matrix(2), {size:2, resizeable:false}));
-							inputs[_ind + 2].setFrom(vFrom);
-						}
-						_vInp.setDisplay(VALUE_DISPLAY.matrix, {size:2, resizeable:false});
-						
-						if(!is(_uVal, Matrix)) 
-							_vInp.overrideValue(new Matrix(2));
-						else if(_uVal.size[0] != 2 || _uVal.size[1] != 2)
-							_vInp.overrideValue(new Matrix(2));
-						break;
-						
-					case "Mat3"      : 
-						if(!is(_vInp, __NodeValue_Matrix))  {
-							newInput(_ind+2, nodeValue_Matrix("Value", new Matrix(3), {size:3, resizeable:false}));
-							inputs[_ind + 2].setFrom(vFrom);
-						}
-						_vInp.setDisplay(VALUE_DISPLAY.matrix, {size:3, resizeable:false});
-						
-						if(!is(_uVal, Matrix)) 
-							_vInp.overrideValue(new Matrix(3));
-						else if(_uVal.size[0] != 3 || _uVal.size[1] != 3)
-							_vInp.overrideValue(new Matrix(2));
-						break;
-						
-					case "Mat4"      : 
-						if(!is(_vInp, __NodeValue_Matrix)) {
-							newInput(_ind+2, nodeValue_Matrix("Value", new Matrix(4), {size:4, resizeable:false}));
-							inputs[_ind + 2].setFrom(vFrom);
-						}
-						_vInp.setDisplay(VALUE_DISPLAY.matrix, {size:4, resizeable:false});
-						
-						if(!is(_uVal, Matrix)) 
-							_vInp.overrideValue(new Matrix(4));
-						else if(_uVal.size[0] != 4 || _uVal.size[1] != 4)
-							_vInp.overrideValue(new Matrix(4));
-						break;
-						
-				}
-			
-				inputs[_ind + 2].setVisible(true, true);
-			}
 			
 			var _outSurf = outputs[0].getValue();
 			
