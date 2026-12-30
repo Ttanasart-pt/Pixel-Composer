@@ -35,7 +35,10 @@ varying vec2 v_vTexcoord;";
 	
 	newOutput(0, nodeValue_Output( "Output", VALUE_TYPE.surface, noone ));
 	
-	argumentRenderer();
+	argumentRenderer([
+		{ input: 3, display: "short", x: 0,  y: 0, w: .5, padl: ui(2), padr: 0 },
+		{ input: 4, display: "short", x: .5, y: 0, w: .5, padl: 0, padr: ui(2) },
+	]);
 	
 	var cc = COLORS._main_value_negative;
 	vs_warning = new Inspector_Label("Warning", f_code).setColor(COLORS._main_text).setBoxColor(cc).setBorder(cc).setVisible(false);
@@ -59,15 +62,18 @@ varying vec2 v_vTexcoord;";
 	function createNewInput(index = array_length(inputs)) {
 		var inAmo = array_length(inputs);
 		
-		newInput(index + 0, nodeValue_Text(    "Uniform Name" )).setDisplay(VALUE_DISPLAY.text_box);
+		newInput(index + 0, nodeValue_Text(    "Uniform Name"     )).setDisplay(VALUE_DISPLAY.text_box);
 		newInput(index + 1, nodeValue_EScroll( "Uniform Type",  0, {data: shader_vartype, update_hover: false} ));
 		newInput(index + 2, nodeValue_Any(     "Uniform Value", 0 )).setVisible(true, true);
+		newInput(index + 3, nodeValue_EScroll( "Wrap",          0, ["None", "Repeat", "Clamp", "Mirror"] ));
+		newInput(index + 4, nodeValue_EScroll( "Interpolation", 0, ["Pixel", "Bilinear"] ));
+		// 5
 		
 		array_push(input_display_list, inAmo, inAmo + 1, inAmo + 2);
 		postCreateNewInput(index);
 	}
 	
-	setDynamicInput(3, false, VALUE_TYPE.any, DYNA_INPUT_COND.all);
+	setDynamicInput(5, false, VALUE_TYPE.any, DYNA_INPUT_COND.all);
 	if(!LOADING && !APPENDING) createNewInput();
 	
 	insp1button = button(function() /*=>*/ { curr_vs = ""; curr_fs = ""; triggerRender(); }).setTooltip(__txt("Compile"))
@@ -185,60 +191,82 @@ varying vec2 v_vTexcoord;";
 				
 				var _uType = getInputData(_ind + 1);
 				var _uVal  = getInputData(_ind + 2);
+				var _vType = shader_vartype[_uType];
 				
-				switch(shader_vartype[_uType]) {
+				inputs[_ind + 3].setVisible(_vType == "Sampler2D");
+				inputs[_ind + 4].setVisible(_vType == "Sampler2D");
+				
+				var vFrom = inputs[_ind + 2].value_from;
+				
+				switch(_vType) {
 					case "Float"     : 
-						if(!is(_vInp, __NodeValue_Float))
+						if(!is(_vInp, __NodeValue_Float)) {
 							newInput(_ind+2, nodeValue_Float("Value", 0));
+							inputs[_ind + 2].setFrom(vFrom);
+						}
 						
 						if(is_array(_uVal)) _vInp.overrideValue(0);
 						break;
 						
 					case "Int"       : 
-						if(!is(_vInp, __NodeValue_Int))
+						if(!is(_vInp, __NodeValue_Int)) {
 							newInput(_ind+2, nodeValue_Int("Value", 0));
+							inputs[_ind + 2].setFrom(vFrom);
+						}
 						
 						if(is_array(_uVal)) _vInp.overrideValue(0);
 						break;
 						
 					case "Vec2"      : 
-						if(!is(_vInp, __NodeValue_Vec2))
+						if(!is(_vInp, __NodeValue_Vec2)) {
 							newInput(_ind+2, nodeValue_Vec2("Value", [0,0]));
+							inputs[_ind + 2].setFrom(vFrom);
+						}
 						
 						if(array_safe_length(_uVal) != 2) _vInp.overrideValue([0,0]);
 						break;
 						
 					case "Vec3"      : 
-						if(!is(_vInp, __NodeValue_Vec3))
+						if(!is(_vInp, __NodeValue_Vec3)) {
 							newInput(_ind+2, nodeValue_Vec3("Value", [0,0,0]));
+							inputs[_ind + 2].setFrom(vFrom);
+						}
 						
 						if(array_safe_length(_uVal) != 3) _vInp.overrideValue([0,0,0]);
 						break;
 						
 					case "Vec4"      : 
-						if(!is(_vInp, __NodeValue_Vec4))
+						if(!is(_vInp, __NodeValue_Vec4)) {
 							newInput(_ind+2, nodeValue_Vec4("Value", [0,0,0,0]));
+							inputs[_ind + 2].setFrom(vFrom);
+						}
 						
 						if(array_safe_length(_uVal) != 4) _vInp.overrideValue([0,0,0,0]);
 						break;
 						
 					case "Sampler2D" : 
-						if(!is(_vInp, __NodeValue_Surface))
+						if(!is(_vInp, __NodeValue_Surface)) {
 							newInput(_ind+2, nodeValue_Surface("Value"));
+							inputs[_ind + 2].setFrom(vFrom);
+						}
 						
 						if(!is_handle(_uVal)) _vInp.overrideValue(noone);
 						break;
 						
 					case "Color"     : 
-						if(!is(_vInp, __NodeValue_Color))
+						if(!is(_vInp, __NodeValue_Color)) {
 							newInput(_ind+2, nodeValue_Color("Value", ca_black));
+							inputs[_ind + 2].setFrom(vFrom);
+						}
 						
 						if(!is_numeric(_uVal)) _vInp.overrideValue(ca_black);
 						break;
 						
 					case "Mat2"      :
-						if(!is(_vInp, __NodeValue_Matrix))
+						if(!is(_vInp, __NodeValue_Matrix)) {
 							newInput(_ind+2, nodeValue_Matrix("Value", new Matrix(2), {size:2, resizeable:false}));
+							inputs[_ind + 2].setFrom(vFrom);
+						}
 						_vInp.setDisplay(VALUE_DISPLAY.matrix, {size:2, resizeable:false});
 						
 						if(!is(_uVal, Matrix)) 
@@ -248,8 +276,10 @@ varying vec2 v_vTexcoord;";
 						break;
 						
 					case "Mat3"      : 
-						if(!is(_vInp, __NodeValue_Matrix)) 
+						if(!is(_vInp, __NodeValue_Matrix))  {
 							newInput(_ind+2, nodeValue_Matrix("Value", new Matrix(3), {size:3, resizeable:false}));
+							inputs[_ind + 2].setFrom(vFrom);
+						}
 						_vInp.setDisplay(VALUE_DISPLAY.matrix, {size:3, resizeable:false});
 						
 						if(!is(_uVal, Matrix)) 
@@ -259,8 +289,10 @@ varying vec2 v_vTexcoord;";
 						break;
 						
 					case "Mat4"      : 
-						if(!is(_vInp, __NodeValue_Matrix))
+						if(!is(_vInp, __NodeValue_Matrix)) {
 							newInput(_ind+2, nodeValue_Matrix("Value", new Matrix(4), {size:4, resizeable:false}));
+							inputs[_ind + 2].setFrom(vFrom);
+						}
 						_vInp.setDisplay(VALUE_DISPLAY.matrix, {size:4, resizeable:false});
 						
 						if(!is(_uVal, Matrix)) 
@@ -270,6 +302,8 @@ varying vec2 v_vTexcoord;";
 						break;
 						
 				}
+			
+				inputs[_ind + 2].setVisible(true, true);
 			}
 			
 			var _outSurf = outputs[0].getValue();
@@ -358,6 +392,9 @@ varying vec2 v_vTexcoord;";
 				var _uType = getInputData(_ind + 1);
 				var _uVal  = getInputData(_ind + 2);
 				
+				var _uWrp  = getInputData(_ind + 3);
+				var _uInt  = getInputData(_ind + 4);
+				
 				if(_uName == "") continue;
 				
 				inputs[_ind + 1].setName($"{_uName} type");
@@ -392,6 +429,7 @@ varying vec2 v_vTexcoord;";
 						GLSL_setUniSurfaceData( shaderID, _texId ); 
 						GLSL_setUniSurface( buffer_get_address(_abuf), sw, sh ); 
 						GLSL_setUniTexture( _uName ); 
+						GLSL_setUniTextureSetting(_uWrp, _uInt);
 						buffer_delete(_abuf); 
 						_texId++;
 						break;

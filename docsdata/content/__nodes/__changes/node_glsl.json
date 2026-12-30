@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.22.5.310",
+    "changes": [
+      {
+        "date": "2026-12-30T01:32:57.144Z",
+        "node": "GLSL",
+        "commit": "**GLSL**: Add sampler2d settings (interpolation, oversample)."
+      }
+    ]
+  },
+  {
     "version": "1.22.5.308",
     "changes": [
       {

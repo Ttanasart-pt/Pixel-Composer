@@ -417,40 +417,6 @@ GLSL_EXPORT double initGLSL(void* hwnd) {
     return 1;
 }
 
-GLSL_EXPORT double compileGLSL(double index, void* vs, void* fs) {
-    if (!g_state.initialized) {
-        SetError("GLSL not initialized");
-        return -1;
-    }
-
-    const char* vertexSrc   = static_cast<const char*>(vs);
-    const char* fragmentSrc = static_cast<const char*>(fs);
-
-    ScopedGLContext context;
-    if (!context.isCurrent()) return -1;
-    
-    GLuint programId = CompileShaderProgram(vertexSrc, fragmentSrc);
-    if (programId == 0) {
-        SetError("Failed to compile shader program");
-        return -1;
-    }
-
-    ShaderProgram shader;
-    shader.programId = programId;
-    shader.valid = true;
-    
-    if(index == -1) {
-        g_shaders.push_back(shader);
-        index = (double)(g_shaders.size() - 1);
-
-    } else {
-        g_shaders[(size_t)index] = shader;
-    }
-    
-    fprintf(stderr, "Shader compiled and stored with ID: %u (slot: %.0f)\n", programId, index);
-    return index;
-}
-
 GLSL_EXPORT double setDimension(double w, double h) {
     g_state.width  = (int)w;
     g_state.height = (int)h;
@@ -589,6 +555,80 @@ GLSL_EXPORT double renderGLSL(double shaderId, void* target) {
     glDeleteBuffers(1, &vbo);
     glDeleteVertexArrays(1, &vao);
 
+    return 1;
+}
+
+/* =========  Shader  =========== */
+
+GLSL_EXPORT double compileGLSL(double index, void* vs, void* fs) {
+    if (!g_state.initialized) {
+        SetError("GLSL not initialized");
+        return -1;
+    }
+
+    const char* vertexSrc   = static_cast<const char*>(vs);
+    const char* fragmentSrc = static_cast<const char*>(fs);
+
+    ScopedGLContext context;
+    if (!context.isCurrent()) return -1;
+    
+    GLuint programId = CompileShaderProgram(vertexSrc, fragmentSrc);
+    if (programId == 0) {
+        SetError("Failed to compile shader program");
+        return -1;
+    }
+
+    ShaderProgram shader;
+    shader.programId = programId;
+    shader.valid = true;
+    
+    if(index == -1) {
+        g_shaders.push_back(shader);
+        index = (double)(g_shaders.size() - 1);
+
+    } else {
+        g_shaders[(size_t)index] = shader;
+    }
+    
+    fprintf(stderr, "Shader compiled and stored with ID: %u (slot: %.0f)\n", programId, index);
+    return index;
+}
+
+GLSL_EXPORT double deleteShader(double shaderId) {
+    int shaderIndex = (int)shaderId;
+    
+    if (shaderIndex < 0 || shaderIndex >= (int)g_shaders.size()) {
+        SetError("Invalid shader ID: %.0f", shaderId);
+        return -1;
+    }
+
+    if (g_shaders[shaderIndex].valid) {
+        ScopedGLContext context;
+        if (!context.isCurrent()) return -1;
+        glDeleteProgram(g_shaders[shaderIndex].programId);
+        g_shaders[shaderIndex].valid = false;
+        g_shaders[shaderIndex].programId = 0;
+    }
+
+    return 1;
+}
+
+GLSL_EXPORT double cleanupGLSL() {
+    if (g_state.initialized) {
+        ScopedGLContext context;
+        if (!context.isCurrent()) return -1;
+        if (g_state.fbo != 0) {
+            glDeleteFramebuffers(1, &g_state.fbo);
+            g_state.fbo = 0;
+        }
+        if (g_state.colorTexture != 0) {
+            glDeleteTextures(1, &g_state.colorTexture);
+            g_state.colorTexture = 0;
+        }
+    }
+
+    DestroyGLContext();
+    g_state.initialized = false;
     return 1;
 }
 
@@ -849,41 +889,38 @@ GLSL_EXPORT double setUniTexture(void* uname) {
 
 }
 
-GLSL_EXPORT double deleteShader(double shaderId) {
-    int shaderIndex = (int)shaderId;
-    
-    if (shaderIndex < 0 || shaderIndex >= (int)g_shaders.size()) {
-        SetError("Invalid shader ID: %.0f", shaderId);
-        return -1;
+GLSL_EXPORT double setUniTextureSetting(double wrap, double filter) {
+    if (!g_state.initialized) { SetError("GLSL not initialized"); return -1; }
+    if (surfdata_sid >= textures.size()) { SetError("Invalid shader ID: %zu", surfdata_sid); return -1; }
+    if (surfdata_tid >= textures[surfdata_sid].size()) { SetError("Invalid texture ID: %zu", surfdata_tid); return -1; }
+
+    ScopedGLContext context;
+    if (!context.isCurrent()) return -1;
+
+    GLint iWrap = (GLint)wrap;
+    switch ((int)wrap) {
+        case 0 : iWrap = GL_CLAMP_TO_BORDER; break;
+        case 1 : iWrap = GL_REPEAT;          break;
+        case 2 : iWrap = GL_CLAMP_TO_EDGE;   break;
+        case 3 : iWrap = GL_MIRRORED_REPEAT; break;
     }
 
-    if (g_shaders[shaderIndex].valid) {
-        ScopedGLContext context;
-        if (!context.isCurrent()) return -1;
-        glDeleteProgram(g_shaders[shaderIndex].programId);
-        g_shaders[shaderIndex].valid = false;
-        g_shaders[shaderIndex].programId = 0;
+    GLint iFilter = (GLint)filter;
+    switch ((int)filter) {
+        case 0: iFilter = GL_NEAREST; break;
+        case 1: iFilter = GL_LINEAR; break;
     }
 
-    return 1;
-}
+    GLuint texture_id = textures[surfdata_sid][surfdata_tid];
+    glBindTexture(GL_TEXTURE_2D, texture_id);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, iWrap);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, iWrap);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, iFilter);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, iFilter);
 
-GLSL_EXPORT double cleanupGLSL() {
-    if (g_state.initialized) {
-        ScopedGLContext context;
-        if (!context.isCurrent()) return -1;
-        if (g_state.fbo != 0) {
-            glDeleteFramebuffers(1, &g_state.fbo);
-            g_state.fbo = 0;
-        }
-        if (g_state.colorTexture != 0) {
-            glDeleteTextures(1, &g_state.colorTexture);
-            g_state.colorTexture = 0;
-        }
-    }
+    const GLfloat borderColor[] = {0.0f, 0.0f, 0.0f, 0.0f};
+    glTexParameterfv(GL_TEXTURE_2D, GL_TEXTURE_BORDER_COLOR, borderColor);
 
-    DestroyGLContext();
-    g_state.initialized = false;
     return 1;
 }
 

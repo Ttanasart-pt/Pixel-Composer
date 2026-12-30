@@ -30,13 +30,13 @@ function lua_token_splice(str) {
 		}
 		
 		if(del == "") { //no delim left
-			array_push(st, ss);
+			if(ss != "") array_push(st, ss);
 			break;
 		}
 		
 		var _ss = string_copy(ss, 1, sp - 1);
-		array_push(st, _ss);
-		array_push(st, del);
+		if(_ss != "") array_push(st, _ss);
+		if(del != "") array_push(st, del);
 		
 		var dl = string_length(del);
 		ss = string_copy(ss, sp + dl, string_length(ss) - sp - dl + 1);

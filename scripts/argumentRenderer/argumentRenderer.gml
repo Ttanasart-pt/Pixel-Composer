@@ -7,7 +7,9 @@
 	
 #endregion
 
-function argumentRenderer() {
+function argumentRenderer(_prop = undefined) {
+	argument_renderer_prop = _prop;
+	
 	argument_renderer = new Inspector_Custom_Renderer(function(_x, _y, _w, _m, _hover, _focus, _panel = noone) {
 		argument_renderer.x = _x;
 		argument_renderer.y = _y;
@@ -18,8 +20,8 @@ function argumentRenderer() {
 		
 		var spc = _panel.viewMode == INSP_VIEW_MODE.spacious;
 		var tx  = _x;
-		var ty  = _y + ui(8);
-		var hh  = ui(8);
+		var ty  = _y + ui(4);
+		var hh  = ui(4);
 		
 		var _fn = spc? f_p2 : f_p3;
 		var _th = line_get_height(_fn, 6);
@@ -30,11 +32,13 @@ function argumentRenderer() {
 		var bc = [COLORS._main_icon, COLORS._main_value_negative];
 		
 		var toDel = undefined;
+		var vAmo  = (array_length(inputs) - input_fix_len) / data_length;
 		
-		for( var i = input_fix_len, n = array_length(inputs); i < n; i += data_length ) {
-			var _jNam = inputs[i + 0];
-			var _jTyp = inputs[i + 1];
-			var _jVal = inputs[i + 2];
+		for( var i = 0; i < vAmo; i++ ) {
+			var _ind  = input_fix_len + i * data_length;
+			var _jNam = inputs[_ind+0];
+			var _jTyp = inputs[_ind+1];
+			var _jVal = inputs[_ind+2];
 			
 			var _vNam = _jNam.showValue();
 			
@@ -60,7 +64,7 @@ function argumentRenderer() {
 			var by = ty;
 			
 			if(buttonInstant_Pad(bb, bx, by, bs, bs, _m, _hover, _focus, "", THEME.minus_16, 0, bc, 1, ui(6)) == 2)
-				toDel = (i - input_fix_len) / data_length;
+				toDel = i;
 			 
 			////////////////////////////
 			
@@ -75,24 +79,66 @@ function argumentRenderer() {
 				_jVal.__inspWidget = _wVal;
 			}
 			
+			draw_set_font(f_p3);
+			var _tw  = string_width(_tv) + ui(24);
+			var parw = _w - _tw;
+			
 			if(argument_renderer.showValue && _wVal != undefined) {
 				draw_set_text(f_p3, fa_left, fa_center, COLORS._main_text_sub);
 				draw_text_add(_x + ui(8), ty + _th / 2, _tv);
-				var _tw = string_width(_tv) + ui(24);
 				
 				var params = new widgetParam(tx + _tw, ty, _w - _tw, _th, _jVal.showValue(), _m, rx, ry);
 				    params.setFont(_fn);
 				
 				_wVal.setFocusHover(_focus, _hover);
-				
 				var _h = _wVal.drawParam(params);
 				hh += _h;
 				ty += _h;
 			}
 			
-			hh += ui(8);
-			ty += ui(8);
+			if(argument_renderer_prop != undefined) {
+				hh += ui(4);
+				ty += ui(4);
+				
+				var ph = 0;
+				for( var j = 0, m = array_length(argument_renderer_prop); j < m; j++ ) {
+					var _prop = argument_renderer_prop[j];
+					var _junc = inputs[_ind + _prop.input];
+					
+					var _jx = _prop.x;
+					var _jy = _prop.y;
+					var _jw = _prop.w;
+					
+					var _pl = _prop.padl;
+					var _pr = _prop.padr;
+					
+					var _widg = _junc.getEditWidget();
+					var _wdx  = tx + _tw + _jx * parw + _pr;
+					var _wdy  = ty + _jy;
+					var _wdw  = _jw * parw - _pl;
+					var _wdh  = _th;
+					
+					var params = new widgetParam(_wdx, _wdy, _wdw, _wdh, _junc.showValue(), _m, rx, ry);
+					    params.setFont(_fn);
+					
+					_widg.setFocusHover(_focus, _hover);
+					var _h = _widg.drawParam(params);
+					
+					ph = max(ph, _h);
+				}
+				
+				hh += ph;
+				ty += ph;
+			}
+			
+			if(i < vAmo - 1) {
+				hh += ui(8);
+				ty += ui(8);
+			}
 		}
+		
+		hh += ui(4);
+		ty += ui(4);
 		
 		if(toDel != undefined) deleteArgument(toDel);
 		
